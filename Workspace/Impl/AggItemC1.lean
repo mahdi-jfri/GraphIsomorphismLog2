@@ -79,7 +79,7 @@ theorem itc_closure (h : ItcLab gs lab) :
   have hc1 := itcC_lab h
   have hc2 : ∀ x y, lab x = lab y → itcC lab x ≤ y := fun x y => itcC_le h
   refine itp_closure_eq hc1 hc2 (fun g hg => ?_) (fun x => ?_) (fun x y hs _ => ?_)
-  · simp only [Set.mem_setOf_eq, itcGens, List.mem_append, List.mem_map, List.mem_flatMap,
+  · simp only [Set.mem_ofPred_eq, itcGens, List.mem_append, List.mem_map, List.mem_flatMap,
       List.mem_finRange, true_and] at hg
     rcases hg with ⟨x, rfl⟩ | ⟨x, y, rfl⟩
     · exact itp_swap_mem_stab (hc1 x)
@@ -89,9 +89,9 @@ theorem itc_closure (h : ItcLab gs lab) :
           rw [itpSz_congr (hc1 x), itpSz_congr (hc1 y), hs]⟩
       · exact Subgroup.one_mem _
   · simp [itcGens]
-  · simp only [Set.mem_setOf_eq, itcGens, List.mem_append, List.mem_map, List.mem_flatMap,
+  · simp only [Set.mem_ofPred_eq, itcGens, List.mem_append, List.mem_map, List.mem_flatMap,
       List.mem_finRange, true_and]
-    exact Or.inr ⟨x, y, by rw [itcGen, if_pos hs]⟩
+    exact Or.inr ⟨x, y, by rw [itcGen, ite_eq_left hs]⟩
 
 /-- The transposition of a point with the center of its block. -/
 def itcT (lab : Fin q → ℕ) (a : Fin q) : Perm (Fin q) := Equiv.swap (itcC lab a) a
@@ -214,7 +214,7 @@ theorem it_c1_item (L : GiantLabels S) {ℓ : ℕ} (X Y : GI.Algorithm.Canon L.q
       rw [hPX, hPY] at hσ
       exact (itp_exists_smul_iff labY).1 ⟨_, hσ⟩
     refine ⟨_, rfl, ?_, hgens⟩
-    simp only [itcOs, if_pos hc]
+    simp only [itcOs, ite_eq_left hc]
     refine List.Forall₂.cons ?_ List.Forall₂.nil
     refine it_invItem_ovAt L (fun Z : GI.Algorithm.Canon L.q P.κ ℓ => labelOrbitPart Z.grp) hex
       (σ' := ⟨itcSig labX labY a, itcSig_sign hlX ha⟩) ?_ _
@@ -228,7 +228,7 @@ theorem it_c1_item (L : GiantLabels S) {ℓ : ℕ} (X Y : GI.Algorithm.Canon L.q
         show itcSig labX labY a • labelOrbitPart X.grp = labelOrbitPart Y.grp
         rw [hPX, hPY]; exact itcSig_smul hlX hc a⟩
     refine ⟨[], rfl, ?_, hgens⟩
-    simp only [itcOs, if_neg hc]
+    simp only [itcOs, ite_eq_right hc]
     exact List.Forall₂.nil
 
 end GI.Impl

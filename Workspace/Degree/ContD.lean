@@ -39,7 +39,7 @@ def rhoStepC (N W : ℕ) : ℕ := 10 ^ 5 * (N + W + 8) ^ 2
 theorem towerRank_toNat {r : ℕ} (hr : 2 ≤ r) :
     (GI.towerRank r).toNat = 2 * Nat.log 2 r - 1 := by
   unfold GI.towerRank
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   omega
 
 set_option maxHeartbeats 1000000 in
@@ -58,7 +58,7 @@ theorem rhoStep_spec {P : Program} {g blog : ℕ} (hg : P.funs[g]? = some (rhoSt
   have dt := Det.arith (op := .lt) (Det.nat (P := P) (env := [x, Val.nat r]) 1) dr
   have hlt : BinOp.eval .lt 1 r = 1 := by
     change (if 1 < r then 1 else 0) = 1
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
   rw [hlt] at dt
   have dacc := Det.arg' (P := P) (vs := [c, .nat acc, I]) (rest := [Val.nat r]) (j := 1) rfl
   have dlog := Det.call dr (log2_spec hl r)
@@ -265,9 +265,9 @@ theorem contD_spec {P : Program} {f bs brho g blog bl bm N₀ fs forb frs : ℕ}
     simp only [BinOp.eval]; split <;> decide
   refine FunAll.intro hf ?_
   have hlt1 : ∀ {x y : ℕ}, x < y → BinOp.eval .lt x y = 1 := fun h => by
-    change (if _ then 1 else 0) = 1; rw [if_pos h]
+    change (if _ then 1 else 0) = 1; rw [ite_eq_left h]
   have hlt0 : ∀ {x y : ℕ}, ¬ x < y → BinOp.eval .lt x y = 0 := fun h => by
-    change (if _ then 1 else 0) = 0; rw [if_neg h]
+    change (if _ then 1 else 0) = 0; rw [ite_eq_right h]
   refine EvalAll.letE d1 fun w1' c1 h1 => ?_
   obtain ⟨rfl, hc1⟩ := h1
   refine EvalAll.letE d2 fun w2' c2 h2 => ?_
@@ -282,13 +282,13 @@ theorem contD_spec {P : Program} {f bs brho g blog bl bm N₀ fs forb frs : ℕ}
   injection hx with hx
   subst hx
   by_cases hA : N₀ < S.size
-  · rw [hlt1 hA, if_neg one_ne_zero]
+  · rw [hlt1 hA, ite_eq_right one_ne_zero]
     refine EvalAll.ite t2 (fun _ _ h => ⟨_, h.1⟩) fun x cc' hx => ?_
     obtain ⟨hx, hcc'⟩ := hx
     injection hx with hx
     subst hx
     by_cases hB : rhoNat S.hier < S.size
-    · rw [hlt1 hB, if_neg one_ne_zero]
+    · rw [hlt1 hB, ite_eq_right one_ne_zero]
       have hns : ¬ S.size ≤ max N₀ (rhoNat S.hier) := by
         rw [not_le, max_lt_iff]; exact ⟨hA, hB⟩
       have hne : S.dom.Nonempty := by
@@ -333,22 +333,22 @@ theorem contD_spec {P : Program} {f bs brho g blog bl bm N₀ fs forb frs : ℕ}
       injection hx with hx
       subst hx
       by_cases hd : S.dom \ D₁ = ∅
-      · rw [if_pos hd, if_pos rfl]
+      · rw [ite_eq_left hd, ite_eq_left rfl]
         have ht : S.Transitive := htr.2 hd
         refine (hcall 0 rfl (hrs hns ht)).mono fun u cc'' ⟨c₀, hq, hle⟩ => ⟨c₀, hq, ?_⟩
         unfold contOwn
         omega
-      · rw [if_neg hd, if_neg one_ne_zero]
+      · rw [ite_eq_right hd, ite_eq_right one_ne_zero]
         have ht : ¬ S.Transitive := fun h => hd (htr.1 h)
         refine (hcall 0 rfl (horb hns ht)).mono fun u cc'' ⟨c₀, hq, hle⟩ => ⟨c₀, hq, ?_⟩
         unfold contOwn
         omega
-    · rw [hlt0 hB, if_pos rfl]
+    · rw [hlt0 hB, ite_eq_left rfl]
       have hs : S.size ≤ max N₀ (rhoNat S.hier) := le_max_of_le_right (by omega)
       refine (hcall 0 rfl (hsm hs)).mono fun u cc'' ⟨c₀, hq, hle⟩ => ⟨c₀, hq, ?_⟩
       unfold contOwn
       omega
-  · rw [hlt0 hA, if_pos rfl]
+  · rw [hlt0 hA, ite_eq_left rfl]
     have hs : S.size ≤ max N₀ (rhoNat S.hier) := le_max_of_le_left (by omega)
     refine (hcall 0 rfl (hsm hs)).mono fun u cc'' ⟨c₀, hq, hle⟩ => ⟨c₀, hq, ?_⟩
     unfold contOwn

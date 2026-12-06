@@ -75,7 +75,7 @@ theorem palfyAdj_inv {A : Subgroup (Module.End K V)ˣ} {X : Submodule K V} (hX :
     exact X.add_mem (ihx v hv) (ihy v hv)
   | mul x y _ _ ihx ihy =>
     intro v hv
-    rw [Module.End.mul_apply]
+    rw [mul_apply_eq_comp]
     exact ihx _ (ihy v hv)
 
 /-- `K[A]` is commutative and normalized by `H`. -/
@@ -161,7 +161,7 @@ noncomputable def palfyLin (x : Module.End K V)
     map_add' := map_add x
     map_smul' := fun r v => by
       change x ((r : Module.End K V) v) = (r : Module.End K V) (x v)
-      rw [← Module.End.mul_apply, hx r r.2, Module.End.mul_apply] }
+      rw [← mul_apply_eq_comp, hx r r.2, mul_apply_eq_comp] }
 
 end field
 
@@ -221,9 +221,9 @@ theorem palfy_field_step [Finite K] [Finite V] [Nontrivial V] {E : ℕ}
     rw [← hψ, ← hψ, hab]
   have hCcard : Nat.card C = Nat.card ψ.range :=
     Nat.card_congr (MonoidHom.ofInjective hψinj).toEquiv
-  haveI : Group.IsSolvable C := solvable_of_solvable_injective (Subgroup.inclusion_injective
+  haveI : Group.IsSolvable C := Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective
     (inf_le_left : C ≤ H))
-  haveI : Group.IsSolvable ψ.range := solvable_of_surjective ψ.rangeRestrict_surjective
+  haveI : Group.IsSolvable ψ.range := Group.isSolvable_of_surjective ψ.rangeRestrict_surjective
   have hAC : ∀ a ∈ A, a ∈ C := by
     intro a ha
     refine Subgroup.mem_inf.mpr ⟨hAH.1 ha, Subgroup.mem_centralizer_iff.mpr ?_⟩

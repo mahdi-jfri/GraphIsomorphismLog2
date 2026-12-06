@@ -100,12 +100,12 @@ theorem vsM_relIndex_cosets {G : Type*} [Group G] (W P : Subgroup G) (g : ℕ �
   · rwa [Set.ncard_eq_toFinset_card', Set.toFinset_Iio, Nat.card_Iio] at hb
   · intro y hy
     have hex := h y hy
-    simp only [f, dif_pos hex, Set.mem_Iio]
+    simp only [f, dite_eq_left hex, Set.mem_Iio]
     exact (Nat.find_spec hex).1
   · intro y hy y' hy' hf
     have hex := h y hy
     have hex' := h y' hy'
-    simp only [f, dif_pos hex, dif_pos hex'] at hf
+    simp only [f, dite_eq_left hex, dite_eq_left hex'] at hf
     have h1 := (Nat.find_spec hex).2
     have h2 := (Nat.find_spec hex').2
     rw [hf] at h1
@@ -121,7 +121,7 @@ noncomputable def vsMDl {G : Type*} [Monoid G] (r : ℕ) (ζ c : G) : ZMod r := 
 theorem vsMDl_spec {G : Type*} [Monoid G] {r : ℕ} {ζ c : G}
     (h : ∃ a : ZMod r, c = ζ ^ a.val) : c = ζ ^ (vsMDl r ζ c).val := by
   unfold vsMDl
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 theorem vsM_zp_inj {G : Type*} [Group G] {r : ℕ} [NeZero r] {ζ : G} (hord : orderOf ζ = r)
@@ -356,8 +356,8 @@ theorem VsMHard.shifts (h : VsMHard H A Y r) (he : VsMIso A Y r e)
     refine ⟨s, hs, fun j => ?_⟩
     rw [hs' j]
     by_cases hji : j = i
-    · subst hji; rw [Pi.single_eq_same, if_pos rfl, vsM_zp_one hζr]
-    · rw [Pi.single_eq_of_ne hji, if_neg hji, ZMod.val_zero, pow_zero]
+    · subst hji; rw [Pi.single_eq_same, ite_eq_left rfl, vsM_zp_one hζr]
+    · rw [Pi.single_eq_of_ne hji, ite_eq_right hji, ZMod.val_zero, pow_zero]
   choose s hsY hs' using hs
   exact ⟨s, hsY, hs'⟩
 
@@ -391,8 +391,8 @@ theorem VsMHard.comm_of_shifts (h : VsMHard H A Y r) (he : VsMIso A Y r e)
           vsM_comm_pow_left (h.commute (hsY j) hc') (h.commute (he.1 l) hc'), hs j l]
         by_cases hlj : l = j
         · subst hlj
-          rw [if_pos rfl, hD, ← vsM_zp_add hζr, add_neg_cancel, ZMod.val_zero, pow_zero]
-        · rw [if_neg hlj, one_pow, mul_one]
+          rw [ite_eq_left rfl, hD, ← vsM_zp_add hζr, add_neg_cancel, ZMod.val_zero, pow_zero]
+        · rw [ite_eq_right hlj, one_pow, mul_one]
           exact hy1 l (fun hm => (Finset.mem_insert.1 hm).elim hlj hl)
       have hsn : s j ^ (-D).val ∈ C :=
         C.pow_mem (Subgroup.mem_centralizer_singleton_iff.2 (hxs j).symm) _

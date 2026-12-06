@@ -226,7 +226,7 @@ theorem tmCs_resSet_eq_image {R : Subgroup (Perm (Fin n))} (hRH : R ≤ H)
       (fun z => z * r) '' Iso R (types N x) (types N (fun j => y j ↼ r⁻¹)) := by
   rw [← tmCs_types_act hn (H.inv_mem hr) y, outbReb_iso_eq hRH hr (types N x) (types N y)]
   ext h
-  simp only [tmCsResSet, Set.mem_setOf_eq, Set.mem_image]
+  simp only [tmCsResSet, Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨hh, z, hz, rfl⟩
     exact ⟨z, ⟨hz, hh⟩, rfl⟩

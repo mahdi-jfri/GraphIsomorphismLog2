@@ -167,7 +167,7 @@ theorem rowLift_spec {h : Perm B} (hh : h ∈ cleanLocalGroup S.domGroup e i0) :
     cleanRowPerm e (rowLift e i0 h) ∈ S.domGroup ∧ rowLift e i0 h i0 = h := by
   classical
   unfold rowLift
-  rw [dif_pos hh]
+  rw [dite_eq_left hh]
   exact Classical.choose_spec (Subgroup.mem_map.1 hh)
 
 variable {s : alternatingGroup (Fin m) →* S.domGroup}
@@ -259,7 +259,7 @@ theorem kernel_decomp (hpure : ∀ p b i, (s p).val (e (b, i)) = e (b, p.val i))
   -- So the total label is `1`.
   let μN : Fin m → Nl.map (cleanLocalGroup S.domGroup e i0).subtype := fun i => ⟨μ i, hμN i⟩
   have hphi : ∀ i, phiT (Nl.map (cleanLocalGroup S.domGroup e i0).subtype) φ (μ i) = φ (μN i) := fun i => by
-    simp only [phiT, dif_pos (hμN i)]; rfl
+    simp only [phiT, dite_eq_left (hμN i)]; rfl
   simp_rw [hphi]
   rw [← Finset.prod_map_toList, show (fun x => φ (μN x)) = ⇑φ ∘ μN from rfl, ← List.map_map,
     ← map_list_prod, hφ]

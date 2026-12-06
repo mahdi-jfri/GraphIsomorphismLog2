@@ -75,7 +75,7 @@ theorem camLabTest_det {P : Program} {f : ℕ} (hf : P.funs[f]? = some camLabTes
   have d0 := Det.get' dL (Det.nat 0) (encFun_getElem? lab ⟨0, hn⟩)
   have dE := Det.arith (op := .eq) d1 d0
   have hv : Val.nat (BinOp.eval .eq (lab y) (lab ⟨0, hn⟩)) = boolVal (camLabQ lab (.nat y)) := by
-    simp only [BinOp.eval, camLabQ, camLabN, y.isLt, hn, dif_pos]
+    simp only [BinOp.eval, camLabQ, camLabN, y.isLt, hn, dite_eq_left]
     by_cases h : lab y = lab ⟨0, hn⟩ <;> simp [h]
   rw [hv] at dE
   refine FunDet.intro hf (dE.mono ?_)

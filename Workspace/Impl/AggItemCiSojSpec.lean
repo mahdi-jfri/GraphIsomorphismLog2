@@ -33,7 +33,7 @@ theorem itcs_sb_eq (e : Ω ≃ Fin k) {S : State Ω C} {L : GiantLabels S}
     itCfSb e (.pair X x₀) (.pair Y y₀) = itcsSb e X Y x₀ y₀ := by
   classical
   funext ch
-  simp only [itCfSb, cfgOutItem, if_neg hq, itcsSb]
+  simp only [itCfSb, cfgOutItem, ite_eq_right hq, itcsSb]
 
 /-- The object-weight field follows from the bounded object interface. -/
 theorem itcs_objW {S : State Ω C} {L : SuppliedLabels S} {K : ItSCtx k S L} {B : ℕ}

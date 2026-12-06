@@ -130,7 +130,7 @@ theorem graph_reduction_answer [Fintype V] (X Y : SimpleGraph V) [DecidableRel X
     (graphState X Y).answer =
       diagonalHom V '' {p | ∀ u v, X.Adj u v ↔ Y.Adj (p u) (p v)} := by
   ext g
-  simp only [State.answer, GI.Algorithm.answer, graphState, Set.mem_setOf_eq, Set.mem_univ,
+  simp only [State.answer, GI.Algorithm.answer, graphState, Set.mem_ofPred_eq, Set.mem_univ,
     true_implies, Set.mem_image]
   constructor
   · rintro ⟨⟨p, rfl⟩, hp⟩
@@ -180,7 +180,7 @@ theorem graph_reduction_automorphisms {n : ℕ} {P : Params} (X : SimpleGraph (F
     diagonalHom (Fin n) ⁻¹' A = (GI.Statement.autGroup X : Set (Perm (Fin n))) := by
   rw [(alg_graph_wrapper X X r).1]
   ext p
-  simp only [Set.mem_setOf_eq, SetLike.mem_coe, GI.Statement.autGroup, Subgroup.mem_mk,
+  simp only [Set.mem_ofPred_eq, SetLike.mem_coe, GI.Statement.autGroup, Subgroup.mem_mk,
     Submonoid.mem_mk, Subsemigroup.mem_mk]
   exact forall₂_congr fun u v => iff_comm
 

@@ -42,12 +42,13 @@ theorem gmp_derivedSeries_shift_le_map_inf {K Q : Type*} [Group K] [Group Q]
   induction s using Finset.induction_on with
   | empty => simp [Subgroup.map_top, q.range_eq_top_of_surjective hq]
   | @insert i s hi ih =>
-    rw [Finset.card_insert_of_notMem hi, ← Nat.add_assoc, derivedSeries_succ,
+    dsimp only [derivedSeries] at ih ⊢
+    rw [Finset.card_insert_of_notMem hi, ← Nat.add_assoc, Subgroup.derivedSeries_succ,
       Finset.inf_insert]
     have := hL i
     have := gmp_inf_normal L hL s
-    have hfirst : derivedSeries Q (d + s.card) ≤ (L i).map q :=
-      (derivedSeries_antitone (G := Q) (Nat.le_add_right d s.card)).trans (hmap i)
+    have hfirst : Subgroup.derivedSeries Q (d + s.card) ≤ (L i).map q :=
+      (Subgroup.derivedSeries_antitone (G := Q) (Nat.le_add_right d s.card)).trans (hmap i)
     exact (Subgroup.commutator_le_map_commutator hfirst ih).trans
       (Subgroup.map_mono (Subgroup.commutator_le_inf _ _))
 
@@ -62,7 +63,8 @@ theorem gmp_quotient_solvable_of_derived_projections
   classical
   let q := QuotientGroup.mk' J
   have hmap (i : ι) : derivedSeries (K ⧸ J) 1 ≤ (f i).ker.map q := by
-    rw [← map_derivedSeries_eq (f := q) (QuotientGroup.mk'_surjective J) 1]
+    dsimp only [derivedSeries]
+    rw [← Subgroup.map_derivedSeries_eq (f := q) (QuotientGroup.mk'_surjective J) 1]
     rintro _ ⟨k, hk, rfl⟩
     obtain ⟨j, hj, hfj⟩ := hder i (Subgroup.mem_map_of_mem (f i) hk)
     have hjq : q j = 1 := (QuotientGroup.eq_one_iff j).mpr hj
@@ -81,6 +83,7 @@ theorem gmp_quotient_solvable_of_derived_projections
   refine ⟨⟨1 + Fintype.card ι, le_bot_iff.mp ?_⟩⟩
   have h := gmp_derivedSeries_shift_le_map_inf q (fun i => (f i).ker)
     (fun i => inferInstance) 1 hmap Finset.univ (QuotientGroup.mk'_surjective J)
+  dsimp only [derivedSeries] at h
   simpa only [Finset.card_univ, hinf, Subgroup.map_bot] using h
 
 /-- The base-kernel bound of GMP, Theorem 2.3. The commutator condition
@@ -104,7 +107,7 @@ theorem gmp_wreath_kernel_bound {K : Type*} [Group K] [Finite K]
   have hfaithful' : ∀ k : q.ker, (∀ i, fs i k = 1) → k = 1 := by
     intro k hk
     exact Subtype.ext (hfaithful k.val hk)
-  have hder (i : ι) : (derivedSeries q.ker 1).map (fs i) ≤
+  have hder (i : ι) : (Subgroup.derivedSeries q.ker 1).map (fs i) ≤
       (J.subgroupOf q.ker).map (fs i) := by
     change (⁅(⊤ : Subgroup q.ker), ⊤⁆ : Subgroup q.ker).map (fs i) ≤ _
     rw [Subgroup.map_le_iff_le_comap]

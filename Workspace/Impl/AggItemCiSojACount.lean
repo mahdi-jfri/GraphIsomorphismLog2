@@ -89,10 +89,10 @@ theorem ite {c t e : Expr} {x : ℕ} {P : Val → Prop} {nc nt ne Ec Et Ee : ℕ
     have heq : x'=x := Val.nat.inj hx
     subst x'
     by_cases hz : x=0
-    · rw [if_pos hz]
+    · rw [ite_eq_left hz]
       have hb := (he hz).mono (Nat.le_add_left ne nt) (Nat.le_add_left Ee Et)
       exact EvalAll.mono hb fun w cb ⟨hp,hcb,hw⟩ => ⟨hp,itcs_ac_addcost hcc hcb hw,hw⟩
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       have hb := (ht hz).mono (Nat.le_add_right nt ne) (Nat.le_add_right Et Ee)
       exact EvalAll.mono hb fun w cb ⟨hp,hcb,hw⟩ => ⟨hp,itcs_ac_addcost hcc hcb hw,hw⟩
 

@@ -85,13 +85,17 @@ theorem tmJ_S3_mem {Tl : List (Fin q × Fin q × Perm (Fin m))} {t0 t : Fin q ×
 
 theorem tmJ_closure_inv_list {G : Type*} [Group G] (l : List G) :
     Subgroup.closure {s | s ∈ l.map (·⁻¹)} = Subgroup.closure {s | s ∈ l} := by
-  have : {s | s ∈ l.map (·⁻¹)} = {s | s ∈ l}⁻¹ := by
-    ext s
-    simp only [Set.mem_setOf_eq, List.mem_map, Set.mem_inv]
-    constructor
-    · rintro ⟨t, ht, rfl⟩; simpa using ht
-    · intro h; exact ⟨s⁻¹, h, inv_inv s⟩
-  rw [this, Subgroup.closure_inv]
+  refine le_antisymm ?_ ?_
+  · rw [Subgroup.closure_le]
+    intro s hs
+    rw [Set.mem_ofPred_eq, List.mem_map] at hs
+    rcases hs with ⟨t, ht, rfl⟩
+    exact Subgroup.inv_mem _ (Subgroup.subset_closure ht)
+  · rw [Subgroup.closure_le]
+    intro t ht
+    have h1 : t⁻¹ ∈ Subgroup.closure {s | s ∈ l.map (·⁻¹)} :=
+      Subgroup.subset_closure (by rw [Set.mem_ofPred_eq]; exact List.mem_map.mpr ⟨t, ht, rfl⟩)
+    simpa using Subgroup.inv_mem _ h1
 
 /-- **The `Aut_J` list generates `Aut_J(x)`.** -/
 theorem tmJ_aut_closure (hm : 0 < m) {N : Subgroup (Perm (Fin m))} {A : Type*} [CommGroup A]
@@ -128,13 +132,13 @@ theorem tmJ_aut_closure (hm : 0 < m) {N : Subgroup (Perm (Fin m))} {A : Type*} [
     intro e
     by_cases h0 : σN = []
     · have hb := hNbot h0
-      simp only [hCs, if_pos h0]
+      simp only [hCs, ite_eq_left h0]
       refine ⟨fun _ => ?_, fun _ => tmJ_units_span e⟩
       unfold tmJSumT
       refine Finset.prod_eq_one fun k _ => ?_
       have : ((tmJLgList O).get k).2 = 1 := by have := hlgN k; rw [hb] at this; exact this
       rw [this, phiT_one, one_zpow]
-    · simp only [hCs, if_neg h0]
+    · simp only [hCs, ite_eq_right h0]
       rw [h3 h0 e]
       exact tmJ_ker_iff hk hcert hlgN Bm hB e
   have hns : ∀ a, Subgroup.closure {s | s ∈ (hsA a).map (·⁻¹)} =
@@ -157,7 +161,7 @@ theorem tmJ_aut_closure (hm : 0 < m) {N : Subgroup (Perm (Fin m))} {A : Type*} [
   apply le_antisymm
   · rw [Subgroup.closure_le]
     intro σ hσ
-    simp only [Set.mem_setOf_eq, List.mem_append, List.mem_map] at hσ
+    simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_map] at hσ
     rcases hσ with (hσ | ⟨c, hc, rfl⟩) | hσ
     · simp only [tmJNsList, List.mem_flatten] at hσ
       obtain ⟨l, hl, hσl⟩ := hσ
@@ -166,14 +170,14 @@ theorem tmJ_aut_closure (hm : 0 < m) {N : Subgroup (Perm (Fin m))} {A : Type*} [
       exact Subgroup.subset_closure (Or.inl (Or.inl ⟨a, s⁻¹, List.mem_map.2 ⟨s, hs, rfl⟩, rfl⟩))
     · have h0 : σN ≠ [] := fun h0 => by rw [h2 h0] at hc; simp at hc
       refine Subgroup.subset_closure (Or.inl (Or.inr ⟨c, ?_, rfl⟩))
-      simp only [hCs, if_neg h0]; exact hc
+      simp only [hCs, ite_eq_right h0]; exact hc
     · obtain ⟨t0, ht0, t, ht, rfl⟩ := tmJ_mem_S3 hσ
       exact Subgroup.subset_closure (Or.inr ⟨t0, ht0, t, ht, rfl⟩)
   · rw [Subgroup.closure_le]
     rintro σ ((⟨a, s, hs, rfl⟩ | ⟨c, hc, rfl⟩) | ⟨t0, ht0, t, ht, rfl⟩)
     · obtain ⟨s', hs', rfl⟩ := List.mem_map.1 hs
       refine Subgroup.subset_closure ?_
-      simp only [Set.mem_setOf_eq, List.mem_append]
+      simp only [Set.mem_ofPred_eq, List.mem_append]
       refine Or.inl (Or.inl ?_)
       exact List.mem_flatten.2 ⟨_, List.mem_map.2 ⟨a, List.mem_finRange a, rfl⟩,
         List.mem_map.2 ⟨s', hs', rfl⟩⟩
@@ -183,12 +187,12 @@ theorem tmJ_aut_closure (hm : 0 < m) {N : Subgroup (Perm (Fin m))} {A : Type*} [
           have := hlgN k; rw [hb] at this; exact this) c
         rw [this]
         exact Subgroup.one_mem _
-      · simp only [hCs, if_neg h0] at hc
+      · simp only [hCs, ite_eq_right h0] at hc
         refine Subgroup.subset_closure ?_
-        simp only [Set.mem_setOf_eq, List.mem_append, List.mem_map]
+        simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_map]
         exact Or.inl (Or.inr ⟨c, hc, rfl⟩)
     · refine Subgroup.subset_closure ?_
-      simp only [Set.mem_setOf_eq, List.mem_append]
+      simp only [Set.mem_ofPred_eq, List.mem_append]
       exact Or.inr (tmJ_S3_mem ht0 ht)
 
 end GI.Impl

@@ -64,7 +64,7 @@ theorem tmJ_domSet_eq {S : State Ω C} {m q : ℕ} (E : Fin m × Fin q ≃ S.dom
     (T : Set ((Fin q → Perm (Fin m)) × Perm (Fin q))) :
     tmDomSet E T = (fun σ => E.permCongr σ) '' tmJSet T := by
   ext σ
-  simp only [tmDomSet, tmJSet, Set.mem_setOf_eq, Set.mem_image, exists_exists_and_eq_and]
+  simp only [tmDomSet, tmJSet, Set.mem_ofPred_eq, Set.mem_image, exists_exists_and_eq_and]
   refine exists_congr fun p => and_congr_right fun _ => ?_
   constructor
   · intro h
@@ -88,7 +88,7 @@ theorem tmJ_toFin_trans {Ω' : Type} {s t : ℕ} (e₁ : Ω' ≃ Fin s) (ρ : Fi
     rw [MonoidHom.map_closure]
     congr 1
     ext g
-    simp only [Set.mem_setOf_eq, List.mem_map, Set.mem_image, MulEquiv.coe_toMonoidHom]
+    simp only [Set.mem_ofPred_eq, List.mem_map, Set.mem_image, MulEquiv.coe_toMonoidHom]
   rw [hgens]
   ext τ
   simp only [Set.mem_image, Set.mem_smul_set, SetLike.mem_coe, Subgroup.mem_map, smul_eq_mul]

@@ -80,16 +80,16 @@ theorem mblkMerge_repr {lab : Fin n → Fin n} (h : MRepr lab) (u v : Fin n) :
   intro x
   unfold mblkMerge
   by_cases hx : lab x = lab v
-  · rw [if_pos hx, h u]; split <;> rfl
-  · rw [if_neg hx, h x, if_neg hx]
+  · rw [ite_eq_left hx, h u]; split <;> rfl
+  · rw [ite_eq_right hx, h x, ite_eq_right hx]
 
 theorem mblkMerge_eq_of {lab : Fin n → Fin n} {u v : Fin n} (huv : lab u = lab v) :
     mblkMerge lab u v = lab := by
   funext x
   unfold mblkMerge
   by_cases hx : lab x = lab v
-  · rw [if_pos hx, hx, huv]
-  · rw [if_neg hx]
+  · rw [ite_eq_left hx, hx, huv]
+  · rw [ite_eq_right hx]
 
 theorem mblkMerge_le {lab : Fin n → Fin n} (h : MRepr lab) (u v : Fin n) :
     MLe lab (mblkMerge lab u v) := by
@@ -101,15 +101,15 @@ theorem mblkMerge_le {lab : Fin n → Fin n} (h : MRepr lab) (u v : Fin n) :
     rw [Finset.ssubset_iff_of_subset]
     · refine ⟨lab v, by simp [h v], ?_⟩
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      simp only [mblkMerge, h v, if_pos]
+      simp only [mblkMerge, h v, ite_eq_left]
       exact huv
     · intro x hx
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢
       simp only [mblkMerge] at hx
       by_cases hxv : lab x = lab v
-      · rw [if_pos hxv] at hx
+      · rw [ite_eq_left hxv] at hx
         exact absurd (by rw [← hxv, ← hx, h u]) huv
-      · rwa [if_neg hxv] at hx
+      · rwa [ite_eq_right hxv] at hx
   have := Finset.card_lt_card hsub
   exact ⟨this.le, fun he => absurd he (by unfold mblkPot; omega)⟩
 
@@ -128,7 +128,7 @@ theorem mblkMerge_below {γ : Type} {lab : Fin n → Fin n} {L : Fin n → γ} (
   intro x y h
   simp only [mblkMerge] at h
   by_cases hx : lab x = lab v <;> by_cases hy : lab y = lab v <;>
-    simp only [hx, hy, if_true, if_false] at h
+    simp only [hx, hy, ite_true, ite_false] at h
   · rw [hL x v hx, hL y v hy]
   · rw [hL x v hx, ← huv, hL u y h]
   · rw [hL x u h, huv, hL y v hy]
@@ -137,7 +137,7 @@ theorem mblkMerge_below {γ : Type} {lab : Fin n → Fin n} {L : Fin n → γ} (
 theorem mblkMerge_eq_self {lab : Fin n → Fin n} {u v : Fin n} (h : mblkMerge lab u v = lab) :
     lab u = lab v := by
   have := congrFun h v
-  simp only [mblkMerge, if_true] at this
+  simp only [mblkMerge, ite_true] at this
   exact this
 
 /-! ### Folds and iterations of steps that keep or coarsen -/
@@ -416,7 +416,7 @@ theorem mblkResult_spec (gs : List (Perm (Fin n))) (z : Fin n) (h2 : ∃ x, x �
     by_contra hne
     push Not at hne
     unfold mblkOuterStep at hstep
-    rw [if_pos hne] at hstep
+    rw [ite_eq_left hne] at hstep
     apply hRz
     have := mblkClos_finer gs (mblkMerge R z (g j)) z (g j) (mblkMerge_join R z (g j))
     unfold mblkTry at hstep

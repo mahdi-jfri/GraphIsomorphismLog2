@@ -103,7 +103,7 @@ theorem vsWLift_span {d : ℕ} {cs : List (List ℕ)} (hc : VsWFit p d cs) (ws' 
   rw [vsWSp, vsWSp, Submodule.map_span]
   congr 1
   ext v
-  simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+  simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
   have key : ∀ a, vsWV p d (vsFRowMul p a cs (vsWZ d)) = vsWComb p d cs (vsWV p cs.length a) :=
     fun a => vsWV_rowMul d a cs fun r hr => (hc r hr).2.le
   constructor

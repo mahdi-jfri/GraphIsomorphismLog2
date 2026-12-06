@@ -162,7 +162,7 @@ theorem itcq_fbT_spec {f : ℕ} (hf : P.funs[f]? = some itcqFbT) (X : PairCfg q)
   have r1 := StDC.get g0 A1 (itcq_col_get X a) (by omega)
   have r2 := StDC.get r1 A1 (encFun_getElem? (X.col a) a) (by omega)
   have hb : Machine.BinOp.eq.eval (X.col a a) X.j = (itcqFq X (.nat a)).toNat := by
-    simp only [Machine.BinOp.eval_eq, itcqFq, dif_pos a.isLt, Fin.eta]
+    simp only [Machine.BinOp.eval_eq, itcqFq, dite_eq_left a.isLt, Fin.eta]
     split_ifs <;> simp_all
   have e := StDC.arith r2 g1 hb ((wt_boolVal_le _).trans (by omega))
   exact StDC.funDet hf e (by omega)

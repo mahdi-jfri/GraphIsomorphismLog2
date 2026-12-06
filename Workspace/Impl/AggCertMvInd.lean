@@ -54,7 +54,7 @@ theorem cp_count_pos {l : List S.dom} (h : l.Nodup) (i : Fin k) :
   classical
   have hnd := cpPosN_nodup (e := e) (q := q) h
   have hmem : (i : ℕ) ∈ cpPosN e q l ↔ e.symm i ∈ Subtype.val '' {v | v ∈ l} := by
-    simp only [cpPosN, List.mem_map, Set.mem_image, Set.mem_setOf_eq]
+    simp only [cpPosN, List.mem_map, Set.mem_image, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨u, hu, hui⟩
       refine ⟨u, hu, ?_⟩

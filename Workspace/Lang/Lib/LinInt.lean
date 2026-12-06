@@ -139,8 +139,8 @@ theorem linIntExact_spec {P : Program} {b f : ℕ} (h : linIntSpec P b)
   rw [hbits] at hlen
   simp only [linBitsVal, linBit, encInt] at *
   by_cases hdiv : y ∣ x
-  · simp only [if_pos hdiv]; omega
-  · simp only [if_neg hdiv]; omega
+  · simp only [ite_eq_left hdiv]; omega
+  · simp only [ite_eq_right hdiv]; omega
 
 /-- A successful exact division supplies an actual integer solution. -/
 theorem linIntExact_law (x y : ℤ) (h : y ∣ x) : (x / y) * y = x := Int.ediv_mul_cancel h

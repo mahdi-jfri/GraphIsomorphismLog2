@@ -114,7 +114,7 @@ theorem stRelTab_eq {Ω C : Type} (S : State Ω C) [Fintype S.dom] [DecidableEq 
   by_cases h0 : Function.Injective t₀ <;> by_cases h : Function.Injective t
   · simp only [h0, h, dite_true, stCr, true_and, not_true_eq_false, false_and, or_false]
     rw [hs]
-    simp only [strOf, Bool.false_eq_true, if_false]
+    simp only [strOf, Bool.false_eq_true, ite_false]
     rfl
   · simp [h0, h]
   · simp [h0, h]
@@ -192,11 +192,11 @@ theorem stKey_spec {P : Program} {f eqn : ℕ} (hf : P.funs[f]? = some (stKeyF e
       cases u <;> cases u' <;> rfl
     simp only [key]
     by_cases h1 : a.1 = a'.1
-    · simp only [h1, if_true, one_ne_zero, if_false]
+    · simp only [h1, ite_true, one_ne_zero, ite_false]
       by_cases h2 : l = l'
       · rw [decide_eq_true h2.symm, decide_eq_true (hiff.2 ⟨h1, h2⟩)]
       · rw [decide_eq_false (fun h => h2 h.symm), decide_eq_false (fun h => h2 (hiff.1 h).2)]
-    · simp only [h1, if_false, if_true]
+    · simp only [h1, ite_false, ite_true]
       rw [decide_eq_false (fun h => h1 (hiff.1 h).1)]
       rfl
   rw [hv] at hd
@@ -632,7 +632,7 @@ theorem stRel_spec {P : Program} {b : ℕ} (h : P.HasAt b (stRelFuns b))
           boolVal (stRelTab cr z t t₀) := by
         have : decide (stPat (stF t) = stPat (stF t₀)) = stRelTab cr z t t₀ := by
           unfold stRelTab
-          rw [dif_neg h0, if_neg h1]
+          rw [dite_eq_right h0, ite_eq_right h1]
           exact decide_eq_decide.2 (stF_pattern_iff t t₀)
         rw [this]
       rw [hval] at de

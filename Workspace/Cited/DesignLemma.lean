@@ -1,7 +1,7 @@
 module
 
 public import Workspace.Cited.CoherentConfig
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 

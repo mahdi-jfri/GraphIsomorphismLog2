@@ -343,7 +343,7 @@ theorem vsQDrv_step {P : Program} {b ana ai cmp paste E Tm S CA CAI CP Cn c K : 
         simp only [List.sum_cons, List.sum_nil, add_zero] at hsum
         rw [hsum]
       rw [hds, List.mem_singleton] at he
-      rw [if_pos habC, if_neg hab]
+      rw [ite_eq_left habC, ite_eq_right hab]
       omega
   set spV := vsQSplitV ts cs lows with hspV
   have wsp : spV.wt ≤ 2000 * S ^ 6 := H.sz.wt_split hsp

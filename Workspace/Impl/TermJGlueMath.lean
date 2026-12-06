@@ -187,11 +187,11 @@ theorem tmJ_alg_list [Nonempty I.B] {r : Perm I.B} (hr : r ∈ I.Hb) (h0 : Perm 
   have ht : ∀ h ∈ tmGlLab I r, t h ∈ tmJP '' tmCosetT I r ∧ t h ∈ tmJCls I.Nb h := by
     intro h hh
     by_cases e0 : h = h0
-    · subst e0; simp only [t, if_pos rfl]; exact hhd
+    · subst e0; simp only [t, ite_eq_left rfl]; exact hhd
     · by_cases hz : ∃ τ, (h, τ) ∈ l.zip (t0 :: ts)
-      · simp only [t, if_neg e0, dif_pos hz]
+      · simp only [t, ite_eq_right e0, dite_eq_left hz]
         exact (List.forall₂_iff_zip.1 hts).2 hz.choose_spec
-      · simp only [t, if_neg e0, dif_neg hz, dif_pos hh]
+      · simp only [t, ite_eq_right e0, dite_eq_right hz, dite_eq_left hh]
         exact (tmJ_lab_exists I hh).choose_spec
   have ht0 : t h0 = t0 := by simp [t]
   have hA := tmJ_alg I hr h0 U hLab t ht ks hks
@@ -209,7 +209,7 @@ theorem tmJ_alg_list [Nonempty I.B] {r : Perm I.B} (hr : r ∈ I.Hb) (h0 : Perm 
         obtain ⟨τ, hτ, -⟩ := tmJ_forall₂_zip hts _ hmem
         have hz : ∃ τ, (h0 * u, τ) ∈ l.zip (t0 :: ts) := ⟨τ, hτ⟩
         refine ⟨t (h0 * u), ?_, rfl⟩
-        simp only [t, if_neg e0, dif_pos hz]
+        simp only [t, ite_eq_right e0, dite_eq_left hz]
         exact (List.of_mem_zip hz.choose_spec).2
     · exact Subgroup.subset_closure (Or.inr hk)
   · rw [Subgroup.closure_le]

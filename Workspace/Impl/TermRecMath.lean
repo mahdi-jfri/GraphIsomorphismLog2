@@ -155,7 +155,7 @@ theorem tmRec_prof_coset {H A : Subgroup G} (hAn : Normalizes H A) {r S : Ω'} {
     {z | ∃ a ∈ A, ∃ g ∈ Iso H r S, z = a * g} =
       (fun l => l * t) '' ((A ⊔ Aut H r : Subgroup G) : Set G) := by
   ext z
-  simp only [Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe]
+  simp only [Set.mem_ofPred_eq, Set.mem_image, SetLike.mem_coe]
   constructor
   · rintro ⟨a, ha, g, hg, rfl⟩
     refine ⟨a * (g * t⁻¹), Subgroup.mul_mem_sup ha ?_, by group⟩

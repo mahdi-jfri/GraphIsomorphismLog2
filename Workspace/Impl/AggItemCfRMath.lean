@@ -64,9 +64,9 @@ theorem itCfROut_eq {q ℓ : ℕ} (H : Subgroup (Perm (Fin q)))
   rw [htlen]
   by_cases hd : transDeg H (domSet H) < ℓ
   swap
-  · rw [if_neg hd, dif_neg hd]
+  · rw [ite_eq_right hd, dite_eq_right hd]
     rfl
-  rw [if_pos hd, dif_pos hd]
+  rw [ite_eq_left hd, dite_eq_left hd]
   have hu : (stL fun i => (t i : ℕ)).getD (transDeg H (domSet H) - 1) 0 =
       t ⟨transDeg H (domSet H) - 1, by omega⟩ := by
     rw [List.getD_eq_getElem _ _ (by rw [htlen]; omega)]
@@ -79,7 +79,7 @@ theorem itCfROut_eq {q ℓ : ℕ} (H : Subgroup (Perm (Fin q)))
       (t ⟨transDeg H (domSet H) - 1, by omega⟩)
       (t ⟨transDeg H (domSet H), hd⟩) := by
     unfold orbColOut orbColAt
-    rw [dif_pos hd]
+    rw [dite_eq_left hd]
   rw [hc]
   rfl
 

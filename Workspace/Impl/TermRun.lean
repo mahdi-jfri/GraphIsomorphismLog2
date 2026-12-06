@@ -34,7 +34,7 @@ theorem wt_list_le_of {l : List Val} {A : ℕ} (h : ∀ v ∈ l, v.wt ≤ A) :
     (Val.list l).wt ≤ l.length * (2 * A + 1) + 4 := by
   have h1 := wt_list_le l
   have h2 : (l.map Val.wt).sum ≤ l.length * A := by
-    have := List.sum_le_card_nsmul (l.map Val.wt) A (by
+    have := List.sum_le_length_nsmul (l.map Val.wt) A (by
       simp only [List.mem_map, forall_exists_index, and_imp]
       rintro _ v hv rfl
       exact h v hv)
@@ -182,7 +182,7 @@ theorem tm_ask_eq (sel a b : ℕ) (ha : a < 2 * L.q)
     tmAskVal c E hsN hsH sel a b = tmRowVal (if sel = 3 then hsN else hsH) c
       (tmRowStr S E (tmRowAt L.q a ha)) (tmRowStr S E (tmRowAt L.q b hb)) := by
   unfold tmAskVal
-  rw [dif_pos ⟨ha, hb⟩]
+  rw [dite_eq_left ⟨ha, hb⟩]
 
 /-- **The step function of the terminal meets `StepOK`.** The hypotheses `hTN`, `hTH` say that
 the value of each call is canonical for the call of the terminal data, and that the call is
@@ -268,10 +268,10 @@ theorem tm_stepOK {Pg : Program} {stp ak rw vf ga d ap : ℕ} (hP : TmAt Pg stp 
     have hv : tmStepOut (tmAskVal c E hsN hsH) (.list cl) L.q j aN aH u =
         .list [.nat 1, .nat (modeCode .solve), tmAskVal c E hsN hsH 3 (j / (2 * L.q)) (j % (2 * L.q)),
           tmKst (.list cl) (j + 1) (tmAbsN T4 j aN u) (tmAbsH T4 j aH u)] := by
-      simp only [tmStepOut, ← hT4, if_pos h1]; rfl
+      simp only [tmStepOut, ← hT4, ite_eq_left h1]; rfl
     rw [hv]
     refine ⟨m, eB, c', _, _, hc', Or.inl rfl, rfl, ?_, trivial, hlt, fun u' hu' => ?_⟩
-    · rw [tm_ask_eq c E hsN hsH 3 _ _ h1' h2', if_pos rfl]
+    · rw [tm_ask_eq c E hsN hsH 3 _ _ h1' h2', ite_eq_left rfl]
       exact hcan
     · rw [hk]
       refine ⟨j + 1, _, _, u', rfl, by omega, ?_, ?_, hu'.wt_le, rfl⟩
@@ -298,10 +298,10 @@ theorem tm_stepOK {Pg : Program} {stp ak rw vf ga d ap : ℕ} (hP : TmAt Pg stp 
         .list [.nat 1, .nat (modeCode .solve),
           tmAskVal c E hsN hsH 4 ((j - T4) / L.q) (L.q + (j - T4) % L.q),
           tmKst (.list cl) (j + 1) (tmAbsN T4 j aN u) (tmAbsH T4 j aH u)] := by
-      simp only [tmStepOut, ← hT4, if_neg h1, if_pos h2]; rfl
+      simp only [tmStepOut, ← hT4, ite_eq_right h1, ite_eq_left h2]; rfl
     rw [hv]
     refine ⟨m, eB, c', _, _, hc', Or.inl rfl, rfl, ?_, trivial, hlt, fun u' hu' => ?_⟩
-    · rw [tm_ask_eq c E hsN hsH 4 _ _ ha hb, if_neg (by omega), tmRowAt_lt _ _ ha i1,
+    · rw [tm_ask_eq c E hsN hsH 4 _ _ ha hb, ite_eq_right (by omega), tmRowAt_lt _ _ ha i1,
         tmRowAt_add _ _ hb]
       exact hcan
     · rw [hk]
@@ -324,7 +324,7 @@ theorem tm_stepOK {Pg : Program} {stp ak rw vf ga d ap : ℕ} (hP : TmAt Pg stp 
     have hv : tmStepOut (tmAskVal c E hsN hsH) (.list cl) L.q (5 * L.q ^ 2) aN aH u =
         .list [.nat 0, .list [.list (tmAbsN T4 (5 * L.q ^ 2) aN u),
           .list (tmAbsH T4 (5 * L.q ^ 2) aH u)]] := by
-      simp only [tmStepOut, ← hT4, if_neg h1, if_neg h2]
+      simp only [tmStepOut, ← hT4, ite_eq_right h1, ite_eq_right h2]
     rw [hv]
     refine ⟨_, rfl, rfl, _, _, rfl, ?_, ?_⟩
     · rw [List.take_of_length_le (by rw [length_tmTests]; omega)] at hN

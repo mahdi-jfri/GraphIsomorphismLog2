@@ -498,7 +498,7 @@ theorem exists_run_aux (hP : P.Terminating) (hM : GI.Cited.MarotiPrimitive) (ha 
         have hN₂ : S₂.N = S.N := rfl
         have hinv₂ : S₂.HierInv := by
           show HierInv (autGroup S.G D₁ hD₁.invariant S.x) (S.dom \ D₁) S.hier
-          exact HierInv.mono hhi (autGroup_le _ _ _ _) Set.diff_subset
+          exact HierInv.mono hhi (autGroup_le _ _ _ _) Set.sdiff_subset
         obtain ⟨r₂⟩ := IH .cont S₂ none ⟨rfl, hN₂ ▸ hN, by omega, hinv₂⟩ (by mlt_tac)
         exact (Run.orbitChain hth htr hD₁ (S.inherit_inst _ _ _ _ _) hN₁
           (State.inherit_hier _ _ _ _ _ _) hb₁ r₁ t ht (S.resetChild_inst _ _ _ _ _) hN₂

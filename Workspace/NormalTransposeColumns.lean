@@ -115,7 +115,7 @@ theorem m_orbit_iff (b b' : B) (i i' : I) (hcard : 2 ≤ Fintype.card I) :
     obtain ⟨hgK, x, hxN, hxg0⟩ := g.property
     have hxg : cleanLift e _ x = g.val.val := hxg0
     have hqi := congrFun (hg.symm.trans (hψ g x hxg)) i
-    simp only [q, if_pos rfl] at hqi
+    simp only [q, ite_eq_left rfl] at hqi
     -- `x i ≡ n` modulo `N*`; correct row `i` by an element of `M* = (N*)^m`.
     have hcorr : (x i)⁻¹ * n.val ∈ Nstar := by
       have := QuotientGroup.eq.mp hqi.symm
@@ -134,7 +134,7 @@ theorem m_orbit_iff (b b' : B) (i i' : I) (hcard : 2 ≤ Fintype.card I) :
     change g.val.val (cleanLift e _ y (e (b, i))) = e (b', i)
     rw [cleanLift_apply, ← hxg, cleanLift_apply]
     congr 2
-    simp only [y, if_pos rfl]
+    simp only [y, ite_eq_left rfl]
     rw [Subgroup.coe_mul, Subgroup.coe_inv, Perm.mul_apply, Perm.apply_inv_self]
     exact hn
 

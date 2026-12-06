@@ -35,7 +35,7 @@ theorem vsPKSpan_append (cs : List (Perm (Fin n))) (c : Perm (Fin n)) :
   rw [← Submodule.span_union]
   congr 1
   ext v
-  simp only [List.mem_append, List.mem_singleton, Set.mem_union, Set.mem_setOf_eq]
+  simp only [List.mem_append, List.mem_singleton, Set.mem_union, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨c', hc' | rfl, rfl⟩
     · exact Or.inl ⟨c', hc', rfl⟩

@@ -79,7 +79,7 @@ theorem itSrc_good (Ag : Aggregation P₀ S L) (J : JointFn) :
   | twoA => exact stSrcGood_other _ _ _ _ _ _ _ _ (Or.inr (by rw [hgrp]; exact h))
   | twoB =>
     have h8 : 8 ≤ (domSet (itX0 Ag J).grp).card := st_domSet_eight (by omega) h
-    simp only [dif_pos h8]
+    simp only [dite_eq_left h8]
     exact stSrcGood_twoB' Ag.fin S L Ag.πd J P₀.κ (itNum Ag) (by omega) (by omega) h h8
   | three =>
     exact stSrcGood_three' Ag.hD Ag.fin S L Ag.πd J (itNum Ag) (itNum_ok Ag)

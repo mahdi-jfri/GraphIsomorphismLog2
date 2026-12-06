@@ -98,7 +98,7 @@ theorem camMain_spec (hMa : MarotiPrimitive) {ho : GroupOrder} {hp : PointwiseSt
     refine EvalAll.ite dT (fun _ _ h => ⟨_, h.1⟩) fun xt ct hxt => ?_
     obtain ⟨h1, hct⟩ := hxt
     cases h1
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     refine (Det.snoc (Det.nil (P := P) (env := E)) (Det.nat 0)).post fun cc hcc =>
       ⟨Or.inl ⟨by simp, hs⟩, ?_⟩
     have hct1 := cam_test_cost (t := (Val.nat 1).wt) (show (Val.nat 1).wt = 3 from rfl).le hX.ge hX26 hn2 hnX hwo hct
@@ -115,7 +115,7 @@ theorem camMain_spec (hMa : MarotiPrimitive) {ho : GroupOrder} {hp : PointwiseSt
     refine EvalAll.ite dT (fun _ _ h => ⟨_, h.1⟩) fun xt ct hxt => ?_
     obtain ⟨h1, hct⟩ := hxt
     cases h1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     refine EvalAll.call_funAll (Det.var' (P := P) (env := E) (i := 0) rfl) fun v ca hv => ?_
     obtain ⟨rfl, hca⟩ := hv
     refine (camTail_spec hP gs e hM hprim hn h5 hk1 hk).wt_lt.mono fun w cb hw => ?_

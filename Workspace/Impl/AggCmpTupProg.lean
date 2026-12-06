@@ -47,7 +47,7 @@ theorem cm_div_eq (hq : 0 < q) {j : ℕ} (hj : j < 2 * q ^ κ) :
 /-- **A kept pair is the value of its test tuple.** -/
 theorem cm_tt_eq (hq : 0 < q) {j : ℕ} (hj : j < 2 * q ^ κ) (hok : cmTupOk q κ j = true) :
     (cmTupOf (κ := κ) hq j).map stTT = some (cmTPair q κ j) := by
-  rw [cmTupOf, dif_pos ⟨hok, hj⟩]
+  rw [cmTupOf, dite_eq_left ⟨hok, hj⟩]
   simp only [Option.map_some, Option.some.injEq]
   unfold stTT stTv cmTPair
   rw [cm_div_eq hq hj, cm_dec_eq hq]
@@ -66,7 +66,7 @@ theorem cm_tups_map_aux (hq : 0 < q) (l : List ℕ) (hl : ∀ j ∈ l, j < 2 * q
       rw [List.filterMap_cons, ha, List.filter_cons_of_pos hok]
       simp only [List.map_cons, ha', ih']
     · have hn : cmTupOf (κ := κ) hq j = none := by
-        rw [cmTupOf, dif_neg (fun h => hok h.1)]
+        rw [cmTupOf, dite_eq_right (fun h => hok h.1)]
       rw [List.filterMap_cons, hn, List.filter_cons_of_neg hok]
       exact ih'
 
@@ -248,7 +248,7 @@ theorem cmTStep_spec {P : Program} {b : ℕ} (h : P.HasAt b (cmTFuns b)) {q κ Y
         unfold cmTupOk; cases hd : decide ((sbSrt q (stDDec q κ i)).length = κ) <;> simp_all
       have hval : Val.list (((List.range i).filter (cmTupOk q κ)).map (cmTPair q κ) ++
           [cmTPair q κ i]) = cmTAcc q κ (i + 1) := by
-        rw [cm_acc_succ, hok, if_pos rfl]
+        rw [cm_acc_succ, hok, ite_eq_left rfl]
       have hnew := StDC.snoc (vs := ((List.range i).filter (cmTupOk q κ)).map (cmTPair q κ))
         g2' gv1 (by rw [hval]; omega)
       rw [hval] at hnew

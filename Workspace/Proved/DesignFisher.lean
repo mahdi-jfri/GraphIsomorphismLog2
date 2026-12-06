@@ -44,9 +44,9 @@ theorem designFisher {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
     rw [h1]
     by_cases hq : q = q'
     · subst hq
-      simp only [and_self, if_true]
+      simp only [and_self, ite_true]
       exact_mod_cast hr q
-    · simp only [hq, if_false]
+    · simp only [hq, ite_false]
       exact_mod_cast hl q q' hq
   have hli : LinearIndependent ℚ v := by
     rw [Fintype.linearIndependent_iff]
@@ -73,7 +73,7 @@ theorem designFisher {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
           (l : ℚ) * (g q * g q') + (if q = q' then ((r : ℚ) - l) * (g q * g q') else 0) := by
         intro q q'
         by_cases h : q = q' <;> simp [h] <;> ring
-      simp_rw [e2, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+      simp_rw [e2, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
         ← Finset.mul_sum, Finset.sum_mul_sum]
       simp only [Finset.mul_sum]
       ring_nf

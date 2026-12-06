@@ -86,7 +86,7 @@ theorem outbSchGen_spec (hm : Membership) {P : Program} {sgen fnd pt jm comp inv
   have hlt : idx < reps.length := (outbRebIdx_lt_iff R reps x).2 hcov
   have hget : (reps.map encPerm)[idx]? = some (encPerm (reps[idx]'hlt)) := by simp [hlt]
   have hel : outbRebElem R reps x = x * (reps[idx]'hlt)⁻¹ := by
-    unfold outbRebElem; rw [dif_pos hlt]
+    unfold outbRebElem; rw [dite_eq_left hlt]
   have d0 := Det.arg' (P := P) (vs := [c, encPerm k']) (rest := []) (j := 0) (v := c) rfl
   have d1 := Det.arg' (P := P) (vs := [c, encPerm k']) (rest := []) (j := 1) (v := encPerm k') rfl
   have ds := Det.get' d0 (Det.nat 1) (vs := [c0, encPerm s]) (v := encPerm s) rfl

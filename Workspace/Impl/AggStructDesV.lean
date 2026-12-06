@@ -216,8 +216,8 @@ def stDDomK : ℕ := 10 ^ 8
 theorem st_lt_toNat (a b : ℕ) : BinOp.eval .lt a (b + 1) = (decide (a ≤ b)).toNat := by
   simp only [BinOp.eval]
   by_cases h : a ≤ b
-  · rw [if_pos (by omega), decide_eq_true h]; rfl
-  · rw [if_neg (by omega), decide_eq_false h]; rfl
+  · rw [ite_eq_left (by omega), decide_eq_true h]; rfl
+  · rw [ite_eq_right (by omega), decide_eq_false h]; rfl
 
 theorem st_wt_ctxV {V : List ℕ} {q B : ℕ} (hV : ∀ x ∈ V, x ≤ B) (hl : V.length = q)
     (hq : q ≤ B) : (Val.list [natList V, .nat q]).wt ≤ 20 * (B + 1) ^ 2 := by

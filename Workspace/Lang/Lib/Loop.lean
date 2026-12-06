@@ -82,7 +82,7 @@ theorem forBody_spec {P : Program} {self g : ℕ} (hself : P.funs[self]? = some 
     refine EvalAll.ite hc (fun _ _ h => ⟨1, h.1⟩) fun x cc hx => ?_
     obtain ⟨hx1, hcc⟩ := hx
     cases hx1
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     -- the step
     have hB := Det.mk3 (P := P) (Det.arg' (vs := A) (rest := []) (j := 0) rfl) (Det.arg' (vs := A) (rest := []) (j := 2) rfl)
       (Det.arg' (vs := A) (rest := []) (j := 3) rfl)
@@ -105,29 +105,29 @@ theorem forBody_spec {P : Program} {self g : ℕ} (hself : P.funs[self]? = some 
       by simp, by simp [show k ≠ i₀ by omega, hak], fun i h1 h2 => ?_, fun i h1 h2 => ?_,
       fun M hM => ?_⟩
     · by_cases h : i = i₀
-      · simp only [h, if_true]; exact h0
-      · simp only [h, if_false]; exact hainv i (by omega) h2
+      · simp only [h, ite_true]; exact h0
+      · simp only [h, ite_false]; exact hainv i (by omega) h2
     · by_cases h : i = i₀
       · subst h
-        simp only [if_true, show i + 1 ≠ i by omega, if_false, ha0]
+        simp only [ite_true, show i + 1 ≠ i by omega, ite_false, ha0]
         exact hStep
-      · simp only [h, if_false, show i + 1 ≠ i₀ by omega]
+      · simp only [h, ite_false, show i + 1 ≠ i₀ by omega]
         exact hastep i (by omega) h2
     · have hM' : ∀ i, i₀ + 1 ≤ i → i ≤ k → (accs i).wt ≤ M := fun i h1 h2 => by
         have := hM i (by omega) h2
-        simp only [show i ≠ i₀ by omega, if_false] at this
+        simp only [show i ≠ i₀ by omega, ite_false] at this
         exact this
       have hcr := hacost M hM'
       have hsum : ∑ i ∈ Finset.Ico i₀ k, (if i = i₀ then cb else costs i) =
           cb + ∑ i ∈ Finset.Ico (i₀ + 1) k, costs i := by
-        rw [Finset.sum_eq_sum_Ico_succ_bot hlt, if_pos rfl]
+        rw [Finset.sum_eq_sum_Ico_succ_bot hlt, ite_eq_left rfl]
         congr 1
         refine Finset.sum_congr rfl fun i hi => ?_
         rw [Finset.mem_Ico] at hi
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
       rw [hsum]
       have hacc := hM i₀ le_rfl hlt.le
-      simp only [if_true] at hacc
+      simp only [ite_true] at hacc
       have hacc' := hM' (i₀ + 1) le_rfl hlt
       rw [ha0] at hacc'
       have hw := hM' k (by omega) le_rfl

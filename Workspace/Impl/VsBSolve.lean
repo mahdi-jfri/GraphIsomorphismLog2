@@ -161,7 +161,7 @@ theorem vsBSolve_spec {P : Program} {b : ℕ} (h : P.HasAt b (vsBSolveFuns b)) {
       have := wt_nat_le m
       have : x.wt < (vsWVs K).wt := wt_le_wt_list hx
       omega
-    have hs := List.sum_le_card_nsmul ((K.map natList).map fun x => 10 * (Val.list [.nat m, x]).wt + 100)
+    have hs := List.sum_le_length_nsmul ((K.map natList).map fun x => 10 * (Val.list [.nat m, x]).wt + 100)
       (10 * (2 * (m + 2 + (vsWVs K).wt) + 6) + 100) (by
         intro y hy; obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy; exact hB x hx)
     simp only [List.length_map, smul_eq_mul] at hs

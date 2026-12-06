@@ -59,6 +59,6 @@ theorem itcs_soj_imp_item {Pg : Program} {Ii : itcsCompIdx} {f item mn mt fb B :
     (itcsImpValue X himp) hx hcolX hcolY (itcs_imp_value_le X x₀ hcolX himp)
     (itcs_imp_value_components X himp)
   refine ⟨ovs,os,?_,ho,hg,itcs_res_prog hf hp⟩
-  simpa only [sojItem,dif_pos hx,if_neg hprim,dif_pos himp,itcsChoices,itcsImpValue] using hs
+  simpa only [sojItem,dite_eq_left hx,ite_eq_right hprim,dite_eq_left himp,itcsChoices,itcsImpValue] using hs
 
 end GI.Impl

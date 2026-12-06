@@ -302,7 +302,7 @@ theorem colMinAcc_spec {m : ℕ} (bk orb : Fin m → ℕ) (c : Fin m) :
   | i + 1 => by
     obtain ⟨h1, o₀, ho₀, he₀⟩ := colMinAcc_spec bk orb c i
     by_cases him : i < m
-    · simp only [colMinAcc, dif_pos him]
+    · simp only [colMinAcc, dite_eq_left him]
       split_ifs with hc
       · refine ⟨fun o ho horb => ?_, ⟨i, him⟩, hc.1, rfl⟩
         rcases Nat.lt_succ_iff_lt_or_eq.1 ho with ho | ho
@@ -315,7 +315,7 @@ theorem colMinAcc_spec {m : ℕ} (bk orb : Fin m → ℕ) (c : Fin m) :
           subst ho'
           simp only [not_and, not_lt] at hc
           exact hc horb
-    · simp only [colMinAcc, dif_neg him]
+    · simp only [colMinAcc, dite_eq_right him]
       exact ⟨fun o ho horb => h1 o (by have := o.2; omega) horb, o₀, ho₀, he₀⟩
 
 /-- The least `bk[o]` over the `o` with `orb[o] = orb[c]`. -/
@@ -370,7 +370,7 @@ theorem colMinStep_det {P : Program} {g : ℕ} (hg : P.funs[g]? = some colMinSte
   have hv : (if (if orb ⟨i, hi⟩ = orb c ∧ bk ⟨i, hi⟩ < colMinAcc bk orb c i then 1 else 0) = 0
       then Val.nat (colMinAcc bk orb c i) else Val.nat (bk ⟨i, hi⟩)) =
       .nat (colMinAcc bk orb c (i + 1)) := by
-    simp only [colMinAcc, dif_pos hi]
+    simp only [colMinAcc, dite_eq_left hi]
     split_ifs <;> simp_all
   rw [hv] at d
   refine FunDet.intro hg (d.mono ?_)
@@ -379,7 +379,7 @@ theorem colMinStep_det {P : Program} {g : ℕ} (hg : P.funs[g]? = some colMinSte
   have := wa orb worb c
   have h2 : (Val.nat (colMinAcc bk orb c i)).wt < W := wt_le_wt_list (by simp [hmore])
   have h3 : (Val.nat (colMinAcc bk orb c (i + 1))).wt ≤ W := by
-    simp only [colMinAcc, dif_pos hi]
+    simp only [colMinAcc, dite_eq_left hi]
     split_ifs
     · exact (wa bk wbk ⟨i, hi⟩).le
     · exact h2.le
@@ -490,10 +490,10 @@ theorem colLowQ_all {n : ℕ} (pv dv rl : Fin n → ℕ) (p00 : Fin n) :
   constructor
   · intro h i
     have := h _ i i.2 rfl
-    simp only [colLowQ, dif_pos i.2, Bool.not_eq_true', decide_eq_false_iff_not] at this
+    simp only [colLowQ, dite_eq_left i.2, Bool.not_eq_true', decide_eq_false_iff_not] at this
     exact this
   · rintro h _ i hi rfl
-    simp only [colLowQ, dif_pos hi, Bool.not_eq_true', decide_eq_false_iff_not]
+    simp only [colLowQ, dite_eq_left hi, Bool.not_eq_true', decide_eq_false_iff_not]
     exact h ⟨i, hi⟩
 
 /-- On `[[pv, dv, rl, p00], i]`: `colLowQ` as `1 - dv[i] [pv[i] = pv[p00]] (1 - [rl[i] = 0])`. -/
@@ -536,7 +536,7 @@ theorem colLowPos_det {P : Program} {f : ℕ} (hf : P.funs[f]? = some colLowPosF
     (z := dv i * (if pv i = pv p00 then 1 else 0) * (1 - (if rl i = 0 then 1 else 0))) t2 t4 rfl
   have t6 := Det.arith' (op := .sub) (z := (colLowQ pv dv rl p00 (.nat i)).toNat) (Det.nat 1) t5 (by
     have := hdv i
-    simp only [BinOp.eval, colLowQ, dif_pos i.2, Fin.eta]
+    simp only [BinOp.eval, colLowQ, dite_eq_left i.2, Fin.eta]
     by_cases h1 : dv i = 0
     · simp [h1]
     · have h1' : dv i = 1 := by omega

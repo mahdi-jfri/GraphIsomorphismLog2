@@ -211,7 +211,7 @@ theorem solveSel_spec (I : Iface) {Pg : Program} {b : ℕ} (h : Pg.HasAt b (solv
   obtain ⟨rfl, hcost⟩ := hw
   have hj1 : j ≤ 1 := by omega
   have hb : (cost : ℝ) ≤ I.selB .solve S v := by
-    simp only [Iface.selB, if_true]
+    simp only [Iface.selB, ite_true]
     have w1 := wt_nat_le S.size
     have w2 := wt_nat_le j
     have hn : cost ≤ solveSelK * (v.wt + 1) ^ 2 := by
@@ -227,10 +227,10 @@ theorem solveSel_spec (I : Iface) {Pg : Program} {b : ℕ} (h : Pg.HasAt b (solv
       mul_le_mul hK' hp (by positivity) (by positivity)
     linarith
   by_cases hle : S.size ≤ P₀.N₀
-  · have : j = 0 := by simp only [hj]; rw [if_pos (by omega)]
+  · have : j = 0 := by simp only [hj]; rw [ite_eq_left (by omega)]
     rw [this]
     exact ⟨0, by simp [Iface.solveCases], rfl, hle, hb⟩
-  · have : j = 1 := by simp only [hj]; rw [if_neg (by omega)]
+  · have : j = 1 := by simp only [hj]; rw [ite_eq_right (by omega)]
     rw [this]
     exact ⟨1, by simp [Iface.solveCases], rfl, (Nat.lt_of_not_le hle : P₀.N₀ < S.size), hb⟩
 

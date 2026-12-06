@@ -97,7 +97,7 @@ theorem filter_spec {P : Program} {b p : ℕ} (h : P.HasAt b (filterFuns b p)) {
         .list ((xs.take i).filter q ++ [xs[i]])) = .list ((xs.take (i + 1)).filter q) := by
       rw [List.take_add_one, hx, Option.toList_some, List.filter_append, List.filter_singleton]
       cases hq : q xs[i] <;>
-        simp only [cond_true, cond_false, Bool.toNat_true, Bool.toNat_false] <;> simp
+        simp only [Bool.cond_true, Bool.cond_false, Bool.toNat_true, Bool.toNat_false] <;> simp
     rw [hv] at hbody
     have hpre : (xs.take i).filter q <+: (xs.take (i + 1)).filter q := by
       rw [List.take_add_one, hx, Option.toList_some, List.filter_append]
@@ -260,8 +260,8 @@ theorem findIdx_take_succ {α : Type} (xs : List α) (i : ℕ) (hi : i < xs.leng
     List.length_take, Nat.min_eq_left hi.le]
   generalize (xs.take i).findIdx q = r
   by_cases h : r < i
-  · simp only [h, if_true, one_ne_zero, if_false]
-  · simp only [h, if_false, if_true, List.findIdx_cons, List.findIdx_nil]
+  · simp only [h, ite_true, one_ne_zero, ite_false]
+  · simp only [h, ite_false, ite_true, List.findIdx_cons, List.findIdx_nil]
     cases q xs[i] <;> simp <;> omega
 
 /-- **Find.** -/

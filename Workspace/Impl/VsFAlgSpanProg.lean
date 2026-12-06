@@ -86,7 +86,7 @@ theorem vsFAOuter_spec {P : Program} {f fo fs mm fl sa : ℕ}
   have hl : st.2.length ≤ N := hst.nb.trans (by omega)
   by_cases hil : i < st.2.length
   · have hv : vsFAOuter p z gs st i = gs.foldl (vsFAInner p z (st.2.getD i [])) st := by
-      rw [vsFAOuter, if_pos hil]
+      rw [vsFAOuter, ite_eq_left hil]
     rw [hv]
     have hM : VsFSq p d (st.2.getD i []) := hst.sq _ (by
       rw [List.getD_eq_getElem _ _ hil]; exact List.getElem_mem hil)
@@ -120,7 +120,7 @@ theorem vsFAOuter_spec {P : Program} {f fo fs mm fl sa : ℕ}
     have hz2 : BinOp.lt.eval i st.2.length ≤ 1 := by rw [BinOp.eval_lt]; split <;> omega
     have : (N + 1) ^ 4 ≤ (N + 1) ^ 6 := Nat.pow_le_pow_right (by omega) (by omega)
     omega
-  · have hv : vsFAOuter p z gs st i = st := by rw [vsFAOuter, if_neg hil]
+  · have hv : vsFAOuter p z gs st i = st := by rw [vsFAOuter, ite_eq_right hil]
     rw [hv]
     have dite := Det.ite_zero (t := .call fo (mk3 (mk3 (.get (arg 0) (.nat 0)) (.get (arg 0) (.nat 1))
         (.get (.get (arg 2) (.nat 1)) (arg 1))) (.get (arg 0) (.nat 2)) (arg 2)))

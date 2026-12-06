@@ -246,7 +246,7 @@ theorem expose_spec (hmb : GI.Cited.MinimalBlocks) {P : Program}
   have h2' : ∀ v ∈ S.dom, lab2 (e v) = lab' (n1.toMap hd1 v) := fun v hv => by
     show padF lab' (num1 (e v)) = _
     unfold padF
-    rw [dif_pos (n1.lt v hv)]
+    rw [dite_eq_left (n1.lt v hv)]
     exact congrArg lab' (Fin.ext (n1.toMap_val hd1 hv).symm)
   obtain ⟨Q, hQd, hQblk, hkc, hkl, c₁, hc₁, hpre, htop, hpost⟩ :=
     expose_quot htr hinv (pre := S.hier.take t) (J := S.hier[t]) (post := S.hier.drop (t + 1))

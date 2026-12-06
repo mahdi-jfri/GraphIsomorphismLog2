@@ -391,7 +391,7 @@ theorem tail_spec (I : Iface) (hm : Membership) {Pg : Program} {F : Funs}
   refine ⟨_, r, rfl, CosetC.ansC hC, ?_⟩
   have hch : I.childCost r = ∑ j : Fin Ds.n, (r' j).total I.work := by
     simp only [r, Iface.childCost, Run.children, List.map_ofFn, List.sum_ofFn, Function.comp_def,
-      Iface.charge, reduceCtorEq, if_false, add_zero]
+      Iface.charge, reduceCtorEq, ite_false, add_zero]
   -- weights
   have hwu := (CosetC.ansC hC).wt_le
   have hpw : ∀ x ∈ ws, x.wt ≤ pieceW k := by

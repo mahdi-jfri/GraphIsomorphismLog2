@@ -403,14 +403,14 @@ theorem hnfUCell_spec {P : Program} {ints f : ℕ} (hI : linIntSpec P ints)
         (.var 1) (.call (ints + 12) (mk2 (.var 1) (hnfCx 1))))
       (encInt (hnfLift K x)) (100 * (Y + 40) + 3 * linIntBinaryCost (100 * (Y + 10))) := by
     by_cases h : x + x < K
-    · have e : hnfLift K x = x := by unfold hnfLift; rw [if_pos (by omega)]
+    · have e : hnfLift K x = x := by unfold hnfLift; rw [ite_eq_left (by omega)]
       rw [e]
-      rw [if_pos h] at dlt
+      rw [ite_eq_left h] at dlt
       refine (Det.ite_pos dlt one_ne_zero dv).mono ?_
       omega
-    · have e : hnfLift K x = x - K := by unfold hnfLift; rw [if_neg (by omega)]
+    · have e : hnfLift K x = x - K := by unfold hnfLift; rw [ite_eq_right (by omega)]
       rw [e]
-      rw [if_neg h] at dlt
+      rw [ite_eq_right h] at dlt
       refine (Det.ite_zero dlt dsub).mono ?_
       omega
   have dout := Det.letE dx dite

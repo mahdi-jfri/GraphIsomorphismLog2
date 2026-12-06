@@ -508,7 +508,7 @@ theorem tmJH_corr_spec {P : Program} {f swS rg comp iv tbD swDE tbP swPE pr prg 
       hA.htbP hA.hswPE hA.hpr t.1 t.2.1 t.2.2)
     have esw : toFin (finProdFinEquiv : Fin m × Fin q ≃ Fin (m * q))
         (tmJSw t.1 t.2.1 t.2.2) = sw := by
-      rw [hsw, if_neg hk]; rfl
+      rw [hsw, ite_eq_right hk]; rfl
     rw [esw] at cs
     refine cs.mono ?_
     have wt0 : (tmJTrVal t).wt < (tmJTlVal (t :: Tr)).wt :=
@@ -530,7 +530,7 @@ theorem tmJH_corr_spec {P : Program} {f swS rg comp iv tbD swDE tbP swPE pr prg 
     have dmq := Det.arith' (op := .mul) g3 g2 (z := m * q) rfl
     have rmq := Det.call dmq (tmJ_range_det hA.hrg (m * q))
     have esw : encFun (fun i : Fin (m * q) => (i : ℕ)) = encPerm sw := by
-      rw [hsw, if_pos hk, map_one]; rfl
+      rw [hsw, ite_eq_left hk, map_one]; rfl
     rw [esw] at rmq
     refine rmq.mono ?_
     have wm := wt_nat_le m

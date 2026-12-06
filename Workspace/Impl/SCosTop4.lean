@@ -77,7 +77,7 @@ theorem scosTop_tail {X : ℕ} (hw : ScosTopW gs hs x X) (gv w : Val)
     obtain ⟨hk1, hkc⟩ := hk
     simp only [Val.nat.injEq, List.length_cons, List.length_nil] at hk1 hkc
     subst hk1
-    rw [if_neg (by norm_num)]
+    rw [ite_eq_right (by norm_num)]
     have t1 := scosTop_t1 (c := c) (hps := hps) (hpre := hpre) (hmb := hmb) gs hs x hw gv
       (encGroup (us.map nintSum)) hlvw z
     refine EvalAll.letE t1 fun v7 k7 h7 => ?_

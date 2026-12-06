@@ -16,7 +16,7 @@ theorem len_zero : len 0 = 0 := rfl
 
 /-- `len v` is the number of binary digits of `v`. -/
 theorem len_spec {v : ℕ} (hv : v ≠ 0) : 2 ^ (len v - 1) ≤ v ∧ v < 2 ^ len v := by
-  simp only [len, hv, if_false, Nat.add_sub_cancel]
+  simp only [len, hv, ite_false, Nat.add_sub_cancel]
   exact ⟨Nat.log2_self_le hv, Nat.lt_log2_self⟩
 
 /-- Extra fuel never changes the result of a run that finishes. -/
@@ -120,8 +120,8 @@ theorem adjCell_eq (G : SimpleGraph (Fin n)) (i j : Fin n) :
     adjCell G (n * i + j) = if G.Adj i j then 1 else 0 := by
   unfold adjCell
   by_cases hadj : G.Adj i j
-  · rw [if_pos ⟨i, j, rfl, hadj⟩, if_pos hadj]
-  · rw [if_neg hadj, if_neg]
+  · rw [ite_eq_left ⟨i, j, rfl, hadj⟩, ite_eq_left hadj]
+  · rw [ite_eq_right hadj, ite_eq_right]
     rintro ⟨i', j', heq, hadj'⟩
     obtain ⟨rfl, rfl⟩ := cell_inj heq
     exact hadj hadj'
@@ -134,19 +134,19 @@ theorem inputLayout_exists (G H : SimpleGraph (Fin n)) : ∃ mem, InputLayout G 
   · simp
   · intro i j
     have hlt := cell_lt i.isLt j.isLt
-    simp only [show 1 + n * i + j ≠ 0 by omega, if_false,
-      show 1 + n * i + j ≤ n * n by omega, if_true,
+    simp only [show 1 + n * i + j ≠ 0 by omega, ite_false,
+      show 1 + n * i + j ≤ n * n by omega, ite_true,
       show 1 + n * i + j - 1 = n * i + j by omega]
     exact adjCell_eq G i j
   · intro i j
     have hlt := cell_lt i.isLt j.isLt
-    simp only [show 1 + n * n + n * i + j ≠ 0 by omega, if_false,
+    simp only [show 1 + n * n + n * i + j ≠ 0 by omega, ite_false,
       show ¬ 1 + n * n + n * i + j ≤ n * n by omega,
-      show 1 + n * n + n * i + j ≤ 2 * n * n by omega, if_true,
+      show 1 + n * n + n * i + j ≤ 2 * n * n by omega, ite_true,
       show 1 + n * n + n * i + j - 1 - n * n = n * i + j by omega]
     exact adjCell_eq H i j
   · intro a ha
-    simp only [show a ≠ 0 by omega, if_false, show ¬ a ≤ n * n by omega,
+    simp only [show a ≠ 0 by omega, ite_false, show ¬ a ≤ n * n by omega,
       show ¬ a ≤ 2 * n * n by omega]
 
 /-- The input layout fixes every cell, so `∀ mem, InputLayout G H mem → …` speaks about exactly

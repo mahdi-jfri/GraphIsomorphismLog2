@@ -57,7 +57,7 @@ theorem normAltGens_gens (m : ℕ) : gens (normAltGens m) = alternatingGroup (Fi
   have hset : {σ | σ ∈ normAltGens m} =
       {σ | ∃ t ∈ List.range (m ^ 3), genOf (Finset.univ : Finset (Fin m)) t = σ} := by
     ext σ
-    simp only [normAltGens, List.mem_map, Set.mem_setOf_eq]
+    simp only [normAltGens, List.mem_map, Set.mem_ofPred_eq]
   rw [gens, hset, closure_genOf, normMT_univ]
 
 variable {Ω C : Type} {S : State Ω C} {n m k : ℕ}

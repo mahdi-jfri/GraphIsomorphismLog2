@@ -338,7 +338,7 @@ theorem fix_cmap (g : Perm V) (A : Subgroup (Perm V)) (U : Set V) :
 theorem orb_cmap (g : Perm V) (A : Subgroup (Perm V)) (v : V) :
     orb (cmap g A) (g v) = g '' orb A v := by
   ext w
-  simp only [orb, Set.mem_setOf_eq, Set.mem_image, mem_cmap]
+  simp only [orb, Set.mem_ofPred_eq, Set.mem_image, mem_cmap]
   constructor
   · rintro ⟨b, hb, rfl⟩
     exact ⟨_, ⟨_, hb, rfl⟩, by simp⟩
@@ -356,7 +356,7 @@ theorem apply_mem_wmap {g : Perm V} {W : Finset V} {v : V} : g v ∈ wmap g W �
 
 theorem outside_wmap (g : Perm V) (W : Finset V) : outside (wmap g W) = g '' outside W := by
   ext w
-  simp only [outside, Set.mem_setOf_eq, Set.mem_image, mem_wmap]
+  simp only [outside, Set.mem_ofPred_eq, Set.mem_image, mem_wmap]
   constructor
   · intro h; exact ⟨g⁻¹ w, h, by simp⟩
   · rintro ⟨v, hv, rfl⟩; simpa using hv

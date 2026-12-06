@@ -127,8 +127,8 @@ theorem linWreathMatrixRep_range_solvable
     IsSolvable (linWreathMatrixRep φ).range := by
   have : Group.IsSolvable φ.range := hsol
   have : Group.IsSolvable (φ.range ≀ᵣ linTwo) := linWreath_solvable (H := φ.range)
-  have hfrange : IsSolvable (linWreathRangeHom φ).range :=
-    solvable_of_solvable_injective (linWreathRangeHom φ).range.subtype_injective
+  have hfrange : Group.IsSolvable (linWreathRangeHom φ).range :=
+    Group.isSolvable_of_isSolvable_injective (linWreathRangeHom φ).range.subtype_injective
   refine solvable_range_of_ker_le (linWreathRangeHom φ) (linWreathMatrixRep φ) ?_ hfrange
   intro a ha
   rw [MonoidHom.mem_ker] at ha ⊢

@@ -51,8 +51,8 @@ theorem lvl_congr {S : State Ω C} {L : GiantLabels S} {B : Type} (e : B × Fin 
   funext j
   unfold RowForm.lvl
   by_cases h : j < l.length
-  · rw [dif_pos h, dif_pos (hlen ▸ h), hp j h (hlen ▸ h)]
-  · rw [dif_neg h, dif_neg (hlen ▸ h)]
+  · rw [dite_eq_left h, dite_eq_left (hlen ▸ h), hp j h (hlen ▸ h)]
+  · rw [dite_eq_right h, dite_eq_right (hlen ▸ h)]
 
 theorem localTower_congr {S : State Ω C} {L : GiantLabels S} {B : Type}
     (e : B × Fin L.q ≃ S.dom) (i0 : Fin L.q) {l l' : List (Interval Ω)} (b₀ : B)

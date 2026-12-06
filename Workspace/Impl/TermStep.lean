@@ -46,9 +46,9 @@ def tmRowAt (q a : ℕ) (h : a < 2 * q) : Fin q ⊕ Fin q :=
 theorem tmRows_getElem? (q a : ℕ) (h : a < 2 * q) : (tmRows q)[a]? = some (tmRowAt q a h) := by
   unfold tmRows tmRowAt
   by_cases ha : a < q
-  · rw [dif_pos ha, List.getElem?_append_left (by simpa using ha)]
+  · rw [dite_eq_left ha, List.getElem?_append_left (by simpa using ha)]
     simp [ha]
-  · rw [dif_neg ha, List.getElem?_append_right (by simp; omega)]
+  · rw [dite_eq_right ha, List.getElem?_append_right (by simp; omega)]
     simp only [List.length_map, List.length_finRange, List.getElem?_map]
     rw [List.getElem?_eq_getElem (by simp; omega)]
     simp

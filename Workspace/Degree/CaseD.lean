@@ -106,8 +106,8 @@ theorem degTest_spec {P : Program} {b E : ℕ} (h : P.HasAt b (degTestFuns b E))
     change Val.nat (if ord < m + 1 then 1 else 0) =
       Val.nat (decide (ord ≤ d ^ (E * (L + 1)))).toNat
     by_cases hle : ord ≤ d ^ (E * (L + 1))
-    · rw [if_pos ((le_iff_lt_min ord _).1 hle), decide_eq_true hle]; rfl
-    · rw [if_neg (fun h' => hle ((le_iff_lt_min ord _).2 h')), decide_eq_false hle]; rfl
+    · rw [ite_eq_left ((le_iff_lt_min ord _).1 hle), decide_eq_true hle]; rfl
+    · rw [ite_eq_right (fun h' => hle ((le_iff_lt_min ord _).2 h')), decide_eq_false hle]; rfl
   rw [← hval]
   refine FunDet.intro hbody ((Det.letE dLog (Det.letE dPow dT)).mono ?_)
   clear h hbody hlog hpow dX dDd dLog dX2 dO2 dD2 dLg dL dL1 dE dArg dPow dX3 dO3 dM dT hval hexp
@@ -238,14 +238,14 @@ theorem caseD_spec (h : JohnsonRecognition) {P : Program} {f tst jr E D : ℕ}
   subst ht
   by_cases hz : o ≤ Q.d ^ degExp E D
   · have hb1 : (decide (o ≤ Q.d ^ degExp E D)).toNat = 1 := by simp [hz]
-    rw [hb1, if_neg one_ne_zero]
+    rw [hb1, ite_eq_right one_ne_zero]
     refine (Det.mk1 (Det.nat (P := P) (env := [x, boolVal (decide (o ≤ Q.d ^ degExp E D))]) 0)).post
       fun c hc => ⟨Or.inl ⟨rfl, ho ▸ hz⟩, ?_⟩
     have := wt_nat_le 0
     unfold caseDCost
     omega
   have hb0 : (decide (o ≤ Q.d ^ degExp E D)).toNat = 0 := by simp [hz]
-  rw [hb0, if_pos rfl]
+  rw [hb0, ite_eq_left rfl]
   obtain ⟨h25, hp⟩ := hpr hz
   refine (recognition_call h hj (g1 [boolVal (decide (o ≤ Q.d ^ degExp E D))]) hgv h25 Q.primitive
     hp).mono fun w c ⟨hw, hc⟩ => ⟨Or.inr ⟨ho ▸ hz, hw⟩, ?_⟩

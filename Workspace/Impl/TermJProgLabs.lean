@@ -126,7 +126,7 @@ theorem tmJ_labs_spec (KH DH : ℕ) {P : Program} {f mpC cp mpH pb : ℕ}
     have hs : (((tmJLabs h0 U).map encPerm).map Val.wt).sum ≤
         (tmJLabs h0 U).length * (4 * (m + 1) ^ 2) := by
       rw [List.map_map]
-      refine (List.sum_le_card_nsmul _ (4 * (m + 1) ^ 2) fun x hx => ?_).trans (by simp)
+      refine (List.sum_le_length_nsmul _ (4 * (m + 1) ^ 2) fun x hx => ?_).trans (by simp)
       obtain ⟨σ, -, rfl⟩ := List.mem_map.1 hx
       exact wt_encPerm_le σ
     have hl : (tmJLabs h0 U).length = (1 :: U).length := by simp [tmJLabs]

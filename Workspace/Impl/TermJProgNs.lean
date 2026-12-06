@@ -148,7 +148,7 @@ theorem tmJ_nsRow_spec (hni : NormalizedIntersection) {P : Program}
   have wca := wt_list2_le (tmJLocCtx m q) (.nat a)
   have whs := wt_list_le (hs.map encPerm)
   have hsum : ((hs.map encPerm).map Val.wt).sum ≤ hs.length * (4 * (m + 1) ^ 2) := by
-    have := List.sum_le_card_nsmul ((hs.map encPerm).map Val.wt) (4 * (m + 1) ^ 2) (by
+    have := List.sum_le_length_nsmul ((hs.map encPerm).map Val.wt) (4 * (m + 1) ^ 2) (by
       intro x hx
       obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hx
       obtain ⟨s, -, rfl⟩ := List.mem_map.1 hy

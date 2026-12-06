@@ -126,10 +126,10 @@ theorem vsM_idemP_mul {k : ℕ} {x : Fin k → R} (hx : ∀ i, x i ^ r = 1)
   split_ifs with hc
   · subst hc
     refine Finset.prod_congr rfl fun i _ => ?_
-    rw [vsM_idem_mul hζ hgeo hrK (hx i), if_pos rfl]
+    rw [vsM_idem_mul hζ hgeo hrK (hx i), ite_eq_left rfl]
   · obtain ⟨i, hi⟩ := Function.ne_iff.1 hc
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by
-      rw [vsM_idem_mul hζ hgeo hrK (hx i), if_neg hi])
+      rw [vsM_idem_mul hζ hgeo hrK (hx i), ite_eq_right hi])
 
 include hζ in
 theorem vsM_idemP_eig {k : ℕ} {x : Fin k → R} (hx : ∀ i, x i ^ r = 1) (c : Fin k → ZMod r)

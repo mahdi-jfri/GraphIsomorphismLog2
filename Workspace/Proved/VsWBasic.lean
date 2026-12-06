@@ -119,7 +119,7 @@ theorem vsWSp_eq_map (d : ℕ) (us : List (List ℕ)) : vsWSp p d us = (vsWSpN p
   rw [vsWSp, vsWSpN, Submodule.map_span]
   congr 1
   ext v
-  simp only [Set.mem_setOf_eq, Set.mem_image]
+  simp only [Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨u, hu, rfl⟩; exact ⟨_, ⟨u, hu, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨u, hu, rfl⟩, rfl⟩; exact ⟨u, hu, rfl⟩
@@ -129,7 +129,7 @@ theorem vsWSp_append (d : ℕ) (us ws : List (List ℕ)) :
   rw [vsWSp, vsWSp, vsWSp, ← Submodule.span_union]
   congr 1
   ext v
-  simp only [List.mem_append, Set.mem_setOf_eq, Set.mem_union]
+  simp only [List.mem_append, Set.mem_ofPred_eq, Set.mem_union]
   constructor
   · rintro ⟨u, hu | hu, rfl⟩
     · exact Or.inl ⟨u, hu, rfl⟩
@@ -179,7 +179,7 @@ theorem vsWComb_range (d : ℕ) (us : List (List ℕ)) :
   rw [vsWComb, Fintype.range_linearCombination, vsWSp]
   congr 1
   ext v
-  simp only [Set.mem_range, Set.mem_setOf_eq]
+  simp only [Set.mem_range, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨i, rfl⟩; exact ⟨_, List.getElem_mem i.2, rfl⟩
   · rintro ⟨u, hu, rfl⟩

@@ -29,10 +29,10 @@ theorem itcs_imp_target (X Y : PairCfg q) (v : ℕ)
   have hc := congrArg (fun z : ColPart (Fin q) => z.col a) hσ
   have hb := congrArg (fun z : ColPart (Fin q) => z.blk a) hσ
   have hx : σ⁻¹ a ∈ X.fiber := by
-    simpa only [ColPart.smul_col, PairCfg.impPart, if_pos ha, ite_eq_left_iff,
+    simpa only [ColPart.smul_col, PairCfg.impPart, ite_eq_left ha, ite_eq_left_iff,
       zero_ne_one, imp_false, not_not] using hc
   have hb' : (X.comp v (σ⁻¹ a)).map σ.toEmbedding = Y.comp v a := by
-    simpa only [ColPart.smul_blk, PairCfg.impPart, if_pos ha, if_pos hx] using hb
+    simpa only [ColPart.smul_blk, PairCfg.impPart, ite_eq_left ha, ite_eq_left hx] using hb
   rw [← hb', Finset.card_map]
   exact hX _ hx
 
@@ -47,6 +47,6 @@ theorem itcs_imp_reject {Ω C : Type} {P : Params} {S : State Ω C} {L : GiantLa
   have hn : ¬ ∃ σ : alternatingGroup (Fin L.q), σ.val • X.impPart v = Y.impPart v := by
     rintro ⟨σ, hσ⟩
     exact hY (itcs_imp_target X Y v hX hσ)
-  simp only [objItem, dif_neg hn, AuxItem.script]
+  simp only [objItem, dite_eq_right hn, AuxItem.script]
 
 end GI.Impl

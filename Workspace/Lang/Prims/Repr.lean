@@ -112,7 +112,7 @@ theorem wt_encGroup_le {n : ℕ} (gs : List (Perm (Fin n))) :
 theorem wt_encPts_le {n : ℕ} (S : List (Fin n)) : (encPts S).wt ≤ 3 * S.length * (n + 2) + 4 := by
   have h1 := wt_list_le (S.map fun i : Fin n => Val.nat (i : ℕ))
   have h2 : ((S.map fun i : Fin n => Val.nat (i : ℕ)).map Val.wt).sum ≤ S.length * (n + 2) := by
-    have := List.sum_le_card_nsmul ((S.map fun i : Fin n => Val.nat (i : ℕ)).map Val.wt) (n + 2) (by
+    have := List.sum_le_length_nsmul ((S.map fun i : Fin n => Val.nat (i : ℕ)).map Val.wt) (n + 2) (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp]
       rintro _ i - rfl; have := wt_nat_le (i : ℕ); have := i.isLt; omega)
     simpa using this
@@ -358,7 +358,7 @@ theorem SeriesVal.wt_le {n : ℕ} {v : Val} {Hs : List (Subgroup (Perm (Fin n)))
     v.wt ≤ 100 * (n + 1) ^ 8 := by
   obtain ⟨L, rfl, hL, hl, -⟩ := h
   have h1 := wt_list_le (L.map fun hs => Val.list (hs.map encPerm))
-  have h2 := List.sum_le_card_nsmul ((L.map fun hs => Val.list (hs.map encPerm)).map Val.wt)
+  have h2 := List.sum_le_length_nsmul ((L.map fun hs => Val.list (hs.map encPerm)).map Val.wt)
     (13 * (n + 1) ^ 6) (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp]
       rintro _ hs hhs rfl

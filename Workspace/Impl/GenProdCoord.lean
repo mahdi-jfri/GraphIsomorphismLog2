@@ -77,7 +77,7 @@ theorem cvTest_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some cvTestF)
       rw [List.getElem?_map, List.getElem?_eq_getElem hl]
       simp only [Option.map_some, List.getElem_finRange]
       congr 3
-      exact Fin.ext (by simp only [pair_val, Fin.coe_cast]))
+      exact Fin.ext (by simp only [pair_val, Fin.val_cast]))
   have d := Det.arith' (op := .lt) (Det.arith' (op := .sub) (Det.arith' (op := .sub) dR dI
     (z := r - i) rfl) (Det.nat 1) (z := r - i - 1) rfl) dE
     (z := (decide (r - i - 1 < lead (finProdFinEquiv (p, q)))).toNat) (by

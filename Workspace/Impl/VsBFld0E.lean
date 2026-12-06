@@ -225,7 +225,7 @@ theorem vsB0_spec (hm : Membership) {P : Program}
   have e9 : S ^ 2 * (Cφ + 2 * 10 ^ 17 * S ^ 6) = S ^ 2 * Cφ + 2 * 10 ^ 17 * (S ^ 2 * S ^ 6) := by ring
   by_cases hi : i < xs.length
   · have hx0 : x ≠ 0 := by omega
-    rw [if_neg hx0]
+    rw [ite_eq_right hx0]
     have hq : vsB0Q s xs[i] = true := List.findIdx_getElem (w := hi)
     obtain ⟨g, hg, hxg, hne⟩ : ∃ g ∈ gens s.hs, xs[i] = encPerm g ∧ vsBAlpha s g 0 ≠ 0 := by
       simpa only [vsB0Q, decide_eq_true_eq] using hq
@@ -268,7 +268,7 @@ theorem vsB0_spec (hm : Membership) {P : Program}
     have t4 : c ≤ vsB0Cost hm I.n S Cφ + 3000 * Wp + 10 ^ 5 * S ^ 2 := by omega
     omega
   · have hx0 : x = 0 := by omega
-    rw [if_pos hx0]
+    rw [ite_eq_left hx0]
     have hz : ∀ g ∈ s.hs, vsBAlpha s g 0 = 0 := by
       have hall := List.findIdx_eq_length.mp (show xs.findIdx (vsB0Q s) = xs.length by omega)
       intro g hg

@@ -33,7 +33,7 @@ theorem solvable_of_nilpotent_kernel {H N S : Subgroup G} [(N.subgroupOf H).Norm
     [Group.IsNilpotent (N.subgroupOf S)] : Group.IsSolvable S := by
   let ψ : S →* H ⧸ N.subgroupOf H :=
     (QuotientGroup.mk' (N.subgroupOf H)).comp (Subgroup.inclusion hSH)
-  apply solvable_of_ker_le_range (N.subgroupOf S).subtype ψ
+  apply Group.isSolvable_of_ker_le_range (N.subgroupOf S).subtype ψ
   intro s hs
   have hN : ((s : G)) ∈ N := by
     have : (Subgroup.inclusion hSH s : H) ∈ N.subgroupOf H := (QuotientGroup.eq_one_iff _).mp hs

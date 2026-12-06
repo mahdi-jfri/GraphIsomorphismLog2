@@ -34,7 +34,7 @@ theorem tmJ_gens_map {s t : ℕ} (ρ : Fin s ≃ Fin t) (gs : List (Perm (Fin s)
   rw [MonoidHom.map_closure]
   congr 1
   ext g
-  simp only [Set.mem_setOf_eq, List.mem_map, Set.mem_image, MulEquiv.coe_toMonoidHom]
+  simp only [Set.mem_ofPred_eq, List.mem_map, Set.mem_image, MulEquiv.coe_toMonoidHom]
 
 /-- **Generators of the domain group on the pairs.** -/
 theorem tmJ_gens_dom (e : Ω ≃ Fin k) (S : State Ω C) {m q : ℕ} (E : Fin m × Fin q ≃ S.dom)

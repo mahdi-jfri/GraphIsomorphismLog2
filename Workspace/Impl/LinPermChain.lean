@@ -18,7 +18,7 @@ theorem linChain_map {G H : Type*} [Group G] [Group H] (f : G →* H)
   congr 1
   congr 1
   ext x
-  simp only [Set.mem_image, Set.mem_setOf_eq, ← List.map_take, List.mem_map]
+  simp only [Set.mem_image, Set.mem_ofPred_eq, ← List.map_take, List.mem_map]
 
 /-- An injective change of ambient group preserves the computed cyclic indices. -/
 theorem linChain_relIndex_map {G H : Type*} [Group G] [Group H] [Finite G] [Finite H]

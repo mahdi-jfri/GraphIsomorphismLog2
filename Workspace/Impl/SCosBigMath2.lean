@@ -123,11 +123,11 @@ def scosBMFix (f : Fin (n + n) → ℕ) : Subgroup (Perm (Fin (n + n))) where
   one_mem' := fun _ => rfl
   mul_mem' := by
     intro a b ha hb i
-    simp only [Set.mem_setOf_eq, Perm.mul_apply] at *
+    simp only [Set.mem_ofPred_eq, Perm.mul_apply] at *
     rw [ha, hb]
   inv_mem' := by
     intro a ha i
-    simp only [Set.mem_setOf_eq] at *
+    simp only [Set.mem_ofPred_eq] at *
     rw [← ha (a⁻¹ i), Perm.apply_inv_self]
 
 /-- **The kernel `K`**: the pairs of `𝒢` that fix every label of `scosBMLab Φ lab`. -/
@@ -181,7 +181,7 @@ theorem scosBMKer_solvable
     (hsol : IsSolvable (𝒢.map (MonoidHom.fst (Perm (Fin n)) (Perm (Fin n))))) :
     IsSolvable ((scosBMKer 𝒢 Φ lab).map (MonoidHom.fst (Perm (Fin n)) (Perm (Fin n)))) := by
   haveI : Group.IsSolvable (𝒢.map (MonoidHom.fst (Perm (Fin n)) (Perm (Fin n)))) := hsol
-  exact solvable_of_solvable_injective
+  exact Group.isSolvable_of_isSolvable_injective
     (Subgroup.inclusion_injective (Subgroup.map_mono (scosBMKer_le 𝒢 Φ lab)))
 
 include hinv in

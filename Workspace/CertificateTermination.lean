@@ -51,7 +51,7 @@ theorem restrictTo_surjective {A : Subgroup (Perm V)} (hAP : A ≤ P) (hA : Full
 omit [DecidableEq V] [Fintype V] in
 theorem outside_invariant {A : Subgroup (Perm V)} {W : Finset V} (hW : Invariant A W)
     {a : Perm V} (ha : a ∈ A) {u : V} (hu : u ∈ outside W) : a u ∈ outside W := by
-  simp only [outside, Set.mem_setOf_eq] at *
+  simp only [outside, Set.mem_ofPred_eq] at *
   rwa [hW a ha u]
 
 omit [DecidableEq V] [Fintype V] in

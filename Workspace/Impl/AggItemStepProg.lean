@@ -124,7 +124,7 @@ theorem itS_disp_spec {P : Program} {fd f₁ f₂ f₃ : ℕ} (hd : P.funs[fd]? 
     refine EvalAll.ite d0 (fun _ _ h => ⟨_, h.1⟩) fun y cc hy => ?_
     obtain ⟨hy, hcc⟩ := hy
     cases hy
-    simp only [AggCase.code, if_true]
+    simp only [AggCase.code, ite_true]
     refine EvalAll.mono (key f₁ h) fun w c ⟨c', hq, hc⟩ => ⟨c', hq, ?_⟩
     unfold itSDispC
     simp only [AggCase.code] at *
@@ -133,12 +133,12 @@ theorem itS_disp_spec {P : Program} {fd f₁ f₂ f₃ : ℕ} (hd : P.funs[fd]? 
     refine EvalAll.ite d0 (fun _ _ h => ⟨_, h.1⟩) fun y cc hy => ?_
     obtain ⟨hy, hcc⟩ := hy
     cases hy
-    simp only [AggCase.code, one_ne_zero, if_false]
+    simp only [AggCase.code, one_ne_zero, ite_false]
     have dt := Det.arith' (op := .eq) d0 (Det.nat 1) (z := 1) (by simp [GI.Machine.BinOp.eval, AggCase.code])
     refine EvalAll.ite dt (fun _ _ h => ⟨_, h.1⟩) fun y' cc' hy' => ?_
     obtain ⟨hy', hcc'⟩ := hy'
     cases hy'
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     refine EvalAll.mono (key f₂ h) fun w c ⟨c', hq, hc⟩ => ⟨c', hq, ?_⟩
     unfold itSDispC
     simp only [AggCase.code] at *
@@ -147,12 +147,12 @@ theorem itS_disp_spec {P : Program} {fd f₁ f₂ f₃ : ℕ} (hd : P.funs[fd]? 
     refine EvalAll.ite d0 (fun _ _ h => ⟨_, h.1⟩) fun y cc hy => ?_
     obtain ⟨hy, hcc⟩ := hy
     cases hy
-    simp only [AggCase.code, OfNat.ofNat_ne_zero, if_false]
+    simp only [AggCase.code, OfNat.ofNat_ne_zero, ite_false]
     have dt := Det.arith' (op := .eq) d0 (Det.nat 1) (z := 0) (by simp [GI.Machine.BinOp.eval, AggCase.code])
     refine EvalAll.ite dt (fun _ _ h => ⟨_, h.1⟩) fun y' cc' hy' => ?_
     obtain ⟨hy', hcc'⟩ := hy'
     cases hy'
-    simp only [if_true]
+    simp only [ite_true]
     refine EvalAll.mono (key f₃ h) fun w c ⟨c', hq, hc⟩ => ⟨c', hq, ?_⟩
     unfold itSDispC
     simp only [AggCase.code] at *
@@ -161,12 +161,12 @@ theorem itS_disp_spec {P : Program} {fd f₁ f₂ f₃ : ℕ} (hd : P.funs[fd]? 
     refine EvalAll.ite d0 (fun _ _ h => ⟨_, h.1⟩) fun y cc hy => ?_
     obtain ⟨hy, hcc⟩ := hy
     cases hy
-    simp only [AggCase.code, OfNat.ofNat_ne_zero, if_false]
+    simp only [AggCase.code, OfNat.ofNat_ne_zero, ite_false]
     have dt := Det.arith' (op := .eq) d0 (Det.nat 1) (z := 0) (by simp [GI.Machine.BinOp.eval, AggCase.code])
     refine EvalAll.ite dt (fun _ _ h => ⟨_, h.1⟩) fun y' cc' hy' => ?_
     obtain ⟨hy', hcc'⟩ := hy'
     cases hy'
-    simp only [if_true]
+    simp only [ite_true]
     refine EvalAll.mono (key f₃ h) fun w c ⟨c', hq, hc⟩ => ⟨c', hq, ?_⟩
     unfold itSDispC
     simp only [AggCase.code] at *
@@ -311,7 +311,7 @@ theorem itS_m0_end {P : Program} {m0 : ℕ} (hm : P.funs[m0]? = some itSM0F) {k 
   have dt := Det.arith (op := .lt) d3 (Det.length d2)
   have he : GI.Machine.BinOp.lt.eval j ((itSTups q).map stTv).length = 0 := by
     simp only [GI.Machine.BinOp.eval, List.length_map]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   rw [he] at dt
   refine (Det.ite_zero dt (Det.mk2 (Det.nat 0) d4)).mono ?_
   have h6 := wt_list6_lt (.nat 0) G (.list ((itSTups q).map stTv)) (.nat j) (itSOutV pcs os) w
@@ -561,7 +561,7 @@ theorem itS_mv_spec {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some (
   · subst h0
     refine EvalAll.ite d2 (fun _ _ h => ⟨_, h.1⟩) fun y cc ⟨hy, hcc⟩ => ?_
     cases hy
-    simp only [if_true]
+    simp only [ite_true]
     refine EvalAll.call_funAll (Det.var' (i := 1) rfl) fun v ca ⟨hv, hca⟩ => ?_
     subst hv
     refine FunAll.mono h fun w c hw => ⟨c, hw, ?_⟩
@@ -569,13 +569,13 @@ theorem itS_mv_spec {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some (
     omega
   · refine EvalAll.ite d2 (fun _ _ h => ⟨_, h.1⟩) fun y cc ⟨hy, hcc⟩ => ?_
     cases hy
-    simp only [if_neg h0]
+    simp only [ite_eq_right h0]
     by_cases h1 : tag = 1
     · subst h1
       have dt := Det.arith' (op := .eq) d2 (Det.nat 1) (z := 1) (by simp [GI.Machine.BinOp.eval])
       refine EvalAll.ite dt (fun _ _ h => ⟨_, h.1⟩) fun y' cc' ⟨hy', hcc'⟩ => ?_
       cases hy'
-      simp only [one_ne_zero, if_false]
+      simp only [one_ne_zero, ite_false]
       refine EvalAll.call_funAll (Det.var' (i := 1) rfl) fun v ca ⟨hv, hca⟩ => ?_
       subst hv
       refine FunAll.mono h fun w c hw => ⟨c, hw, ?_⟩
@@ -586,7 +586,7 @@ theorem itS_mv_spec {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some (
         simp [GI.Machine.BinOp.eval, h1])
       refine EvalAll.ite dt (fun _ _ h => ⟨_, h.1⟩) fun y' cc' ⟨hy', hcc'⟩ => ?_
       cases hy'
-      simp only [if_true]
+      simp only [ite_true]
       refine EvalAll.call_funAll (Det.var' (i := 0) rfl) fun v ca ⟨hv, hca⟩ => ?_
       subst hv
       have e1 : itSMvG m0 m1 m3 tag = m3 := by simp [itSMvG, h0, h1]
@@ -604,8 +604,8 @@ theorem itS_mv_spec0 {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some 
     FunAll P mv (.list [.list (.nat 0 :: rest), u]) (fun w c => ∃ c', Q w c' ∧
       c ≤ c' + itSMvC (Val.list [.list (.nat 0 :: rest), u]).wt + 6 * w.wt) := by
   refine itS_mv_spec hm 0 rest u ?_
-  have e : itSMvG m0 m1 m3 0 = m0 := if_pos rfl
-  rw [e, if_pos (Or.inl rfl)]
+  have e : itSMvG m0 m1 m3 0 = m0 := ite_eq_left rfl
+  rw [e, ite_eq_left (Or.inl rfl)]
   exact h
 
 theorem itS_mv_spec1 {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some (itSMvF m0 m1 m3))
@@ -614,7 +614,7 @@ theorem itS_mv_spec1 {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some 
       c ≤ c' + itSMvC (Val.list [.list (.nat 1 :: rest), u]).wt + 6 * w.wt) := by
   refine itS_mv_spec hm 1 rest u ?_
   have e : itSMvG m0 m1 m3 1 = m1 := by simp [itSMvG]
-  rw [e, if_pos (Or.inr rfl)]
+  rw [e, ite_eq_left (Or.inr rfl)]
   exact h
 
 theorem itS_mv_spec3 {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some (itSMvF m0 m1 m3))
@@ -624,7 +624,7 @@ theorem itS_mv_spec3 {P : Program} {mv m0 m1 m3 : ℕ} (hm : P.funs[mv]? = some 
       c ≤ c' + itSMvC (Val.list [.list (.nat 3 :: rest), u]).wt + 6 * w.wt) := by
   refine itS_mv_spec hm 3 rest u ?_
   have e : itSMvG m0 m1 m3 3 = m3 := by simp [itSMvG]
-  rw [e, if_neg (by omega)]
+  rw [e, ite_eq_right (by omega)]
   exact h
 
 end GI.Impl

@@ -164,7 +164,7 @@ theorem second_facts {T : State Ω C} (hd : DGood X.D X.Nm T) (hnt : ¬ T.Transi
     (State.inherit_dom _ _ _ _ _ _) rfl
   have hinv : T₂.HierInv := by
     show HierInv T₂.G T₂.dom T₂.hier
-    exact HierInv.mono hd.hier hG Set.diff_subset
+    exact HierInv.mono hd.hier hG Set.sdiff_subset
   have hsz := hd.size_le
   have hb : T₂.rows = none ∧ T₂.floor = false ∧ T₂.h = 2 := ⟨rfl, rfl, rfl⟩
   obtain ⟨hs1, hs2, hs3⟩ := hs
@@ -174,7 +174,7 @@ theorem second_facts {T : State Ω C} (hd : DGood X.D X.Nm T) (hnt : ¬ T.Transi
     simp only [GI.Algorithm.measure, major, solveInd, stageInd, true_and, lt_self_iff_false,
       false_or]
     omega
-  · exact le_child hG Set.diff_subset (by rw [hh]) (by rw [hh])
+  · exact le_child hG Set.sdiff_subset (by rw [hh]) (by rw [hh])
 
 theorem size_pos_of_not_small {T : State Ω C} (hs : ¬ Ctx.IsSmall T) : T.dom.Nonempty := by
   have h1 : 0 < T.size := by

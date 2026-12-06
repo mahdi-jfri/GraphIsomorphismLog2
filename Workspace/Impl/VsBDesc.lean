@@ -302,7 +302,7 @@ theorem vsBDesc_spec {P : Program} {b sot0 fa jp jm tk up cmp : ℕ}
         have dlt := Det.arith' (op := .lt) (Det.var' (P := P) (env := [sa, kv, .nat idx]) (i := 2) rfl)
           (Det.length (gL [kv, .nat idx])) (z := 1) (by
             show (if idx < (L.map fun q => Val.list [natList (0 :: keyY q.1), encPerm q.2]).length then 1 else 0) = 1
-            rw [eLl, if_pos hf])
+            rw [eLl, ite_eq_left hf])
         have dt := Det.get' (Det.get' (gL [kv, .nat idx]) (Det.var' (P := P) (env := [sa, kv, .nat idx])
           (i := 2) rfl) hv) (Det.nat 1)
           (show [natList (0 :: keyY p.1), encPerm p.2][1]? = some (encPerm p.2) from rfl)
@@ -343,7 +343,7 @@ theorem vsBDesc_spec {P : Program} {b sot0 fa jp jm tk up cmp : ℕ}
         have dlt := Det.arith' (op := .lt) (Det.var' (P := P) (env := [sa, kv, .nat idx]) (i := 2) rfl)
           (Det.length (gL [kv, .nat idx])) (z := 0) (by
             show (if idx < (L.map fun q => Val.list [natList (0 :: keyY q.1), encPerm q.2]).length then 1 else 0) = 0
-            rw [eLl, if_neg hf])
+            rw [eLl, ite_eq_right hf])
         have dτ2 := Det.get' (gA [kv, .nat idx] 2 acc rfl) (Det.nat 1)
           (show [Val.nat 1, enc τi, encPerm prod][1]? = some (enc τi) from rfl)
         have dpr2 := Det.get' (gA [kv, .nat idx] 2 acc rfl) (Det.nat 2)

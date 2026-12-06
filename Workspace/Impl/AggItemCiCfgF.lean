@@ -40,13 +40,13 @@ theorem itcq_script_pos (L : GiantLabels S) {X Y : PairCfg L.q}
       Script.ask .solve (itcqPT X Y hc) (fun A => Script.done
         ⟨[], [(cfgQuery (P := P₀) X Y hc).read A].reduceOption.map
           (AuxItem.liftOver L X.autE)⟩) := by
-  simp only [cfgItem, dif_pos hc]
+  simp only [cfgItem, dite_eq_left hc]
   rfl
 
 theorem itcq_script_neg (L : GiantLabels S) {X Y : PairCfg L.q}
     (hc : ¬ X.fiber.card = Y.fiber.card) :
     (cfgItem (P := P₀) X Y : AuxItem P₀ S L).script = Script.done ⟨[], []⟩ := by
-  simp only [cfgItem, dif_neg hc]
+  simp only [cfgItem, dite_eq_right hc]
   rfl
 
 theorem itcq_read_empty (L : GiantLabels S) {X Y : PairCfg L.q}
@@ -61,7 +61,7 @@ theorem itcq_sb_pair (e : Ω ≃ Fin k) {L : GiantLabels S} (X : PairCfg L.q) (x
     (Y : PairCfg L.q) (y₀ : Fin L.q) (h : L.q ^ 5 ≤ S.N ^ 2) (ch : ItCfCh S L) :
     itCfSb e (.pair X x₀) (.pair Y y₀) ch = (cfgItem (P := P₀) X Y : AuxItem P₀ S L).script := by
   unfold itCfSb
-  simp only [cfgOutItem, if_pos ((itci_rpow_iff _ _).2 h)]
+  simp only [cfgOutItem, ite_eq_left ((itci_rpow_iff _ _).2 h)]
 
 end Scripts
 

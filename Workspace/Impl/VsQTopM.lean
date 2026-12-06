@@ -70,12 +70,12 @@ theorem vsQ0_stab :
     refine ⟨⟨h, hh⟩, ?_, rfl⟩
     show (I.φ ⟨h, hh⟩).val.mulVec I.v = I.v
     have : vsQPhi I h = (I.φ ⟨h, hh⟩ : Matrix (Fin I.d) (Fin I.d) (ZMod I.p)) := by
-      rw [vsQPhi, dif_pos hh]
+      rw [vsQPhi, dite_eq_left hh]
     rw [← this]; exact he
   · rintro ⟨⟨g, hg⟩, hgs, rfl⟩
     refine ⟨by rw [hG]; exact hg, ?_⟩
     have : vsQPhi I g = (I.φ ⟨g, hg⟩ : Matrix (Fin I.d) (Fin I.d) (ZMod I.p)) := by
-      rw [vsQPhi, dif_pos hg]
+      rw [vsQPhi, dite_eq_left hg]
     show vsQPhi I g *ᵥ I.v = I.v
     rw [this]; exact hgs
 

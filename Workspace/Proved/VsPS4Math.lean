@@ -133,7 +133,7 @@ theorem VsPS4.kspan [NeZero r] (h : VsPS4 hs as gs r c0) {cs : List (Perm (Fin I
   unfold vsPKSpan
   congr 1
   ext v
-  simp only [Set.mem_setOf_eq, Set.mem_image]
+  simp only [Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨c, hc, rfl⟩
     exact ⟨vsPRho hs c, ⟨c, hc, rfl⟩,

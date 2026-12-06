@@ -134,7 +134,7 @@ theorem vsFASpan_append (Bm : List (List (List ℕ))) (M : List (List ℕ)) :
   simp [eq_comm, or_comm]
 
 theorem vsFASpan_mono (Bm T : List (List (List ℕ))) : vsFASpan p Bm ≤ vsFASpan p (Bm ++ T) :=
-  Submodule.span_mono fun v hv => by simp only [Set.mem_setOf_eq] at hv ⊢; simp [hv]
+  Submodule.span_mono fun v hv => by simp only [Set.mem_ofPred_eq] at hv ⊢; simp [hv]
 
 /-- The invariant: echelon rows of length `d²` with empty tags, one row for each matrix, the
 rows span the flattened matrices, and the matrices are `d × d` and lie in `A`. -/
@@ -192,11 +192,11 @@ theorem vsFAInner_inv (hp : p.Prime) {d : ℕ}
     have ea : vsAllStep p st.1 (Mg.flatten, []) = (st.1.1 ++ [vsNewRow p
         (vsSift p st.1.1 (Mg.flatten, [])) (vsNzIdx (vsSift p st.1.1 (Mg.flatten, [])).1)],
         st.1.2) := by
-      rw [vsAllStep, if_pos hk]
+      rw [vsAllStep, ite_eq_left hk]
     have eS : vsFAInner p z M st g = ((st.1.1 ++ [vsNewRow p
         (vsSift p st.1.1 (Mg.flatten, [])) (vsNzIdx (vsSift p st.1.1 (Mg.flatten, [])).1)],
         st.1.2), st.2 ++ [Mg]) := by
-      rw [vsFAInner, ← hMgdef, ea, vsFAUpd, if_pos (by simp)]
+      rw [vsFAInner, ← hMgdef, ea, vsFAUpd, ite_eq_left (by simp)]
     rw [eS]
     refine ⟨⟨hech, fun r hr => ?_, by simp [hI.nb], ?_, fun M' hM' => ?_, fun M' hM' => ?_⟩,
       ⟨[Mg], rfl⟩, ?_⟩
@@ -221,10 +221,10 @@ theorem vsFAInner_inv (hp : p.Prime) {d : ℕ}
   · obtain ⟨hmem, -⟩ := vsInsert_rel hp0 hI.ech hb hs hk
     have ea : vsAllStep p st.1 (Mg.flatten, []) =
         (st.1.1, st.1.2 ++ [(vsSift p st.1.1 (Mg.flatten, [])).2]) := by
-      rw [vsAllStep, if_neg hk]
+      rw [vsAllStep, ite_eq_right hk]
     have eS : vsFAInner p z M st g =
         ((st.1.1, st.1.2 ++ [(vsSift p st.1.1 (Mg.flatten, [])).2]), st.2) := by
-      rw [vsFAInner, ← hMgdef, ea, vsFAUpd, if_neg (lt_irrefl _)]
+      rw [vsFAInner, ← hMgdef, ea, vsFAUpd, ite_eq_right (lt_irrefl _)]
     rw [eS]
     exact ⟨⟨hI.ech, hI.len, hI.nb, hI.span, hI.sq, hI.mem⟩, ⟨[], by simp⟩, hmem⟩
 
@@ -310,7 +310,7 @@ def vsFMatSpan (p d : ℕ) (Bm : List (List (List ℕ))) :
 theorem vsFASpan_le {d : ℕ} {Bm : List (List (List ℕ))} (h : ∀ M ∈ Bm, VsFSq p d M) :
     vsFASpan p Bm ≤ (vsFMatSpan p d Bm).comap (vsFAUnflat p d) := by
   refine Submodule.span_le.mpr fun v hv => ?_
-  simp only [Set.mem_setOf_eq, List.mem_map] at hv
+  simp only [Set.mem_ofPred_eq, List.mem_map] at hv
   obtain ⟨M, hM, rfl⟩ := hv
   simp only [SetLike.mem_coe, Submodule.mem_comap]
   rw [vsFAUnflat_flatten (h M hM)]

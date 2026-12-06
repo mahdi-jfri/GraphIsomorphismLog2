@@ -59,8 +59,8 @@ theorem tmJO_test (a a' : Fin q) :
     rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (by omega)]
   rw [he]
   congr 2
-  · unfold tmRowAt; simp only [hd, dif_pos ha]
-  · unfold tmRowAt; simp only [hm, dif_pos ha']
+  · unfold tmRowAt; simp only [hd, dite_eq_left ha]
+  · unfold tmRowAt; simp only [hm, dite_eq_left ha']
 
 variable {T : (Fin q ⊕ Fin q) × (Fin q ⊕ Fin q) → Set (Perm (Fin m))} {us : List Val}
 
@@ -94,12 +94,12 @@ theorem tmJO_hus (hus : List.Forall₂ (fun u ac => AnsC (Equiv.refl (Fin m)) u 
       rw [hu] at hp
       simp at hp
     unfold tmJOOf
-    rw [dif_neg hn, hu]
+    rw [dite_eq_right hn, hu]
     rfl
   · have hex : ∃ p : Perm (Fin m) × List (Perm (Fin m)),
         us[(a : ℕ) * (2 * q) + a']? = some (.list [encPerm p.1, encGroup p.2]) := ⟨(x, gs), hu⟩
     unfold tmJOOf
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact hex.choose_spec.trans (by rw [tmJEntVal_some])
 
 /-- **A nonempty entry is the stored coset.** -/

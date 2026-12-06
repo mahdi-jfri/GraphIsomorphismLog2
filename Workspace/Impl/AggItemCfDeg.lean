@@ -138,7 +138,7 @@ theorem itCf_degStep_spec (hps : PointwiseStab) {P : Program} {so jps : ℕ}
   by_cases hf : f = 0
   swap
   · -- a step has failed already: keep the accumulator
-    rw [if_neg hf]
+    rw [ite_eq_right hf]
     obtain ⟨hdN, hno⟩ := hf1 hf
     refine EvalAll.mono dacc fun w cb ⟨hw, hcb⟩ => ⟨⟨gs, d, f, hw, hgw, by omega, hf1le, hok,
       fun h => absurd h hf, fun _ => ⟨hdN, hno⟩⟩, ?_⟩
@@ -146,7 +146,7 @@ theorem itCf_degStep_spec (hps : PointwiseStab) {P : Program} {so jps : ℕ}
     unfold itCfDegG at hgw
     unfold itCfDegD itCfDegM itCfDegG
     omega
-  rw [if_pos hf]
+  rw [ite_eq_left hf]
   subst hf
   obtain ⟨hdi', hgens⟩ := hf0 rfl
   subst d
@@ -247,8 +247,8 @@ theorem itCf_degStep_spec (hps : PointwiseStab) {P : Program} {so jps : ℕ}
   refine EvalAll.mono hite fun w cb ⟨hw, hcb⟩ => ⟨?_, ?_⟩
   · subst hw
     by_cases hO : O.length = xs.length - i
-    · rw [if_pos hO]
-      simp only [one_ne_zero, if_false]
+    · rw [ite_eq_left hO]
+      simp only [one_ne_zero, ite_false]
       refine ⟨gs1, i + 1, 0, rfl, ?_, le_rfl, by omega, fun x hx j hj => ?_, fun _ => ⟨rfl, ?_⟩,
         fun h => absurd rfl h⟩
       · exact hG1
@@ -256,8 +256,8 @@ theorem itCf_degStep_spec (hps : PointwiseStab) {P : Program} {so jps : ℕ}
         · exact hok x hx j hj
         · exact (hchain x hx).2 (by omega)
       · rw [hgs1, hstab]
-    · rw [if_neg hO]
-      simp only [if_true]
+    · rw [ite_eq_right hO]
+      simp only [ite_true]
       refine ⟨gs, i, 1, rfl, hgw, by omega, le_rfl, hok, fun h => absurd h one_ne_zero, fun _ =>
         ⟨hi, fun x hx hc => hO (by have := (hchain x hx).1 hc; omega)⟩⟩
   · -- the cost
@@ -280,8 +280,8 @@ theorem itCf_degStep_spec (hps : PointwiseStab) {P : Program} {so jps : ℕ}
     have wv : w.wt ≤ itCfDegM (encGroup hs) q xs.length := by
       rw [hw]
       by_cases h : O.length = xs.length - i
-      · rw [if_pos h, if_neg one_ne_zero]; exact w1
-      · rw [if_neg h, if_pos rfl]; exact w2
+      · rw [ite_eq_left h, ite_eq_right one_ne_zero]; exact w1
+      · rw [ite_eq_right h, ite_eq_left rfl]; exact w2
     have e2 := wt_list2_le (encGroup gs1) (encPts O)
     have hsaw : sa.wt ≤ 2 * (a.wt + (i + 2) + acc.wt) + 7 := by omega
     have haccw : acc.wt ≤ itCfDegM (encGroup hs) q xs.length := by unfold itCfDegM; omega

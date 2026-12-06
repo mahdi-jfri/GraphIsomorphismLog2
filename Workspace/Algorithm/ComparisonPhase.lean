@@ -69,7 +69,7 @@ theorem compareCall_answer {N : Subgroup (Perm S.dom)} (hN : N ≤ S.domGroup)
     rfl
   ext p
   simp only [restrictAns, compareCall, State.queryChild_answer, GI.Algorithm.answer,
-    Set.mem_setOf_eq, Function.comp_apply]
+    Set.mem_ofPred_eq, Function.comp_apply]
   constructor
   · rintro ⟨g, hg, ⟨hgL, hcol⟩, rfl⟩
     obtain ⟨_, hgN⟩ := State.mem_liftGroup.1 hgL
@@ -127,10 +127,10 @@ theorem lockstepStepLift_evalExact (j : ℕ) (x y : S.dom → C₀) (t t' : Fin 
   rw [(automorphisms_J_eq (G := S.domGroup) (π := πd) x (tset t) j).1,
     (automorphisms_J_eq (G := S.domGroup) (π := πd) x (tset t) j).2] at hcoset
   ext g
-  simp only [Set.mem_smul_set, smul_eq_mul, Set.mem_setOf_eq, GI.Algorithm.answer,
+  simp only [Set.mem_smul_set, smul_eq_mul, Set.mem_ofPred_eq, GI.Algorithm.answer,
     Function.comp_apply]
   rw [hcoset]
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨n, ⟨hn, hnV⟩, rfl⟩
     exact ⟨⟨n, hn, rfl⟩, fun v hv => by rw [Perm.mul_apply]; exact hnV v hv⟩
@@ -354,7 +354,7 @@ theorem comparePhase_numCont_le (x y : S.dom → C) :
     obtain ⟨a, -, hb⟩ := List.mem_flatMap.1 hsc
     obtain ⟨b, -, rfl⟩ := List.mem_map.1 hb
     exact compareScript_numCont_le S πd Pk _ _ _ _
-  have h := List.sum_le_card_nsmul _ _ h1
+  have h := List.sum_le_length_nsmul _ _ h1
   rw [List.length_map, List.length_flatMap] at h
   simp only [List.length_map, List.map_const', List.sum_replicate, smul_eq_mul] at h
   have hL : L.length ≤ 2 * q ^ κ := by

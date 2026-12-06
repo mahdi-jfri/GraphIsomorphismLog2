@@ -45,7 +45,7 @@ variable {I}
 
 theorem vsQPhi_of_mem {x : Perm (Fin I.n)} (hx : x ∈ gens I.gs) :
     vsQPhi I x = ((I.φ ⟨x, hx⟩ : GL (Fin I.d) (ZMod I.p)) : Matrix _ _ _) := by
-  rw [vsQPhi, dif_pos hx]
+  rw [vsQPhi, dite_eq_left hx]
 
 theorem vsQPhi_one : vsQPhi I 1 = 1 := by
   rw [vsQPhi_of_mem (one_mem _)]
@@ -187,7 +187,7 @@ theorem vsQSol_mono {H : Subgroup (Perm (Fin I.n))} {W' U : Submodule (ZMod I.p)
 
 theorem vsQSol_chain_empty {H : Subgroup (Perm (Fin I.n))} {W' U : Submodule (ZMod I.p) (VsQV I)}
     {x y : VsQV I} (hWU : W' ≤ U) (h : vsQSol I H U x y = ∅) : vsQSol I H W' x y = ∅ :=
-  Set.subset_eq_empty (vsQSol_mono hWU) h
+  Set.eq_empty_of_subset (vsQSol_mono hWU) h
 
 /-- The problem inside `U` for the stabilizer modulo `U`. -/
 theorem VsQProb.lower {H : Subgroup (Perm (Fin I.n))} {W W' U : Submodule (ZMod I.p) (VsQV I)}

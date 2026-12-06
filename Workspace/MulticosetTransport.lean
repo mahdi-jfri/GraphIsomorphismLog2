@@ -50,11 +50,13 @@ theorem derivedSeries_quot_le {H N : Subgroup G} [(N.subgroupOf H).Normal] :
     ∀ i, derivedSeries (H ⧸ N.subgroupOf H) i ≤
       ((relDerived H N i).comap H.subtype).map (QuotientGroup.mk' _)
   | 0 => by
-    rw [derivedSeries_zero, relDerived_zero]
+    dsimp only [derivedSeries]
+    rw [Subgroup.derivedSeries_zero, relDerived_zero]
     show ⊤ ≤ Subgroup.map _ (H.subgroupOf H)
     rw [Subgroup.subgroupOf_self, Subgroup.map_top_of_surjective _ (QuotientGroup.mk'_surjective _)]
   | i + 1 => by
-    rw [derivedSeries_succ]
+    dsimp only [derivedSeries]
+    rw [Subgroup.derivedSeries_succ]
     refine (Subgroup.commutator_mono (derivedSeries_quot_le i) (derivedSeries_quot_le i)).trans ?_
     rw [← Subgroup.map_commutator]
     refine Subgroup.map_mono ((comap_commutator_le _ _).trans (Subgroup.comap_mono ?_))
@@ -80,11 +82,11 @@ noncomputable def quotLength (H N : Subgroup G) : ℕ :=
 
 theorem quotLength_spec {H N : Subgroup G} (h : ∃ ℓ, relDerived H N ℓ ≤ N) :
     relDerived H N (quotLength H N) ≤ N := by
-  rw [quotLength, dif_pos h]; exact Nat.find_spec h
+  rw [quotLength, dite_eq_left h]; exact Nat.find_spec h
 
 theorem quotLength_le {H N : Subgroup G} {k : ℕ} (h : relDerived H N k ≤ N) :
     quotLength H N ≤ k := by
-  rw [quotLength, dif_pos ⟨k, h⟩]; exact Nat.find_min' _ h
+  rw [quotLength, dite_eq_left ⟨k, h⟩]; exact Nat.find_min' _ h
 
 /-- The solvable supplement of Lemma A.19 (any `S ≤ H`, solvable, with `S N = H`). -/
 noncomputable def supplement (H N : Subgroup G) : Subgroup G :=
@@ -103,7 +105,7 @@ theorem supplement_spec [Finite G] {H N : Subgroup G} (hNH : N ≤ H) (hn : Norm
   obtain ⟨ℓ, hℓ⟩ := hsolv
   haveI := isSolvable_quot_of_relDerived hℓ
   have hex := exists_solvable_supplement_descent hNH hn
-  rw [supplement, dif_pos hex]
+  rw [supplement, dite_eq_left hex]
   exact hex.choose_spec
 
 /-- **Correctness of Theorem A.20's procedure**: it returns the full transporter
@@ -126,7 +128,8 @@ theorem dixon_perm (dixon : GI.Cited.DixonDerivedLength) {B : Type u} [Fintype B
   let f : S ≃* S' := S.equivMapOfInjective e.toMonoidHom e.injective
   have hS' : Group.IsSolvable S' := Group.isSolvable_of_surjective (f := f.toMonoidHom) f.surjective
   have h' := dixon (Fintype.card B) S' hS' k hk
-  have := map_derivedSeries_eq (f := f.symm.toMonoidHom) f.symm.surjective k
+  dsimp only [derivedSeries] at h' ⊢
+  have := Subgroup.map_derivedSeries_eq (f := f.symm.toMonoidHom) f.symm.surjective k
   rw [h', Subgroup.map_bot] at this
   exact this.symm
 
@@ -148,7 +151,8 @@ theorem relDerived_le_of_supplement {H N S : Subgroup G} (hNH : N ≤ H) (hSH : 
     have hn1 : QuotientGroup.mk' (N.subgroupOf H) ⟨n, hNH hnN⟩ = 1 :=
       (QuotientGroup.eq_one_iff _).mpr hnN
     rw [hmul, map_mul, hn1, one_mul]
-  rw [← map_derivedSeries_eq hψ k, h, Subgroup.map_bot]
+  dsimp only [derivedSeries] at h ⊢
+  rw [← Subgroup.map_derivedSeries_eq hψ k, h, Subgroup.map_bot]
 
 /-- The recursion depth: `ℓ ≤ 5 log₃ b + 1`, from Dixon's bound for the solvable supplement. -/
 theorem solvableTransport_depth {B : Type u} [Fintype B] [DecidableEq B]

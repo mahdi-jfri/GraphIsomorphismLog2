@@ -261,7 +261,7 @@ theorem cm_start_ok (hst : PointwiseStab) (hpre : Preimage) (hm : Membership)
   have hlt01 := wt_nat_le (if i < Lo.length then 1 else 0)
   by_cases hfound : i < Lo.length
   · -- step 4: the coset is not empty
-    rw [if_pos hfound] at dLt hlt01
+    rw [ite_eq_left hfound] at dLt hlt01
     set r : List (Fin (k + L.q)) × Perm (Fin (k + L.q)) := Lo[i]'hfound with hr
     have hrX : r.1 = X' := by
       have := List.findIdx_getElem
@@ -402,7 +402,7 @@ theorem cm_start_ok (hst : PointwiseStab) (hpre : Preimage) (hm : Membership)
     rw [hacc] at hw' ⊢
     exact Or.inr ⟨_, cm_pair_cons_rep hmeq hmf hM hc hF hlen hdrop hch hw', rfl⟩
   · -- step 3: the coset is empty
-    rw [if_neg hfound] at dLt hlt01
+    rw [ite_eq_right hfound] at dLt hlt01
     have hno : cmLabPts k t' ∉ actOrbit (fun g (xs : List (Fin (k + L.q))) => xs.map g)
         (ps.map encPair) (cmLabPts k t) := by
       intro hin

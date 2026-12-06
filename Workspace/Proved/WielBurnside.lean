@@ -99,13 +99,14 @@ strictly smaller than `⊤`. -/
 theorem derivedSeries_one_ne_top_of_solvable {H : Type*} [Group H] [Nontrivial H]
     [Group.IsSolvable H] : derivedSeries H 1 ≠ ⊤ := by
   intro ht
+  dsimp only [derivedSeries] at ht
   have h1 : ⁅(⊤ : Subgroup H), (⊤ : Subgroup H)⁆ = ⊤ := by
-    simpa only [derivedSeries_succ, derivedSeries_zero] using ht
-  have hall : ∀ k : ℕ, derivedSeries H k = ⊤ := by
+    simpa only [Subgroup.derivedSeries_succ, Subgroup.derivedSeries_zero] using ht
+  have hall : ∀ k : ℕ, Subgroup.derivedSeries H k = ⊤ := by
     intro k
     induction k with
-    | zero => exact derivedSeries_zero H
-    | succ k ih => rw [derivedSeries_succ, ih, h1]
+    | zero => exact Subgroup.derivedSeries_zero H
+    | succ k ih => rw [Subgroup.derivedSeries_succ, ih, h1]
   obtain ⟨k, hk⟩ := ‹Group.IsSolvable H›.solvable
   have hbot : (⊤ : Subgroup H) = ⊥ := by rw [← hall k, hk]
   exact top_ne_bot hbot
@@ -114,7 +115,8 @@ theorem derivedSeries_one_ne_top_of_solvable {H : Type*} [Group H] [Nontrivial H
 theorem comm_of_derivedSeries_one_eq_bot {H : Type*} [Group H]
     (hb : derivedSeries H 1 = ⊥) (x y : H) : x * y = y * x := by
   letI : Bracket H H := commutatorElement
-  rw [derivedSeries_succ, derivedSeries_zero] at hb
+  dsimp only [derivedSeries] at hb
+  rw [Subgroup.derivedSeries_succ, Subgroup.derivedSeries_zero] at hb
   have hm : ⁅x, y⁆ ∈ ⁅(⊤ : Subgroup H), ⊤⁆ :=
     Subgroup.commutator_mem_commutator (Subgroup.mem_top x) (Subgroup.mem_top y)
   rw [hb, Subgroup.mem_bot] at hm
@@ -154,20 +156,20 @@ theorem regular_normal_abelian_of_two_transitive [Finite G] [Nontrivial V]
     obtain ⟨g, rfl⟩ := regular_normal_conj_transitive h2 N a hreg hx hy
     exact (MulEquiv.orderOf_eq (MulAut.conjNormal (H := N) (g : G)) x).symm
   haveI : Group.IsSolvable N := isSolvable_of_orderOf_eq hord
-  have hne_top : derivedSeries N 1 ≠ ⊤ := derivedSeries_one_ne_top_of_solvable
-  have hbot : derivedSeries N 1 = ⊥ := by
+  have hne_top : Subgroup.derivedSeries N 1 ≠ ⊤ := derivedSeries_one_ne_top_of_solvable
+  have hbot : Subgroup.derivedSeries N 1 = ⊥ := by
     by_contra hne_bot
-    letI : Nontrivial (derivedSeries N 1) := (Subgroup.nontrivial_iff_ne_bot _).mpr hne_bot
-    obtain ⟨⟨z, hz_mem⟩, hz_ne'⟩ := exists_ne (1 : derivedSeries N 1)
+    letI : Nontrivial (Subgroup.derivedSeries N 1) := (Subgroup.nontrivial_iff_ne_bot _).mpr hne_bot
+    obtain ⟨⟨z, hz_mem⟩, hz_ne'⟩ := exists_ne (1 : Subgroup.derivedSeries N 1)
     have hz_ne : z ≠ 1 := fun h => hz_ne' (Subtype.ext h)
     apply hne_top
     rw [eq_top_iff]
     intro y _
     by_cases hy : y = 1
-    · exact hy ▸ (derivedSeries N 1).one_mem
+    · exact hy ▸ (Subgroup.derivedSeries N 1).one_mem
     · obtain ⟨g, rfl⟩ := regular_normal_conj_transitive h2 N a hreg hz_ne hy
-      have hchar : (derivedSeries N 1).Characteristic := by
-        rw [derivedSeries_succ, derivedSeries_zero]
+      have hchar : (Subgroup.derivedSeries N 1).Characteristic := by
+        rw [Subgroup.derivedSeries_succ, Subgroup.derivedSeries_zero]
         infer_instance
       rw [Subgroup.characteristic_iff_map_le] at hchar
       exact hchar (MulAut.conjNormal (H := N) (g : G)) ⟨z, hz_mem, rfl⟩
@@ -205,10 +207,10 @@ theorem minimalNormal_abelian_of_solvable {N : Subgroup G}
     (hN : MinimalNormal N) [Group.IsSolvable N] :
     ∀ x y : N, x * y = y * x := by
   haveI : Nontrivial N := (Subgroup.nontrivial_iff_ne_bot N).mpr hN.2.1
-  have hchar : (derivedSeries N 1).Characteristic := by
-    rw [derivedSeries_succ, derivedSeries_zero]
+  have hchar : (Subgroup.derivedSeries N 1).Characteristic := by
+    rw [Subgroup.derivedSeries_succ, Subgroup.derivedSeries_zero]
     infer_instance
-  rcases minimalNormal_characteristic_subgroup hN (derivedSeries N 1) with hb | ht
+  rcases minimalNormal_characteristic_subgroup hN (Subgroup.derivedSeries N 1) with hb | ht
   · exact comm_of_derivedSeries_one_eq_bot hb
   · exact (derivedSeries_one_ne_top_of_solvable ht).elim
 

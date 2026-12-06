@@ -134,7 +134,8 @@ theorem derivedSeries_quot_le_relDerived {G : Type*} [Group G] (H N : Subgroup G
     exact ⟨h, h.2, rfl⟩
   | i + 1 => by
     have ih := derivedSeries_quot_le_relDerived H N i
-    rw [derivedSeries_succ]
+    dsimp only [derivedSeries] at ih ⊢
+    rw [Subgroup.derivedSeries_succ]
     refine (Subgroup.commutator_mono ih ih).trans ?_
     rw [← Subgroup.map_commutator]
     refine Subgroup.map_mono fun x hx => ?_

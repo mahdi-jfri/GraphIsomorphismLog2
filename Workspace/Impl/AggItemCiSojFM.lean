@@ -61,10 +61,10 @@ theorem itcs_fix_marker {Pg : Program} {f : ℕ}
   have body : StDC Pg env itcsFixMarkF (.nat (itcsFixFrom lab a)) 25 0 Bw := by
     unfold itcsFixFrom at wo ⊢
     by_cases hh : lab a = 2
-    · simp only [if_pos hh] at test wo ⊢
+    · simp only [ite_eq_left hh] at test wo ⊢
       exact (StDC.ite (nt := 5) (ne := 1) (Et := 0) (Ee := 0) test (fun _ => add)
         (fun h => by omega) wo).mono (by omega) (by omega)
-    · simp only [if_neg hh] at test wo ⊢
+    · simp only [ite_eq_right hh] at test wo ⊢
       exact (StDC.ite (nt := 5) (ne := 1) (Et := 0) (Ee := 0) test (fun h => by omega)
         (fun _ => StDC.nat 0 (by dsimp [Bw,itcsMarkW]; omega)) wo).mono (by omega) (by omega)
   exact StDC.funDet hf body (by dsimp only [Bw]; omega)

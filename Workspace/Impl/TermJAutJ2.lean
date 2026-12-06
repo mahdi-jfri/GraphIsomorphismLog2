@@ -40,7 +40,7 @@ noncomputable def tmJSumT (N : Subgroup (Perm B)) (φ : N →* A) (lg : List (Fi
 
 theorem phiT_zpow {g : Perm B} (hg : g ∈ N) (n : ℤ) : phiT N φ (g ^ n) = phiT N φ g ^ n := by
   have hgn : g ^ n ∈ N := N.zpow_mem hg n
-  simp only [phiT, dif_pos hg, dif_pos hgn]
+  simp only [phiT, dite_eq_left hg, dite_eq_left hgn]
   rw [← map_zpow]
   rfl
 

@@ -65,7 +65,7 @@ theorem linBitsDecode_spec {P : Program} {f : ℕ}
       (linBitsDecodeCost bs.length i) := by
   generalize hk : bs.length - i = k
   induction k using Nat.strong_induction_on generalizing i with
-  | h k ih =>
+  | ind k ih =>
     have wb := linBitsVal_wt bs
     have wi := wt_nat_le i
     have wa := wt_list2_le (linBitsVal bs) (.nat i)
@@ -118,7 +118,7 @@ theorem linBitsDecode_spec {P : Program} {f : ℕ}
         GI.Machine.BinOp.eval_mul, List.length_map] at *
       unfold linBitsDecodeCost at *
       rw [← heq] at *
-      simp only [if_pos hlt] at *
+      simp only [ite_eq_left hlt] at *
       have hc : bs.length - i = bs.length - (i + 1) + 1 := by omega
       rw [hc]
       have w1 : (Val.nat 1).wt = 3 := rfl
@@ -202,7 +202,7 @@ theorem linBitsEncode_spec {P : Program} {f : ℕ}
     have wb : (Val.nat (linBit b)).wt ≤ 3 := by cases b <;> decide
     have wa := wt_list2_le (.nat (Nat.bit b n)) (linBitsVal acc)
     have wna := wt_list2_le (.nat n) (linBitsVal (acc ++ [b]))
-    simp only [GI.Machine.BinOp.eval_div, GI.Machine.BinOp.eval_mod, hdiv, hmod, he] at *
+    simp only [GI.Machine.BinOp.eval_mod, hdiv, hmod, he] at *
     simp only [linBitsEncodeCost, Nat.bits_append_bit n b hn, List.length_cons,
       List.length_nil, List.length_append] at *
     ring_nf at *

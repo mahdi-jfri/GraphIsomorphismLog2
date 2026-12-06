@@ -54,7 +54,7 @@ def tmCsCarry (H : Subgroup G) (z : Ω) (t : Set Ω) : Set G := {g | g ∈ H ∧
 theorem tmCs_carry_act {H : Subgroup G} {z : Ω} {t : Set Ω} {k : G} (hk : k ∈ H) :
     tmCsCarry H z (t ↼ k) = (fun g => g * k) '' tmCsCarry H z t := by
   ext g
-  simp only [tmCsCarry, set_act_def, Set.mem_image, Set.mem_setOf_eq]
+  simp only [tmCsCarry, set_act_def, Set.mem_image, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hg, w, hw, he⟩
     refine ⟨g * k⁻¹, ⟨H.mul_mem hg (H.inv_mem hk), ?_⟩, by group⟩
@@ -72,7 +72,7 @@ theorem tmCs_carry_orbit {H N L : Subgroup G} (hNH : N ≤ H) (hn : Normalizes H
     (hL : ∀ x, x ∈ L ↔ ∃ a ∈ Aut H z, ∃ n ∈ N, x = a * n) :
     tmCsCarry H z (orbitN N w) = (fun l => l * h) '' (L : Set G) := by
   ext g
-  simp only [tmCsCarry, orbitN, Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe]
+  simp only [tmCsCarry, orbitN, Set.mem_ofPred_eq, Set.mem_image, SetLike.mem_coe]
   constructor
   · rintro ⟨hg, n, hnN, he⟩
     have hgH : g * (h * n)⁻¹ ∈ H := H.mul_mem hg (H.inv_mem (H.mul_mem hh (hNH hnN)))
@@ -179,17 +179,17 @@ theorem tmCsStar_act (hn : Normalizes H N) {k : G} (hk : k ∈ H) (t : Set Ω) :
   by_cases hx : ∃ j, tmCsIn H N y j t
   · have hx' : ∃ j, tmCsIn H N y j (t ↼ k) := by
       obtain ⟨j, hj⟩ := hx; exact ⟨j, (he j).2 hj⟩
-    rw [dif_pos hx, dif_pos hx']
+    rw [dite_eq_left hx, dite_eq_left hx']
     exact (Nat.find_congr' fun {j} => he j)
   · have hx' : ¬ ∃ j, tmCsIn H N y j (t ↼ k) := fun ⟨j, hj⟩ => hx ⟨j, (he j).1 hj⟩
-    rw [dif_neg hx, dif_neg hx']
+    rw [dite_eq_right hx, dite_eq_right hx']
 
 theorem tmCsStar_spec {j : ℕ} {t : Set Ω} (h : tmCsIn H N y j t) :
     tmCsIn H N y (tmCsStar H N y t) t ∧ tmCsStar H N y t ≤ j := by
   classical
   have hx : ∃ j, tmCsIn H N y j t := ⟨j, h⟩
   unfold tmCsStar
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact ⟨Nat.find_spec hx, Nat.find_min' hx h⟩
 
 /-- **The color is the least index of the class.** -/
@@ -212,11 +212,11 @@ theorem tmCsF_act (hn : Normalizes H N) :
   · simp only [tmCsF, cobj_act_coset]
     by_cases hq : tmCsStar H N y t < q
     · have hq' : tmCsStar H N y (t ↼ k) < q := hs ▸ hq
-      rw [dif_pos hq, dif_pos hq']
+      rw [dite_eq_left hq, dite_eq_left hq']
       have e : (⟨tmCsStar H N y (t ↼ k), hq'⟩ : Fin q) = ⟨tmCsStar H N y t, hq⟩ := Fin.ext hs
       rw [e, tmCs_carry_act hk]
     · have hq' : ¬ tmCsStar H N y (t ↼ k) < q := hs ▸ hq
-      rw [dif_neg hq, dif_neg hq', Set.image_empty]
+      rw [dite_eq_right hq, dite_eq_right hq', Set.image_empty]
 
 theorem tmCsF_inj : Set.InjOn (tmCsF H N y) (tmCsD H N y) := by
   rintro t ⟨j, hj⟩ t' ⟨j', hj'⟩ he
@@ -225,7 +225,7 @@ theorem tmCsF_inj : Set.InjOn (tmCsF H N y) (tmCsD H N y) := by
   obtain ⟨⟨hc', h', hh', ht'⟩, -⟩ := tmCsStar_spec hj'
   have hco := congrArg CObj.coset he
   simp only [tmCsF] at hco
-  rw [dif_pos hc, dif_pos hc'] at hco
+  rw [dite_eq_left hc, dite_eq_left hc'] at hco
   have e : (⟨tmCsStar H N y t', hc'⟩ : Fin q) = ⟨tmCsStar H N y t, hc⟩ := Fin.ext htag.symm
   rw [e] at hco ht'
   set yc := y ⟨tmCsStar H N y t, hc⟩
@@ -361,7 +361,7 @@ theorem tmCs_res_coset {S N : Subgroup (Perm (Fin n))} {σ σN : List (Perm (Fin
   have h2 : gens σN ≤ gens (σ ++ σN) :=
     Subgroup.closure_mono fun g hg => List.mem_append_right _ hg
   ext h
-  simp only [Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe]
+  simp only [Set.mem_ofPred_eq, Set.mem_image, SetLike.mem_coe]
   constructor
   · rintro ⟨_, ⟨g, hg, rfl⟩, m, hm, rfl⟩
     rw [← hN] at hm
@@ -387,7 +387,7 @@ variable {G : Type*} [Group G] {Ω : Type*} [RAct G Ω]
 theorem tmCs_rad_normalizes [Finite G] {H N : Subgroup G} (hn : Normalizes H N) :
     Normalizes H (radicalPreimage H N) := by
   haveI hN := normal_of_normalizes hn
-  rw [radicalPreimage, dif_pos hN]
+  rw [radicalPreimage, dite_eq_left hN]
   rintro h hh _ ⟨y, hy, rfl⟩
   refine ⟨⟨h, hh⟩ * y * ⟨h, hh⟩⁻¹, ?_, rfl⟩
   rw [SetLike.mem_coe, Subgroup.mem_comap] at hy ⊢
@@ -403,7 +403,7 @@ theorem tmCs_res_eq {H N R S : Subgroup G} (hRH : R ≤ H) (hRn : Normalizes H R
       {h | ∃ s ∈ Iso S (X ↼ r) Y, ∃ m ∈ N, h = r * s * m} := by
   have hiso := iso_eq_kernel_mul_supplement (Y := Y) hNR hSR hcov hfX
   ext h
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hh, x, hx, rfl⟩
     have hy : r⁻¹ * x * r ∈ Iso R (X ↼ r) Y := by
@@ -441,7 +441,7 @@ theorem tmCs_obj_eq {H N : Subgroup (Perm (Fin n))} (hNH : N ≤ H) (hn : Normal
   apply CObj.ext
   · rfl
   · simp only [tmCsF, tmGlObj]
-    rw [dif_pos hc, tmCs_carry_orbit hNH hn hh hzw hL]
+    rw [dite_eq_left hc, tmCs_carry_orbit hNH hn hh hzw hL]
 
 /-- The multiset of a list of objects indexed by the rows. -/
 theorem tmCs_ms_rows {q : ℕ} (f : Fin q → ℕ × List (Perm (Fin n)) × Perm (Fin n))

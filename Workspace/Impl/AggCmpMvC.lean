@@ -144,7 +144,7 @@ theorem cm_pair_spec (hAg₀ : Ag₀ ∈ Cs) (hsub : Cs ⊆ asRounds L)
   rw [hsv]
   by_cases hlt : σ.acc.length < O.tuples.length * O.tuples.length
   · -- the start of a pair
-    rw [if_pos hlt] at dLt hlt01
+    rw [ite_eq_left hlt] at dLt hlt01
     refine (CpEB.ite dLt (Ct := Cst + 2 * (W + 20)) (Ce := 0) (fun _ => ?_)
       fun h => absurd h one_ne_zero).mono (by omega) fun _ h => h
     refine (CpEB.call (Cb := Cst) (CpEB.det (Det.rv (P := Pg)
@@ -155,7 +155,7 @@ theorem cm_pair_spec (hAg₀ : Ag₀ ∈ Cs) (hsub : Cs ⊆ asRounds L)
     rw [← hsv]
     exact hst hm hmf hM hc hF hlen hfl hacc hps (by rw [← hacc]; exact hlt) hwt
   · -- the end of the phase
-    rw [if_neg hlt] at dLt hlt01
+    rw [ite_eq_right hlt] at dLt hlt01
     have hnil : ps' = [] := by
       rw [hps]; exact cm_pairs_drop_end O (by rw [← hacc]; omega)
     subst hnil
@@ -237,17 +237,17 @@ theorem cm_dispatch {Pg : Program} {b jm : ℕ} (hat : CmMvAt0 Pg b jm) {par u :
       CpEB Pg [.list [.list ks, u]] (.call (b + (i + 1)) (.var 0)) W (C + 2 * (W + 20)) Q :=
     fun i hi hfi => (CpEB.call dV fun v hv _ => hv ▸ hi hfi).mono (by omega) fun _ h => h
   by_cases e0 : σ.fl = 0
-  · rw [if_pos e0] at dE0 w0
+  · rw [ite_eq_left e0] at dE0 w0
     exact (CpEB.ite dE0 (Ct := C + 2 * (W + 20)) (Ce := 0) (fun _ => hcall 0 h0 e0)
       fun h => absurd h one_ne_zero).mono (by omega) fun _ h => h
-  · rw [if_neg e0] at dE0 w0
+  · rw [ite_eq_right e0] at dE0 w0
     refine (CpEB.ite dE0 (Ct := 0) (Ce := C + 10 * (W + 20)) (fun h => absurd rfl h)
       fun _ => ?_).mono (by omega) fun _ h => h
     by_cases e1 : σ.fl = 1
-    · rw [if_pos e1] at dE1 w1
+    · rw [ite_eq_left e1] at dE1 w1
       exact (CpEB.ite dE1 (Ct := C + 2 * (W + 20)) (Ce := 0) (fun _ => hcall 1 h1 e1)
         fun h => absurd h one_ne_zero).mono (by omega) fun _ h => h
-    · rw [if_neg e1] at dE1 w1
+    · rw [ite_eq_right e1] at dE1 w1
       exact (CpEB.ite dE1 (Ct := 0) (Ce := C + 2 * (W + 20)) (fun h => absurd rfl h)
         fun _ => hcall 2 h2 (by omega)).mono (by omega) fun _ h => h
 

@@ -75,7 +75,7 @@ theorem socle_centralizer_eq_bot [Finite G]
     intro x y
     apply Subtype.ext
     exact (hMC x.property y (hMS y.property)).symm
-  have hsolv : IsSolvable M := isSolvable_of_comm hcomm
+  have hsolv : Group.IsSolvable M := Group.isSolvable_of_comm hcomm
   exact hM.2.1 (radicalFree M hM.1 hsolv)
 
 def socleConjugation : G →* MulAut (socle G) := MulAut.conjNormal

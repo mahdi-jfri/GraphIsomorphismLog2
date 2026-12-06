@@ -45,7 +45,7 @@ theorem rcR_closure_phi {Y : Type} [Group Y] {ps : List (Perm (Fin k) × Perm (F
     Subgroup.closure {y | y ∈ ps.map (fun p => Φ (pre p))} = Φ.range := by
   have hset : {y | y ∈ ps.map (fun p => Φ (pre p))} = Φ '' {g | ∃ p ∈ ps, pre p = g} := by
     ext y
-    simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨p, hp, rfl⟩; exact ⟨pre p, ⟨p, hp, rfl⟩, rfl⟩
     · rintro ⟨g, ⟨p, hp, rfl⟩, rfl⟩; exact ⟨p, hp, rfl⟩
@@ -109,7 +109,7 @@ theorem rcR_hs_pairs {A : Subgroup (Perm Ω)} (hA : A ≤ S.G) {hs : List (Perm 
   choose! pre hpreA hpre using hmem
   have hset : {p | p ∈ hs.map fun h => (h, πN h)} = gpair e L '' {g | ∃ h ∈ hs, pre h = g} := by
     ext p
-    simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨h, hh, rfl⟩
       refine ⟨pre h, ⟨h, hh, rfl⟩, ?_⟩
@@ -127,7 +127,7 @@ theorem rcR_hs_pairs {A : Subgroup (Perm Ω)} (hA : A ≤ S.G) {hs : List (Perm 
     unfold gens
     congr 1
     ext h
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨g, ⟨h', hh', rfl⟩, rfl⟩
       rw [hpre h' hh']; exact hh'

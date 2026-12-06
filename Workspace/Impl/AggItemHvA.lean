@@ -292,12 +292,12 @@ theorem itHvSchE_mem (Φ : Finset (Fin q)) (t : Perm (Fin k) × Perm (Fin q))
     right
     have hj' : (j - 1) / 2 < S.length := by have := List.mem_range.1 hj; omega
     refine ⟨S[(j - 1) / 2], List.getElem_mem hj', ?_⟩
-    rw [itHvSchE, if_neg h0, dif_pos hj']
+    rw [itHvSchE, ite_eq_right h0, dite_eq_left hj']
     by_cases hs : itHvOdd Φ S[(j - 1) / 2] = true
-    · right; refine ⟨(hodd _).1 hs, ?_⟩; rw [if_pos hs]; split_ifs <;> simp
+    · right; refine ⟨(hodd _).1 hs, ?_⟩; rw [ite_eq_left hs]; split_ifs <;> simp
     · left
       refine ⟨by by_contra hc; exact hs ((hodd _).2 hc), ?_⟩
-      rw [if_neg hs]; split_ifs <;> simp
+      rw [ite_eq_right hs]; split_ifs <;> simp
   · rintro (rfl | ⟨s, hs, h⟩)
     · exact ⟨0, List.mem_range.2 (by omega), by simp [itHvSchE]⟩
     obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hs
@@ -306,11 +306,11 @@ theorem itHvSchE_mem (Φ : Finset (Fin q)) (t : Perm (Fin k) × Perm (Fin q))
     have m0 : 2 * i + 1 ∈ List.range (2 * S.length + 1) := List.mem_range.2 (by omega)
     have m1 : 2 * i + 2 ∈ List.range (2 * S.length + 1) := List.mem_range.2 (by omega)
     have v0 : itHvSchE Φ t S (2 * i + 1) = if itHvOdd Φ S[i] then S[i] * t else S[i] := by
-      rw [itHvSchE, if_neg (by omega), dif_pos (by omega)]; simp only [e0]
+      rw [itHvSchE, ite_eq_right (by omega), dite_eq_left (by omega)]; simp only [e0]
       split_ifs <;> first | rfl | omega
     have v1 : itHvSchE Φ t S (2 * i + 2) =
         if itHvOdd Φ S[i] then t * S[i] else t * S[i] * t := by
-      rw [itHvSchE, if_neg (by omega), dif_pos (by omega)]; simp only [e1]
+      rw [itHvSchE, ite_eq_right (by omega), dite_eq_left (by omega)]; simp only [e1]
       split_ifs <;> first | rfl | omega
     have hn : ∀ {s}, itHvChi Φ s = 1 → itHvOdd Φ s = false := fun h => by
       cases hb : itHvOdd Φ _ with
@@ -319,8 +319,8 @@ theorem itHvSchE_mem (Φ : Finset (Fin q)) (t : Perm (Fin k) × Perm (Fin q))
     rcases h with ⟨h1, rfl | rfl⟩ | ⟨h1, rfl | rfl⟩
     · exact ⟨_, m0, by rw [v0, hn h1]; rfl⟩
     · exact ⟨_, m1, by rw [v1, hn h1]; rfl⟩
-    · exact ⟨_, m0, by rw [v0, if_pos ((hodd _).2 h1)]⟩
-    · exact ⟨_, m1, by rw [v1, if_pos ((hodd _).2 h1)]⟩
+    · exact ⟨_, m0, by rw [v0, ite_eq_left ((hodd _).2 h1)]⟩
+    · exact ⟨_, m1, by rw [v1, ite_eq_left ((hodd _).2 h1)]⟩
 
 /-- `if` on the number `0`: only the second branch runs. -/
 theorem itHv_ite0 {P : Program} {env : List Val} {W : ℕ} {c t e : Expr} {v : Val} {nc ne Ec Ee : ℕ}
@@ -439,17 +439,17 @@ theorem it_hvSchB_spec {P : Program} {f ch pm : ℕ} (hf : P.funs[f]? = some (it
         exact StDC.ite gM
           (fun hm => by
             have hv : itHvSchE Φ t S j = t * s := by
-              rw [itHvSchE, if_neg h0, dif_pos hj2, if_pos hp']
+              rw [itHvSchE, ite_eq_right h0, dite_eq_left hj2, ite_eq_left hp']
               simp only [GI.Machine.BinOp.eval] at hm
-              rw [if_neg hm]
+              rw [ite_eq_right hm]
             rw [hv]
             exact StDC.call (StDC.mk2 gT gs (h2 _ _ hT hs) (by omega)) (hpm t s)
               (by have := hpw (t * s); omega))
           (fun hm => by
             have hv : itHvSchE Φ t S j = s * t := by
-              rw [itHvSchE, if_neg h0, dif_pos hj2, if_pos hp']
+              rw [itHvSchE, ite_eq_right h0, dite_eq_left hj2, ite_eq_left hp']
               simp only [GI.Machine.BinOp.eval] at hm
-              rw [if_pos hm]
+              rw [ite_eq_left hm]
             rw [hv]
             exact StDC.call (StDC.mk2 gs gT (h2 _ _ hs hT) (by omega)) (hpm s t)
               (by have := hpw (s * t); omega)) (by omega)) (fun hp => by
@@ -460,9 +460,9 @@ theorem it_hvSchB_spec {P : Program} {f ch pm : ℕ} (hf : P.funs[f]? = some (it
         exact StDC.ite gM
           (fun hm => by
             have hv : itHvSchE Φ t S j = t * s * t := by
-              rw [itHvSchE, if_neg h0, dif_pos hj2, if_neg (by rw [hp']; decide)]
+              rw [itHvSchE, ite_eq_right h0, dite_eq_left hj2, ite_eq_right (by rw [hp']; decide)]
               simp only [GI.Machine.BinOp.eval] at hm
-              rw [if_neg hm]
+              rw [ite_eq_right hm]
             rw [hv]
             have c1 := StDC.call (StDC.mk2 gT gs (h2 _ _ hT hs) (by omega)) (hpm t s)
               (by have := hpw (t * s); omega)
@@ -470,9 +470,9 @@ theorem it_hvSchB_spec {P : Program} {f ch pm : ℕ} (hf : P.funs[f]? = some (it
               (by have := hpw (t * s * t); omega))
           (fun hm => by
             have hv : itHvSchE Φ t S j = s := by
-              rw [itHvSchE, if_neg h0, dif_pos hj2, if_neg (by rw [hp']; decide)]
+              rw [itHvSchE, ite_eq_right h0, dite_eq_left hj2, ite_eq_right (by rw [hp']; decide)]
               simp only [GI.Machine.BinOp.eval] at hm
-              rw [if_pos hm]
+              rw [ite_eq_left hm]
             rw [hv]; exact gs) (by omega)) (by omega)) (by omega)) ?_
   unfold itHvSchBC itHvPmC itHvChC
   nlinarith
@@ -740,7 +740,7 @@ theorem it_hvA_spec {P : Program} {f fd sch rng mp sb ch pm : ℕ} (hf : P.funs[
   have hAw : (Val.list ((itHvAL Φ S).map pairV)).wt ≤ W := by omega
   by_cases h : S.findIdx (itHvOdd Φ) < m
   · have cmp := StDC.arith (op := .eq) u1 uL (z := 0) (by
-      simp only [GI.Machine.BinOp.eval]; rw [if_neg (by omega)]) (by
+      simp only [GI.Machine.BinOp.eval]; rw [ite_eq_right (by omega)]) (by
       have := wt_nat_le 0; omega)
     set t := S[S.findIdx (itHvOdd Φ)]
     have ht := wt_pairV_le t
@@ -749,7 +749,7 @@ theorem it_hvA_spec {P : Program} {f fd sch rng mp sb ch pm : ℕ} (hf : P.funs[
     have hin := wt_list3_le (pairV t) (.list (S.map pairV)) (itHvInd Φ)
     have hsch' := it_hvSch_spec hsch hrng hmp hsb Φ hch hpm t hS hM
     have eA : itHvAL Φ S = (List.range (2 * S.length + 1)).map (itHvSchE Φ t S) := by
-      rw [itHvAL, dif_pos h]
+      rw [itHvAL, dite_eq_left h]
     rw [← eA] at hsch'
     refine StDC.funDet hf (StDC.letE d1 (itHv_ite0 cmp (StDC.call (StDC.mk3 gt uS uI (by omega)
       (by omega)) hsch' hAw) hAw) hAw) ?_
@@ -766,9 +766,9 @@ theorem it_hvA_spec {P : Program} {f fd sch rng mp sb ch pm : ℕ} (hf : P.funs[
     omega
   · have hfe : S.findIdx (itHvOdd Φ) = m := by omega
     have cmp := StDC.arith (op := .eq) u1 uL (z := 1) (by
-      simp only [GI.Machine.BinOp.eval]; rw [if_pos hfe]) (by
+      simp only [GI.Machine.BinOp.eval]; rw [ite_eq_left hfe]) (by
       have := wt_nat_le 1; omega)
-    have eA : itHvAL Φ S = S := by rw [itHvAL, dif_neg h]
+    have eA : itHvAL Φ S = S := by rw [itHvAL, dite_eq_right h]
     rw [← eA] at uS
     refine StDC.funDet hf (StDC.letE d1 (itHv_ite1 cmp (by decide) uS hAw) hAw) ?_
     have c1 : m * itHvChC k q ≤ 10 ^ 8 * M ^ 5 := by

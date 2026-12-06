@@ -169,25 +169,25 @@ theorem itcq_ltT_spec {f : ℕ} (hf : P.funs[f]? = some itcqLtT) (Z : PairCfg q)
   have body := StDC.ite (v := boolVal (itciLt Z b a)) lt1
     (fun h => by
       rw [Machine.BinOp.eval_lt] at h
-      have hl : Z.col b b < Z.col a a := by by_contra h'; exact h (if_neg h')
+      have hl : Z.col b b < Z.col a a := by by_contra h'; exact h (ite_eq_right h')
       have : itciLt Z b a = true := by simp [itciLt, hl]
       rw [this]; exact StDC.nat 1 (by omega))
     (fun h => by
       rw [Machine.BinOp.eval_lt] at h
-      have hl : ¬ Z.col b b < Z.col a a := fun h' => by rw [if_pos h'] at h; exact one_ne_zero h
+      have hl : ¬ Z.col b b < Z.col a a := fun h' => by rw [ite_eq_left h'] at h; exact one_ne_zero h
       exact StDC.ite eq1
         (fun h' => by
           rw [Machine.BinOp.eval_eq] at h'
-          have he : Z.col b b = Z.col a a := by by_contra h''; exact h' (if_neg h'')
+          have he : Z.col b b = Z.col a a := by by_contra h''; exact h' (ite_eq_right h'')
           have : (itciLt Z b a).toNat = Machine.BinOp.lt.eval b a := by
             rw [Machine.BinOp.eval_lt]
             by_cases hba : (b : ℕ) < a
-            · rw [if_pos hba]; simp [itciLt, he, Fin.lt_def, hba]
-            · rw [if_neg hba]; simp [itciLt, he, Fin.lt_def, hba]
+            · rw [ite_eq_left hba]; simp [itciLt, he, Fin.lt_def, hba]
+            · rw [ite_eq_right hba]; simp [itciLt, he, Fin.lt_def, hba]
           rw [boolVal, this]; exact lt2)
         (fun h' => by
           rw [Machine.BinOp.eval_eq] at h'
-          have he : Z.col b b ≠ Z.col a a := fun e => by rw [if_pos e] at h'; exact one_ne_zero h'
+          have he : Z.col b b ≠ Z.col a a := fun e => by rw [ite_eq_left e] at h'; exact one_ne_zero h'
           have : itciLt Z b a = false := by simp [itciLt, he, hl]
           rw [this]; exact StDC.nat 0 (by omega)) hv) hv
   exact StDC.funDet hf body (by omega)
@@ -210,13 +210,13 @@ theorem itcq_mapPts_spec {mb fp : ℕ} (hm : P.HasAt mb (mapFuns mb fp)) {c : Va
       obtain ⟨a, ha, rfl⟩ := List.mem_map.1 ht
       refine FunAll.mono (hf a ha) fun w cost ⟨hw, hc⟩ => ⟨?_, hc⟩
       subst hw
-      simp only [F, dif_pos a.isLt, Fin.eta])
+      simp only [F, dite_eq_left a.isLt, Fin.eta])
   refine key.mono fun w cost ⟨ws, hw, h2, hc⟩ => ?_
   have hval : w = .list (D.map g) := by
     rw [hw, itcq_f2_map h2, List.map_map, List.map_map]
     congr 1
     refine List.map_congr_left fun a _ => ?_
-    simp only [Function.comp_apply, F, dif_pos a.isLt, Fin.eta]
+    simp only [Function.comp_apply, F, dite_eq_left a.isLt, Fin.eta]
   refine ⟨hval, ?_⟩
   simp only [List.map_const', List.sum_replicate, List.length_map, smul_eq_mul] at hc
   exact hc

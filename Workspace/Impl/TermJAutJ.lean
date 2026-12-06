@@ -44,37 +44,37 @@ variable {φ}
 theorem tmJTop_mul {σ τ : Perm (B × Fin q)} (hσ : σ ∈ tmJW N) (hτ : τ ∈ tmJW N) :
     tmJTop N (σ * τ) = tmJTop N σ * tmJTop N τ := by
   unfold tmJTop
-  rw [dif_pos ((tmJW N).mul_mem hσ hτ), dif_pos hσ, dif_pos hτ, ← map_mul]
+  rw [dite_eq_left ((tmJW N).mul_mem hσ hτ), dite_eq_left hσ, dite_eq_left hτ, ← map_mul]
   rfl
 
 theorem tmJTop_inv {σ : Perm (B × Fin q)} (hσ : σ ∈ tmJW N) :
     tmJTop N σ⁻¹ = (tmJTop N σ)⁻¹ := by
   unfold tmJTop
-  rw [dif_pos ((tmJW N).inv_mem hσ), dif_pos hσ, ← map_inv]
+  rw [dite_eq_left ((tmJW N).inv_mem hσ), dite_eq_left hσ, ← map_inv]
   rfl
 
 theorem tmJLabOf_mul {σ τ : Perm (B × Fin q)} (hσ : σ ∈ tmJW N) (hτ : τ ∈ tmJW N) :
     tmJLabOf φ (σ * τ) = tmJLabOf φ σ * tmJLabOf φ τ := by
   unfold tmJLabOf
-  rw [dif_pos ((tmJW N).mul_mem hσ hτ), dif_pos hσ, dif_pos hτ, ← map_mul]
+  rw [dite_eq_left ((tmJW N).mul_mem hσ hτ), dite_eq_left hσ, dite_eq_left hτ, ← map_mul]
   rfl
 
 theorem tmJLabOf_inv {σ : Perm (B × Fin q)} (hσ : σ ∈ tmJW N) :
     tmJLabOf φ σ⁻¹ = (tmJLabOf φ σ)⁻¹ := by
   unfold tmJLabOf
-  rw [dif_pos ((tmJW N).inv_mem hσ), dif_pos hσ, ← map_inv]
+  rw [dite_eq_left ((tmJW N).inv_mem hσ), dite_eq_left hσ, ← map_inv]
   rfl
 
 theorem tmJTop_tmJP {p : (Fin q → Perm B) × Perm (Fin q)} (hp : ∀ i, p.1 i ∈ N) :
     tmJTop N (tmJP p) = p.2 := by
   unfold tmJTop
-  rw [dif_pos ⟨p, hp, rfl⟩]
+  rw [dite_eq_left ⟨p, hp, rfl⟩]
   exact tmJTopHom_tmJP hp
 
 theorem tmJLabOf_tmJP {p : (Fin q → Perm B) × Perm (Fin q)} (hp : ∀ i, p.1 i ∈ N) :
     tmJLabOf φ (tmJP p) = tmJLab N φ p.1 := by
   unfold tmJLabOf
-  rw [dif_pos ⟨p, hp, rfl⟩]
+  rw [dite_eq_left ⟨p, hp, rfl⟩]
   exact tmJLabHom_tmJP φ hp
 
 omit [Nonempty B] in
@@ -121,7 +121,7 @@ theorem tmJ_top_match {L0 T : Set (Perm (B × Fin q))}
   | mem σ h =>
     rcases h with h | h
     · refine ⟨1, Subgroup.one_mem _, ?_⟩
-      rw [(h0 σ h).2, tmJTop, dif_pos (tmJW N).one_mem]; exact map_one _
+      rw [(h0 σ h).2, tmJTop, dite_eq_left (tmJW N).one_mem]; exact map_one _
     · exact ⟨σ, Subgroup.subset_closure h, rfl⟩
   | one => exact ⟨1, Subgroup.one_mem _, rfl⟩
   | mul σ τ hσ hτ ihσ ihτ =>
@@ -192,7 +192,7 @@ theorem tmJ_even_part {Tl : List (Fin q × Fin q × Perm B)}
   let sw : Fin q × Fin q × Perm B → tmJW (q := q) N := fun t =>
     if h : t.2.2 ∈ N then ⟨tmJSw t.1 t.2.1 t.2.2, tmJSw_mem h⟩ else 1
   have hsw : ∀ t ∈ Tl, ((sw t : tmJW (q := q) N) : Perm (B × Fin q)) = tmJSw t.1 t.2.1 t.2.2 :=
-    fun t ht => by simp only [sw, dif_pos (hTl t ht).2]
+    fun t ht => by simp only [sw, dite_eq_left (hTl t ht).2]
   have hS : ∀ s ∈ Tl.map sw, s * s = 1 ∧ χ s = -1 := by
     intro s hs
     obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hs
@@ -201,7 +201,7 @@ theorem tmJ_even_part {Tl : List (Fin q × Fin q × Perm B)}
       rw [hsw t ht]; exact tmJSw_sq (hTl t ht).1 _
     · change sign (tmJTopHom (sw t)) = -1
       have := tmJTop_sw (a := t.1) (a' := t.2.1) (hTl t ht).2
-      rw [tmJTop, dif_pos (tmJSw_mem (hTl t ht).2)] at this
+      rw [tmJTop, dite_eq_left (tmJSw_mem (hTl t ht).2)] at this
       have e : sw t = ⟨tmJSw t.1 t.2.1 t.2.2, tmJSw_mem (hTl t ht).2⟩ := Subtype.ext (hsw t ht)
       rw [e, this, sign_swap (hTl t ht).1]
   have hE := tmJ_even_gens χ (List.mem_map_of_mem ht0) hS
@@ -211,14 +211,14 @@ theorem tmJ_even_part {Tl : List (Fin q × Fin q × Perm B)}
   have e1 : (tmJW N).subtype '' {s | s ∈ Tl.map sw} =
       {σ | ∃ t ∈ Tl, σ = tmJSw t.1 t.2.1 t.2.2} := by
     ext σ
-    simp only [Set.mem_image, Set.mem_setOf_eq, List.mem_map, Subgroup.coe_subtype]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, List.mem_map, Subgroup.coe_subtype]
     constructor
     · rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩; exact ⟨t, ht, (hsw t ht)⟩
     · rintro ⟨t, ht, rfl⟩; exact ⟨sw t, ⟨t, ht, rfl⟩, hsw t ht⟩
   have e2 : (tmJW N).subtype '' {g | ∃ s ∈ Tl.map sw, g = sw t0 * s} =
       {σ | ∃ t ∈ Tl, σ = tmJSw t0.1 t0.2.1 t0.2.2 * tmJSw t.1 t.2.1 t.2.2} := by
     ext σ
-    simp only [Set.mem_image, Set.mem_setOf_eq, List.mem_map, Subgroup.coe_subtype]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, List.mem_map, Subgroup.coe_subtype]
     constructor
     · rintro ⟨_, ⟨s, ⟨t, ht, rfl⟩, rfl⟩, rfl⟩
       refine ⟨t, ht, ?_⟩
@@ -233,7 +233,7 @@ theorem tmJ_even_part {Tl : List (Fin q × Fin q × Perm B)}
   refine ⟨hw', ?_⟩
   change sign (tmJTopHom w') = 1
   have : tmJTop N (w' : Perm (B × Fin q)) = tmJTopHom w' := by
-    rw [tmJTop, dif_pos w'.2]
+    rw [tmJTop, dite_eq_left w'.2]
   rw [← this]; exact hs
 
 end GI.Impl

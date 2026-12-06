@@ -206,7 +206,7 @@ theorem stateVal_graphStateVal (G H : SimpleGraph (Fin n)) :
     StateVal (pairEnum n) pairCode (graphStateVal G H) (graphState G H) := by
   refine ⟨encGroup (pairGens n), .list (List.replicate (n * n) (.nat 1)), _, _, .list [], .list [],
     groupVal_pairGens G H, ?_, rfl, rfl, ⟨[], rfl, List.Forall₂.nil⟩, rfl, ?_⟩
-  · simp only [DomVal, graphState, Set.mem_univ, if_true, encFun, List.map_const',
+  · simp only [DomVal, graphState, Set.mem_univ, ite_true, encFun, List.map_const',
       List.length_finRange]
   · simp [graphStateVal, graphState, Fintype.card_prod, Fintype.card_fin]
 

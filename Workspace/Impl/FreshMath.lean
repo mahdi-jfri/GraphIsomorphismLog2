@@ -101,13 +101,13 @@ def cmpCode (c : C → ℕ) (L : List ℕ) (s : ℕ) (z : C) : ℕ :=
   if c z ∈ L then posOf L (c z) else 2 * s + c z
 
 theorem cmpCode_of_mem {c : C → ℕ} {L : List ℕ} {s : ℕ} {z : C} (h : c z ∈ L) :
-    cmpCode c L s z = posOf L (c z) := if_pos h
+    cmpCode c L s z = posOf L (c z) := ite_eq_left h
 
 theorem cmpCode_injective {c : C → ℕ} (hc : Function.Injective c) {L : List ℕ} {s : ℕ}
     (hL : L.length ≤ 2 * s) : Function.Injective (cmpCode c L s) := by
   intro z w h
   unfold cmpCode at h
-  by_cases hz : c z ∈ L <;> by_cases hw : c w ∈ L <;> simp only [hz, hw, if_true, if_false] at h
+  by_cases hz : c z ∈ L <;> by_cases hw : c w ∈ L <;> simp only [hz, hw, ite_true, ite_false] at h
   · apply hc
     have h1 := getElem_posOf hz
     have h2 := getElem_posOf hw
@@ -203,7 +203,7 @@ def freshVal (s : ℕ) (gv xv yv hv : Val) : Val :=
 
 theorem domVal_univ (e' : Ω ≃ Fin k) : DomVal e' (.list (List.replicate k (.nat 1))) Set.univ := by
   unfold DomVal
-  simp only [encFun, Set.mem_univ, if_true]
+  simp only [encFun, Set.mem_univ, ite_true]
   rw [List.map_const', List.length_finRange]
 
 /-- **The fresh value is a canonical value of the fresh state.** -/

@@ -80,7 +80,7 @@ noncomputable def itpAt (p : ℕ) (d : Fin q) : Fin q :=
   if h : p < q then (itpPosE lab).symm ⟨p, h⟩ else d
 
 theorem itpAt_pos (w d : Fin q) : itpAt lab (itpPos lab w) d = w := by
-  rw [itpAt, dif_pos (itpPos_lt w)]
+  rw [itpAt, dite_eq_left (itpPos_lt w)]
   exact (Equiv.symm_apply_eq _).2 rfl
 
 variable (lab) in
@@ -111,7 +111,7 @@ theorem itp_shift {u u' z : Fin q} (h : ItpBsOK lab u u') (hz : lab z = lab u) :
 theorem itpBsF_of_u {u u' z : Fin q} (h : ItpBsOK lab u u') (hz : lab z = lab u) :
     ∃ w, lab w = lab u' ∧ itpRk lab w = itpRk lab z ∧ itpBsF lab u u' z = w := by
   obtain ⟨w, hw, hwr, he⟩ := itp_shift h hz
-  exact ⟨w, hw, hwr, by rw [itpBsF, if_pos hz, he]⟩
+  exact ⟨w, hw, hwr, by rw [itpBsF, ite_eq_left hz, he]⟩
 
 theorem itpBsOK_symm {u u' : Fin q} (h : ItpBsOK lab u u') : ItpBsOK lab u' u :=
   ⟨h.2.1, h.1, h.2.2.symm⟩
@@ -122,7 +122,7 @@ theorem itpBsF_of_u' {u u' z : Fin q} (h : ItpBsOK lab u u') (hne : lab u ≠ la
     ∃ w, lab w = lab u ∧ itpRk lab w = itpRk lab z ∧ itpBsF lab u u' z = w := by
   obtain ⟨w, hw, hwr, he⟩ := itp_shift (itpBsOK_symm h) hz
   refine ⟨w, hw, hwr, ?_⟩
-  rw [itpBsF, if_neg (fun e => hne (e.symm.trans hz)), if_pos hz, he]
+  rw [itpBsF, ite_eq_right (fun e => hne (e.symm.trans hz)), ite_eq_left hz, he]
 
 /-- Two points of one block with the same rank are equal. -/
 theorem itp_eq_of_rk {y z : Fin q} (h : lab y = lab z) (hr : itpRk lab y = itpRk lab z) :
@@ -144,7 +144,7 @@ theorem itpBsF_involutive {u u' : Fin q} (h : ItpBsOK lab u u') :
       · obtain ⟨w, hw, hwr, he⟩ := itpBsF_of_u h hy
         rw [he]
         exact itp_eq_of_rk (hw.trans (hne.symm.trans hy.symm)) hwr
-      · rw [itpBsF, if_neg hy, if_neg (fun e => hy (e.trans hne.symm))]
+      · rw [itpBsF, ite_eq_right hy, ite_eq_right (fun e => hy (e.trans hne.symm))]
     rw [hid, hid]
   by_cases hz : lab z = lab u
   · obtain ⟨w, hw, hwr, he⟩ := itpBsF_of_u h hz
@@ -156,7 +156,7 @@ theorem itpBsF_involutive {u u' : Fin q} (h : ItpBsOK lab u u') :
     obtain ⟨w', hw', hwr', he'⟩ := itpBsF_of_u h hw
     rw [he, he']
     exact itp_eq_of_rk (hw'.trans hz'.symm) (hwr'.trans hwr)
-  · have e : itpBsF lab u u' z = z := by rw [itpBsF, if_neg hz, if_neg hz']
+  · have e : itpBsF lab u u' z = z := by rw [itpBsF, ite_eq_right hz, ite_eq_right hz']
     rw [e, e]
 
 open Classical in
@@ -167,7 +167,7 @@ noncomputable def itpBs (u u' : Fin q) : Perm (Fin q) :=
 
 theorem itpBs_apply {u u' : Fin q} (h : ItpBsOK lab u u') (z : Fin q) :
     itpBs lab u u' z = itpBsF lab u u' z := by
-  rw [itpBs, dif_pos h]; rfl
+  rw [itpBs, dite_eq_left h]; rfl
 
 /-- **The block swap exchanges the two labels.** -/
 theorem itpBs_lab {u u' : Fin q} (h : ItpBsOK lab u u') (z : Fin q) :
@@ -175,14 +175,14 @@ theorem itpBs_lab {u u' : Fin q} (h : ItpBsOK lab u u') (z : Fin q) :
   rw [itpBs_apply h, Equiv.swap_apply_def]
   by_cases hz : lab z = lab u
   · obtain ⟨w, hw, -, he⟩ := itpBsF_of_u h hz
-    rw [he, hw, if_pos hz]
-  rw [if_neg hz]
+    rw [he, hw, ite_eq_left hz]
+  rw [ite_eq_right hz]
   by_cases hz' : lab z = lab u'
   · by_cases hne : lab u = lab u'
     · exact absurd (hz'.trans hne.symm) hz
     obtain ⟨w, hw, -, he⟩ := itpBsF_of_u' h hne hz'
-    rw [he, hw, if_pos hz']
-  · rw [if_neg hz', itpBsF, if_neg hz, if_neg hz']
+    rw [he, hw, ite_eq_left hz']
+  · rw [ite_eq_right hz', itpBsF, ite_eq_right hz, ite_eq_right hz']
 
 /-- A permutation acting on labels by a bijection of `ℕ` stabilizes the partition. -/
 theorem itp_mem_stab_of_lab {σ : Perm (Fin q)} (τ : Perm ℕ) (h : ∀ z, lab (σ z) = τ (lab z)) :

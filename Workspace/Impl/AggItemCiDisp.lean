@@ -213,21 +213,21 @@ theorem itci_df_spec {P : Program} {fp fq : ℕ} {kv tb w : Val} {tX tY : ℕ} {
   refine EvalAll.mono (itci_ite (Bd := 21 * (W + 1) + 4 * Bd + 3) (Pst := Pst) cX2 ?_)
     fun _ _ ⟨p, hc⟩ => ⟨p, by omega⟩
   by_cases h2 : tX = 2
-  · rw [if_pos h2, if_neg one_ne_zero]
+  · rw [ite_eq_left h2, ite_eq_right one_ne_zero]
     refine EvalAll.mono (itci_ite (Bd := Bd) cY2 ?_) fun _ _ ⟨p, hc⟩ => ⟨p, by omega⟩
     by_cases h3 : tY = 2
-    · rw [if_pos h3, if_neg one_ne_zero]; exact hpr h2 h3
-    · rw [if_neg h3, if_pos rfl]; exact hem (fun h => h3 h.2) (fun h => by omega)
-  · rw [if_neg h2, if_pos rfl]
+    · rw [ite_eq_left h3, ite_eq_right one_ne_zero]; exact hpr h2 h3
+    · rw [ite_eq_right h3, ite_eq_left rfl]; exact hem (fun h => h3 h.2) (fun h => by omega)
+  · rw [ite_eq_right h2, ite_eq_left rfl]
     refine EvalAll.mono (itci_ite (Bd := 7 * (W + 1) + 2 * Bd + 1) cX1 ?_)
       fun _ _ ⟨p, hc⟩ => ⟨p, by omega⟩
     by_cases h1 : tX = 1
-    · rw [if_pos h1, if_neg one_ne_zero]
+    · rw [ite_eq_left h1, ite_eq_right one_ne_zero]
       refine EvalAll.mono (itci_ite (Bd := Bd) cY1 ?_) fun _ _ ⟨p, hc⟩ => ⟨p, by omega⟩
       by_cases h3 : tY = 1
-      · rw [if_pos h3, if_neg one_ne_zero]; exact hpt h1 h3
-      · rw [if_neg h3, if_pos rfl]; exact hem (fun h => h2 h.1) (fun h => h3 h.2)
-    · rw [if_neg h1, if_pos rfl]
+      · rw [ite_eq_left h3, ite_eq_right one_ne_zero]; exact hpt h1 h3
+      · rw [ite_eq_right h3, ite_eq_left rfl]; exact hem (fun h => h2 h.1) (fun h => h3 h.2)
+    · rw [ite_eq_right h1, ite_eq_left rfl]
       exact (hem (fun h => h2 h.1) (fun h => h1 h.1)).mono fun _ _ ⟨p, hc⟩ => ⟨p, by omega⟩
 
 end GI.Impl

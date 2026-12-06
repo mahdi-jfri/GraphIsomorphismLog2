@@ -97,7 +97,7 @@ theorem total_eq {m : Mode} {Ω C : Type} {S : State Ω C} {L : Option (Supplied
     r.total I.work = I.base r.node + I.childCost r := by
   rw [Run.total_eq, childCost, List.sum_map_add]
   have hf : Fits r.node := hfit
-  simp only [work, if_pos hf]
+  simp only [work, ite_eq_left hf]
   have : r.node.run.children = r.children := rfl
   rw [this]
   ring
@@ -142,7 +142,7 @@ theorem switch_spec {Pg : Program} {v : Val} {Q : Val → ℕ → Prop} :
       have hij : i = j₀ := by omega
       have hx1 : x = 1 := by simp [hij] at hx; omega
       subst hx1
-      simp only [one_ne_zero, if_false]
+      simp only [one_ne_zero, ite_false]
       simp only [List.getElem_cons_zero] at hf
       refine EvalAll.call_funAll (Det.var' (P := Pg) (env := [v, .nat i]) (i := 0) rfl)
         fun v' ca h => ?_
@@ -152,7 +152,7 @@ theorem switch_spec {Pg : Program} {v : Val} {Q : Val → ℕ → Prop} :
       have hij : i ≠ j₀ := by omega
       have hx0 : x = 0 := by simp [hij] at hx; omega
       subst hx0
-      simp only [if_true]
+      simp only [ite_true]
       simp only [List.getElem_cons_succ] at hf
       refine (switch_spec (g :: fs) (j₀ + 1) t i (by simp at ht ⊢; omega) (by omega) hf).mono ?_
       rintro u cb ⟨cf, hq, hcb⟩
@@ -232,7 +232,7 @@ theorem modeOK_of_dispatch {m : Mode} {sel : ℕ} {fs : List ℕ} {Ps : List Cas
   have hcc := I.childCost r
   cases m with
   | solve =>
-    simp only [selB, own, base, excess, Run.node, if_true]
+    simp only [selB, own, base, excess, Run.node, ite_true]
     -- `k ≤ wt v`, so `ansW k ≤ 1000 (wt v + 1)^6`.
     have hk : Nat.card Ω ≤ v.wt := by rw [card_eq e]; exact StateVal.k_le_wt hv
     have ha : (ansW (Nat.card Ω) : ℝ) ≤ 1000 * ((v.wt : ℝ) + 1) ^ 6 := by
@@ -255,13 +255,13 @@ theorem modeOK_of_dispatch {m : Mode} {sel : ℕ} {fs : List ℕ} {Ps : List Cas
     nlinarith
   | cont =>
     have hw := InVal.wt_le (by simp) hv
-    simp only [selB, own, base, excess, ovh, Run.node, reduceCtorEq, if_false]
+    simp only [selB, own, base, excess, ovh, Run.node, reduceCtorEq, ite_false]
     have : (v.wt : ℝ) ≤ I.inW .cont S := by exact_mod_cast hw
     have : (0 : ℝ) ≤ ansW (Nat.card Ω) := Nat.cast_nonneg _
     linarith
   | giant =>
     have hw := InVal.wt_le (by simp) hv
-    simp only [selB, own, base, excess, ovh, Run.node, reduceCtorEq, if_false]
+    simp only [selB, own, base, excess, ovh, Run.node, reduceCtorEq, ite_false]
     have : (v.wt : ℝ) ≤ I.inW .giant S := by exact_mod_cast hw
     have : (0 : ℝ) ≤ ansW (Nat.card Ω) := Nat.cast_nonneg _
     linarith

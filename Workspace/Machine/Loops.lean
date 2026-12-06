@@ -77,7 +77,7 @@ theorem WP.forUp {p : Program} {body : Stmt} {st : State} {Q : Outcome → State
     rintro st'' c ⟨hI1, hc, hi'', hn''⟩
     apply WP.assign
     simp only [evalExpr_bin, evalExpr_reg, evalExpr_const, BinOp.eval_add, BinOp.eval_lt, hik,
-      hnN, hi'', if_pos hk, len_one]
+      hnN, hi'', ite_eq_left hk, len_one]
     refine ⟨⟨k + 1, hk, by simp, by simp [Function.update_of_ne hin.symm, hn''],
       hI _ _ _ hI1, ?_⟩, by simp [Function.update_self]; omega⟩
     have hlk := len_mono hk.le

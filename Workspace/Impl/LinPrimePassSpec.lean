@@ -46,7 +46,7 @@ theorem linPrimePass_spec (hm : ConstructiveMembership) (hv : VectorStabilizer)
   have wprep : prep.wt ≤ B := hprepare.wt_lt.le
   have dprep := Det.call da hprepare
   have hcp : ∀ g k, cp (g * k) = ρp g (cp k) + cp g := linPrimeAction_cocycle D hmpos ρ c hc
-  have hsp : IsSolvable ρp.range := by
+  have hsp : Group.IsSolvable ρp.range := by
     refine solvable_range_of_ker_le ρ ρp ?_ hs
     intro g hg
     rw [MonoidHom.mem_ker] at hg ⊢

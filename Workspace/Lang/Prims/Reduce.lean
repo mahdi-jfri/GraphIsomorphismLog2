@@ -58,13 +58,13 @@ theorem gens_append_cons_of_mem {a l : List (Perm (Fin n))} {σ : Perm (Fin n)}
   apply le_antisymm
   · rw [gens, Subgroup.closure_le]
     intro g hg
-    simp only [Set.mem_setOf_eq, List.mem_append, List.mem_cons] at hg
+    simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_cons] at hg
     rcases hg with hg | rfl | hg
     · exact Subgroup.subset_closure (List.mem_append_left _ hg)
     · exact hal h
     · exact Subgroup.subset_closure (List.mem_append_right _ hg)
   · refine Subgroup.closure_mono fun g hg => ?_
-    simp only [Set.mem_setOf_eq, List.mem_append, List.mem_cons] at hg ⊢
+    simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_cons] at hg ⊢
     tauto
 
 /-- The filter keeps the group: the kept list after `l` generates the group of `kept ++ l`. -/
@@ -167,8 +167,8 @@ theorem keepStep_spec (h : Membership) {P : Program} {f j : ℕ}
     (membershipPrim_spec h ⟨kept, rfl, rfl⟩ σ).1
     (w := .nat (if σ ∈ gens kept then 1 else 0)) (fun w hw => by
       rcases (membershipPrim_spec h ⟨kept, rfl, rfl⟩ σ).2 w hw with ⟨rfl, hm⟩ | ⟨rfl, hm⟩
-      · rw [if_pos hm]
-      · rw [if_neg hm])
+      · rw [ite_eq_left hm]
+      · rw [ite_eq_right hm])
   have d0 := Det.get' d1 (Det.nat 0) (show [Val.nat n, .list ((1 :: kept).map encPerm)][0]? =
     some (.nat n) from rfl)
   have dL := Det.get' d1 (Det.nat 1) (show [Val.nat n, .list ((1 :: kept).map encPerm)][1]? =
@@ -177,10 +177,10 @@ theorem keepStep_spec (h : Membership) {P : Program} {f j : ℕ}
   rw [← encGroup_snoc] at dE
   have dI := Det.ite dm (v := encGroup (keepStep kept σ)) (fun hx => by
       have hm : σ ∈ gens kept := by by_contra hm; simp [hm] at hx
-      unfold keepStep; rw [if_pos hm]; exact d1)
+      unfold keepStep; rw [ite_eq_left hm]; exact d1)
     (fun hx => by
       have hm : σ ∉ gens kept := by intro hm; simp [hm] at hx
-      unfold keepStep; rw [if_neg hm]; exact dE)
+      unfold keepStep; rw [ite_eq_right hm]; exact dE)
   refine FunDet.intro hf (dI.mono ?_)
   clear dI dE dL d0 dm
   -- the weights
@@ -231,7 +231,7 @@ theorem keepStep_spec (h : Membership) {P : Program} {f j : ℕ}
 /-- The identity is dropped first: it lies in the trivial group. -/
 theorem keepList_one_cons (gs : List (Perm (Fin n))) : keepList (1 :: gs) = keepList gs := by
   have : keepStep ([] : List (Perm (Fin n))) 1 = [] := by
-    unfold keepStep; rw [if_pos (Subgroup.one_mem _)]
+    unfold keepStep; rw [ite_eq_left (Subgroup.one_mem _)]
   simp only [keepList, List.foldl_cons, this]
 
 /-- The constant of the reduction. -/

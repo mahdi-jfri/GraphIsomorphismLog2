@@ -102,14 +102,14 @@ theorem itci_fix_mem {X : PairCfg q} {τ : Perm (Fin q)} (hτ : ∀ c ∈ X.fibe
     · rw [h1]; exact Subgroup.one_mem _
     obtain ⟨x, hx⟩ : ∃ x, τ x ≠ x := by
       by_contra hn
-      push_neg at hn
+      push Not at hn
       exact h1 (Equiv.ext hn)
     have hxf : x ∉ X.fiber := fun hm => hx (hτ x hm)
     have htx : τ x ∉ X.fiber := fun hm => hx (τ.injective (hτ _ hm))
     have hsw : swap x (τ x) ∈ Subgroup.closure {s | s ∈ itciCsw X} := by
       refine Subgroup.subset_closure ?_
-      simp only [Set.mem_setOf_eq, itciCsw, List.mem_flatMap, List.mem_map]
-      exact ⟨x, itci_mem_fo.2 hxf, τ x, itci_mem_fo.2 htx, by rw [if_pos (hcol x hxf).symm]⟩
+      simp only [Set.mem_ofPred_eq, itciCsw, List.mem_flatMap, List.mem_map]
+      exact ⟨x, itci_mem_fo.2 hxf, τ x, itci_mem_fo.2 htx, by rw [ite_eq_left (hcol x hxf).symm]⟩
     have hsm := itci_swap_mg hxf htx (hcol x hxf).symm
     have hrest : swap x (τ x) * τ ∈ Subgroup.closure {s | s ∈ itciCsw X} := by
       refine ih _ (h ▸ card_support_swap_mul hx) (fun c hc => ?_) (fun a ha => ?_) rfl

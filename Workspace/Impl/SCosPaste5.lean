@@ -120,7 +120,7 @@ theorem scos_paste_spec {𝒢 K : Subgroup (ScosPair n)} {x : ScosPair n} {Φ : 
     obtain ⟨hk, hcc⟩ := h
     simp only [Val.nat.injEq, List.length_cons] at hk
     subst hk
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     refine (scosPaste_then (c := c) (hps := hps) (hpre := hpre) (hmb := hmb) (v0 := .list as)
       hgood hlv hlenfr).mono fun w cost h => ?_
     obtain ⟨w', rfl, hgv, hww, hcost⟩ := h

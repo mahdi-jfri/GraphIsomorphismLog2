@@ -178,7 +178,7 @@ def winJ (hk : WinLen q k) (j : Fin q) : List (Fin q) :=
 theorem winF_zero_s {x1 base i : ℕ} (hi2 : 2 ≤ i) (hiq : i - 2 < q) :
     winF x1 base 0 q i = base + (i - 2) := by
   unfold winF
-  rw [if_neg (by omega), if_neg (by omega), show 0 + i - 2 = i - 2 by omega, Nat.mod_eq_of_lt hiq]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), show 0 + i - 2 = i - 2 by omega, Nat.mod_eq_of_lt hiq]
 
 theorem win1_nodup (hk : WinLen q k) : (win1 hk).Nodup :=
   winL_nodup (by norm_num) (by norm_num) (by have := hk.le; omega) (fun m _ => by omega)
@@ -469,7 +469,7 @@ noncomputable def Lifts.cycleData (hnat : NaturalRows S L label)
   d j := if hj : 3 ≤ (j : ℕ) then S.domHom ⟨dOf g1 h1 (hs j), H.d_mem j hj⟩ else 1
   hc := H.c_clean hnat
   hd j hj := by
-    rw [dif_pos hj, H.d_eq j hj]
+    rw [dite_eq_left hj, H.d_eq j hj]
     have h5 := hk.five
     have := cleanBlockCycle_of_localized
       ((H.c_clean hnat).localized (by simp [row0]) (by simp [row0]) (by simp))
@@ -480,7 +480,7 @@ noncomputable def Lifts.cycleData (hnat : NaturalRows S L label)
     · rfl
     · simp [cleanCycle, row0, swap_apply_def]
   undo j hj x hx := by
-    rw [dif_pos hj, H.d_eq j hj]
+    rw [dite_eq_left hj, H.d_eq j hj]
     have h5 := hk.five
     exact comm_undo (H.c_clean hnat) (by simp [row0]) (by simp [row0]) (by simp)
       ((H.hs j hj).localized hnat (winJ_nodup hk j hj) (by rw [length_winJ]; omega))
@@ -500,7 +500,7 @@ theorem Lifts.rho_val (hnat : NaturalRows S L label)
   · rfl
   · rfl
   · show ((if hj : 3 ≤ (j : ℕ) then S.domHom ⟨dOf g1 h1 (hs j), H.d_mem j hj⟩ else 1) v : Ω) = _
-    rw [dif_pos (by omega)]
+    rw [dite_eq_left (by omega)]
     rfl
 
 /-- **The coordinates of the lifts are pure** (Theorem A.17), for every numbering `row0` of
@@ -512,7 +512,7 @@ theorem Lifts.pureCoords (hnat : NaturalRows S L label)
   label_e b i := (H.cycleData hnat).label_coordsOf row0 b i
   mem := (H.cycleData hnat).coordsOf_mem row0 S.domGroup ⟨_, rfl⟩ fun j hj => by
     show (if hj : 3 ≤ (j : ℕ) then S.domHom ⟨dOf g1 h1 (hs j), H.d_mem j hj⟩ else 1) ∈ _
-    rw [dif_pos hj]; exact ⟨_, rfl⟩
+    rw [dite_eq_left hj]; exact ⟨_, rfl⟩
 
 theorem Lifts.coords_val (hnat : NaturalRows S L label)
     (H : Lifts (S := S) (label := label) hk g1 h1 hs) {B : Type}

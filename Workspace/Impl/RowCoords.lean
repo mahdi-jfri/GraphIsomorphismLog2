@@ -216,7 +216,7 @@ theorem EvalAll.ite_zero' {P : Program} {env : List Val} {c t e : Expr} {cc : �
   EvalAll.ite hc (fun _ _ h => ⟨0, h.1⟩) fun y cc' h => by
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact he.mono fun w ce hw => ⟨ce, hw, by omega⟩
 
 /-! ### One row of the coordinates -/
@@ -417,21 +417,21 @@ theorem rowStep_spec (hst : GI.Cited.PointwiseStab) (hfac : GI.Cited.NormalizedF
       have dsm : Det P [inp] smallE (encPerm (toFin e (rhoOf g1 h1 (fun _ => 1) j)))
           (40 * inp.wt + 40 * M ^ 2 + 300) := by
         rcases (show (j : ℕ) = 0 ∨ (j : ℕ) = 1 ∨ (j : ℕ) = 2 by omega) with h0 | h0 | h0
-        · rw [if_pos h0] at de0
+        · rw [ite_eq_left h0] at de0
           have hv : encPerm (toFin e (rhoOf g1 h1 (fun _ => 1) j)) = encPerm (1 : Perm (Fin n)) := by
-            simp only [rhoOf, if_pos h0, map_one]
+            simp only [rhoOf, ite_eq_left h0, map_one]
           rw [hv]
           refine (Det.ite_pos de0 one_ne_zero (rdC [] 6 _ rfl)).mono ?_
           omega
-        · rw [if_neg (by omega)] at de0
-          rw [if_pos h0] at de1
+        · rw [ite_eq_right (by omega)] at de0
+          rw [ite_eq_left h0] at de1
           have hv : encPerm (toFin e (rhoOf g1 h1 (fun _ => 1) j)) = encPerm c := by
             simp [rhoOf, h0, hc]
           rw [hv]
           refine (Det.ite_zero de0 (Det.ite_pos de1 one_ne_zero (rdP [] 0 _ rfl))).mono ?_
           omega
-        · rw [if_neg (by omega)] at de0
-          rw [if_neg (by omega)] at de1
+        · rw [ite_eq_right (by omega)] at de0
+          rw [ite_eq_right (by omega)] at de1
           have hv : encPerm (toFin e (rhoOf g1 h1 (fun _ => 1) j)) = encPerm c2 := by
             simp [rhoOf, h0, hc2]
           rw [hv]
@@ -509,7 +509,7 @@ theorem rowStep_spec (hst : GI.Cited.PointwiseStab) (hfac : GI.Cited.NormalizedF
         ⟨hj, fun _ => hjl, ?_, ?_⟩
       · have : rhoOf g1 h1 (fun _ => hj) j = dOf g1 h1 hj := by
           simp only [rhoOf]
-          rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+          rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
         rw [hw, this]
       · have := wt_encPerm_le (toFin e (dOf g1 h1 hj))
         rw [hw] at hcw

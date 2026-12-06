@@ -59,7 +59,7 @@ theorem vsFMatrix_vsWId (D : ℕ) : vsFMatrix p D (vsWId D) = 1 := by
   rw [vsF_vsUnit i.2]
   by_cases h : i = j
   · subst h; simp
-  · rw [Pi.single_apply, if_neg (fun e => h (Fin.ext e.symm)), if_neg h]
+  · rw [Pi.single_apply, ite_eq_right (fun e => h (Fin.ext e.symm)), ite_eq_right h]
 
 theorem vsWZ_zero (hp : 0 < p) (D : ℕ) : VsFZero p D (vsWZ D) :=
   ⟨fun y hy => by simp [vsWZ] at hy; omega, by simp [vsWZ], by
@@ -266,7 +266,7 @@ theorem vsQ_rows_span (hD : 1 ≤ vsQD s) :
   rw [e, Submodule.map_span, vsWSp]
   congr 1
   ext v
-  simp only [vsQRows0, List.mem_map, Set.mem_setOf_eq, Set.mem_image, LinearMap.coe_mk,
+  simp only [vsQRows0, List.mem_map, Set.mem_ofPred_eq, Set.mem_image, LinearMap.coe_mk,
     AddHom.coe_mk]
   have key : ∀ M : List (List ℕ), vsWM I.p (vsQD s) M *ᵥ Pi.single (⟨0, hD⟩ : Fin (vsQD s)) 1 =
       vsWV I.p (vsQD s) (M.getD 0 []) := by

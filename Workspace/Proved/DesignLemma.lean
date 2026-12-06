@@ -165,7 +165,7 @@ theorem designTwinsAux {u v : Fin n} (hu : u ∈ designDom c α (designRoot : Fi
     · simp [h1, padTuple₂]
     · by_cases h2 : t i = v
       · simp [h2, show v ≠ u from Ne.symm huv, padTuple₂]
-      · simp only [h1, h2, dite_false, padTuple₂, Fin.is_lt, dif_pos, Fin.eta, hxdef,
+      · simp only [h1, h2, dite_false, padTuple₂, Fin.is_lt, dite_eq_left, Fin.eta, hxdef,
           Equiv.symm_apply_apply]
   have hux : ∀ i, x i ≠ u := fun i => (hx i).1
   have hvx : ∀ i, x i ≠ v := fun i => (hx i).2

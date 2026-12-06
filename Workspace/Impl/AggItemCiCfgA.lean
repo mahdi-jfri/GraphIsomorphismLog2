@@ -53,7 +53,7 @@ def itciDec {n : ℕ} (g : Perm (Fin (n * n))) : Perm (Fin n) :=
 
 theorem itciDec_D {n : ℕ} (a : Perm (Fin n)) : itciDec (itciD n a) = a := by
   have h : ∃ b, itciD n b = itciD n a := ⟨a, rfl⟩
-  rw [itciDec, dif_pos h]
+  rw [itciDec, dite_eq_left h]
   exact itciD_injective n h.choose_spec
 
 /-- The value of a decoded permutation: the first coordinate of the image of `(i, i)`. -/
@@ -154,7 +154,7 @@ theorem itci_ans_read {X Y : PairCfg q} (hc : X.fiber.card = Y.fiber.card)
   rw [MonoidHom.map_closure]
   have e1 : (itciD X.fiber.card) '' {a | a ∈ gs.map itciDec} = {g | g ∈ gs} := by
     ext g
-    simp only [Set.mem_image, Set.mem_setOf_eq, List.mem_map]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, List.mem_map]
     constructor
     · rintro ⟨_, ⟨g', hg', rfl⟩, rfl⟩; rw [hgD g' hg']; exact hg'
     · intro hg; exact ⟨_, ⟨g, hg, rfl⟩, hgD g hg⟩

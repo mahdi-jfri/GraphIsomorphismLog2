@@ -127,7 +127,7 @@ theorem primitive_obstruction_of_step (hk : 5 ≤ k) :
         Nonempty (PrimitiveObstruction k n) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V _ hn H L a ht s
     letI := ht
     by_cases hp : MulAction.IsPreprimitive H V

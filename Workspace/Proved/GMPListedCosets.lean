@@ -43,7 +43,7 @@ noncomputable def gmpRepsQuotientEquiv (hrs : GmpCosetReps U V rs) :
       change tmRpQ U V rs[i] = (z : U ⧸ V.subgroupOf U)
       rw [hri]
       unfold tmRpQ
-      rw [dif_pos (hrs.sub r hr)]
+      rw [dite_eq_left (hrs.sub r hr)]
       change (QuotientGroup.mk (⟨r, hrs.sub r hr⟩ : U)⁻¹ : U ⧸ V.subgroupOf U) = _
       simpa only [inv_inv] using
         (tmRp_mk_eq_iff ⟨r, hrs.sub r hr⟩ z⁻¹).mpr (by simpa using hmem)
@@ -53,7 +53,7 @@ theorem gmpRepsQuotientEquiv_apply (hrs : GmpCosetReps U V rs) (i : Fin rs.lengt
       (QuotientGroup.mk (⟨(rs.get i), hrs.sub _ (List.get_mem rs i)⟩ : U)⁻¹ : U ⧸ V.subgroupOf U) := by
   change tmRpQ U V (rs.get i) = _
   unfold tmRpQ
-  rw [dif_pos (hrs.sub _ (List.get_mem rs i))]
+  rw [dite_eq_left (hrs.sub _ (List.get_mem rs i))]
   rfl
 
 /-- Any automorphism action preserving the coset subgroup becomes an

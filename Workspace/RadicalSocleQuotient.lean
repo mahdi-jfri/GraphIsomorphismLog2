@@ -22,7 +22,7 @@ theorem solvable_preimage (f : G →* Q) (N : Subgroup Q)
     rw [show f g = 1 from hg]
     exact N.one_mem
   let embed := Subgroup.inclusion hle
-  apply solvable_of_ker_le_range embed (preimageHom f N)
+  apply Group.isSolvable_of_ker_le_range embed (preimageHom f N)
   intro g hg
   have hf : f g = 1 := congrArg (fun z : N => (z : Q)) hg
   exact ⟨⟨g, hf⟩, rfl⟩
@@ -95,7 +95,7 @@ theorem le_solvableRadical [Finite G] (N : Subgroup G) [N.Normal] [Group.IsSolva
   let q := QuotientGroup.mk' (solvableRadical G)
   haveI : (N.map q).Normal := (inferInstance : N.Normal).map q
     (QuotientGroup.mk'_surjective (solvableRadical G))
-  haveI : Group.IsSolvable (N.map q) := solvable_of_surjective (q.subgroupMap_surjective N)
+  haveI : Group.IsSolvable (N.map q) := Group.isSolvable_of_surjective (q.subgroupMap_surjective N)
   have he := radical_quotient_radicalFree (N.map q) inferInstance inferInstance
   intro n hn
   have hm : q n ∈ N.map q := ⟨n, hn, rfl⟩

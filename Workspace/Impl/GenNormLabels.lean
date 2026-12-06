@@ -65,13 +65,13 @@ theorem normBlockMapVal_eq [Finite Ω] {P : Params} (en : Ω ≃ Fin n)
       PrimitiveQuotient.normalizationOf, State.restrict]
     intro a
     by_cases ha : en.symm a ∈ S.dom
-    · simp only [ha, if_true]
+    · simp only [ha, ite_true]
       congr 1
       funext t
       change Fin c.m at t
       convert normComplIndicator (Q.kset c.e (en.symm a)) t
       rfl
-    · simp only [ha, if_false]
+    · simp only [ha, ite_false]
 
 /-- Any bounded generating list with the recovered point images gives `LabValStd` of exactly
 the child's supplied labels. -/

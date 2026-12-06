@@ -57,7 +57,7 @@ theorem hereditary_budget_fin :
   intro cutoff hcutoff n
   have hfive : 5 ≤ cutoff := by omega
   induction n using Nat.strong_induction_on with
-  | h n ih_deg =>
+  | ind n ih_deg =>
     have ih_top : ∀ m < n, ∀ b : Fin m, (sigma cutoff b ⊤ : ℝ) ≤ degreeAllowance C m :=
       fun m hm b => ih_deg m hm ⊤ b
     suffices hord : ∀ ord : ℕ, ∀ H : Subgroup (Equiv.Perm (Fin n)), Nat.card H = ord →
@@ -66,7 +66,7 @@ theorem hereditary_budget_fin :
       exact hord (Nat.card H) H rfl a
     intro ord
     induction ord using Nat.strong_induction_on with
-    | h ord ih_ord =>
+    | ind ord ih_ord =>
       intro H hcardH a
       by_cases hn : n < cutoff
       · simpa only [Fintype.card_fin] using

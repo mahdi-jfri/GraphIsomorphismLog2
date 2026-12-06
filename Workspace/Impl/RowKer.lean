@@ -140,7 +140,7 @@ theorem closure_swap (ps : List (Perm (Fin k) × Perm (Fin q))) :
   rw [MonoidHom.map_closure]
   congr 1
   ext x
-  simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image, MulEquiv.coe_toMonoidHom]
+  simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image, MulEquiv.coe_toMonoidHom]
   rfl
 
 theorem mem_closure_swap {ps : List (Perm (Fin k) × Perm (Fin q))} {x : Perm (Fin q) × Perm (Fin k)} :

@@ -283,7 +283,7 @@ theorem implements (h : ∀ m, I.ModeOK Pg F m) : Implements .solve Pg F.solve I
   refine ⟨A, r, hA.answerVal, ?_⟩
   have hT := r.total_nonneg I.work_nonneg
   have := poly_absorb hT (Nat.cast_nonneg v.wt) I.K₀ I.d₀ I.one_le_d₀
-  simp only [excess, if_true] at hcost
+  simp only [excess, ite_true] at hcost
   push_cast
   linarith
 
@@ -322,7 +322,7 @@ theorem workBound (h : I.WorkReq) : WorkBound I.work := by
   · by_cases hf : Nat.card nd.Ω ≤ nd.S.N ∧ Small nd.S
     · exact hw nd hm hs hf.1 hf.2
     · have : ¬ Fits nd := by rintro (h | h) <;> contradiction
-      rw [work, if_neg this]
+      rw [work, ite_eq_right this]
       exact (Real.exp_pos _).le
   · rw [I.work_solve nd hnd]
     exact (Real.exp_pos _).le

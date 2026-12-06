@@ -94,7 +94,7 @@ theorem it_hv_items_none (hK : K.OK e c) {Ag : Aggregation P₀ S L.toGiantLabel
   obtain ⟨hX, hY⟩ := itS_grps hK hAg b
   rw [itS_items_twoA hK hAg hc b, halvingItem, hX, hY]
   unfold ItHvCond itHvPhi itHvPhi' at hn
-  rw [if_neg hn]
+  rw [ite_eq_right hn]
   rfl
 
 /-- **The halving item**: if the test passes, a round of `itHvD K τ₀ t` has the item
@@ -110,7 +110,7 @@ theorem it_hv_items_some (hK : K.OK e c) {τ₀ t : Perm Ω} {Ag : Aggregation P
       certLift S L.toGiantLabels K.Ag₀.fin K.Ag₀.πd P₀.κ := cm_certLift_eq hR hR0 S.x
   rw [itS_items_twoA hK hB hc b, halvingItem, hX, hY]
   unfold ItHvCond itHvPhi itHvPhi' at hy
-  rw [if_pos hy]
+  rw [ite_eq_left hy]
   unfold itHvPhi itHvPhi' at hal
   unfold itHvPhi at htw
   rw [hal, htw, hcl]

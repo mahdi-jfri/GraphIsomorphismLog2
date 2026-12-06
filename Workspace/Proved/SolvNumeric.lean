@@ -32,7 +32,7 @@ def solvB : ℕ → ℕ → ℕ → ℕ
 /-- One step of `solvB`, for a chosen next term `g`. -/
 theorem solvB_step {k n h g : ℕ} (hnh : ¬ n ≤ h) (hg : h ∣ g ∧ g ∣ n ∧ h < g) :
     solvB (k + 1) n h ≥ (n - h) * solvB k n g := by
-  rw [solvB, if_neg hnh]
+  rw [solvB, ite_eq_right hnh]
   apply Nat.mul_le_mul_left
   apply Finset.le_sup (f := fun g => solvB k n g)
   rw [Finset.mem_filter, Finset.mem_range]

@@ -92,8 +92,8 @@ theorem itCf_chain_of_transOn (x : ℕ → Fin q) {r : ℕ} (hr : r ≤ Φ.card)
   have ha' : Function.Injective a' := by
     intro j l e
     simp only [a'] at e
-    by_cases hj : j.val < i <;> by_cases hl : l.val < i <;> simp only [hj, hl, if_true,
-      if_false] at e
+    by_cases hj : j.val < i <;> by_cases hl : l.val < i <;> simp only [hj, hl, ite_true,
+      ite_false] at e
     · exact Fin.ext (hxinj _ _ (by omega) (by omega) e)
     · exact absurd e.symm (hbx _ hj)
     · exact absurd e (hbx _ hl)
@@ -147,7 +147,7 @@ theorem itCf_pstab_snoc (S : List (Fin q)) (α : Fin q) :
     GI.Cited.pointwiseStab (GI.Cited.pointwiseStab H S) [α] =
       GI.Cited.pointwiseStab H (S ++ [α]) := by
   ext g
-  simp only [GI.Cited.pointwiseStab, Subgroup.mem_mk, Set.mem_setOf_eq, List.mem_append,
+  simp only [GI.Cited.pointwiseStab, Subgroup.mem_mk, Set.mem_ofPred_eq, List.mem_append,
     List.mem_singleton]
   constructor
   · rintro ⟨⟨hg, hS⟩, hα⟩
@@ -186,7 +186,7 @@ theorem itCf_chain_iff_length (hpres : ∀ h ∈ H, ∀ a ∈ Φ, h a ∈ Φ) (x
   have hstab : ∀ g, g ∈ GI.Cited.pointwiseStab H (xs.take j) ↔
       g ∈ H ∧ ∀ l < j, g (x l) = x l := by
     intro g
-    simp only [GI.Cited.pointwiseStab, Subgroup.mem_mk, Set.mem_setOf_eq]
+    simp only [GI.Cited.pointwiseStab, Subgroup.mem_mk, Set.mem_ofPred_eq]
     refine and_congr_right fun _ => ⟨fun h l hl => ?_, fun h i hi => ?_⟩
     · rw [hx l (by omega)]
       exact h _ (List.mem_iff_getElem.2 ⟨l, by simp; omega, by simp⟩)
@@ -203,7 +203,7 @@ theorem itCf_chain_iff_length (hpres : ∀ h ∈ H, ∀ a ∈ Φ, h a ∈ Φ) (x
         ext l; simp [Finset.mem_Ico]; omega]
       simp
     · intro i hi l hl e
-      simp only [Finset.coe_filter, Finset.mem_range, Set.mem_setOf_eq] at hi hl
+      simp only [Finset.coe_filter, Finset.mem_range, Set.mem_ofPred_eq] at hi hl
       exact hxinj i l hi.1 hl.1 e
   have hOT : O.toFinset ⊆ T := by
     intro y hy

@@ -264,7 +264,7 @@ theorem impPart_cap {P : PairCfg q} {v : ℕ} {δ β : ℝ}
     · exact Finset.mem_singleton_self a
   · simp only [impPart] at hb ⊢
     split_ifs at hb with ha
-    · rw [if_pos (reach_mem (mem_comp.1 hb) ha), if_pos ha]
+    · rw [ite_eq_left (reach_mem (mem_comp.1 hb) ha), ite_eq_left ha]
     · rw [Finset.mem_singleton.1 hb]
   · simp only [impPart]
     split_ifs with ha

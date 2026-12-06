@@ -41,7 +41,7 @@ theorem cam_wt_list_le_of {vs : List Val} {B : ℕ} (h : ∀ v ∈ vs, v.wt ≤ 
     (Val.list vs).wt ≤ vs.length * (2 * B + 1) + 4 := by
   have h1 := wt_list_le vs
   have h2 : (vs.map Val.wt).sum ≤ vs.length * B := by
-    have := List.sum_le_card_nsmul (vs.map Val.wt) B (by
+    have := List.sum_le_length_nsmul (vs.map Val.wt) B (by
       simp only [List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
       exact h)
     simpa using this

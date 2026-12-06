@@ -39,7 +39,7 @@ theorem EvalAll.vsQ_ite_pos' {P : Program} {env : List Val} {c t e : Expr} {x cc
   EvalAll.ite hc (fun _ _ h => ⟨x, h.1⟩) fun y cc' h => by
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     exact ht.mono fun w ct hw => ⟨ct, hw, by omega⟩
 
 theorem EvalAll.vsQ_ite_zero' {P : Program} {env : List Val} {c t e : Expr} {cc : ℕ}
@@ -48,7 +48,7 @@ theorem EvalAll.vsQ_ite_zero' {P : Program} {env : List Val} {c t e : Expr} {cc 
   EvalAll.ite hc (fun _ _ h => ⟨0, h.1⟩) fun y cc' h => by
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact he.mono fun w ct hw => ⟨ct, hw, by omega⟩
 
 /-- In a strict chain the last space lies in the first. -/
@@ -208,8 +208,8 @@ theorem vsQDrvC_spec {P : Program} {b ana ai cmp paste E Tm S CA CAI CP Cn c K :
       rw [hdim]
       by_cases hab : abC
       · have : s'.Ab := (habC hab).mono le_rfl le_rfl hWU
-        rw [if_pos this]; rw [if_pos hab] at hμe; omega
-      · rw [if_neg hab] at hμe; split_ifs <;> omega
+        rw [ite_eq_left this]; rw [ite_eq_left hab] at hμe; omega
+      · rw [ite_eq_right hab] at hμe; split_ifs <;> omega
     have hbd : vsQBd c K e s'.Ab ≤ vsQBd c K e abC :=
       vsQBd_mono (fun hab => (habC hab).mono le_rfl le_rfl hWU) (by have := H.hK8; omega)
     apply FunAll.intro hf1

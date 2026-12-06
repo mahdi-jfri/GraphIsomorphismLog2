@@ -32,7 +32,8 @@ theorem bounded_socle_three_valuation
   haveI : Fact (Nat.Prime 3) := ⟨by decide⟩
   have hd := (card_dvd_socle_factorial radicalFree).trans (Nat.factorial_dvd_factorial size)
   have hv := GI.primeValuation_mono (p := 3) (Nat.factorial_ne_zero b) hd
-  have hleg := sub_one_mul_padicValNat_factorial (p := 3) b
+  have hleg := Nat.Prime.sub_one_mul_multiplicity_factorial (n := b) Nat.prime_three
+  rw [← Nat.padicValNat_def] at hleg
   have hsub := Nat.sub_le b ((3 : ℕ).digits b).sum
   norm_num only at hleg
   omega

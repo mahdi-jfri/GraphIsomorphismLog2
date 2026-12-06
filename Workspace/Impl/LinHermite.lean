@@ -61,7 +61,7 @@ theorem linHermiteBlock_tri {r c : ℕ} (hcr : c ≤ r) (H : Matrix (Fin r) (Fin
 theorem linHermiteBlock_det_ne {r c : ℕ} (hcr : c ≤ r) (H : Matrix (Fin r) (Fin c) ℤ)
     (hH : IsHermiteForm H) : (linHermiteBlock hcr H).det ≠ 0 := by
   have ht := linHermiteBlock_tri hcr H hH
-  rw [Matrix.det_of_upperTriangular (M := linHermiteBlock hcr H) ht.1]
+  rw [Matrix.det_of_isUpperTriangular (M := linHermiteBlock hcr H) ht.1]
   exact Finset.prod_ne_zero_iff.mpr fun i _ => ne_of_gt (ht.2 i)
 
 /-- Exact substitution on the Hermite block, followed by the explicit lift yU. -/

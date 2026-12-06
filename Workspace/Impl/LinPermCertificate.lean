@@ -136,7 +136,7 @@ theorem linPermCertificate {n : ℕ} (ns as : List (Equiv.Perm (Fin n)))
   have hs : Set.range (fun i : Fin as.length => linIntoSubgroup A as[i.val]) = {x | x ∈ bs} := by
     rw [← hlist]
     ext x
-    simp only [List.mem_map, List.mem_finRange, true_and, Set.mem_setOf_eq, Set.mem_range]
+    simp only [List.mem_map, List.mem_finRange, true_and, Set.mem_ofPred_eq, Set.mem_range]
   have hgen' : N ⊔ Subgroup.closure (Set.range (fun i : Fin as.length => linIntoSubgroup A as[i.val])) = ⊤ := by
     rw [hs]
     exact hgen

@@ -54,11 +54,11 @@ theorem rcR_code_ord (f : GI.StabilizerQuotient.KernelQuotient πd S.dom
     rcCellCode (pairCell f (orderedEmbedding hd) v) = rcRCode W R false c d := by
   unfold rcRCode
   by_cases h : c ∈ W ∧ d ∈ R
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have : pairCell f (orderedEmbedding hd) v = some (⟨c, h.1⟩, ⟨d, h.2⟩) := by
       rw [pairCell_eq_some f _ hv, hf]; rfl
     rw [this]; rfl
-  · rw [if_neg h, if_neg (by simp)]
+  · rw [ite_eq_right h, ite_eq_right (by simp)]
     have : pairCell f (orderedEmbedding hd) v = none := by
       rw [pairCell_eq_none f _ hv, hf]
       rintro ⟨⟨w, r⟩, hwr⟩
@@ -74,19 +74,19 @@ theorem rcR_code_uno (f : GI.StabilizerQuotient.KernelQuotient πd S.dom
     rcCellCode (pairCell f (unorderedEmbedding hd) v) = rcRCode W R true c d := by
   unfold rcRCode
   by_cases h : c ∈ W ∧ d ∈ R
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have : pairCell f (unorderedEmbedding hd) v = some (⟨c, h.1⟩, ⟨d, h.2⟩) := by
       rw [pairCell_eq_some f _ hv, hf]; rfl
     rw [this]; rfl
-  rw [if_neg h]
+  rw [ite_eq_right h]
   by_cases h' : d ∈ W ∧ c ∈ R
-  · rw [if_pos ⟨rfl, h'⟩]
+  · rw [ite_eq_left ⟨rfl, h'⟩]
     have : pairCell f (unorderedEmbedding hd) v = some (⟨d, h'.1⟩, ⟨c, h'.2⟩) := by
       rw [pairCell_eq_some f _ hv, hf]
       apply Subtype.ext
       exact Finset.pair_comm c d
     rw [this]; rfl
-  · rw [if_neg (by simp [h'])]
+  · rw [ite_eq_right (by simp [h'])]
     have : pairCell f (unorderedEmbedding hd) v = none := by
       rw [pairCell_eq_none f _ hv, hf]
       rintro ⟨⟨w, r⟩, hwr⟩
@@ -103,7 +103,7 @@ theorem rcR_code_uno (f : GI.StabilizerQuotient.KernelQuotient πd S.dom
 theorem rcR_code_off {Ξ : Type} [MulAction (alternatingGroup (Fin L.q)) Ξ]
     (f : GI.StabilizerQuotient.KernelQuotient πd S.dom Ξ) (emb : W × R ↪ Ξ) {v : Ω}
     (hv : v ∉ S.dom) : rcCellCode (pairCell f emb v) = 0 := by
-  unfold pairCell; rw [dif_neg hv]; rfl
+  unfold pairCell; rw [dite_eq_right hv]; rfl
 
 end Cells
 

@@ -60,7 +60,7 @@ theorem linObjectGlueFinish_spec (ho : GroupOrder) (hh : HermiteFullRank) (hn : 
     intro q ct hq
     have heq : q = 2 := Val.nat.inj hq.1
     subst q
-    rw [if_neg (by decide : ¬(2:ℕ) = 0)]
+    rw [ite_eq_right (by decide : ¬(2:ℕ) = 0)]
     refine hsf.wt_lt.mono fun out cost hout => ⟨hout.1.1,?_⟩
     have hct : ct ≤ A := hq.2
     have hcst : cost ≤ (A+2*C+A+5)*27 := hout.1.2

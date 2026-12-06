@@ -83,13 +83,13 @@ theorem wp_header {q : GI.Machine.Program} {mem : ℕ → ℕ} (h0 : mem 0 = n) 
   apply seq_store
   apply seq_store
   apply WP.store
-  simp only [machine_simps, h0, hN, Function.update_apply, if_true]
+  simp only [machine_simps, h0, hN, Function.update_apply, ite_true]
   refine ⟨trivial, trivial, ?_, ?_, ?_, ?_, ?_⟩
   · simp
   · simp
   · simp
   · intro a ha
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   · have l1 : len n ≤ len N := len_mono (by nlinarith)
     have l2 : len (2 * n) ≤ len N := len_mono (by nlinarith)
     have l3 : len (2 * n * n) ≤ len N := len_mono (by omega)
@@ -255,7 +255,7 @@ theorem wp_writeAnswer {q : GI.Machine.Program} {st : State} {A R : ℕ} {cells 
   refine WP.forUp_store (by omega) (fun j => R + j) (fun j => cells.getD j 0)
     (40 * (len M + 1)) (fun j k _ _ h => by beta_reduce at h; omega) ?_ ?_
   · intro j st' hj hr hm
-    simp only [Function.update_apply, if_true] at hj
+    simp only [Function.update_apply, ite_true] at hj
     have hj4 : st'.regs 4 = R := by rw [hr]; simp [h4]
     have hj5 : st'.regs 5 = A := by rw [hr]; simp [h5]
     have hj3 : st'.regs 3 = j := by rw [hr]; simp
@@ -280,7 +280,7 @@ theorem wp_writeAnswer {q : GI.Machine.Program} {st : State} {A R : ℕ} {cells 
         show len 4 = 3 from rfl]
       omega
   · intro mem' c hw _ hc
-    simp only [Function.update_apply, if_true] at hw hc
+    simp only [Function.update_apply, ite_true] at hw hc
     refine ⟨rfl, fun j hj => ?_, by simp [h4], ?_⟩
     · have := hw j hj
       simp only [List.getD_eq_getElem _ _ hj] at this

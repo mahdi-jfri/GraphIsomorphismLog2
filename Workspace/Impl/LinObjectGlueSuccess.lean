@@ -38,7 +38,7 @@ theorem linObjectGlueProblem.affine_nonempty (F : linObjectGlueFrame I.as I.ns I
   constructor
   · rintro ⟨r,hr⟩
     obtain ⟨g,hg,rfl⟩ := hr
-    have he : I.affineC F g = F.point (tmGlMs I.X ↼ I.τ) := by simpa only [Set.mem_setOf_eq,linObjectGlueProblem.affineC,map_zero,zero_add] using hg
+    have he : I.affineC F g = F.point (tmGlMs I.X ↼ I.τ) := by simpa only [Set.mem_ofPred_eq,linObjectGlueProblem.affineC,map_zero,zero_add] using hg
     obtain ⟨a,ha,he⟩ := (I.affine_correct F g).mp he
     refine ⟨I.τ*g.val*a,(gens I.hs).mul_mem ((gens I.hs).mul_mem I.τH (I.cover_H g.property)) (I.AH ha),?_⟩
     rwa [← act_act]
@@ -51,7 +51,7 @@ theorem linObjectGlueProblem.affine_nonempty (F : linObjectGlueFrame I.as I.ns I
     have he : I.affineC F g = F.point (tmGlMs I.X ↼ I.τ) := (I.affine_correct F g).mpr ⟨1,(gens I.as).one_mem,by
       simpa only [g,mul_inv_cancel_left,act_one] using ht.2⟩
     refine ⟨g.val,g,?_,rfl⟩
-    simpa only [Set.mem_setOf_eq,linObjectGlueProblem.affineC,map_zero,zero_add] using he
+    simpa only [Set.mem_ofPred_eq,linObjectGlueProblem.affineC,map_zero,zero_add] using he
 
 def linObjectGlueSuccessData (F : linObjectGlueFrame I.as I.ns I.Y) (r : Equiv.Perm (Fin n))
     (ls : List (Equiv.Perm (Fin n))) : Prop :=

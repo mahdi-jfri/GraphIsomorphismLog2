@@ -53,7 +53,7 @@ theorem normParentGens_map {Ω C : Type} {S : State Ω C} {n m k : ℕ} (en : Ω
     · rw [normPairOf_fst]
       change toFin en ((toFin en).symm a) = a
       exact MulEquiv.apply_symm_apply _ _
-    · simp only [normPairOf, dif_pos (hm a ha)]
+    · simp only [normPairOf, dite_eq_left (hm a ha)]
       rfl
 
 /-- An explicit polynomial budget for mapping the pairing program over a generator list. -/
@@ -97,7 +97,7 @@ theorem normParentList_spec {Pg : Program}
       en Q e hS num reps hnum hreps hd hb hr a (hgs a ha)
     have heq : pairV (normPairOf en Q e hS a) =
         .list [encPerm a, encPerm (Q.permHom e hS (Q.ρ.rangeRestrict ⟨_, hgs a ha⟩))] := by
-      simp only [normPairOf, dif_pos (hgs a ha)]
+      simp only [normPairOf, dite_eq_left (hgs a ha)]
       rfl
     rw [heq]
     refine h.mono (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left ?_ 12))
@@ -161,7 +161,7 @@ theorem normReducedLabels {Ω C : Type} [Finite Ω] {S : State Ω C} {n : ℕ}
   · intro p hp hpG
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hp
     have hparent := Q.normGroup_le c.e c.hS (hg a ha)
-    simp only [normPairOf, dif_pos hparent] at hpG ⊢
+    simp only [normPairOf, dite_eq_left hparent] at hpG ⊢
     rfl
 
 end GI.Impl

@@ -40,7 +40,7 @@ theorem map_solvableRadical_le (φ : G ≃* G) :
   haveI : ((solvableRadical G).map φ.toMonoidHom).Normal :=
     Subgroup.Normal.map inferInstance _ φ.surjective
   haveI : Group.IsSolvable ((solvableRadical G).map φ.toMonoidHom) :=
-    solvable_of_surjective (φ.toMonoidHom.subgroupMap_surjective _)
+    Group.isSolvable_of_surjective (φ.toMonoidHom.subgroupMap_surjective _)
   exact le_solvableRadical _
 
 theorem map_solvableRadical_eq (φ : G ≃* G) :
@@ -108,7 +108,7 @@ def lineStab (C : Subgroup (Module.End K V)ˣ) (v : V) : Subgroup C where
     Submodule.span K {v}}
   mul_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq] at ha hb ⊢
     have h1 : Submodule.span K {((a * b : C) : (Module.End K V)ˣ).val v} =
         (Submodule.span K {((b : C) : (Module.End K V)ˣ).val v}).map
           ((a : (Module.End K V)ˣ) : Module.End K V) := by
@@ -118,11 +118,11 @@ def lineStab (C : Subgroup (Module.End K V)ˣ) (v : V) : Subgroup C where
   one_mem' := by simp
   inv_mem' := by
     intro a ha
-    simp only [Set.mem_setOf_eq] at ha ⊢
+    simp only [Set.mem_ofPred_eq] at ha ⊢
     have h1 : Submodule.span K {((a⁻¹ : C) : (Module.End K V)ˣ).val v} =
         (Submodule.span K {v}).map (((a⁻¹ : C) : (Module.End K V)ˣ) : Module.End K V) := by
       rw [Submodule.map_span, Set.image_singleton]
-    rw [h1, ← ha, Submodule.map_span, Set.image_singleton, ← Module.End.mul_apply, ← Units.val_mul,
+    rw [h1, ← ha, Submodule.map_span, Set.image_singleton, ← mul_apply_eq_comp, ← Units.val_mul,
       ← Subgroup.coe_mul]
     simpa using ha.symm
 
@@ -139,7 +139,7 @@ theorem index_lineStab_le [Finite V] (C : Subgroup (Module.End K V)ˣ) (v : V) :
       (((b.out : C) : (Module.End K V)ˣ) : Module.End K V) v := h
   change (((a.out⁻¹ : C) : (Module.End K V)ˣ) : Module.End K V)
     ((((b.out : C) : (Module.End K V)ˣ) : Module.End K V) v) = v
-  rw [← h', ← Module.End.mul_apply, ← Units.val_mul, ← Subgroup.coe_mul]
+  rw [← h', ← mul_apply_eq_comp, ← Units.val_mul, ← Subgroup.coe_mul]
   simp
 
 /-- A scalar is in the stabilizer of every line. -/
@@ -183,8 +183,8 @@ theorem commFix_inv {C : Subgroup (Module.End K V)ˣ} {A : Subgroup C} {p : C}
   have h := hv _ (hp a ha) _ (hp b hb)
   have e : a * b * a⁻¹ * b⁻¹ * p =
       p * ((p⁻¹ * a * p) * (p⁻¹ * b * p) * (p⁻¹ * a * p)⁻¹ * (p⁻¹ * b * p)⁻¹) := by group
-  rw [← Module.End.mul_apply, ← Units.val_mul, ← Subgroup.coe_mul, e, Subgroup.coe_mul,
-    Units.val_mul, Module.End.mul_apply, h]
+  rw [← mul_apply_eq_comp, ← Units.val_mul, ← Subgroup.coe_mul, e, Subgroup.coe_mul,
+    Units.val_mul, mul_apply_eq_comp, h]
 
 /-- If every element of `A` multiplies `v` by a scalar, then `v ∈ commFix A`. -/
 theorem mem_commFix_of_smul {C : Subgroup (Module.End K V)ˣ} {A : Subgroup C} {v : V}
@@ -196,13 +196,13 @@ theorem mem_commFix_of_smul {C : Subgroup (Module.End K V)ˣ} {A : Subgroup C} {
   obtain ⟨k', hk'⟩ := h a⁻¹ (A.inv_mem ha)
   obtain ⟨l', hl'⟩ := h b⁻¹ (A.inv_mem hb)
   have hkk' : (((a * a⁻¹ : C) : (Module.End K V)ˣ) : Module.End K V) v = (k * k') • v := by
-    simp only [Subgroup.coe_mul, Units.val_mul, Module.End.mul_apply, hk', map_smul, hk, smul_smul,
+    simp only [Subgroup.coe_mul, Units.val_mul, mul_apply_eq_comp, hk', map_smul, hk, smul_smul,
       mul_comm k k']
   have hll' : (((b * b⁻¹ : C) : (Module.End K V)ˣ) : Module.End K V) v = (l * l') • v := by
-    simp only [Subgroup.coe_mul, Units.val_mul, Module.End.mul_apply, hl', map_smul, hl, smul_smul,
+    simp only [Subgroup.coe_mul, Units.val_mul, mul_apply_eq_comp, hl', map_smul, hl, smul_smul,
       mul_comm l l']
-  simp only [mul_inv_cancel, OneMemClass.coe_one, Units.val_one, Module.End.one_apply] at hkk' hll'
-  simp only [Subgroup.coe_mul, Units.val_mul, Module.End.mul_apply, hl', map_smul, hk', hl, hk,
+  simp only [mul_inv_cancel, OneMemClass.coe_one, Units.val_one, one_apply_eq_self] at hkk' hll'
+  simp only [Subgroup.coe_mul, Units.val_mul, mul_apply_eq_comp, hl', map_smul, hk', hl, hk,
     smul_smul]
   calc _ = (l * l' * (k * k')) • v := by congr 1; ring
     _ = (l * l') • (k * k') • v := by rw [smul_smul]

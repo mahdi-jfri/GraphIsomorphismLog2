@@ -41,11 +41,11 @@ theorem mass_eq_children : ∀ s : Script α,
     rw [mass_eq_children (k S.answer)]
     congr 1
     by_cases hm : m = .cont
-    · have e : callMass m S = (max 1 (S.size : ℝ)) ^ 3 := if_pos hm
-      rw [e, if_pos hm]
+    · have e : callMass m S = (max 1 (S.size : ℝ)) ^ 3 := ite_eq_left hm
+      rw [e, ite_eq_left hm]
       simp [Child.res, State.dres, Res.sz]
-    · have e : callMass m S = 0 := if_neg hm
-      rw [e, if_neg hm]
+    · have e : callMass m S = 0 := ite_eq_right hm
+      rw [e, ite_eq_right hm]
       simp
 
 theorem mem_children {p : ∀ {Ω' C' : Type}, Mode → State Ω' C' → Prop} :
@@ -56,10 +56,10 @@ theorem mem_children {p : ∀ {Ω' C' : Type}, Mode → State Ω' C' → Prop} :
     rcases hc with hc | hc
     · by_cases hm : m = .cont
       · subst hm
-        rw [if_pos rfl, List.mem_singleton] at hc
+        rw [ite_eq_left rfl, List.mem_singleton] at hc
         subst hc
         exact ⟨rfl, h.1⟩
-      · rw [if_neg hm] at hc
+      · rw [ite_eq_right hm] at hc
         cases hc
     · exact mem_children h.2 c hc
 

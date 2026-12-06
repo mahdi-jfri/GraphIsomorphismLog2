@@ -60,11 +60,11 @@ theorem itcs_source_run (I : Iface) {Pg : Program} {Funs₀ : Funs} {A : itcsSou
   let g : ℕ := if Bal then 1 else 0
   have balyes (hg : g≠0) : Bal := by
     by_contra hn
-    simp only [g,if_neg hn] at hg
+    simp only [g,ite_eq_right hn] at hg
     exact hg rfl
   have balno (hg : g=0) : ¬Bal := by
     intro hh
-    simp only [g,if_pos hh] at hg
+    simp only [g,ite_eq_left hh] at hg
     exact Nat.one_ne_zero hg
   have primitive (hn : ¬j<X.fiber.card*X.fiber.card) : PrimitiveColorCuts X.coloring false := by
     by_contra hh

@@ -106,7 +106,7 @@ theorem winRawY_eq {g : Perm Ω} (hg : g ∈ S.G) (ha : toFin e g = a) (i : Fin 
   classical
   unfold winRawY liftColor
   by_cases h : e.symm i ∈ S.dom
-  · simp only [h, dif_pos, if_true, optCode, Function.comp_apply, dstr]
+  · simp only [h, dite_eq_left, ite_true, optCode, Function.comp_apply, dstr]
     congr 2
     rw [State.domHom_apply, ← ha]
     simp [toFin, Equiv.permCongrHom, Equiv.permCongr_apply]

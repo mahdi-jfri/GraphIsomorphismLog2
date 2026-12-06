@@ -40,7 +40,7 @@ theorem dropTriv_cons_of_le {I : Interval Ω} (l : List (Interval Ω)) (h : 2 �
 theorem dropTriv_cons_of_lt {I : Interval Ω} (l : List (Interval Ω)) (h : I.ratio < 2) :
     dropTriv (I :: l) = dropTriv l := by
   simp only [dropTriv, List.filter_cons, decide_eq_true_eq]
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem dropTriv_append (l₁ l₂ : List (Interval Ω)) :
     dropTriv (l₁ ++ l₂) = dropTriv l₁ ++ dropTriv l₂ :=
@@ -62,7 +62,7 @@ theorem hierRho_dropTriv : ∀ l : List (Interval Ω), State.hierRho (dropTriv l
       simp only [State.hierRho, List.map_cons, List.sum_cons] at *
       rw [← State.hierRho, ← State.hierRho, hierRho_dropTriv l]
     · rw [dropTriv_cons_of_lt l (by omega), hierRho_dropTriv l]
-      have : GI.towerRank I.ratio = 0 := by unfold GI.towerRank; rw [if_pos (by omega)]
+      have : GI.towerRank I.ratio = 0 := by unfold GI.towerRank; rw [ite_eq_left (by omega)]
       simp [State.hierRho, this]
 
 /-- A trivial interval adds `0` to `Q` (`log 0 = log 1 = 0`). -/

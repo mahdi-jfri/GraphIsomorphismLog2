@@ -682,7 +682,7 @@ theorem inc_spec (h : PointwiseStab) {P : Program} {b jp : ℕ}
   by_cases h1 : cardFix φ A ∅ = a
   swap
   · -- rule 1 stops
-    rw [if_pos h1]
+    rw [ite_eq_left h1]
     have t1 := t0 0 (by simp [GI.Machine.BinOp.eval, h1])
     refine FunDet.intro hentry ((Det.ite_zero t1 Det.nil).mono ?_)
     have w5 := wt_list_le [kqV, psV, .list [], x0V, .nat B]
@@ -693,7 +693,7 @@ theorem inc_spec (h : PointwiseStab) {P : Program} {b jp : ℕ}
     have m3 := pw 3 12 (by omega)
     simp only [incK]
     omega
-  rw [if_neg (not_not.2 h1)]
+  rw [ite_eq_right (not_not.2 h1)]
   have t1 := t0 1 (by simp [GI.Machine.BinOp.eval, h1])
   set affV : Val := .list ((os.filter tA).map posV) with haffV
   have wAff : affV.wt ≤ 5 * (M + 1) ^ 2 := by
@@ -716,7 +716,7 @@ theorem inc_spec (h : PointwiseStab) {P : Program} {b jp : ℕ}
     (ar [] 5 outV rfl)) fA
   by_cases h2 : os.filter tA ≠ []
   · -- rule 2
-    rw [if_pos h2]
+    rw [ite_eq_left h2]
     have hl : ((os.filter tA).map posV).length ≠ 0 := by
       rw [List.length_map]; exact fun h => h2 (List.eq_nil_of_length_eq_zero h)
     have body := Det.ite_pos (e := incEntry.rule3E b)
@@ -739,7 +739,7 @@ theorem inc_spec (h : PointwiseStab) {P : Program} {b jp : ℕ}
     simp only [List.map, List.sum_cons, List.sum_nil, List.length_cons, List.length_nil] at w6
     simp only [incK]
     omega
-  rw [if_neg h2]
+  rw [ite_eq_right h2]
   have hl0 : ((os.filter tA).map posV).length = 0 := by
     rw [List.length_map]; simpa using h2
   have dl0 := hl0 ▸ Det.length (Det.var' (P := P) (env := [inp, affV]) (i := 1) rfl)
@@ -750,7 +750,7 @@ theorem inc_spec (h : PointwiseStab) {P : Program} {b jp : ℕ}
     Det.arith' (op := .eq) d3 (ar [affV] 4 (.nat a) rfl) hz
   by_cases h3 : cardFix φ A {v | v ∉ W} = a
   · -- rule 3 stops
-    rw [if_pos h3]
+    rw [ite_eq_left h3]
     have t3' := t3 1 (by simp [GI.Machine.BinOp.eval, h3])
     have body := Det.ite_zero (t := .var 1) dl0 (Det.ite_pos t3' one_ne_zero (Det.nil (P := P)) (e := incEntry.rule4E b))
     refine FunDet.intro hentry ((Det.ite_pos t1 one_ne_zero (Det.letE dA body)).mono ?_)
@@ -771,7 +771,7 @@ theorem inc_spec (h : PointwiseStab) {P : Program} {b jp : ℕ}
     simp only [incK]
     omega
   · -- rule 4
-    rw [if_neg h3]
+    rw [ite_eq_right h3]
     have t3' := t3 0 (by simp [GI.Machine.BinOp.eval, h3])
     have gk := Det.get' (ar [affV] 0 kqV rfl) (Det.nat 0) (v := .nat k) rfl
     have gq := Det.get' (ar [affV] 0 kqV rfl) (Det.nat 1) (v := .nat L.q) rfl

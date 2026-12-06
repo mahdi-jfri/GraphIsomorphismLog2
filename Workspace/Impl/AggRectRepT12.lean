@@ -125,15 +125,15 @@ theorem rcR_case_car (ok : RcROk P J) (hst : PointwiseStab)
     rw [rcR_range_finRange]
     refine List.map_congr_left fun j _ => ?_
     have hτσ : τf σ = ((rcRCarD e I hc.1 f).d.embedAlt ⟨σ, hmalt σ hσ⟩).1 :=
-      dif_pos (hmalt σ hσ)
+      dite_eq_left (hmalt σ hσ)
     rw [hτσ]
     have he := rcR_embed_apply e I hc.1 f ⟨σ, hmalt σ hσ⟩ j
     by_cases hj : (j : ℕ) < L.q
-    · rw [if_pos hj, show (j : ℕ) = ((⟨j, hj⟩ : Fin L.q) : ℕ) from rfl, rcR_L_getD]
-      erw [he, dif_pos hj]
+    · rw [ite_eq_left hj, show (j : ℕ) = ((⟨j, hj⟩ : Fin L.q) : ℕ) from rfl, rcR_L_getD]
+      erw [he, dite_eq_left hj]
       rfl
-    · rw [if_neg hj]
-      erw [he, dif_neg hj]
+    · rw [ite_eq_right hj]
+      erw [he, dite_eq_right hj]
   have hE1 : ps.map (fun p => (p.1, encPair (ρf p, p.2))) =
       ps.map fun p => rcRPhi e I hc.1 f (rcRPre e p) := by
     refine List.map_congr_left fun p hp => ?_
@@ -149,7 +149,7 @@ theorem rcR_case_car (ok : RcROk P J) (hst : PointwiseStab)
     refine List.map_congr_left fun σ _ => ?_
     simp only [Function.comp_apply]
     have hτσ : τf σ.1 = ((rcRCarD e I hc.1 f).d.embedAlt ⟨σ.1, hmalt σ.1 σ.2⟩).1 :=
-      dif_pos (hmalt σ.1 σ.2)
+      dite_eq_left (hmalt σ.1 σ.2)
     rw [hτσ]
     rfl
   have hms : ∀ m' ∈ (rcRGens W R ⟨_, h0⟩ ⟨_, h1⟩).map (fun σ => encPair (τf σ, σ)),

@@ -202,7 +202,7 @@ theorem vsPWStep_spec {P : Program} {g pow inl phi Cφ N W : ℕ}
       rw [hb] at dt
       have ev : vsPAccV (vsPWStep (vsPInLB I ws' cs rows) i a) =
           .list [.nat 1, encPerm y, .nat (2 + i)] := by
-        simp only [vsPWStep, hf, if_true,
+        simp only [vsPWStep, hf, ite_true,
           show vsPInLB I ws' cs rows (a.2.1 ^ (2 + i)) = true from hb]; rfl
       rw [ev]
       refine (Det.ite_zero d0 (Det.letE dz (Det.ite_pos dt (by simp) dT))).mono ?_
@@ -212,7 +212,7 @@ theorem vsPWStep_spec {P : Program} {g pow inl phi Cφ N W : ℕ}
       rw [hb] at dt
       have ev : vsPAccV (vsPWStep (vsPInLB I ws' cs rows) i a) =
           .list [.nat 0, encPerm (y ^ (2 + i)), .nat 0] := by
-        simp only [vsPWStep, hf, if_true,
+        simp only [vsPWStep, hf, ite_true,
           show vsPInLB I ws' cs rows (a.2.1 ^ (2 + i)) = false from hb]; rfl
       rw [ev]
       have dt0 : Det P env (.call inl (mk2 (arg 0) (.var 1))) (.nat 0) _ := dt
@@ -258,19 +258,19 @@ theorem vsPWalk_inv {x : Perm (Fin n)} (hx : ib x = false) (k : ℕ) :
     set a := vsPWalk ib k x
     unfold vsPWStep
     by_cases ha : a.1 = 0
-    · rw [if_pos ha]
+    · rw [ite_eq_left ha]
       have hy := h0 ha
       by_cases hb : ib (a.2.1 ^ (2 + k)) = true
-      · rw [if_pos hb]
+      · rw [ite_eq_left hb]
         exact ⟨Or.inr rfl, hz, hib, by simp; omega, by simp, fun _ => ⟨hb, by simp⟩⟩
-      · rw [if_neg hb]
+      · rw [ite_eq_right hb]
         refine ⟨Or.inl rfl, Subgroup.pow_mem _ hz _, by simpa using hb, by simp, fun _ => ?_,
           by simp⟩
         simp only
         rw [hy, ← pow_mul, show k + 1 + 1 = k + 2 from rfl, Nat.factorial_succ (k + 1),
           mul_comm]
         ring_nf
-    · rw [if_neg ha]
+    · rw [ite_eq_right ha]
       have ha1 : a.1 = 1 := by omega
       exact ⟨h01, hz, hib, by omega, fun h => absurd h ha, h1⟩
 

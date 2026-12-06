@@ -312,7 +312,7 @@ theorem vsWEigSplit_spec {P : Program} {f filt mapC rng ne ci : ℕ}
   have wout := wt_vsWPieces_le hpN hDN hsp hspl
   have hsum : (((List.range p).map fun c => vsWVs (F c)).map
       fun x => 3 * (Val.list [.nat 0, x]).wt + 50).sum ≤ p * (200 * (N + 1) ^ 3) := by
-    have := List.sum_le_card_nsmul (((List.range p).map fun c => vsWVs (F c)).map
+    have := List.sum_le_length_nsmul (((List.range p).map fun c => vsWVs (F c)).map
       fun x => 3 * (Val.list [.nat 0, x]).wt + 50) (200 * (N + 1) ^ 3) (by
         intro y hy
         obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy

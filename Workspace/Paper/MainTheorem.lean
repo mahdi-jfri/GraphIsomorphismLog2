@@ -182,7 +182,7 @@ theorem graph_isos_eq_coset (X Y : SimpleGraph (Fin n)) (σ : X ≃g Y) :
     {p : Perm (Fin n) | ∀ u v, X.Adj u v ↔ Y.Adj (p u) (p v)} =
       (σ.toEquiv : Perm (Fin n)) • (GI.Statement.autGroup X : Set (Perm (Fin n))) := by
   ext p
-  simp only [Set.mem_setOf_eq, Set.mem_smul_set, SetLike.mem_coe]
+  simp only [Set.mem_ofPred_eq, Set.mem_smul_set, SetLike.mem_coe]
   constructor
   · intro hp
     refine ⟨(σ.toEquiv : Perm (Fin n))⁻¹ * p, ?_, by simp⟩

@@ -91,7 +91,7 @@ theorem stepOKC_of_move {Pg : Program} {d mv : ℕ} (hd : Pg.funs[d]? = some (cp
     have dh := Det.get' (Det.var' (P := Pg) (env := [st, w]) (i := 1) (v := w) rfl) (Det.nat 0)
       (v := .nat j) rfl
     have dt := Det.arith' (op := .eq) dh (Det.nat 2) (z := 0) (by
-      simp only [GI.Machine.BinOp.eval]; rw [if_neg (by omega)])
+      simp only [GI.Machine.BinOp.eval]; rw [ite_eq_right (by omega)])
     have dv := Det.var' (P := Pg) (env := [st, w]) (i := 1) (v := w) rfl
     refine (Det.ite_zero (t := .call d (.get (.var 1) (.nat 1))) dt dv).post fun c hc =>
       ⟨?_, hww, hp⟩
@@ -111,7 +111,7 @@ theorem stepOKC_of_move {Pg : Program} {d mv : ℕ} (hd : Pg.funs[d]? = some (cp
     refine EvalAll.ite dt (fun _ _ h => ⟨_, h.1⟩) fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     refine EvalAll.call_funAll ds fun v ca h => ?_
     obtain ⟨hv, hca⟩ := h
     rw [hv]

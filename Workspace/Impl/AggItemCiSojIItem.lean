@@ -37,10 +37,10 @@ theorem itcs_imp_part_item {Pg : Program} {Ii : itcsCompIdx} {f mn mt fb B : ℕ
   by_cases htY : ∀ b ∈ Y.fiber, 2 ≤ (Y.comp v b).card
   · obtain ⟨ovs, hs, ho, hg⟩ := itcs_imp_item (P := P₀) L X Y v hmin htY ha
     refine ⟨ovs, _, hs, ho, hg, ?_⟩
-    simpa only [if_pos htY] using hp
+    simpa only [ite_eq_left htY] using hp
   · refine ⟨[], [], itcs_imp_reject X Y v hmin htY, List.Forall₂.nil, ?_, ?_⟩
     · intro o ho
       simp only [List.not_mem_nil] at ho
-    · simpa only [if_neg htY, itciOV, List.map_nil] using hp
+    · simpa only [ite_eq_right htY, itciOV, List.map_nil] using hp
 
 end GI.Impl

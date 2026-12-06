@@ -90,7 +90,7 @@ theorem normCandidate_spec {P : Program} {f all test mem n m k : ℕ}
     change FunDet P test _ _ _ at h
     have heq : normIncQ e x i j (.nat b) =
         decide (i ∈ (e b 0).1 ↔ j ∈ (e (x b) 0).1) := by
-      simp only [normIncQ, dif_pos b.2]
+      simp only [normIncQ, dite_eq_left b.2]
     rw [heq]
     refine h.mono ?_
     have wb := wt_nat_le (b : ℕ)
@@ -108,7 +108,7 @@ theorem normCandidate_spec {P : Program} {f all test mem n m k : ℕ}
     simp only [List.all_map, normCandidateB]
     congr 1
     funext b
-    simp only [Function.comp_apply, normIncQ, dif_pos b.2]
+    simp only [Function.comp_apply, normIncQ, dite_eq_left b.2]
   rw [heq] at ha
   have hs : (((List.finRange n).map (fun b : Fin n => Val.nat b)).map
       (fun _ => 10 ^ 11 * Z ^ 3)).sum = n * (10 ^ 11 * Z ^ 3) := by
@@ -207,7 +207,7 @@ theorem normPoint_spec {P : Program} {f filter cand all test mem m k : ℕ}
     intro j hj
     obtain ⟨j, -, rfl⟩ := List.mem_map.mp hj
     have h := normCandidate_spec hcand hall htest hmem e x.1 i j hZ
-    simpa only [normCandidateQ, dif_pos j.2] using h
+    simpa only [normCandidateQ, dite_eq_left j.2] using h
   have hs := filter_spec hfilter ht
   have heq : ((List.finRange m).map (fun j : Fin m => Val.nat j)).filter
       (normCandidateQ e x.1 i) = [.nat (Q.permHom e hS x i)] := by
@@ -218,7 +218,7 @@ theorem normPoint_spec {P : Program} {f filter cand all test mem m k : ℕ}
     convert h using 2
     apply List.filter_congr
     intro j _
-    simp only [Function.comp_apply, normCandidateQ, dif_pos j.2,
+    simp only [Function.comp_apply, normCandidateQ, dite_eq_left j.2,
       normCandidateB]
   rw [heq] at hs
   have hsum : (((List.finRange m).map (fun j : Fin m => Val.nat j)).map

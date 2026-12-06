@@ -195,7 +195,7 @@ theorem normBlockCell_spec {Pg : Program} {f bits bit mem n m k : ℕ}
     rw [hid] at dd
     have hni : num i = (Q.blk (en.symm i) : ℕ) := by
       rw [hnum]
-      simp only [PrimitiveQuotient.labFin, if_pos hi]
+      simp only [PrimitiveQuotient.labFin, ite_eq_left hi]
     have dn := Det.get' dnum di (encFun_getElem? num i)
     rw [hni] at dn
     obtain ⟨row, htable, hget, rfl⟩ := normTable_get e (Q.blk (en.symm i))
@@ -227,14 +227,14 @@ theorem normBlockCell_spec {Pg : Program} {f bits bit mem n m k : ℕ}
         (Nat.pow_le_pow_right (by omega) (by omega))
     have h15 : Z ≤ Z ^ 5 := Nat.le_self_pow (by norm_num) _
     unfold normBlockAt
-    rw [if_pos hi]
+    rw [ite_eq_left hi]
     refine FunDet.intro hf ((Det.ite_pos (e := .nil) dd (by decide) db).mono ?_)
     change _ ≤ 10 ^ 12 * Z ^ 5
     omega
   · have hid : indF en S.dom i = 0 := by simp [indF, hi]
     rw [hid] at dd
     unfold normBlockAt
-    rw [if_neg hi]
+    rw [ite_eq_right hi]
     refine FunDet.intro hf ((Det.ite_zero (t := .call bits (mk2 (mk2
       (.get (.get (.get (arg 0) (.nat 0)) (.get (.get (arg 0) (.nat 1)) (arg 1))) (.nat 0))
       (.get (arg 0) (.nat 4))) (.get (arg 0) (.nat 3)))) dd Det.nil).mono ?_)

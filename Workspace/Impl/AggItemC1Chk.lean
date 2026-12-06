@@ -230,7 +230,7 @@ theorem it_fixT_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some itFixT) {la
     (by simp only [GI.Machine.BinOp.eval]; split_ifs <;> omega)
   have hv : (itFixQ lab (.nat x)).toNat = GI.Machine.BinOp.eval .sub 1
       (GI.Machine.BinOp.eval .eq (lab x) x) := by
-    simp only [itFixQ, x.isLt, dif_pos, GI.Machine.BinOp.eval]
+    simp only [itFixQ, x.isLt, dite_eq_left, GI.Machine.BinOp.eval]
     by_cases h : lab x = x <;> simp [h]
   rw [boolVal, hv]
   refine StDC.funDet hf e2 ?_

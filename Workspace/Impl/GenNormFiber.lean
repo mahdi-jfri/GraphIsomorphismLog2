@@ -29,9 +29,9 @@ theorem normFiber_count {Ω C : Type} {S : State Ω C} {n : ℕ} (en : Ω ≃ Fi
       Q.blk (en.symm i) = ⟨0, by have := Q.two_le; omega⟩ := by
     unfold PrimitiveQuotient.labFin
     by_cases hi : en.symm i ∈ S.dom
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       exact ⟨fun h => ⟨hi, Fin.ext h⟩, fun h => congrArg Fin.val h.2⟩
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       exact iff_of_false (by have := Q.two_le; omega) (fun h => hi h.1)
   rw [count_map_finRange, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   refine Nat.card_congr

@@ -293,7 +293,7 @@ theorem directSpec (hst : PointwiseStab) (hpre : Preimage) (hfac : NormalizedFac
   subst hx1
   by_cases hs0 : S.size = 0
   · -- 2. an empty domain: the answer is `G`
-    rw [if_pos hs0]
+    rw [ite_eq_left hs0]
     have dR : FunDet Pg rg (.nat k) (encPerm (1 : Perm (Fin k)))
         (loopModK * (k + 1) * ((Val.nat k).wt + k + (encPerm (1 : Perm (Fin k))).wt + 1)) :=
       (range_spec h.cfAt.rgAt k).mono fun w c hw => by
@@ -342,7 +342,7 @@ theorem directSpec (hst : PointwiseStab) (hpre : Preimage) (hfac : NormalizedFac
       clear dS dR dRg dA hown hch fin
       omega
   · -- 3. the value of the fresh state
-    rw [if_neg hs0]
+    rw [ite_eq_right hs0]
     have hsz : 0 < S.size := Nat.pos_of_ne_zero hs0
     refine EvalAll.letE (EvalAll.call_spec (Det.var' (P := Pg)
       (env := [Val.list vs, .nat S.size]) (i := 0) rfl) (prep_spec hst h.prepAt hjs e c S hsz hsv))

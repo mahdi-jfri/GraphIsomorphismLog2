@@ -226,8 +226,8 @@ theorem rc_twT_spec {P : Program} {f fe en : ℕ} (hf : P.funs[f]? = some (rcTwT
   have gt := StDC.arith' (op := .lt) gm ga (z := (rcTw bm r).toNat) (by
     simp only [BinOp.eval, rcTw, ← hlen, List.length_map]
     by_cases h : 2 * out.length ≤ bm.length
-    · rw [if_pos (by omega), decide_eq_true h]; rfl
-    · rw [if_neg (by omega), decide_eq_false h]; rfl) (by
+    · rw [ite_eq_left (by omega), decide_eq_true h]; rfl
+    · rw [ite_eq_right (by omega), decide_eq_false h]; rfl) (by
       have := Bool.toNat_le (rcTw bm r); omega)
   refine StDC.funDet hf gt ?_
   have hW1 : 1 ≤ W + 1 := by omega

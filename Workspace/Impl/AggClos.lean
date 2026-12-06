@@ -44,7 +44,7 @@ theorem closure_cosGens (c : Perm (Fin k)) (gs : List (Perm (Fin k))) :
   · unfold gens
     rw [Subgroup.closure_le]
     intro m hm
-    simp only [cosGens, Set.mem_setOf_eq, List.mem_cons, List.mem_map] at hm
+    simp only [cosGens, Set.mem_ofPred_eq, List.mem_cons, List.mem_map] at hm
     refine Subgroup.subset_closure ?_
     rcases hm with rfl | ⟨h, hh, rfl⟩
     · exact ⟨1, Subgroup.one_mem _, mul_one _⟩
@@ -116,11 +116,11 @@ theorem closure_lift {X : Set (Perm Ω)} (hX : X ⊆ S.G)
     rw [MonoidHom.map_closure]
     congr 1
     ext g
-    simp only [Set.mem_image, Subgroup.coe_subtype, hX', Set.mem_setOf_eq]
+    simp only [Set.mem_image, Subgroup.coe_subtype, hX', Set.mem_ofPred_eq]
     exact ⟨fun ⟨h, hh, he⟩ => he ▸ hh, fun hg => ⟨⟨g, hX hg⟩, hg, rfl⟩⟩
   have hres : restrictAns S X = S.domHom '' X' := by
     ext p
-    simp only [restrictAns, Set.mem_setOf_eq, Set.mem_image, hX']
+    simp only [restrictAns, Set.mem_ofPred_eq, Set.mem_image, hX']
     constructor
     · rintro ⟨g, hg, hgX, rfl⟩; exact ⟨⟨g, hg⟩, hgX, rfl⟩
     · rintro ⟨g, hgX, rfl⟩; exact ⟨g, g.2, hgX, rfl⟩
@@ -160,7 +160,7 @@ theorem closure_translates_lift {ι : Type} (l : List ι) (g : ι → Perm Ω) (
   rw [closure_lift S hX ?_]
   · congr 2
     ext p
-    simp only [restrictAns, Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_smul_set, smul_eq_mul]
+    simp only [restrictAns, Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_smul_set, smul_eq_mul]
     constructor
     · rintro ⟨y, hy, ⟨i, hi, b, hb, rfl⟩, rfl⟩
       refine ⟨i, hi, hi, S.domHom ⟨b, hB i hi hb⟩, ⟨b, hB i hi hb, hb, rfl⟩, ?_⟩
@@ -304,7 +304,7 @@ theorem gens_flatMap {ι : Type} (l : List ι) (f : ι → List (Perm (Fin k)))
   · unfold gens
     rw [Subgroup.closure_le]
     intro m hm
-    simp only [Set.mem_setOf_eq, List.mem_flatMap] at hm
+    simp only [Set.mem_ofPred_eq, List.mem_flatMap] at hm
     obtain ⟨i, hi, hm⟩ := hm
     have : m ∈ Subgroup.closure (X i) := by rw [← h i hi]; exact Subgroup.subset_closure hm
     refine Subgroup.closure_mono ?_ this
@@ -316,7 +316,7 @@ theorem gens_flatMap {ι : Type} (l : List ι) (f : ι → List (Perm (Fin k)))
     have : m ∈ gens (f i) := by rw [h i hi]; exact Subgroup.subset_closure hm
     refine (Subgroup.closure_mono ?_) this
     intro y hy
-    simp only [Set.mem_setOf_eq, List.mem_flatMap]
+    simp only [Set.mem_ofPred_eq, List.mem_flatMap]
     exact ⟨i, hi, hy⟩
 
 /-- **The graph form of the new stage.** Let the window calls be `l`, each with a lift `a` (the

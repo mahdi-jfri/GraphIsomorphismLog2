@@ -118,7 +118,7 @@ theorem itp_shift_pos {lab : Fin q → ℕ} {u u' z : Fin q} (h : ItpBsOK lab u 
 /-- The point at a position below `q` is the entry of the inverse positions. -/
 theorem itpAt_eq {lab : Fin q → ℕ} {p : ℕ} (hp : p < q) (d : Fin q) :
     itpAt lab p d = (itpPosE lab)⁻¹ ⟨p, hp⟩ := by
-  rw [itpAt, dif_pos hp]; rfl
+  rw [itpAt, dite_eq_left hp]; rfl
 
 /-- On `[[L, Pos, Inv, u, u'], z]`: the image of `z` under the block swap of `u` and `u'`. -/
 def itBsB : Expr :=
@@ -215,7 +215,7 @@ theorem it_bsB_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some itBsB) {lab 
         simp only [GI.Machine.BinOp.eval]; omega)
       have hv : (itpBsF lab u u' z : ℕ) =
           ((itpPosE lab)⁻¹ ⟨itpPos lab z - itpPos lab u + itpPos lab u', hp⟩ : Fin q) := by
-        rw [itpBsF, if_pos h, itpAt_eq hp]
+        rw [itpBsF, ite_eq_left h, itpAt_eq hp]
       rw [hv]
       exact StDC.get (vs := (List.finRange q).map fun i => Val.nat ((itpPosE lab)⁻¹ i : ℕ)) gI a1
         (encFun_getElem? (fun i => ((itpPosE lab)⁻¹ i : ℕ))
@@ -227,13 +227,13 @@ theorem it_bsB_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some itBsB) {lab 
           simp only [GI.Machine.BinOp.eval]; omega)
         have hv : (itpBsF lab u u' z : ℕ) =
             ((itpPosE lab)⁻¹ ⟨itpPos lab z - itpPos lab u' + itpPos lab u, hp⟩ : Fin q) := by
-          rw [itpBsF, if_neg h, if_pos h', itpAt_eq hp]
+          rw [itpBsF, ite_eq_right h, ite_eq_left h', itpAt_eq hp]
         rw [hv]
         exact StDC.get (vs := (List.finRange q).map fun i => Val.nat ((itpPosE lab)⁻¹ i : ℕ)) gI a1
           (encFun_getElem? (fun i => ((itpPosE lab)⁻¹ i : ℕ))
             ⟨itpPos lab z - itpPos lab u' + itpPos lab u, hp⟩) (hpt _ (Fin.isLt _)))
       (fun h' => by
-        rw [itpBsF, if_neg h, if_neg h']
+        rw [itpBsF, ite_eq_right h, ite_eq_right h']
         exact gZ) (hpt _ (Fin.isLt _))) (hpt _ (Fin.isLt _))
   exact StDC.funDet hf outer (by omega)
 

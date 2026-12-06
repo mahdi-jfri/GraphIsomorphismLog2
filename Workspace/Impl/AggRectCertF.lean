@@ -433,21 +433,21 @@ theorem rc_certF_spec {P : Program} {f flt2 dg md dr gth fq fnd cf flt et rng mb
     have hro : rcOut D F i₀ n = .list [.nat (rcAt D i₀ (rcPa n tf)), .nat (rcAt D i₀ (rcPb n tf)),
         .nat (rcAt D (rcPu n tf) (rcPb n tf)), .nat (F.getD (rcPa n tf) 0),
         .nat (F.getD (rcPb n tf) 0)] := by
-      unfold rcOut; rw [if_pos htN]
+      unfold rcOut; rw [ite_eq_left htN]
     rw [hro]
     exact g5.mono (by norm_num) (by norm_num)
   have gite := StDC.ite (v := rcOut D F i₀ n) (nt := 100) (Et := 0) (ne := 1) (Ee := 0) gcmp
     (fun h => gOut (by
       by_contra h'
-      simp only [BinOp.eval, if_neg h'] at h
+      simp only [BinOp.eval, ite_eq_right h'] at h
       exact h rfl))
     (fun h => by
       have htN0 : ¬ tf < N := by
         intro h'
-        simp only [BinOp.eval, if_pos h'] at h
+        simp only [BinOp.eval, ite_eq_left h'] at h
         exact absurd h (by norm_num)
       have htN : ¬ tf < n * n * n := by rw [← hNdef]; exact htN0
-      have hro : rcOut D F i₀ n = .list [] := by unfold rcOut; rw [if_neg htN]
+      have hro : rcOut D F i₀ n = .list [] := by unfold rcOut; rw [ite_eq_right htN]
       rw [hro]
       exact StDC.nil (by omega)) hout_w
   have gF' := gF.mono (n' := 1000) (E' := 10 ^ 4 * (W + 1) ^ 40 + 10 ^ 5 * (W + 1) ^ 40)

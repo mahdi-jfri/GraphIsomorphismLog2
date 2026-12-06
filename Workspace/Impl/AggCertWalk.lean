@@ -109,7 +109,7 @@ theorem cpAt_start (κ : ℕ) (O : TestSetOrder q κ) (R : CosetRepFn S.dom) {T 
   have h := certPhase_bind S πd R κ O x y Script.done
   rw [scr_bind_done] at h
   rw [h, hO, certFrom_cons]
-  simp only [cpAt, cpRound, cpStr, cpK, Nat.sub_zero, Bool.false_eq_true, if_false]
+  simp only [cpAt, cpRound, cpStr, cpK, Nat.sub_zero, Bool.false_eq_true, ite_false]
   rfl
 
 /-- **The start, without test sets.** -/
@@ -134,7 +134,7 @@ theorem cpAt_x_end (R : CosetRepFn S.dom) (acc : List (StagePair S)) (T : Finset
       cpAt S πd x y R (.round acc T Ts true 0) := by
   simp only [cpAt]
   rw [cpRound_end]
-  simp only [cpK, cpKx, cpStr, cpRound, Nat.sub_zero, if_true, Bool.false_eq_true, if_false]
+  simp only [cpK, cpKx, cpStr, cpRound, Nat.sub_zero, ite_true, Bool.false_eq_true, ite_false]
   rfl
 
 /-- The pair of final stages of a test set. -/
@@ -148,7 +148,7 @@ theorem cpAt_y_end_cons (R : CosetRepFn S.dom) (acc : List (StagePair S)) (T T' 
       cpAt S πd x y R (.round (acc ++ [cpPair S πd x y T]) T' Ts false 0) := by
   simp only [cpAt]
   rw [cpRound_end]
-  simp only [cpK, cpKy, cpStr, cpRound, Nat.sub_zero, if_true, Bool.false_eq_true, if_false]
+  simp only [cpK, cpKy, cpStr, cpRound, Nat.sub_zero, ite_true, Bool.false_eq_true, ite_false]
   rw [certFrom_cons]
   refine scr_bind_congr _ fun a => scr_bind_congr _ fun b => ?_
   unfold cpKfin
@@ -256,14 +256,14 @@ theorem cpMeas_close {acc : List (StagePair S)} {T : Finset (Fin q)}
 theorem cpMeas_x_end {acc : List (StagePair S)} {T : Finset (Fin q)}
     {Ts : List (Finset (Fin q))} :
     cpMeas n D (.round acc T Ts true 0) < cpMeas n D (.round acc T Ts false n) := by
-  simp only [cpMeas, cpBase, if_true, Bool.false_eq_true, if_false, Nat.sub_self, Nat.sub_zero]
+  simp only [cpMeas, cpBase, ite_true, Bool.false_eq_true, ite_false, Nat.sub_self, Nat.sub_zero]
   apply Nat.mul_lt_mul_of_pos_right _ (by omega)
   nlinarith
 
 theorem cpMeas_y_end_cons {acc acc' : List (StagePair S)} {T T' : Finset (Fin q)}
     {Ts : List (Finset (Fin q))} :
     cpMeas n D (.round acc' T' Ts false 0) < cpMeas n D (.round acc T (T' :: Ts) true n) := by
-  simp only [cpMeas, cpBase, if_true, Bool.false_eq_true, if_false, Nat.sub_self, Nat.sub_zero,
+  simp only [cpMeas, cpBase, ite_true, Bool.false_eq_true, ite_false, Nat.sub_self, Nat.sub_zero,
     List.length_cons]
   apply Nat.mul_lt_mul_of_pos_right _ (by omega)
   nlinarith
@@ -276,7 +276,7 @@ theorem cpMeas_y_end_nil {acc acc' : List (StagePair S)} {T : Finset (Fin q)} :
 /-- The measure at the start of the phase. -/
 theorem cpMeas_start {T : Finset (Fin q)} {Ts : List (Finset (Fin q))} :
     cpMeas n D (.round [] T Ts false 0 : CpPos S q) = (2 * Ts.length + 2) * (n + 1) * (D + 2) := by
-  simp only [cpMeas, cpBase, Bool.false_eq_true, if_false, Nat.sub_zero]
+  simp only [cpMeas, cpBase, Bool.false_eq_true, ite_false, Nat.sub_zero]
   ring
 
 end Meas

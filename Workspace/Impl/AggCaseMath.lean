@@ -105,7 +105,7 @@ theorem ac_aggCase_eq (hH : GI.Cited.gens gs = H)
   have hne : (acDom lab).toFinset.Nonempty ↔ acDom lab ≠ [] := by
     rw [List.toFinset_nonempty_iff, ne_eq]
   by_cases h : acDom lab ≠ []
-  · rw [if_pos (hne.2 h), if_pos h]
-  · rw [if_neg (fun h' => h (hne.1 h')), if_neg h]
+  · rw [ite_eq_left (hne.2 h), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h (hne.1 h')), ite_eq_right h]
 
 end GI.Impl

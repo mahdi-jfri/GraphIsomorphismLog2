@@ -22,7 +22,7 @@ theorem vsHC_basis_ne_nil (h : VsHHyp hs as Lb ys r) : vsHB s Lb r ys ≠ [] := 
   intro he
   have hY := h.bas.2.1
   rw [he] at hY
-  simp only [List.not_mem_nil, Set.setOf_false, Set.image_empty, Subgroup.closure_empty,
+  simp only [List.not_mem_nil, Set.ofPred_false, Set.image_empty, Subgroup.closure_empty,
     bot_sup_eq] at hY
   obtain ⟨x, hx, y, hy, hne⟩ := h.hard.nab
   change y ∈ vsHY hs as ys at hy
@@ -65,7 +65,7 @@ theorem vsHC_head (h : VsHHyp hs as Lb ys r) :
   obtain ⟨hb, hind, -, -⟩ := vsHBas_out hs h.has h.hLb h.hspan h.hys h.hard ys h.inY
   refine ⟨h.hys _ (h.bas.1 _ hm), (h.inY _ (h.bas.1 _ hm)).2, ?_⟩
   have hi := hind 0 hlen
-  simp only [List.take_zero, List.not_mem_nil, Set.setOf_false, Set.image_empty,
+  simp only [List.take_zero, List.not_mem_nil, Set.ofPred_false, Set.image_empty,
     Subgroup.closure_empty, bot_sup_eq] at hi
   rwa [he]
 

@@ -79,7 +79,7 @@ theorem itcq_cfgSpec {F : Funs} {fs fk : ℕ} (hP : ItcqProgs Pg fs fk) :
     refine FunAll.mono hst fun w' cost ⟨hw', hc'⟩ => ⟨hc'.trans hSt, ?_⟩
     subst hw'
     by_cases hc : X.fiber.card = Y.fiber.card
-    · rw [itcqStV, dif_pos hc]
+    · rw [itcqStV, dite_eq_left hc]
       have hlt : X.fiber.card * X.fiber.card < S.N :=
         lt_of_le_of_lt (Nat.mul_le_mul (hnq X) (hnq X)) (itcq_sq_lt hq5 (by omega))
       refine Or.inr ⟨by omega, .solve, _, _, itcqPT X Y hc, _, itciPE X.fiber.card,
@@ -90,7 +90,7 @@ theorem itcq_cfgSpec {F : Funs} {fs fk : ℕ} (hP : ItcqProgs Pg fs fk) :
         trivial, itcq_lt X Y hc hlt, fun ch _ => ?_, fun u hu =>
           ⟨X, x₀, Y, y₀, w, u, hc, rfl, rfl, hob, rfl, hu, hKi, fun ch _ => rfl⟩⟩
       rw [itcq_sb_pair e X x₀ Y y₀ hq5 ch, itcq_script_pos L.toGiantLabels hc]
-    · rw [itcqStV, dif_neg hc]
+    · rw [itcqStV, dite_eq_right hc]
       refine Or.inl ⟨⟨[], []⟩, [], [], w, E, rfl, subset_rfl, fun ch _ => ?_, hKi,
         ⟨List.Forall₂.nil, rfl, fun i h1 => absurd h1 (Nat.not_lt_zero _),
           fun o ho => absurd ho List.not_mem_nil⟩, ?_⟩

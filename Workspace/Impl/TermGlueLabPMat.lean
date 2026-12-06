@@ -122,7 +122,7 @@ theorem tmGLP_coord_class {σN : List (Perm (Fin n))} (hN : gens σN = N) {y : P
     (QuotientGroup.mk' _).comp (Subgroup.inclusion hN.le)
   have hπ : ∀ w (hw : w ∈ gens σN), π ⟨w, hw⟩ = tmGLc N φ x w := by
     intro w hw
-    simp only [π, tmGLc, dif_pos (hN ▸ hw)]
+    simp only [π, tmGLc, dite_eq_left (hN ▸ hw)]
     rfl
   have hm := linElementCoordinates_map σN π y hy prog z hp he
   have hv : (fun i : Fin σN.length => π (linIntoSubgroup (gens σN) σN[i.val])) =
@@ -130,7 +130,7 @@ theorem tmGLP_coord_class {σN : List (Perm (Fin n))} (hN : gens σN = N) {y : P
     funext i
     have hi : σN[i.val] ∈ gens σN := Subgroup.subset_closure (List.getElem_mem _)
     rw [show linIntoSubgroup (gens σN) σN[i.val] = ⟨σN[i.val], hi⟩ from by
-      simp [linIntoSubgroup, dif_pos hi]]
+      simp [linIntoSubgroup, dite_eq_left hi]]
     exact hπ _ hi
   rw [hv, hπ y hy] at hm
   exact congrArg Additive.ofMul hm

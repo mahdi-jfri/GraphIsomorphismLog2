@@ -35,7 +35,7 @@ theorem vsHFlat_inj (D : ℕ) : Function.Injective (vsHFlat p D) := by
     have := i.2; have := j.2; nlinarith
   have := congrFun hM ⟨(i : ℕ) * D + j, hk⟩
   simp only [vsHFlat, LinearMap.comp_apply, vsWR_apply, vsPFlat, LinearMap.coe_mk, AddHom.coe_mk,
-    dif_pos hk, Pi.zero_apply] at this
+    dite_eq_left hk, Pi.zero_apply] at this
   have e1 : ((i : ℕ) * D + j) / D = i := by
     rw [Nat.add_comm, Nat.add_mul_div_right _ _ hD, Nat.div_eq_of_lt j.2, zero_add]
   have e2 : ((i : ℕ) * D + j) % D = j := by
@@ -63,7 +63,7 @@ theorem vsH_finrank_span {D : ℕ} {Lb : List (List (List ℕ))} (hLb : ∀ M �
     rw [vsFMatSpan, Submodule.map_span, vsWSp]
     congr 1
     ext v
-    simp only [Set.mem_image, Set.mem_setOf_eq, List.mem_map]
+    simp only [Set.mem_image, Set.mem_ofPred_eq, List.mem_map]
     constructor
     · rintro ⟨_, ⟨M, hM, rfl⟩, rfl⟩
       refine ⟨M.flatten, ⟨M, hM, rfl⟩, ?_⟩
@@ -77,7 +77,7 @@ theorem vsH_finrank_span {D : ℕ} {Lb : List (List (List ℕ))} (hLb : ∀ M �
       Set.range fun i : Fin (vsWBas p (Lb.map List.flatten)).length =>
         vsWV p (D * D) (vsWBas p (Lb.map List.flatten))[i] := by
     ext v
-    simp only [Set.mem_setOf_eq, Set.mem_range]
+    simp only [Set.mem_ofPred_eq, Set.mem_range]
     constructor
     · rintro ⟨u, hu, rfl⟩
       obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hu
@@ -118,7 +118,7 @@ theorem vsH_finrank_L [Fact I.p.Prime] (hs : VsQStOK s) {as : List (Perm (Fin I.
     have hset : {X | ∃ g ∈ as.map (vsPLocL I s.ws' (vsQCs s)), vsFMatrix I.p (vsQD s) g = X} =
         Matrix.transpose '' {X | ∃ a ∈ as, vsQLam s a = X} := by
       ext X
-      simp only [Set.mem_setOf_eq, List.mem_map, Set.mem_image]
+      simp only [Set.mem_ofPred_eq, List.mem_map, Set.mem_image]
       constructor
       · rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩
         exact ⟨vsQLam s a, ⟨a, ha, rfl⟩, (vsFMatrix_loc a).symm⟩

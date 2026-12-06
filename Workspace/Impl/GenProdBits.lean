@@ -194,8 +194,8 @@ theorem pb_spec {P : Program} {b beq : ℕ} (h : P.HasAt b (pbFuns b beq))
       rw [hbv, hbt]
       unfold rowBit boolVal
       by_cases hc : (rows pf).getD (r - i) [] = (rows qf).getD (r - i) []
-      · rw [if_pos hc, decide_eq_true hc]; rfl
-      · rw [if_neg hc, decide_eq_false hc]; rfl
+      · rw [ite_eq_left hc, decide_eq_true hc]; rfl
+      · rw [ite_eq_right hc, decide_eq_false hc]; rfl
     rw [hbv'] at dcall
     -- the body
     have dB := Det.var' (P := P) (env := [A, .nat (bt (r - i))]) (i := 1) (v := .nat (bt (r - i))) rfl
@@ -363,7 +363,7 @@ theorem pbTab_spec {P : Program} {bm fs bl beq : ℕ} (hmap : P.HasAt bm (mapFun
       have := wt_nat_le (leadN (rowBit rows (pairFst j) (pairSnd j)) r (r + 1))
       have := pbSel_le rows r 0 j
       have := pbSel_le rows r 1 j
-      simp only [pbSel, if_true, one_ne_zero, if_false] at *
+      simp only [pbSel, ite_true, one_ne_zero, ite_false] at *
       simp only [pbAcc]
       omega
     have := Nat.lt_two_pow_self (n := r + 1)

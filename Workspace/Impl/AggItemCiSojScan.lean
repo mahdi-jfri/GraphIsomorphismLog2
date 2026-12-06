@@ -45,7 +45,7 @@ open Classical in
 theorem itcs_impQ_iff (X : PairCfg q) (t : Fin (X.fiber.card * X.fiber.card)) :
     itcsImpQ X (.nat t) = true ↔
       ImpPair X ((itciPE X.fiber.card).symm t).1 ((itciPE X.fiber.card).symm t).2 := by
-  simp only [itcsImpQ, dif_pos t.isLt, decide_eq_true_eq]
+  simp only [itcsImpQ, dite_eq_left t.isLt, decide_eq_true_eq]
 
 /-- The forward scan index, with `n²` as its no-hit value. -/
 noncomputable def itcsImpScan (X : PairCfg q) : ℕ :=

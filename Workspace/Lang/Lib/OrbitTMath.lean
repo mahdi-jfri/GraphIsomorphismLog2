@@ -67,8 +67,8 @@ theorem addImg_eq (act : Perm (Fin n) → X → X) (p : X × Perm (Fin n))
     addImg act p L g = if act g p.1 ∈ L.map Prod.fst then L else L ++ [(act g p.1, g * p.2)] := by
   unfold addImg
   by_cases h : act g p.1 ∈ L.map Prod.fst
-  · rw [if_pos ((findIdx_lt_iff L _).mpr h), if_pos h]
-  · rw [if_neg (fun h' => h ((findIdx_lt_iff L _).mp h')), if_neg h]
+  · rw [ite_eq_left ((findIdx_lt_iff L _).mpr h), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h ((findIdx_lt_iff L _).mp h')), ite_eq_right h]
 
 theorem prefix_addImg (act : Perm (Fin n) → X → X) (p : X × Perm (Fin n))
     (L : List (X × Perm (Fin n))) (g : Perm (Fin n)) : L <+: addImg act p L g := by
@@ -168,7 +168,7 @@ theorem closed_procStep (act : Perm (Fin n) → X → X) (gs : List (Perm (Fin n
     rcases Nat.lt_succ_iff_lt_or_eq.mp hji with hji | rfl
     · exact (hpre.map Prod.fst).subset (hc j hjL hji g hg)
     · unfold procStep
-      rw [dif_pos hjL]
+      rw [dite_eq_left hjL]
       exact mem_foldl_addImg act _ gs L g hg
   · -- a pair added at step `i` sits at position `≥ |L|`, so `i < |L|` and `j > i`
     exfalso
@@ -216,7 +216,7 @@ theorem Good.length_le {act : Perm (Fin n) → X → X} {gs : List (Perm (Fin n)
   classical
   have hsub : ((L.map Prod.fst).toFinset : Set X) ⊆ actOrbit act gs x₀ := by
     intro y hy
-    simp only [List.coe_toFinset, List.mem_map, Set.mem_setOf_eq] at hy
+    simp only [List.coe_toFinset, List.mem_map, Set.mem_ofPred_eq] at hy
     obtain ⟨p, hp, rfl⟩ := hy
     exact ⟨p.2, (hL.2 p hp).1, (hL.2 p hp).2⟩
   have h1 := Set.ncard_le_ncard hsub (actOrbit_finite act gs x₀)

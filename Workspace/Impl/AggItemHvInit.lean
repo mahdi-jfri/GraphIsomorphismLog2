@@ -51,7 +51,7 @@ theorem itHv_tw_choice {ps : List (Perm (Fin k) × Perm (Fin L.q))} (hps : PairG
   have hcC : Φᶜ.card = L.q - Φ.card := by
     rw [Finset.card_compl, Fintype.card_fin]
   by_cases h2 : 1 < L.q - Φ.card
-  · rw [if_pos h2, if_neg one_ne_zero]
+  · rw [ite_eq_left h2, ite_eq_right one_ne_zero]
     have hc := itHv_posInv_not_mem hd ⟨0, by omega⟩ (by rw [hcC]; show 0 < L.q - Φ.card; omega)
     have hd' := itHv_posInv_not_mem hd ⟨1, by omega⟩ (by rw [hcC]; show 1 < L.q - Φ.card; omega)
     have hcd : (itpPosE (itHvLab Φ))⁻¹ ⟨0, by omega⟩ ≠ (itpPosE (itHvLab Φ))⁻¹ ⟨1, by omega⟩ := by
@@ -59,7 +59,7 @@ theorem itHv_tw_choice {ps : List (Perm (Fin k) × Perm (Fin L.q))} (hps : PairG
       have := (itpPosE (itHvLab Φ))⁻¹.injective h
       simp at this
     exact it_hv_tw_of hps ha hb hab hc hd' hcd ha₁
-  · rw [if_neg h2, if_pos rfl, map_one]
+  · rw [ite_eq_right h2, ite_eq_left rfl, map_one]
     exact it_hv_tw_one (by omega)
 
 /-- **The pairs of `A`**: `itHvAL Φ fx` are graph pairs of `F ⊓ π⁻¹(Alt(Φ) × Alt(C))` when

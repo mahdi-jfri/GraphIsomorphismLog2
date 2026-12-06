@@ -163,7 +163,7 @@ theorem hnfPiv_spec {P : Program} {b : ℕ} (h : P.HasAt b (hnfPivFuns b))
           · have : ¬ ((Nat.bits (W ⟨i, hi⟩ k).natAbs).map
                 fun b => Val.nat (if b then 1 else 0)).length = 0 :=
               fun e => hw ((hnf_encInt_bits_length _).mp e)
-            simp only [h0, if_true, this, if_false]
+            simp only [h0, ite_true, this, ite_false]
             simp [hnfPivCode, h0, hi, hw]
         · simp [h0, hnfPivCode]
       rw [hv] at dout

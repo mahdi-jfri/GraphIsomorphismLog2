@@ -40,13 +40,13 @@ noncomputable def rowLab (e : Ω ≃ Fin k) {S : State Ω C} {L : GiantLabels S}
 theorem rowLab_off (e : Ω ≃ Fin k) {S : State Ω C} {L : GiantLabels S} (J : JohnsonBlocks S L)
     {i : Fin k} (hi : e.symm i ∉ S.dom) : rowLab e J i = L.q := by
   unfold rowLab lblOf
-  rw [dif_neg hi, zero_add, Nat.mod_eq_of_lt (by omega)]
+  rw [dite_eq_right hi, zero_add, Nat.mod_eq_of_lt (by omega)]
 
 theorem rowLab_on (e : Ω ≃ Fin k) {S : State Ω C} {L : GiantLabels S} (J : JohnsonBlocks S L)
     {i : Fin k} (hi : e.symm i ∈ S.dom) {a : Fin L.q} (ha : J.p ⟨_, hi⟩ = {a}) :
     rowLab e J i = a := by
   unfold rowLab lblOf
-  rw [dif_pos hi, ha]
+  rw [dite_eq_left hi, ha]
   rw [findIdx_indicator a _ (fun t => by simp)]
   have ha' := a.2
   rw [show (a : ℕ) + 1 + L.q = a + (L.q + 1) by omega, Nat.add_mod_right,
@@ -100,20 +100,20 @@ theorem rowPart_val [Finite Ω] (e : Ω ≃ Fin k) {S : State Ω C} {L : GiantLa
       refine iff_of_false (by omega) fun h => ?_
       have h' : (if h : e.symm i ∈ S.dom then some (label (e.symm i)) else none) =
           (if h : e.symm j ∈ S.dom then some (label (e.symm j)) else none) := h
-      rw [dif_pos hi, dif_neg hj] at h'
+      rw [dite_eq_left hi, dite_eq_right hj] at h'
       exact absurd h' (by simp)
     · rw [hon j hj, rowLab_off e J hi]
       have := (label (e.symm j)).2
       refine iff_of_false (by omega) fun h => ?_
       have h' : (if h : e.symm i ∈ S.dom then some (label (e.symm i)) else none) =
           (if h : e.symm j ∈ S.dom then some (label (e.symm j)) else none) := h
-      rw [dif_neg hi, dif_pos hj] at h'
+      rw [dite_eq_right hi, dite_eq_left hj] at h'
       exact absurd h' (by simp)
     · rw [rowLab_off e J hi, rowLab_off e J hj]
       refine iff_of_true rfl ?_
       show (if h : e.symm i ∈ S.dom then some _ else none) =
         (if h : e.symm j ∈ S.dom then some _ else none)
-      rw [dif_neg hi, dif_neg hj]
+      rw [dite_eq_right hi, dite_eq_right hj]
 
 /-! ### The program -/
 

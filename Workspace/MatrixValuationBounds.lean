@@ -12,8 +12,9 @@ theorem valuation_pow_sub_one_log_bound (hq : 1 < q) {e : ℕ} (he : 0 < e) :
     (padicValNat p (q ^ e - 1) : ℝ) * Real.log p ≤ (e : ℝ) * Real.log q := by
   have hpow : 1 < q ^ e := one_lt_pow₀ hq (by omega)
   have hpos : 0 < q ^ e - 1 := by omega
-  have hle : p ^ padicValNat p (q ^ e - 1) ≤ q ^ e :=
-    (Nat.le_of_dvd hpos pow_padicValNat_dvd).trans (Nat.sub_le _ _)
+  have hle : p ^ padicValNat p (q ^ e - 1) ≤ q ^ e := by
+    rw [Nat.padicValNat_def]
+    exact (Nat.le_of_dvd hpos (pow_multiplicity_dvd p _)).trans (Nat.sub_le _ _)
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
   have hreal : (p : ℝ) ^ padicValNat p (q ^ e - 1) ≤ (q : ℝ) ^ e := by
     exact_mod_cast hle
@@ -24,7 +25,7 @@ theorem valuation_factorial_real_bound (u : ℕ) :
     (padicValNat p u.factorial : ℝ) ≤ (u : ℝ) / (p - 1 : ℝ) := by
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
   have hn : (p - 1) * padicValNat p u.factorial ≤ u := by
-    rw [sub_one_mul_padicValNat_factorial]
+    rw [Nat.padicValNat_def, hp.out.sub_one_mul_multiplicity_factorial]
     exact Nat.sub_le _ _
   have hr : ((p : ℝ) - 1) * (padicValNat p u.factorial : ℝ) ≤ (u : ℝ) := by
     have hr' : ((p - 1 : ℕ) : ℝ) * (padicValNat p u.factorial : ℝ) ≤ (u : ℝ) := by

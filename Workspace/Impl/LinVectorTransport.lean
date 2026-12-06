@@ -84,7 +84,7 @@ theorem linVectorTransport_spec (h : VectorStabilizer) {P : Program} {b j : ℕ}
     intro k cl hcl
     have hk : k = 1 := Val.nat.inj hcl.1
     subst k
-    simp only [show ¬ (1 = 0) by decide, if_false]
+    simp only [show ¬ (1 = 0) by decide, ite_false]
     refine (EvalAll.mk2_last dget target).mono ?_
     intro out cost ho
     obtain ⟨tv, ct, ⟨⟨htv, hct⟩, wtv⟩, rfl, hcost⟩ := ho

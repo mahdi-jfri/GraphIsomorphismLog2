@@ -47,14 +47,15 @@ theorem valuation_pow_sub_one_of_order_dvd (hodd : Odd p) (hq : 1 < q)
   have hu : j / e ≠ 0 := by
     have hle : e ≤ j := Nat.le_of_dvd hj he
     exact Nat.ne_of_gt (Nat.div_pos hle hepos)
-  have hlte := padicValNat.pow_sub_pow hodd hpower hdiv hcoprime hu
+  have hlte := Nat.multiplicity_pow_sub_pow hodd hpower hdiv hcoprime hu
   simp only [one_pow] at hlte
   rw [← pow_mul, Nat.mul_div_cancel' he] at hlte
-  exact hlte
+  simpa only [Nat.padicValNat_def] using hlte
 
 theorem valuation_pow_sub_one_of_order_not_dvd (hq : 1 < q) {j : ℕ}
-    (he : ¬residueOrder p q ∣ j) : padicValNat p (q ^ j - 1) = 0 :=
-  padicValNat.eq_zero_of_not_dvd (fun h => he ((prime_dvd_pow_sub_one_iff hq j).1 h))
+    (he : ¬residueOrder p q ∣ j) : padicValNat p (q ^ j - 1) = 0 := by
+  rw [Nat.padicValNat_def]
+  exact multiplicity_eq_zero_of_not_dvd (fun h => he ((prime_dvd_pow_sub_one_iff hq j).1 h))
 
 /-- Summing the actual valuations at the multiples of the residue order
 produces the factorial term; no valuation formula is assumed. -/
@@ -63,15 +64,15 @@ theorem valuation_sum (hodd : Odd p) (hq : 1 < q) (hpq : ¬p ∣ q) (d : ℕ) :
       (d / residueOrder p q) * padicValNat p (q ^ residueOrder p q - 1) +
         padicValNat p (d / residueOrder p q).factorial := by
   induction d with
-  | zero => simp
+  | zero => simp [Nat.padicValNat_def]
   | succ d ih =>
     rw [Finset.sum_range_succ, ih]
     by_cases he : residueOrder p q ∣ d + 1
     · have hf : padicValNat p (d / residueOrder p q + 1).factorial =
           padicValNat p (d / residueOrder p q + 1) +
             padicValNat p (d / residueOrder p q).factorial := by
-        rw [Nat.factorial_succ]
-        exact padicValNat.mul (Nat.succ_ne_zero _) (Nat.factorial_ne_zero _)
+        simp only [Nat.padicValNat_def, Nat.factorial_succ]
+        exact Nat.multiplicity_mul (Nat.succ_ne_zero _) (Nat.factorial_ne_zero _)
       rw [valuation_pow_sub_one_of_order_dvd hodd hq hpq (by omega) he,
         Nat.succ_div_of_dvd he, hf]
       ring
@@ -83,10 +84,11 @@ theorem valuation_finset_prod {A : Type*} (s : Finset A) (f : A → ℕ)
     padicValNat p (∏ a ∈ s, f a) = ∑ a ∈ s, padicValNat p (f a) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty => simp [Nat.padicValNat_def]
   | @insert a s ha ih =>
+    simp only [Nat.padicValNat_def] at ih ⊢
     rw [Finset.prod_insert ha, Finset.sum_insert ha,
-      padicValNat.mul (hf a (Finset.mem_insert_self _ _))
+      Nat.multiplicity_mul (hf a (Finset.mem_insert_self _ _))
         (Finset.prod_ne_zero_iff.mpr (fun b hb => hf b (Finset.mem_insert_of_mem hb))),
       ih (fun b hb => hf b (Finset.mem_insert_of_mem hb))]
 
@@ -97,8 +99,9 @@ theorem valuation_order_factor (hq : 1 < q) (hpq : ¬p ∣ q) {i d : ℕ} (hi : 
   have hsub : q ^ (d - i) - 1 ≠ 0 := by
     have hpow : 1 < q ^ (d - i) := one_lt_pow₀ hq (by omega)
     omega
-  rw [hfactor, padicValNat.mul hsub (pow_ne_zero _ (by omega)),
-    padicValNat.pow, padicValNat.eq_zero_of_not_dvd hpq]
+  simp only [Nat.padicValNat_def]
+  rw [hfactor, Nat.multiplicity_mul hsub (pow_ne_zero _ (by omega)),
+    Nat.multiplicity_pow, multiplicity_eq_zero_of_not_dvd hpq]
   simp
 
 theorem valuation_order_product (hq : 1 < q) (hpq : ¬p ∣ q) (d : ℕ) :

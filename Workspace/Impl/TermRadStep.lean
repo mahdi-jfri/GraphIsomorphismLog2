@@ -282,7 +282,7 @@ theorem rad_ite_zero {P : Program} {env : List Val} {c t e : Expr} {cc : ℕ}
   EvalAll.ite hc (fun _ _ h => ⟨0, h.1⟩) fun y cc' h => by
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact he.mono fun w ce hw => ⟨ce, hw, by omega⟩
 
 end GI.Impl

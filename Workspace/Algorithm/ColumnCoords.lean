@@ -252,15 +252,15 @@ theorem local_move {h : Perm I.B} (hh : h ∈ I.Hb) :
   rw [State.domHom_apply] at h2
   exact h2
 
-theorem lvlPart_of_lt {j : ℕ} (h : j < I.loc.length) : I.lvlPart j = I.loc[j].part := dif_pos h
+theorem lvlPart_of_lt {j : ℕ} (h : j < I.loc.length) : I.lvlPart j = I.loc[j].part := dite_eq_left h
 
-theorem lvlPart_of_ge {j : ℕ} (h : ¬ j < I.loc.length) : I.lvlPart j = ⊤ := dif_neg h
+theorem lvlPart_of_ge {j : ℕ} (h : ¬ j < I.loc.length) : I.lvlPart j = ⊤ := dite_eq_right h
 
 theorem lvl_of_lt {j : ℕ} (h : j < I.loc.length) : RowForm.lvl I.e I.i0 I.loc j =
-    Setoid.comap (fun c => (I.e (c, I.i0) : Ω)) I.loc[j].part := dif_pos h
+    Setoid.comap (fun c => (I.e (c, I.i0) : Ω)) I.loc[j].part := dite_eq_left h
 
 theorem lvl_of_ge {j : ℕ} (h : ¬ j < I.loc.length) : RowForm.lvl I.e I.i0 I.loc j = ⊤ :=
-  dif_neg h
+  dite_eq_right h
 
 /-- The partition of the `j`-th local level is a block system of the domain. -/
 theorem lvlPart_inv (j : ℕ) : ∀ g ∈ S.G, ∀ v ∈ S.dom, ∀ w ∈ S.dom,
@@ -319,7 +319,7 @@ theorem blk_eq_of_mem : ∀ (j : ℕ) {c d : I.B}, d ∈ I.blk j c → I.blk j d
   | 0, _, _, h => by simp only [blk, Set.mem_singleton_iff] at h ⊢; rw [h]
   | j + 1, c, d, h => by
     ext x
-    simp only [blk, Set.mem_setOf_eq] at h ⊢
+    simp only [blk, Set.mem_ofPred_eq] at h ⊢
     exact ⟨fun hx => Setoid.trans' _ h hx, fun hx => Setoid.trans' _ (Setoid.symm' _ h) hx⟩
 
 theorem blk_eq_iff (j : ℕ) (c d : I.B) : I.blk j c = I.blk j d ↔ d ∈ I.blk j c := by
@@ -333,7 +333,7 @@ theorem blk_smul (h : I.Hb) : ∀ (j : ℕ) (c : I.B), h • I.blk j c = I.blk j
   | j + 1, c => by
     ext x
     rw [Set.mem_smul_set_iff_inv_smul_mem]
-    simp only [blk, Set.mem_setOf_eq]
+    simp only [blk, Set.mem_ofPred_eq]
     rw [← I.lvl_inv j h.2 c ((h⁻¹ : I.Hb) • x)]
     simp [smul_eq]
 
@@ -408,7 +408,7 @@ theorem domKer_le {X Y : Type*} {c : S.dom → X} {c' : S.dom → Y}
   change (if h : x ∈ S.dom then some (c' ⟨x, h⟩) else none) =
     (if h : y ∈ S.dom then some (c' ⟨y, h⟩) else none)
   by_cases hx : x ∈ S.dom <;> by_cases hy : y ∈ S.dom <;>
-    simp only [hx, hy, dif_pos, dif_neg, not_false_eq_true, Option.some_inj,
+    simp only [hx, hy, dite_eq_left, dite_eq_right, not_false_eq_true, Option.some_inj,
       reduceCtorEq] at hxy ⊢
   exact h _ _ hxy
 

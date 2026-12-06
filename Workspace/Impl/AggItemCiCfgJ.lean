@@ -107,8 +107,8 @@ theorem itcq_nfT_spec {f fb : ℕ} (hf : P.funs[f]? = some (itcqNfT fb))
   have hv : (boolVal (itcqNq X (.nat a))).wt ≤ W := (wt_boolVal_le _).trans (by omega)
   rw [itcq_nq_val] at hv ⊢
   have body := StDC.ite (nt := 1) (Et := 0) (ne := 1) (Ee := 0) c
-    (fun h => by rw [if_neg h]; exact StDC.nat 0 (by omega))
-    (fun h => by rw [if_pos h]; exact StDC.nat 1 (by omega)) hv
+    (fun h => by rw [ite_eq_right h]; exact StDC.nat 0 (by omega))
+    (fun h => by rw [ite_eq_left h]; exact StDC.nat 1 (by omega)) hv
   exact StDC.funDet hf body (by omega)
 
 /-- **The points outside the fiber** of `Z`, in cost `itcqFlC W`. -/
@@ -342,12 +342,12 @@ theorem itcq_csB_spec {f sm fs : ℕ} (hf : P.funs[f]? = some (itcqCsB sm))
   have it := StDC.ite (v := .nat (b' : ℕ)) eqc
     (fun h => by
       rw [Machine.BinOp.eval_eq] at h
-      have he : X.col a a = X.col b b := by by_contra h'; exact h (if_neg h')
-      rw [hb', if_pos he]; exact eb)
+      have he : X.col a a = X.col b b := by by_contra h'; exact h (ite_eq_right h')
+      rw [hb', ite_eq_left he]; exact eb)
     (fun h => by
       rw [Machine.BinOp.eval_eq] at h
-      have he : X.col a a ≠ X.col b b := fun e => by rw [if_pos e] at h; exact one_ne_zero h
-      rw [hb', if_neg he]; exact ea) (by omega)
+      have he : X.col a a ≠ X.col b b := fun e => by rw [ite_eq_left e] at h; exact one_ne_zero h
+      rw [hb', ite_eq_right he]; exact ea) (by omega)
   have hab := wt_list2_le (.nat (a : ℕ)) (.nat (b' : ℕ))
   have hla := wt_nat_le (a : ℕ)
   have hlb := wt_nat_le (b' : ℕ)

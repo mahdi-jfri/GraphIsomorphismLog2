@@ -237,7 +237,7 @@ noncomputable def enc (P : PairCfg q) (v : ℕ) : Color P.fiber.card :=
 theorem enc_inj (P : PairCfg q) {v w : ℕ} (hv : v ∈ P.vals) (hw : w ∈ P.vals)
     (h : P.enc v = P.enc w) : v = w := by
   unfold enc at h
-  rw [dif_pos hv, dif_pos hw] at h
+  rw [dite_eq_left hv, dite_eq_left hw] at h
   have h' : (P.vals.orderIsoOfFin rfl).symm ⟨v, hv⟩ = (P.vals.orderIsoOfFin rfl).symm ⟨w, hw⟩ := by
     have := congrArg Fin.val h
     exact Fin.ext this
@@ -521,7 +521,7 @@ theorem cfgQuery_covers {X Y : PairCfg L.q} (hc : X.fiber.card = Y.fiber.card) :
           ∀ a, a ∉ X.fiber → Y.col ((σ : Perm (Fin L.q)) a) ((σ : Perm (Fin L.q)) a) = X.col a a :=
     ⟨p, hpA, e, fun i => (hp i).symm, hm.2.2⟩
   simp only [cfgQuery]
-  exact ⟨_, dif_pos hex⟩
+  exact ⟨_, dite_eq_left hex⟩
 
 open Classical in
 /-- **The item of a configuration branch for `q ≤ λ`** (Algorithm `alg:auxiliary`): if the two

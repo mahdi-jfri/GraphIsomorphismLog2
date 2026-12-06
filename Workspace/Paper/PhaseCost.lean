@@ -175,7 +175,7 @@ theorem orbitReps_ne_nil {Ω C : Type} [Finite Ω] {S : State Ω C} (hne : S.dom
   have haa : orbRep S.G a = a :=
     orbRep_congr (orb_eq_of_mem (orbRep_mem S.G v))
   unfold orbitReps
-  rw [dif_pos hfin]
+  rw [dite_eq_left hfin]
   intro h
   have : a ∈ (hfin.toFinset.filter fun u => orbRep S.G u = u).toList := by
     simp [ha, haa]
@@ -541,14 +541,14 @@ theorem giant_bound (hw : NodeBound w cw af) (hαγ : 2 * P.α ≤ P.γ) (hα : 
           subst hm'
           have := solve_le r' hb (hsz'.trans (by rw [hN]; exact rpow_le_rpow_gamma hN1 hαγ))
             (hroots _ hnd)
-          simp only [reduceCtorEq, if_false, add_zero]
+          simp only [reduceCtorEq, ite_false, add_zero]
           linarith
         · simp only at hm' e' hch
           subst hm' e'
           replace hch : ChargedCall P T T' := hch
           have := call_bound hw hb r' (hch.N_eq.trans hN)
             ((size_le_of_subset hch.sub).trans hsz) (hroots _ hnd)
-          simp only [if_true]
+          simp only [ite_true]
           linarith
       calc (e.calls.map fun nd => nd.run.total w).sum
           ≤ (e.calls.map fun nd => (c + Fm) + (if nd.m = .cont then
@@ -646,7 +646,7 @@ theorem leaf_cost (hw : NodeBound w cw af) (hcw : 0 ≤ cw)
     nlinarith
   by_cases hv : VGood cσ N v
   swap
-  · simp only [vcost, hv, if_false]; linarith
+  · simp only [vcost, hv, ite_false]; linarith
   rw [vcost_of hv]
   obtain ⟨hinv, hsz, hok, -⟩ := hv
   rw [phaseTree_kind_of hinv] at hk
@@ -692,7 +692,7 @@ theorem toll_bound (hw : NodeBound w cw af) (hcw : 0 ≤ cw) (haf : 0 ≤ af) (h
     have := expLogSq_nonneg 20 N; positivity
   by_cases hv : VGood cσ N v
   swap
-  · simp only [f, vcost, hv, if_false]
+  · simp only [f, vcost, hv, ite_false]
     exact add_nonneg hK0 (List.sum_nonneg fun x hx => by
       obtain ⟨u, -, rfl⟩ := List.mem_map.1 hx; exact hf0 u)
   have hfv : f v = v.leaf.run.total w + 4 * c := vcost_of hv
@@ -782,7 +782,7 @@ theorem toll_bound (hw : NodeBound w cw af) (hcw : 0 ≤ cw) (haf : 0 ≤ af) (h
     | solve =>
       have : IsEmpty (Fin I.k) :=
         ⟨fun j => by rcases hmode j with h | h <;> exact absurd h.1 (by decide)⟩
-      simp only [runKind, reduceCtorEq, if_false, Finset.univ_eq_empty, Finset.sum_empty]
+      simp only [runKind, reduceCtorEq, ite_false, Finset.univ_eq_empty, Finset.sum_empty]
       have : (0 : ℝ) ≤ (((NodeKind.charged (List.ofFn fun j => giantClasses (r j)).flatten
         ).children).map f).sum := List.sum_nonneg fun x hx => by
           obtain ⟨u, -, rfl⟩ := List.mem_map.1 hx; exact hf0 u
@@ -790,7 +790,7 @@ theorem toll_bound (hw : NodeBound w cw af) (hcw : 0 ≤ cw) (haf : 0 ≤ af) (h
     | cont =>
       have hr := fun j => hinh (r j) ((hN' j).trans hN) (hchild j).2.1 (hok j) hs
       have hrs := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => hr j
-      simp only [runKind, if_true, sum_children_charged]
+      simp only [runKind, ite_true, sum_children_charged]
       simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
         List.map_ofFn, List.sum_ofFn, Function.comp_def, Run.forestP, List.map_map]
       simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
@@ -800,7 +800,7 @@ theorem toll_bound (hw : NodeBound w cw af) (hcw : 0 ≤ cw) (haf : 0 ≤ af) (h
     | giant =>
       have hr := fun j => hgiant (r j) ((hN' j).trans hN) (hchild j).2.1 (hok j)
       have hrs := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => hr j
-      simp only [runKind, reduceCtorEq, if_false, sum_children_charged]
+      simp only [runKind, reduceCtorEq, ite_false, sum_children_charged]
       rw [GI.Paper.list_sum_map_flatten]
       simp only [List.map_ofFn, List.sum_ofFn, Function.comp_def]
       simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,

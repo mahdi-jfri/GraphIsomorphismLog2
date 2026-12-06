@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Data.Finite.Prod
+public import Mathlib.Basic.Finite.Prod
 
 @[expose] public section
 
@@ -66,15 +66,15 @@ theorem wa_congr {S' : Type*} [Group S'] (e : S ≃* S') : wa S = wa S' := by
   unfold wa
   rw [Nat.card_congr e.toEquiv]
   by_cases h : ∀ x y : S, x * y = y * x
-  · rw [if_pos h, if_pos ((comm_congr e).mp h)]
-  · rw [if_neg h, if_neg (fun h' => h ((comm_congr e).mpr h'))]
+  · rw [ite_eq_left h, ite_eq_left ((comm_congr e).mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h ((comm_congr e).mpr h'))]
 
 theorem wb_congr {S' : Type*} [Group S'] (e : S ≃* S') : wb S = wb S' := by
   unfold wb
   rw [Nat.card_congr e.toEquiv]
   by_cases h : ∀ x y : S, x * y = y * x
-  · rw [if_pos h, if_pos ((comm_congr e).mp h)]
-  · rw [if_neg h, if_neg (fun h' => h ((comm_congr e).mpr h'))]
+  · rw [ite_eq_left h, ite_eq_left ((comm_congr e).mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h ((comm_congr e).mpr h'))]
 
 theorem wa_mul_wb : wa S * wb S = Nat.card S := by
   unfold wa wb
@@ -82,15 +82,15 @@ theorem wa_mul_wb : wa S * wb S = Nat.card S := by
 
 theorem wb_of_comm (h : ∀ x y : S, x * y = y * x) : wb S = 1 := by
   unfold wb
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem wb_of_not_comm (h : ¬ ∀ x y : S, x * y = y * x) : wb S = Nat.card S := by
   unfold wb
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 theorem wa_of_not_comm (h : ¬ ∀ x y : S, x * y = y * x) : wa S = 1 := by
   unfold wa
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 end Weights
 
@@ -103,7 +103,7 @@ theorem step (K : Subgroup X) [K.Normal] {a b : ℕ} (hs : IsSimpleGroup (X ⧸ 
     (h : CompositionProducts K a b) :
     CompositionProducts X (a * wa (X ⧸ K)) (b * wb (X ⧸ K)) := by
   by_cases hc : ∀ x y : X ⧸ K, x * y = y * x
-  · have h1 : wa (X ⧸ K) = Nat.card (X ⧸ K) := by unfold wa; rw [if_pos hc]
+  · have h1 : wa (X ⧸ K) = Nat.card (X ⧸ K) := by unfold wa; rw [ite_eq_left hc]
     rw [h1, wb_of_comm hc, mul_one]
     exact CompositionProducts.abelianTop X K a b hs hc h
   · rw [wa_of_not_comm hc, wb_of_not_comm hc, mul_one]
@@ -118,7 +118,7 @@ theorem cases' {a b : ℕ} (h : CompositionProducts X a b) :
   | trivial _ => exact Or.inl ⟨inferInstance, rfl, rfl⟩
   | abelianTop _ K a' b' hs hc hK =>
     refine Or.inr ⟨K, inferInstance, a', b, hs, hK, ?_, ?_⟩
-    · unfold wa; rw [if_pos hc]
+    · unfold wa; rw [ite_eq_left hc]
     · rw [wb_of_comm hc, mul_one]
   | nonabelianTop _ K a' b' hs hc hK =>
     refine Or.inr ⟨K, inferInstance, a, b', hs, hK, ?_, ?_⟩

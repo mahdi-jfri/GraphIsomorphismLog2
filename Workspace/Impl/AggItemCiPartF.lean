@@ -145,7 +145,7 @@ theorem itci_br_spec {P : Program} {cmp : ℕ} (hcmp : P.HasAt cmp (composeFuns 
           decide
         have e : itciOV (itciOs fX fY (itciOt fX) E₀) =
             .list [.list [encPerm (itciAl fX fY * itciTr fX a), .list (ms.map encPerm)]] := by
-          simp only [itciOV, itciOs, if_pos hc, hot, dif_neg hs, dif_pos hs', List.map_cons,
+          simp only [itciOV, itciOs, ite_eq_left hc, hot, dite_eq_right hs, dite_eq_left hs', List.map_cons,
             List.map_nil, lcOv, ms]
         rw [e]; exact hodd)
       (fun hp => by
@@ -153,7 +153,7 @@ theorem itci_br_spec {P : Program} {cmp : ℕ} (hcmp : P.HasAt cmp (composeFuns 
           by_contra h; exact itci_par_ne.2 h hp
         have e : itciOV (itciOs fX fY (itciOt fX) E₀) =
             .list [.list [encPerm (itciAl fX fY), .list (ms.map encPerm)]] := by
-          simp only [itciOV, itciOs, if_pos hc, hot, dif_pos hs, List.map_cons, List.map_nil,
+          simp only [itciOV, itciOs, ite_eq_left hc, hot, dite_eq_left hs, List.map_cons, List.map_nil,
             lcOv, ms]
         rw [e]; exact hev)
       (by omega)
@@ -184,14 +184,14 @@ theorem itci_br_spec {P : Program} {cmp : ℕ} (hcmp : P.HasAt cmp (composeFuns 
       (fun hp => by
         have hs := itci_par_ne.1 hp
         have e : itciOV (itciOs fX fY (itciOt fX) E₀) = .list [] := by
-          simp only [itciOV, itciOs, if_pos hc, hot, dif_neg hs, List.map_nil]
+          simp only [itciOV, itciOs, ite_eq_left hc, hot, dite_eq_right hs, List.map_nil]
         rw [e]; exact StDC.nil hW4)
       (fun hp => by
         have hs : sign (itciAl fX fY) = 1 := by
           by_contra h; exact itci_par_ne.2 h hp
         have e : itciOV (itciOs fX fY (itciOt fX) E₀) =
             .list [.list [encPerm (itciAl fX fY), .list []]] := by
-          simp only [itciOV, itciOs, if_pos hc, hot, dif_pos hs, List.map_cons, List.map_nil,
+          simp only [itciOV, itciOs, ite_eq_left hc, hot, dite_eq_left hs, List.map_cons, List.map_nil,
             lcOv]
         rw [e]; exact hev)
       (by omega)
@@ -325,7 +325,7 @@ theorem itci_f_spec {P : Program} {f rng fa all chk fg par cmp : ℕ}
         have : CK = true := by rw [hCK]; exact decide_eq_true h
         rw [this] at hx; exact absurd hx (by decide)
       have e : itciOV (itciOs fX fY (itciOt fX) E₀) = .list [] := by
-        simp only [itciOV, itciOs, if_neg hc, List.map_nil]
+        simp only [itciOV, itciOs, ite_eq_right hc, List.map_nil]
       rw [e]; exact StDC.nil hW4)
     (by omega)
   have dall := StDC.letE d1 (StDC.letE d2 (StDC.letE d3 (StDC.letE d4 (StDC.letE d5 hite

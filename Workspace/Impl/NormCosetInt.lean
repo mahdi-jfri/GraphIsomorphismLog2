@@ -369,7 +369,7 @@ theorem normCoset_spec (hm : Membership) (hfac : NormalizedFactor)
       unfold normCosetCost
       omega
   · cases he
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     refine (Det.nat 0).post fun c5 hc5 => ⟨?_, ?_⟩
     · left
       refine ⟨rfl, fun g hg hgx => hnmem ?_⟩

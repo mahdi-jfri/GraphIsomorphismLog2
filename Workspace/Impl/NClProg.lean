@@ -214,14 +214,14 @@ theorem nclProc_spec {P : Program} {b j : ℕ} {h : Membership} (hP : NclAt P b 
   have hnn : n * n ≤ (n + 1) ^ 2 := by rw [sq]; exact Nat.mul_le_mul (by omega) (by omega)
   by_cases hlt : i < (1 :: L).length
   · have dt := Det.arith' (op := BinOp.lt) (z := 1) d1 (Det.length dy)
-      (by simp only [BinOp.eval, hyl]; rw [if_pos (by simpa using hlt)])
+      (by simp only [BinOp.eval, hyl]; rw [ite_eq_left (by simpa using hlt)])
     have hyi : ys[i]? = some (encPerm (1 :: L)[i]) := by
       rw [hys, List.getElem?_map, List.getElem?_eq_getElem hlt]; rfl
     have dl := Det.get' dy d1 hyi
     rw [← eG] at d2
     have dc := Det.call (Det.mk3 dl d0 d2) (nclFold_spec hP A (1 :: L)[i] hg)
     have e : nclProc A L i = A.foldl (nclConj (1 :: L)[i]) L := by
-      unfold nclProc; rw [dif_pos hlt]
+      unfold nclProc; rw [dite_eq_left hlt]
     rw [e]
     refine FunDet.intro hP.proc ((Det.ite_pos dt one_ne_zero dc).mono ?_)
     clear dc dl dt
@@ -231,8 +231,8 @@ theorem nclProc_spec {P : Program} {b j : ℕ} {h : Membership} (hP : NclAt P b 
     unfold nclProcCost
     omega
   · have dt := Det.arith' (op := BinOp.lt) (z := 0) d1 (Det.length dy)
-      (by simp only [BinOp.eval, hyl]; rw [if_neg (by simpa using hlt)])
-    have e : nclProc A L i = L := by unfold nclProc; rw [dif_neg hlt]
+      (by simp only [BinOp.eval, hyl]; rw [ite_eq_right (by simpa using hlt)])
+    have e : nclProc A L i = L := by unfold nclProc; rw [dite_eq_right hlt]
     rw [e]
     rw [← eG] at d2
     refine FunDet.intro hP.proc ((Det.ite_zero dt d2).mono ?_)

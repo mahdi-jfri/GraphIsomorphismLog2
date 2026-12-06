@@ -54,11 +54,11 @@ theorem snfFixK_pos {n : ℕ} {s : SnfSt n} {k : ℕ} (hk : k < n * n) (hlt : k 
       s.H * snfR s.H ⟨k / n, Nat.div_lt_of_lt_mul hk⟩ ⟨k % n, Nat.mod_lt _ (snf_pos_of_lt hk)⟩,
       snfL s.H ⟨k / n, Nat.div_lt_of_lt_mul hk⟩ ⟨k % n, Nat.mod_lt _ (snf_pos_of_lt hk)⟩ * s.P,
       s.Q * snfR s.H ⟨k / n, Nat.div_lt_of_lt_mul hk⟩ ⟨k % n, Nat.mod_lt _ (snf_pos_of_lt hk)⟩⟩ := by
-  rw [snfFixK, dif_pos hk, snfPair, if_pos (show (⟨k / n, _⟩ : Fin n) < ⟨k % n, _⟩ from hlt)]
+  rw [snfFixK, dite_eq_left hk, snfPair, ite_eq_left (show (⟨k / n, _⟩ : Fin n) < ⟨k % n, _⟩ from hlt)]
 
 theorem snfFixK_neg {n : ℕ} {s : SnfSt n} {k : ℕ} (hk : k < n * n) (hlt : ¬ k / n < k % n) :
     snfFixK s k = s := by
-  rw [snfFixK, dif_pos hk, snfPair, if_neg (show ¬ (⟨k / n, _⟩ : Fin n) < ⟨k % n, _⟩ from hlt)]
+  rw [snfFixK, dite_eq_left hk, snfPair, ite_eq_right (show ¬ (⟨k / n, _⟩ : Fin n) < ⟨k % n, _⟩ from hlt)]
 
 set_option maxHeartbeats 16000000 in
 /-- **One pair step.** -/

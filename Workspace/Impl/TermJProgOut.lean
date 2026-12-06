@@ -78,7 +78,7 @@ theorem tmJ_wt_perms_le {n W : ℕ} (l : List (Perm (Fin n))) (hn : n < W) (hl :
   have := wt_list_le (l.map encPerm)
   have hs : ((l.map encPerm).map Val.wt).sum ≤ l.length * (4 * (n + 1) ^ 2) := by
     rw [List.map_map]
-    refine (List.sum_le_card_nsmul _ (4 * (n + 1) ^ 2) fun x hx => ?_).trans (by simp)
+    refine (List.sum_le_length_nsmul _ (4 * (n + 1) ^ 2) fun x hx => ?_).trans (by simp)
     obtain ⟨σ, -, rfl⟩ := List.mem_map.1 hx
     exact wt_encPerm_le σ
   simp only [List.length_map] at this

@@ -433,7 +433,7 @@ theorem cosetFin_spec (hm : Membership) {P : Program} {f B en fl tf cp eq nf ap 
     obtain ⟨hx1, hx2⟩ := hx
     simp only [Val.nat.injEq] at hx1
     have hx0 : x ≠ 0 := by rw [hx1, hTe]; simp
-    rw [if_neg hx0]
+    rw [ite_eq_right hx0]
     refine (EvalAll.call_spec' dArg (cosetNF_spec hm h.nfAt hj hv)).mono ?_
     rintro u c5 ⟨cb5, ⟨hu, hcb5⟩, hc5⟩
     refine ⟨hu, ?_⟩

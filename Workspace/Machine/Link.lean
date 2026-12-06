@@ -110,8 +110,8 @@ theorem exec_shift {q p : Program} {k : ℕ} (hq : Embeds q p k) {fuel : ℕ} {s
         have : exec q f (if (evalExpr st e).1 = 0 then t.shift k else s.shift k) st =
             some r1 := by
           split_ifs with he
-          · rw [if_pos he] at h1; exact ih h1
-          · rw [if_neg he] at h1; exact ih h1
+          · rw [ite_eq_left he] at h1; exact ih h1
+          · rw [ite_eq_right he] at h1; exact ih h1
         rw [this]; rw [h1] at h; exact h
     | loop e body =>
       simp only [exec, Stmt.shift] at h ⊢

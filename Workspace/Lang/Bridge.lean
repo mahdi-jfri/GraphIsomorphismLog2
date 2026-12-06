@@ -85,7 +85,7 @@ theorem wp_bridgeBody {P : Program} {f : ℕ} {body : Expr} (hf : P.funs[f]? = s
   rintro o st' c ⟨w, lc, ⟨hQ, -⟩, rfl, vw, mw, hwt, kc⟩
   apply WP.ret
   simp only [machine_simps, Outcome.retVal_returned, List.getD_cons_zero,
-    show (1 : ℕ) ≠ 2 by omega, show (0 : ℕ) ≠ 1 by omega, if_false, GI.Machine.len_zero]
+    show (1 : ℕ) ≠ 2 by omega, show (0 : ℕ) ≠ 1 by omega, ite_false, GI.Machine.len_zero]
   have l1 : len b ≤ len (b + v.size) := len_mono (by omega)
   have l2 : len v.size ≤ len (b + v.size) := len_mono (by omega)
   refine ⟨fun a ha => by simpa using mw a (by omega), by omega, w, lc, vw, hQ, by omega⟩

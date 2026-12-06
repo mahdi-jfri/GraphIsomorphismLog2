@@ -124,7 +124,7 @@ theorem cell_eq_some {v : Ω} (hv : v ∈ S.dom)
     (c : W × R) : D.cell W R v = some c ↔ D.d.cell ⟨⟨v, hv⟩, hp⟩ = crossEmbedding c := by
   classical
   unfold cell
-  rw [dif_pos hv, dif_pos hp]
+  rw [dite_eq_left hv, dite_eq_left hp]
   split_ifs with h
   · rw [Option.some.injEq]
     constructor
@@ -144,7 +144,7 @@ theorem cell_eq_none {v : Ω} (hv : v ∈ S.dom)
     D.cell W R v = none ↔ D.d.cell ⟨⟨v, hv⟩, hp⟩ ∉ Set.range (crossEmbedding (W := W) (R := R)) := by
   classical
   unfold cell
-  rw [dif_pos hv, dif_pos hp]
+  rw [dite_eq_left hv, dite_eq_left hp]
   split_ifs with h <;> simp [h]
 
 theorem cell_of_not {v : Ω} (hv : v ∈ S.dom)
@@ -152,7 +152,7 @@ theorem cell_of_not {v : Ω} (hv : v ∈ S.dom)
     D.cell W R v = none := by
   classical
   unfold cell
-  rw [dif_pos hv, dif_neg hp]
+  rw [dite_eq_left hv, dite_eq_right hp]
 
 theorem cell_equivariant {h : Perm Ω} (hh : h ∈ D.H W R) {v : Ω} (hv : v ∈ S.dom) :
     D.cell W R (h v) = (D.cell W R v).map (movePoint ⟨_, D.image hh⟩) := by

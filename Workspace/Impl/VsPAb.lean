@@ -212,11 +212,11 @@ theorem vsPNo_spec {P : Program} {f fi nc comp loc eq phi Cφ N W : ℕ}
       rw [List.findIdx_lt_length]
       simp only [xs, List.mem_map, exists_exists_and_eq_and, vsPQC2_enc, decide_eq_true_eq]
     by_cases hc : ∃ h ∈ L, vsPLocL I ws' cs (g * h) ≠ vsPLocL I ws' cs (h * g)
-    · rw [if_pos (e.2 hc)]
+    · rw [ite_eq_left (e.2 hc)]
       have : (decide (∃ h ∈ L, vsPLocL I ws' cs (g * h) ≠ vsPLocL I ws' cs (h * g))).toNat = 1 := by
         rw [Bool.toNat_eq_one]; simpa only [decide_eq_true_eq] using hc
       rw [this]
-    · rw [if_neg (fun h => hc (e.1 h))]
+    · rw [ite_eq_right (fun h => hc (e.1 h))]
       have : (decide (∃ h ∈ L, vsPLocL I ws' cs (g * h) ≠ vsPLocL I ws' cs (h * g))).toNat = 0 := by
         rw [Bool.toNat_eq_zero]; simpa only [decide_eq_false_iff_not] using hc
       rw [this]
@@ -319,12 +319,12 @@ theorem vsPAb_spec {P : Program} {f fo no fi nc comp loc eq phi Cφ N W : ℕ}
       simp only [xs, List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂,
         vsPQO_enc, decide_eq_false_iff_not, not_exists, not_and, not_not]
     by_cases hc : ∀ g ∈ L, ∀ h ∈ L, vsPLocL I ws' cs (g * h) = vsPLocL I ws' cs (h * g)
-    · rw [if_pos (e.2 hc)]
+    · rw [ite_eq_left (e.2 hc)]
       have : (decide (∀ g ∈ L, ∀ h ∈ L, vsPLocL I ws' cs (g * h) =
           vsPLocL I ws' cs (h * g))).toNat = 1 := by
         rw [Bool.toNat_eq_one]; simpa only [decide_eq_true_eq] using hc
       rw [this]
-    · rw [if_neg (fun h => hc (e.1 h))]
+    · rw [ite_eq_right (fun h => hc (e.1 h))]
       have : (decide (∀ g ∈ L, ∀ h ∈ L, vsPLocL I ws' cs (g * h) =
           vsPLocL I ws' cs (h * g))).toNat = 0 := by
         rw [Bool.toNat_eq_zero]; simpa only [decide_eq_false_iff_not] using hc

@@ -180,7 +180,7 @@ theorem palNum_ok (x y : S.dom → C) : NumOK S πd κ (palNum S πd κ x y) x y
   intro c hc d hd h
   have hc' : c ∈ palette S πd κ x y := Finset.mem_union_left _ (Finset.mem_coe.1 hc)
   have hd' : d ∈ palette S πd κ x y := Finset.mem_union_left _ (Finset.mem_coe.1 hd)
-  simp only [palNum, dif_pos hc', dif_pos hd'] at h
+  simp only [palNum, dite_eq_left hc', dite_eq_left hd'] at h
   have := (palette S πd κ x y).equivFin.injective (Fin.ext h)
   exact congrArg Subtype.val this
 

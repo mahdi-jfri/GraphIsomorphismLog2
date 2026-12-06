@@ -33,7 +33,7 @@ theorem vsWSpN_append (us ws : List (List ℕ)) :
   rw [vsWSpN, vsWSpN, vsWSpN, ← Submodule.span_union]
   congr 1
   ext v
-  simp only [List.mem_append, Set.mem_setOf_eq, Set.mem_union]
+  simp only [List.mem_append, Set.mem_ofPred_eq, Set.mem_union]
   constructor
   · rintro ⟨u, hu | hu, rfl⟩
     · exact Or.inl ⟨u, hu, rfl⟩
@@ -55,7 +55,7 @@ theorem vsWSpN_mem_iff (xs : List (List ℕ)) (v : ℕ → ZMod p) :
       v = ∑ i ∈ Finset.range xs.length, b i • vsF p (xs.getD i []) := by
   have e : {w | ∃ u ∈ xs, vsF p u = w} = Set.range fun i : Fin xs.length => vsF p xs[i] := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_range]
+    simp only [Set.mem_ofPred_eq, Set.mem_range]
     constructor
     · rintro ⟨u, hu, rfl⟩
       obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hu
@@ -137,13 +137,13 @@ theorem vsWEch_split {R' N : List VsRow} (he : VsEch p (R' ++ N)) {a b : ℕ →
       rw [← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl fun i hi => ?_
       have hi' := Finset.mem_range.mp hi
-      simp only [g, hi', if_true, neg_smul]
+      simp only [g, hi', ite_true, neg_smul]
       rw [List.getD_append _ _ _ _ hi', vsW_mapD]
     have h2 : ∑ i ∈ Finset.range N.length, g (R'.length + i) •
         vsF p ((R' ++ N).getD (R'.length + i) ⟨0, [], []⟩).x =
         ∑ j ∈ Finset.range N.length, a j • vsF p ((N.map VsRow.x).getD j []) := by
       refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [g, show ¬ R'.length + i < R'.length by omega, if_false, Nat.add_sub_cancel_left]
+      simp only [g, show ¬ R'.length + i < R'.length by omega, ite_false, Nat.add_sub_cancel_left]
       rw [List.getD_append_right _ _ _ _ (by omega), Nat.add_sub_cancel_left, vsW_mapD]
     rw [h1, h2, hb, neg_add_cancel]
   intro j hj
@@ -212,7 +212,7 @@ theorem vsWFrPairs_span {ws' cs : List (List ℕ)} {x t : ℕ → ZMod p}
   obtain ⟨v1, h1, v2, h2, he⟩ := h
   have hle : vsPairSpan p (ws'.map fun w => (w, vsWZ cs.length)) ≤ (vsWSpN p ws').prod ⊥ := by
     refine Submodule.span_le.mpr fun v hv => ?_
-    simp only [Set.mem_setOf_eq, List.map_map, List.mem_map, Function.comp_apply, vsP] at hv
+    simp only [Set.mem_ofPred_eq, List.map_map, List.mem_map, Function.comp_apply, vsP] at hv
     obtain ⟨w, hw, rfl⟩ := hv
     exact ⟨vsF_mem_vsWSpN hw, by simp [vsWZ_vsF]⟩
   obtain ⟨hv1, hv1'⟩ := hle h1

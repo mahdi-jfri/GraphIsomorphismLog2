@@ -76,7 +76,7 @@ theorem branchD_spec {Pg : Program} {f fen fpr fno : ℕ}
     refine EvalAll.ite dc (fun _ _ h => ⟨0, h.1⟩) fun y cc h => ?_
     obtain ⟨h1, hcc⟩ := h
     cases h1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have dargs := Det.mk4 (hA 0 v rfl []) (Det.get' (hA 1 x rfl []) (Det.nat 1)
       (show [gv, rep, hv, lab, t][1]? = some rep from rfl))
       (Det.get' (hA 1 x rfl []) (Det.nat 2)
@@ -97,7 +97,7 @@ theorem branchD_spec {Pg : Program} {f fen fpr fno : ℕ}
     refine EvalAll.ite dc (fun _ _ h => ⟨1, h.1⟩) fun y cc h => ?_
     obtain ⟨h1, hcc⟩ := h
     cases h1
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have dr : Det Pg [a] (.get (arg 2) (.nat 3)) (.nat r) (3 * W + 20) :=
       (Det.get' (hA 2 _ rfl []) (Det.nat 3)
         (show [Val.nat 1, .nat m, .nat l, .nat r, E][3]? = some (.nat r) from rfl)).mono (by omega)
@@ -111,16 +111,16 @@ theorem branchD_spec {Pg : Program} {f fen fpr fno : ℕ}
       simp only [BinOp.eval]; split <;> omega
     by_cases hr2 : 2 ≤ r
     · have h1 : BinOp.eval .lt 1 r = 1 := by
-        show (if 1 < r then 1 else 0) = 1; rw [if_pos (by omega)]
-      rw [h1, if_neg one_ne_zero]
+        show (if 1 < r then 1 else 0) = 1; rw [ite_eq_left (by omega)]
+      rw [h1, ite_eq_right one_ne_zero]
       refine EvalAll.call_funAll dargs fun v0 ca h0 => ?_
       obtain ⟨rfl, hca⟩ := h0
       refine (hpr m l r E rfl hr2).mono fun u cost hP => ⟨cost, hP, ?_⟩
       rw [h1] at hc2
       omega
     · have h1 : BinOp.eval .lt 1 r = 0 := by
-        show (if 1 < r then 1 else 0) = 0; rw [if_neg (by omega)]
-      rw [h1, if_pos rfl]
+        show (if 1 < r then 1 else 0) = 0; rw [ite_eq_right (by omega)]
+      rw [h1, ite_eq_left rfl]
       refine EvalAll.call_funAll dargs fun v0 ca h0 => ?_
       obtain ⟨rfl, hca⟩ := h0
       refine (hno m l r E rfl hr2).mono fun u cost hP => ⟨cost, hP, ?_⟩
@@ -344,18 +344,18 @@ theorem normGate_spec {Pg : Program} {f fs fad : ℕ} (hf : Pg.funs[f]? = some (
   subst hy
   by_cases hlt : m ^ 5 < N ^ 2
   · have e1 : BinOp.eval .lt (m ^ 5) (N ^ 2) = 1 := by
-      change (if _ then 1 else 0) = 1; rw [if_pos hlt]
+      change (if _ then 1 else 0) = 1; rw [ite_eq_left hlt]
     rw [e1] at hcc hwlt ⊢
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     refine EvalAll.call_funAll (Det.var' (i := 0) rfl) fun v0 ca h0 => ?_
     obtain ⟨rfl, hca⟩ := h0
     refine (h1 hlt).mono fun u cost hP => ⟨cost, hP, ?_⟩
     unfold gateOwn
     omega
   · have e1 : BinOp.eval .lt (m ^ 5) (N ^ 2) = 0 := by
-      change (if _ then 1 else 0) = 0; rw [if_neg hlt]
+      change (if _ then 1 else 0) = 0; rw [ite_eq_right hlt]
     rw [e1] at hcc hwlt ⊢
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     refine EvalAll.call_funAll (Det.arg' (P := Pg) (vs := [v, x, z]) (rest := []) (j := 0) rfl)
       fun v0 ca h0 => ?_
     obtain ⟨rfl, hca⟩ := h0

@@ -89,7 +89,7 @@ theorem linBasis_spec {P : Program} {b n : ℕ} (hp : P.HasAt b (linBasisFuns b)
           omega)
       · have hik : i.val ≠ k := by intro hh; apply hij; exact Fin.ext hh
         have dc' := dc
-        simp only [GI.Machine.BinOp.eval_eq, if_neg hik] at dc'
+        simp only [GI.Machine.BinOp.eval_eq, ite_eq_right hik] at dc'
         have dd := Det.ite_zero (t := .get (arg 0) (.nat 1)) dc' dz
         have hz : (Pi.single i e : Fin n → ℤ) j = 0 := by simp [Pi.single_apply, hij, Ne.symm hij]
         rw [hz]

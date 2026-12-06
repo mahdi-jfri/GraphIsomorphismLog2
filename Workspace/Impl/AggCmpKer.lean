@@ -120,7 +120,7 @@ theorem cm_res_inj {Hl Hl' : Subgroup (Perm Ω)} (hG : Hl ≤ S.G) (hK : cmKer S
 theorem cm_restrict_coset {Hl : Subgroup (Perm Ω)} (hG : Hl ≤ S.G) {g : Perm Ω} (hg : g ∈ S.G) :
     restrictAns S (g • (Hl : Set (Perm Ω))) = S.domHom ⟨g, hg⟩ • (cmRes S Hl : Set (Perm S.dom)) := by
   ext x
-  simp only [restrictAns, Set.mem_setOf_eq, Set.mem_smul_set, smul_eq_mul, SetLike.mem_coe]
+  simp only [restrictAns, Set.mem_ofPred_eq, Set.mem_smul_set, smul_eq_mul, SetLike.mem_coe]
   constructor
   · rintro ⟨_, hgh, ⟨h, hh, rfl⟩, rfl⟩
     refine ⟨S.domHom ⟨h, hG hh⟩, mem_cmRes.2 ⟨h, hG hh, hh, rfl⟩, ?_⟩
@@ -378,7 +378,7 @@ theorem cm_zero_coset (hπ : ∀ g : S.G, πd ⟨S.domHom g, g, rfl⟩ = L.π g)
   rw [cm_lab_domHom πd hπ ha] at hlab
   ext h
   rw [cm_lockstep_zero]
-  simp only [restrictAns, Set.mem_setOf_eq, Set.mem_smul_set, smul_eq_mul, SetLike.mem_coe]
+  simp only [restrictAns, Set.mem_ofPred_eq, Set.mem_smul_set, smul_eq_mul, SetLike.mem_coe]
   constructor
   · rintro ⟨⟨⟨h', hh'⟩, rfl⟩, hl⟩
     refine ⟨h', hh', ⟨g⁻¹ * h', mem_cmH0.2 ⟨S.G.mul_mem (S.G.inv_mem ha) hh', fun i => ?_⟩,

@@ -53,7 +53,7 @@ theorem isSolvable_alternatingGroup_four {α : Type*} [Fintype α] [DecidableEq 
     isSolvable_of_pGroup (p := 2) (n := 2) Nat.prime_two (by rw [hV]; norm_num)
   haveI : Group.IsSolvable (alternatingGroup α ⧸ alternatingGroup.kleinFour α) :=
     isSolvable_of_pGroup (p := 3) (n := 1) Nat.prime_three (by rw [hQ]; norm_num)
-  refine solvable_of_ker_le_range (alternatingGroup.kleinFour α).subtype
+  refine Group.isSolvable_of_ker_le_range (alternatingGroup.kleinFour α).subtype
     (QuotientGroup.mk' (alternatingGroup.kleinFour α)) ?_
   intro x hx
   rw [QuotientGroup.ker_mk'] at hx
@@ -83,8 +83,8 @@ theorem isSolvable_perm_of_card_le_four {α : Type*} [Finite α] (hα : Nat.card
     infer_instance
   · have h4 : Nat.card α = 4 := le_antisymm hα h
     haveI := isSolvable_alternatingGroup_four h4
-    haveI : Group.IsSolvable ℤˣ := isSolvable_of_comm (fun a b => mul_comm a b)
-    refine solvable_of_ker_le_range (alternatingGroup α).subtype Perm.sign ?_
+    haveI : Group.IsSolvable ℤˣ := Group.isSolvable_of_comm (fun a b => mul_comm a b)
+    refine Group.isSolvable_of_ker_le_range (alternatingGroup α).subtype Perm.sign ?_
     intro x hx
     exact ⟨⟨x, hx⟩, rfl⟩
 
@@ -111,7 +111,7 @@ theorem five_le_index [IsSimpleGroup T] (hT : ¬ ∀ x y : T, x * y = y * x) {H 
   haveI : Finite (T ⧸ H) := inferInstance
   haveI : Group.IsSolvable (Perm (T ⧸ H)) :=
     isSolvable_perm_of_card_le_four (by rw [← Subgroup.index]; omega)
-  haveI : Group.IsSolvable T := solvable_of_solvable_injective hinj
+  haveI : Group.IsSolvable T := Group.isSolvable_of_isSolvable_injective hinj
   exact hT (IsSimpleGroup.comm_iff_isSolvable.mpr inferInstance)
 
 /-- The arithmetic part: for each order `n < 34` other than `30`, a prime `p` such that no

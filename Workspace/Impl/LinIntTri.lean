@@ -159,7 +159,7 @@ theorem linTriUpper_spec {P : Program} {f : ℕ} {I : linTriIndices}
         loopModK * (budgetT + 1) * (budgetA + budgetT + budgetD + 1) + budgetA + budgetT + 1) := rfl
     have hex := linIntExact_spec h.ints h.exactDiv (w 0) (H 0 0)
     by_cases hdiv : H 0 0 ∣ w 0
-    · rw [if_pos hdiv] at hex
+    · rw [ite_eq_left hdiv] at hex
       let e := Val.list [.nat 1, encInt q]
       have de := Det.call (Det.mk2 (hhead []) (hpivot [])) hex
       have dex := Det.isNat (Det.var' (P := P) (env := [a, e]) (i := 1) rfl)
@@ -194,7 +194,7 @@ theorem linTriUpper_spec {P : Program} {f : ℕ} {I : linTriIndices}
           (Det.letE de (Det.ite_zero (t := .nat 0) dex
             (Det.letE dt (Det.letE du (Det.letE dv (Det.letE ds (Det.letE dr (Det.letE drec db))))))))
         have ho : linUpperSolve (n + 1) H w = none := by
-          simpa only [linUpperSolve, if_pos hp, Option.map_none] using congrArg (fun o : Option (Fin n → ℤ) => o.map (Fin.cons (n := n) (α := fun _ => ℤ) q)) hsolve
+          simpa only [linUpperSolve, ite_eq_left hp, Option.map_none] using congrArg (fun o : Option (Fin n → ℤ) => o.map (Fin.cons (n := n) (α := fun _ => ℤ) q)) hsolve
         rw [ho]
         apply FunDet.intro hf
         refine d.mono ?_
@@ -223,7 +223,7 @@ theorem linTriUpper_spec {P : Program} {f : ℕ} {I : linTriIndices}
           (Det.letE de (Det.ite_zero (t := .nat 0) dex
             (Det.letE dt (Det.letE du (Det.letE dv (Det.letE ds (Det.letE dr (Det.letE drec db))))))))
         have ho : linUpperSolve (n + 1) H w = some (Fin.cons q z) := by
-          simpa only [linUpperSolve, if_pos hp, Option.map_some] using congrArg (fun o : Option (Fin n → ℤ) => o.map (Fin.cons (n := n) (α := fun _ => ℤ) q)) hsolve
+          simpa only [linUpperSolve, ite_eq_left hp, Option.map_some] using congrArg (fun o : Option (Fin n → ℤ) => o.map (Fin.cons (n := n) (α := fun _ => ℤ) q)) hsolve
         rw [ho]
         have hvec : linVecVal (Fin.cons q z) = .list ([encInt q] ++ (List.finRange n).map (fun i => encInt (z i))) := by
           simp [linVecVal, List.finRange_succ, List.map_map]
@@ -248,13 +248,13 @@ theorem linTriUpper_spec {P : Program} {f : ℕ} {I : linTriIndices}
         simp only [linTriVal, Val.isNatNum, List.length_map, List.length_finRange] at *
         simp only [a, e, out, T, u, v, s, r, q, linResidual, linVecVal] at *
         omega
-    · rw [if_neg hdiv] at hex
+    · rw [ite_eq_right hdiv] at hex
       have de := Det.call (Det.mk2 (hhead []) (hpivot [])) hex
       have dex := Det.isNat (Det.var' (P := P) (env := [a, .nat 0]) (i := 1) rfl)
       have db := Det.ite_pos (e := linTriAfterPivotF f I) dex (by decide) (Det.nat 0)
       have d := Det.ite_pos (e := mk2 (.nat 1) .nil) dl (by omega) (Det.letE de db)
       have hp : ¬ (w 0 / H 0 0) * H 0 0 = w 0 := by rw [linTriPivot_iff]; exact hdiv
-      have ho : linUpperSolve (n + 1) H w = none := by simp only [linUpperSolve, if_neg hp]
+      have ho : linUpperSolve (n + 1) H w = none := by simp only [linUpperSolve, ite_eq_right hp]
       rw [ho]
       apply FunDet.intro hf
       refine d.mono ?_

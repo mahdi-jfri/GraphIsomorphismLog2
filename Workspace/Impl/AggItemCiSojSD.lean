@@ -80,10 +80,10 @@ theorem itcs_side_spec {Pg : Program} {f Bw : ℕ}
         (.arith .add (.arith .mul (.nat 2) (.get (arg 0) (.nat 2))) (.nat 1))) (.nat 1) (.nat 0))
       (.nat (if itcsBal X x₀ a = 2 * vR + 1 then 1 else 0)) 30 0 Bw := by
     by_cases hh : itcsBal X x₀ a = 2 * vR + 1
-    · simp only [if_pos hh] at tR ⊢
+    · simp only [ite_eq_left hh] at tR ⊢
       exact (StDC.ite (nt := 1) (ne := 1) (Et := 0) (Ee := 0) tR (fun _ => StDC.nat 1 (by omega))
         (fun h => by omega) ((wt_nat_le 1).trans (by omega))).mono (by omega) (by omega)
-    · simp only [if_neg hh] at tR ⊢
+    · simp only [ite_eq_right hh] at tR ⊢
       exact (StDC.ite (nt := 1) (ne := 1) (Et := 0) (Ee := 0) tR (fun h => by omega)
         (fun _ => StDC.nat 0 (by omega)) ((wt_nat_le 0).trans (by omega))).mono (by omega) (by omega)
   have he : itcsSides X x₀ vL vR a =
@@ -93,10 +93,10 @@ theorem itcs_side_spec {Pg : Program} {f Bw : ℕ}
   have out : StDC Pg env itcsSideF (.nat (itcsSides X x₀ vL vR a)) 80 0 Bw := by
     rw [he]
     by_cases hh : itcsBal X x₀ a = 2 * vL + 1
-    · simp only [if_pos hh] at tL ⊢
+    · simp only [ite_eq_left hh] at tL ⊢
       exact (StDC.ite (nt := 1) (ne := 30) (Et := 0) (Ee := 0) tL (fun _ => StDC.nat 2 (by omega))
         (fun h => by omega) ((wt_nat_le 2).trans (by omega))).mono (by omega) (by omega)
-    · simp only [if_neg hh] at tL ⊢
+    · simp only [ite_eq_right hh] at tL ⊢
       exact (StDC.ite (nt := 1) (ne := 30) (Et := 0) (Ee := 0) tL (fun h => by omega)
         (fun _ => out1) (by split_ifs <;> exact (wt_nat_le _).trans (by omega))).mono (by omega) (by omega)
   exact StDC.funDet hf out (by omega)

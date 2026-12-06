@@ -329,10 +329,10 @@ theorem it_hvLt_spec (hfac : NormalizedFactor) {P : Program} {f lift sb sp jfac 
   have wk := wt_nat_le k
   have d3 := StDC.ite (v := encPerm t') (ga E2 rfl 3 (.nat fl) rfl (by omega) (by omega))
     (fun hx => by
-      rw [ht', if_neg hx]
+      rw [ht', ite_eq_right hx]
       exact StDC.var' (W := W) (env := E2) (i := 2) rfl (by omega))
     (fun hx => by
-      rw [ht', if_pos hx]
+      rw [ht', ite_eq_left hx]
       have g0 := ga E2 rfl 0 (liftLabCtx k q ps) rfl (by omega) (by omega)
       have dk := StDC.get g0 (StDC.nat 0 (by omega)) (vs := [.nat k, encGroup (ps.map encPair),
           encGroup ((onePairs ps).map encPair), pSplitCtx k q]) (v := .nat k) rfl (by omega)

@@ -69,10 +69,10 @@ theorem tmGLP_par_units {q : ℕ} (ρ : Perm (Fin q)) :
   unfold tmGLPUnits
   simp only [AddEquiv.coe_mk, Equiv.coe_fn_mk, toMul_ofMul]
   rcases Nat.even_or_odd (itpNInv ρ) with he | ho
-  · rw [if_pos ((itp_sign_one_iff ρ).2 he)]
+  · rw [ite_eq_left ((itp_sign_one_iff ρ).2 he)]
     exact (ZMod.natCast_eq_zero_iff_even).2 he
   · have hne : sign ρ ≠ 1 := fun h1 => (Nat.not_even_iff_odd.2 ho) ((itp_sign_one_iff ρ).1 h1)
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     exact (ZMod.natCast_eq_one_iff_odd).2 ho
 
 /-! ### The program -/

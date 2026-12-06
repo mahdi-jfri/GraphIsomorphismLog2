@@ -72,11 +72,11 @@ theorem transitive_iff_diff_empty {S : State Ω C} {D₁ : Set Ω} (hsub : D₁ 
   obtain ⟨a, ha, rfl⟩ := horb
   constructor
   · intro htr
-    rw [Set.diff_eq_empty]
+    rw [Set.sdiff_eq_empty]
     intro w hw
     exact htr a ha w hw
   · intro h v hv w hw
-    have hsub' : S.dom ⊆ {w | ∃ g ∈ S.G, g a = w} := Set.diff_eq_empty.1 h
+    have hsub' : S.dom ⊆ {w | ∃ g ∈ S.G, g a = w} := Set.sdiff_eq_empty.1 h
     obtain ⟨g, hg, rfl⟩ := hsub' hv
     obtain ⟨g', hg', rfl⟩ := hsub' hw
     exact ⟨g' * g⁻¹, S.G.mul_mem hg' (S.G.inv_mem hg), by simp⟩
@@ -88,11 +88,11 @@ theorem foldl_max_indF (e : Ω ≃ Fin k) (D : Set Ω) :
   rw [foldl_max_01 _ 0 (by omega) fun x hx => by
     obtain ⟨j, -, rfl⟩ := List.mem_map.1 hx; exact indF_le_one e D j]
   by_cases hD : D = ∅
-  · rw [if_pos hD, if_neg]
+  · rw [ite_eq_left hD, ite_eq_right]
     simp only [List.mem_map, List.mem_finRange, true_and, not_or, not_exists]
     refine ⟨by omega, fun i => ?_⟩
     simp [indF, hD]
-  · rw [if_neg hD, if_pos]
+  · rw [ite_eq_right hD, ite_eq_left]
     obtain ⟨v, hv⟩ := Set.nonempty_iff_ne_empty.2 hD
     refine Or.inr (List.mem_map.2 ⟨e v, List.mem_finRange _, ?_⟩)
     simp [indF, hv]
@@ -152,7 +152,7 @@ theorem floorTest_det {Pg : Program} {bs : ℕ} (hsp : Pg.HasAt bs (splitFuns bs
   | false =>
     rw [hf] at hfl
     have hn : ¬ S.FloorEntered := fun h => by rw [(floorEntered_iff hne).1 h |>.1] at hf; cases hf
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
     refine (Det.ite_zero hfl d3).mono ?_
     omega
   | true =>
@@ -166,7 +166,7 @@ theorem floorTest_det {Pg : Program} {bs : ℕ} (hsp : Pg.HasAt bs (splitFuns bs
       have hn : ¬ S.FloorEntered := fun h => by
         obtain ⟨-, R, hR', -⟩ := (floorEntered_iff hne).1 h
         rw [hR] at hR'; cases hR'
-      rw [if_neg hn]
+      rw [ite_eq_right hn]
       refine (Det.ite_pos hfl (by simp) (Det.ite_zero (Det.length hrows) d3)).mono ?_
       simp only [List.length_nil]
       omega
@@ -188,7 +188,7 @@ theorem floorTest_det {Pg : Program} {bs : ℕ} (hsp : Pg.HasAt bs (splitFuns bs
           obtain ⟨-, R', hR', c, hc', -⟩ := (floorEntered_iff hne).1 h
           rw [hR] at hR'; cases hR'
           rw [hc] at hc'; cases hc'
-        rw [if_neg hn]
+        rw [ite_eq_right hn]
         refine (Det.ite_pos hfl (by simp) (Det.ite_pos hl0 (by simp)
           (Det.ite_zero (Det.length hcv) d3))).mono ?_
         simp only [List.length_nil, List.length_cons]
@@ -206,8 +206,8 @@ theorem floorTest_det {Pg : Program} {bs : ℕ} (hsp : Pg.HasAt bs (splitFuns bs
         have hval : (if S.FloorEntered then 2 else 3 : ℕ) =
             if (if S.ColsSplit S.dom then 1 else 0 : ℕ) = 0 then 2 else 3 := by
           by_cases h : S.ColsSplit S.dom
-          · rw [if_neg (fun h' => hiff.1 h' h), if_pos h]; rfl
-          · rw [if_pos (hiff.2 h), if_neg h]; rfl
+          · rw [ite_eq_right (fun h' => hiff.1 h' h), ite_eq_left h]; rfl
+          · rw [ite_eq_left (hiff.2 h), ite_eq_right h]; rfl
         have hfin := Det.ite' hcall d3 d2
         have heq : (if (if S.ColsSplit S.dom then 1 else 0 : ℕ) = 0 then Val.nat 2 else Val.nat 3) =
             Val.nat (if S.FloorEntered then 2 else 3) := by
@@ -284,9 +284,9 @@ theorem restSel_spec {f bl bm bs : ℕ} (hf : Pg.funs[f]? = some (restSelBody bl
     by_cases hd : S.dom \ D₁ = ∅
     · have htr' : S.Transitive := htr.2 hd
       by_cases hfe : S.FloorEntered
-      · simp only [if_pos hd, if_pos hfe]; exact ⟨by simp [contCases], hs, htr', hfe⟩
-      · simp only [if_pos hd, if_neg hfe]; exact ⟨by simp [contCases], hs, htr', hfe⟩
-    · simp only [if_neg hd]; exact ⟨by simp [contCases], hs, fun h => hd (htr.1 h)⟩
+      · simp only [ite_eq_left hd, ite_eq_left hfe]; exact ⟨by simp [contCases], hs, htr', hfe⟩
+      · simp only [ite_eq_left hd, ite_eq_right hfe]; exact ⟨by simp [contCases], hs, htr', hfe⟩
+    · simp only [ite_eq_right hd]; exact ⟨by simp [contCases], hs, fun h => hd (htr.1 h)⟩
   have hbody := Det.ite' d2 (Det.nat (P := Pg)
     (env := [.list vs, .list [indVal e D₁, indVal e (S.dom \ D₁)]]) 1) hftest
   have hval : (if (if S.dom \ D₁ = ∅ then 0 else 1 : ℕ) = 0 then

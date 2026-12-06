@@ -130,11 +130,11 @@ theorem ab_cps (e : Ω ≃ Fin k) {S : State Ω C} {L : GiantLabels S} (os : Lis
     (fun i τ => if hi : i < os.length then (lcChild S os[i].2.1 τ sel cap).answer else ∅) ws
     (fun i hw => by
       obtain ⟨a, u, h1, h2, h3⟩ := h i (by omega) hw
-      exact ⟨a, u, h1, fun _ => h2, by rwa [dif_pos (by omega)]⟩)
+      exact ⟨a, u, h1, fun _ => h2, by rwa [dite_eq_left (by omega)]⟩)
   have hlen : cps.length = os.length := by rw [← hl, hws, List.length_map]
   refine ⟨cps, hws, hlen, fun i h1 h2 => ⟨(hcps i h1).1 h2, ?_⟩⟩
   have := (hcps i h1).2
-  simp only [dif_pos h2] at this
+  simp only [dite_eq_left h2] at this
   exact this
 
 end GI.Impl

@@ -199,7 +199,7 @@ theorem linObjectNormal_spec (hH : HermiteFullRank) (hS : SmithNonsingular)
   have hq' : q = d * p := Val.nat.inj hq
   subst q
   by_cases hz : d * p = 0
-  · rw [if_pos hz]
+  · rw [ite_eq_left hz]
     have dz := Det.mk2 (P := P) (env := [a]) Det.nil Det.nil
     refine dz.post fun cost hc => ⟨linObjectNormal_zeroDim _ hz, ?_⟩
     have hw : (Val.list [.list [], .list []]).wt ≤ 100 := by decide
@@ -207,7 +207,7 @@ theorem linObjectNormal_spec (hH : HermiteFullRank) (hS : SmithNonsingular)
     unfold linObjectNormalAllCost
     dsimp only [a, W, linObjectBlockInput, encFun, GI.Machine.BinOp.eval] at *
     nlinarith
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     apply EvalAll.call_funAll (Det.var' (P := P) (env := [a]) (i := 0) rfl)
     intro v ca hv
     obtain ⟨rfl, hca⟩ := hv

@@ -40,7 +40,7 @@ noncomputable def linAffineFiberSubgroup (ρ : G →* (V ≃+ V)) (c : G → V)
     (hc : ∀ g h, c (g * h) = ρ g (c h) + c g) (S : AddSubgroup V)
     (hρ : ∀ g x, x ∈ S → ρ g x ∈ S) : Subgroup G where
   carrier := {g | c g ∈ S}
-  one_mem' := by simpa only [Set.mem_setOf_eq, linFiniteCocycle_one ρ c hc] using S.zero_mem
+  one_mem' := by simpa only [Set.mem_ofPred_eq, linFiniteCocycle_one ρ c hc] using S.zero_mem
   mul_mem' := by
     intro g h hg hh
     change c (g * h) ∈ S
@@ -67,7 +67,7 @@ theorem linFiniteAffineResidual (ρ : G →* (V ≃+ V)) (c : G → V)
     let k := h * g⁻¹
     have he : linFiniteEval ρ c k (linFiniteEval ρ c g x) = 0 := by
       rw [← linFiniteEval_mul ρ c hc]
-      simpa only [Set.mem_setOf_eq, k, mul_assoc, inv_mul_cancel, mul_one] using hh
+      simpa only [Set.mem_ofPred_eq, k, mul_assoc, inv_mul_cancel, mul_one] using hh
     have hk : c k ∈ S := by
       have hs := hρ k (linFiniteEval ρ c g x) hg
       have hn : c k = -(ρ k (linFiniteEval ρ c g x)) :=

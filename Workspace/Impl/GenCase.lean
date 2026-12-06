@@ -137,8 +137,8 @@ theorem case_spec (hO : GroupOrder) (hC : CameronRecognition) {P : Program} {f s
   by_cases hd : Q.d < 25
   · -- 1. small degree
     have h1 : GI.Machine.BinOp.eval .lt Q.d 25 = 1 := by
-      show (if Q.d < 25 then 1 else 0) = 1; rw [if_pos hd]
-    rw [h1, if_neg one_ne_zero]
+      show (if Q.d < 25 then 1 else 0) = 1; rw [ite_eq_left hd]
+    rw [h1, ite_eq_right one_ne_zero]
     refine (Det.mk1 (Det.nat (P := P) (env := [x]) 0)).post fun c hc => ⟨Or.inl ⟨rfl,
       Q.small_of_lt_25 P₀_a hd⟩, ?_⟩
     have := wt_nat_le (GI.Machine.BinOp.eval .lt Q.d 25)
@@ -147,8 +147,8 @@ theorem case_spec (hO : GroupOrder) (hC : CameronRecognition) {P : Program} {f s
     have := hcost0 (c := ct + c + (Val.list [.nat 0]).wt + 1) (by have := wt_nat_le 0; omega)
     omega
   have h0 : GI.Machine.BinOp.eval .lt Q.d 25 = 0 := by
-    show (if Q.d < 25 then 1 else 0) = 0; rw [if_neg hd]
-  rw [h0, if_pos rfl]
+    show (if Q.d < 25 then 1 else 0) = 0; rw [ite_eq_right hd]
+  rw [h0, ite_eq_left rfl]
   push Not at hd
   -- 2. the order and the integer small test
   have dord := groupOrder_call hO (env := [x]) hjo (g1 []) hgv
@@ -179,7 +179,7 @@ theorem case_spec (hO : GroupOrder) (hC : CameronRecognition) {P : Program} {f s
   by_cases hz : Q.SmallZ P₀.smallExp
   · -- the integer test holds: enumerate
     have hb1 : (decide (Q.SmallZ P₀.smallExp)).toNat = 1 := by simp [hz]
-    rw [hb1, if_neg one_ne_zero]
+    rw [hb1, ite_eq_right one_ne_zero]
     refine (Det.mk1 (Det.nat (P := P) (env := [x, .nat ord, boolVal (decide (Q.SmallZ P₀.smallExp))])
       0)).post fun c hc => ⟨Or.inl ⟨rfl, Q.small_of_smallZ (P₀.smallExp_le (by
         have := P₀_a; linarith)) hz⟩, ?_⟩
@@ -188,7 +188,7 @@ theorem case_spec (hO : GroupOrder) (hC : CameronRecognition) {P : Program} {f s
     unfold caseCost
     omega
   have hb0 : (decide (Q.SmallZ P₀.smallExp)).toNat = 0 := by simp [hz]
-  rw [hb0, if_pos rfl]
+  rw [hb0, ite_eq_left rfl]
   -- 3. Cameron recognition
   set env3 := [x, .nat ord, boolVal (decide (Q.SmallZ P₀.smallExp))] with henv3
   have dcam := cameronRecognition_call hC (env := env3) hjc (g1 _) hgv hd Q.primitive
@@ -207,10 +207,10 @@ theorem case_spec (hO : GroupOrder) (hC : CameronRecognition) {P : Program} {f s
     obtain ⟨ht, hct''⟩ := ht
     injection ht with ht
     subst ht
-    simp only [GI.Machine.BinOp.eval, if_true, one_ne_zero, if_false]
+    simp only [GI.Machine.BinOp.eval, ite_true, one_ne_zero, ite_false]
     refine (Det.var' (P := P) (env := env4) (i := 3) rfl).post fun c hc =>
       ⟨Or.inr ⟨m, k, r, e, rfl, Q.productStructure_of_maroti hM, Q.one_le_r e, hz⟩, ?_⟩
-    simp only [GI.Machine.BinOp.eval, if_true] at hct''
+    simp only [GI.Machine.BinOp.eval, ite_true] at hct''
     have := wt_nat_le 1
     have := wt_nat_le 0
     unfold caseCost
@@ -224,10 +224,10 @@ theorem case_spec (hO : GroupOrder) (hC : CameronRecognition) {P : Program} {f s
     obtain ⟨ht, hct''⟩ := ht
     injection ht with ht
     subst ht
-    simp only [GI.Machine.BinOp.eval, show (2 : ℕ) ≠ 1 by norm_num, if_false, if_true]
+    simp only [GI.Machine.BinOp.eval, show (2 : ℕ) ≠ 1 by norm_num, ite_false, ite_true]
     refine (Det.mk1 (Det.nat (P := P) (env := env4) 0)).post fun c hc =>
       ⟨Or.inl ⟨rfl, hsm⟩, ?_⟩
-    simp only [GI.Machine.BinOp.eval, show (2 : ℕ) ≠ 1 by norm_num, if_false] at hct''
+    simp only [GI.Machine.BinOp.eval, show (2 : ℕ) ≠ 1 by norm_num, ite_false] at hct''
     have := wt_nat_le 2
     have := wt_nat_le 0
     have := wt_list1_le (.nat 2)

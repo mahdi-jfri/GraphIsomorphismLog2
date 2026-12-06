@@ -76,7 +76,7 @@ theorem linPermPow_spec {P : Program} {f comp n : ℕ}
         have we : (Val.nat (Nat.bit false e)).wt = e.bits.length + 3 := by rw [wt_nat, linLenBits, hbits]
         have w2 : (Val.nat 2).wt = 4 := rfl
         have w0 : (Val.nat 0).wt = 2 := rfl
-        simp only [V, t, Bool.false_eq_true, if_false] at *
+        simp only [V, t, Bool.false_eq_true, ite_false] at *
         ring_nf at *
         omega
       | true =>

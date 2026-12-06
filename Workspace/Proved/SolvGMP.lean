@@ -41,8 +41,8 @@ theorem gmpAbelianFactors : GI.Cited.GMPAbelianFactors := by
   obtain ⟨S, hS, hle⟩ := solvAFac_le_solvable P
   haveI : Group.IsSolvable S := hS
   let S' : Subgroup (Equiv.Perm (Fin n)) := S.map P.subtype
-  have hS' : IsSolvable S' :=
-    solvable_of_surjective (f := (S.equivMapOfInjective P.subtype
+  have hS' : Group.IsSolvable S' :=
+    Group.isSolvable_of_surjective (f := (S.equivMapOfInjective P.subtype
       P.subtype_injective).toMonoidHom) (MulEquiv.surjective _)
   have hcard : Nat.card S' = Nat.card S := Subgroup.card_map_of_injective P.subtype_injective
   have hb := solvOrder_bound (α := Fin n) (by rw [Nat.card_eq_fintype_card, Fintype.card_fin]; exact hn)

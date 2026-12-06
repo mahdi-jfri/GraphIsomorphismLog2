@@ -229,7 +229,7 @@ theorem query_complete (M N : W → R → Bool) (a₀ : alternatingGroup (Fin L.
     exact transports_untwist hp
   have hex : ∃ g, g ∈ (rep.state M N t).answer ∧ g ∈ S.G := ⟨h, hmem, rep.le hh⟩
   simp only [query]
-  exact ⟨_, dif_pos hex⟩
+  exact ⟨_, dite_eq_left hex⟩
 
 /-- **The facts of a rectangle oracle** for one representation (`RectOracle.valid`). -/
 theorem valid [Finite Ω] (M N : W → R → Bool) (a₀ : alternatingGroup (Fin L.q)) :
@@ -281,7 +281,7 @@ noncomputable def RectOracle.ofReps [Finite Ω]
   queries W R M N a₀ := if h : RectConds P S L W R then (rep W R h).queries M N a₀ else []
   valid W R M N a₀ hlam hd hW hR harea := by
     have h : RectConds P S L W R := ⟨hlam, hd, hW, hR, harea⟩
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact (rep W R h).valid M N a₀
 
 end GI.Algorithm

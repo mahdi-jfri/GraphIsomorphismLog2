@@ -24,7 +24,7 @@ variable {α : Type*} [Fintype α] [DecidableEq α]
 theorem nat_card_centralizer_map {G : Type*} [Group G] (f : MulAut G) (g : G) :
     Nat.card (centralizer {f g}) = Nat.card (centralizer {g}) :=
   (Nat.card_congr <| f.toEquiv.subtypeEquiv fun x => by
-    simp [mem_centralizer_singleton_iff, ← map_mul, f.injective.eq_iff]).symm
+    simp [mem_centralizer_singleton_iff, Commute, SemiconjBy, ← map_mul, f.injective.eq_iff]).symm
 
 theorem exists_cycleType_eq_replicate {g : Perm α} (hg : orderOf g = 3) :
     ∃ k, 1 ≤ k ∧ 3 * k ≤ Fintype.card α ∧ g.cycleType = Multiset.replicate k 3 := by
@@ -55,7 +55,7 @@ theorem two_mul_nat_card_centralizer {g : alternatingGroup α} {k : ℕ} (hk : 1
       Nat.card ((alternatingGroup α).subgroupOf (centralizer {(g : Perm α)})) := by
     have : centralizer {g} = (centralizer {(g : Perm α)}).subgroupOf (alternatingGroup α) := by
       ext x
-      simp [mem_subgroupOf, mem_centralizer_singleton_iff, Subtype.ext_iff]
+      simp [mem_subgroupOf, mem_centralizer_singleton_iff]
     rw [this, ← card_map_of_injective (subtype_injective _), subgroupOf_map_subtype,
       ← card_map_of_injective (subtype_injective _), subgroupOf_map_subtype, inf_comm]
   rw [hcard, mul_comm, ← hindex, relIndex, card_mul_index, nat_card_centralizer, hg]

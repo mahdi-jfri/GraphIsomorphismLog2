@@ -52,10 +52,12 @@ theorem affineGroup_valuation [Fintype F] {p : ℕ} [hp : Fact p.Prime]
     (hpq : ¬p ∣ Fintype.card F) :
     padicValNat p (Nat.card (AffineGroup F d)) =
       padicValNat p (Nat.card (GL (Fin d) F)) := by
-  rw [affineGroup_card, padicValNat.mul
-    (pow_ne_zero _ (Nat.ne_of_gt Fintype.card_pos)) (Nat.ne_of_gt Nat.card_pos),
-    padicValNat.pow,
-    padicValNat.eq_zero_of_not_dvd hpq]
+  simp only [Nat.padicValNat_def]
+  rw [affineGroup_card, Nat.multiplicity_mul
+    (pow_ne_zero _ (Nat.ne_of_gt Fintype.card_pos))
+    (Nat.ne_of_gt (Nat.card_pos (α := GL (Fin d) F))),
+    Nat.multiplicity_pow,
+    multiplicity_eq_zero_of_not_dvd hpq]
   simp
 
 theorem exists_prime_nondividing_card [Fintype F] :

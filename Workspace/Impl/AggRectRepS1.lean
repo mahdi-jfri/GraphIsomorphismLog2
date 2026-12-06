@@ -79,16 +79,16 @@ theorem Det.rcSw {P : Program} {env : List Val} {x y z : Expr} {X Y Z cx cy cz :
   unfold rcRSw rcREq rcRSwN
   by_cases h1 : Z = X
   · have dt := Det.arith' (op := .eq) hz hx (z := 1) (by simp [BinOp.eval, h1])
-    rw [if_pos h1]
+    rw [ite_eq_left h1]
     exact (Det.ite_pos dt one_ne_zero hy).mono (by omega)
   · have dt := Det.arith' (op := .eq) hz hx (z := 0) (by simp [BinOp.eval, h1])
-    rw [if_neg h1]
+    rw [ite_eq_right h1]
     by_cases h2 : Z = Y
     · have dt2 := Det.arith' (op := .eq) hz hy (z := 1) (by simp [BinOp.eval, h2])
-      rw [if_pos h2]
+      rw [ite_eq_left h2]
       exact (Det.ite_zero dt (Det.ite_pos dt2 one_ne_zero hx)).mono (by omega)
     · have dt2 := Det.arith' (op := .eq) hz hy (z := 0) (by simp [BinOp.eval, h2])
-      rw [if_neg h2]
+      rw [ite_eq_right h2]
       exact (Det.ite_zero dt (Det.ite_zero dt2 hz)).mono (by omega)
 
 /-! ### Steps -/

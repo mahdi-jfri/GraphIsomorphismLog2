@@ -27,7 +27,7 @@ theorem wt_listFin_le (F : Fin n → Val) {B : ℕ} (hF : ∀ i, (F i).wt ≤ B)
     (Val.list ((List.finRange n).map F)).wt ≤ n * (2 * B + 1) + 4 := by
   have h1 := wt_list_le ((List.finRange n).map F)
   have h2 : (((List.finRange n).map F).map Val.wt).sum ≤ n * B := by
-    have := List.sum_le_card_nsmul (((List.finRange n).map F).map Val.wt) B (by
+    have := List.sum_le_length_nsmul (((List.finRange n).map F).map Val.wt) B (by
       simp only [List.map_map, List.mem_map, List.mem_finRange, true_and, Function.comp_apply,
         forall_exists_index, forall_apply_eq_imp_iff]
       exact hF)
@@ -427,7 +427,7 @@ theorem wt_inputVal_le (G H : SimpleGraph (Fin n)) : (inputVal G H).wt ≤ 30 * 
   have hlen : (inputCells G H).length = 2 * n * n + 1 := by simp [inputCells]
   have h2 : (((inputCells G H).map Val.nat).map Val.wt).sum ≤
       (inputCells G H).length * (n + 3) := by
-    have := List.sum_le_card_nsmul (((inputCells G H).map Val.nat).map Val.wt) (n + 3) (by
+    have := List.sum_le_length_nsmul (((inputCells G H).map Val.nat).map Val.wt) (n + 3) (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp]
       rintro _ x hx rfl
       obtain ⟨a, -, rfl⟩ := List.mem_map.mp hx

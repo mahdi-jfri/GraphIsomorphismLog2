@@ -214,7 +214,7 @@ theorem numClasses_lt_of_coarser {lab lab' : Fin n → ℕ}
   have hg : ∀ i, g (lab i) = lab' i := by
     intro i
     have h : ∃ j, lab j = lab i := ⟨i, rfl⟩
-    simp only [g, dif_pos h]
+    simp only [g, dite_eq_left h]
     exact hc _ _ h.choose_spec
   have himg : Finset.univ.image lab' = (Finset.univ.image lab).image g := by
     rw [Finset.image_image]

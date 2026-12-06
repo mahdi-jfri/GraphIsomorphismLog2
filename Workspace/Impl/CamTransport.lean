@@ -47,7 +47,7 @@ theorem cam_maroti_transport {G : Subgroup (Perm (Fin n))}
     simp only [Equiv.Perm.mul_apply]
     rw [← cam_kSetPerm_symm, Equiv.symm_apply_apply]
   · have hmem := h2 (fun i => (π i)⁻¹ * h i * π i) fun i => by
-      have := Subgroup.Normal.conj_mem (inferInstance : (alternatingGroup (Fin m)).Normal)
+      have := Subgroup.Normal.conj_mem (H := alternatingGroup (Fin m))
         (h i) (hh i) (π i)⁻¹
       simpa using this
     convert hmem using 1

@@ -56,7 +56,7 @@ theorem tmGLPCSum_map (as : List (Perm (Fin n))) {Q : Type*} [CommGroup Q] (π :
     have hx0 : x ∈ gens as := hx x (List.mem_cons_self ..)
     rw [List.sum_cons, ofAdd_add, map_mul, ih fun y hy => hx y (List.mem_cons_of_mem _ hy),
       linElementCoordinates_map as π x hx0 prog z hp he, List.map_cons, List.prod_cons]
-    simp only [tmGLPπ, dif_pos hx0]
+    simp only [tmGLPπ, dite_eq_left hx0]
 
 /-! ### The program -/
 

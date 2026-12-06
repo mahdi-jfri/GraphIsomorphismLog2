@@ -158,7 +158,7 @@ theorem normTail_spec (R : Rest) (hm : Membership) {Pg : Program} {F : Funs}
   have hmne : normMode b ≠ .solve := by cases b <;> simp [normMode]
   have hch : R.iface.childCost r = ∑ j : Fin NN.I.k, (r' j).total R.iface.work := by
     simp only [r, Iface.childCost, Run.children, List.map_ofFn, List.sum_ofFn, Function.comp_def,
-      Iface.charge, hmne, if_false, add_zero]
+      Iface.charge, hmne, ite_false, add_zero]
   -- weights
   have hwu := (CosetC.ansC hC).wt_le
   have hpw : ∀ x ∈ ws, x.wt ≤ pieceW k := by

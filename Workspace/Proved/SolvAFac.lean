@@ -103,7 +103,7 @@ theorem solvAFac_le_solvable_aux : ∀ (n : ℕ) (X : Type u) [Group X] [Finite 
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro X _ _ hX
-  by_cases hrad : ∃ N : Subgroup X, N.Normal ∧ IsSolvable N ∧ N ≠ ⊥
+  by_cases hrad : ∃ N : Subgroup X, N.Normal ∧ Group.IsSolvable N ∧ N ≠ ⊥
   · -- A nontrivial solvable normal subgroup: pass to the quotient.
     obtain ⟨N, hNn, hNs, hNb⟩ := hrad
     have hlt : Nat.card (X ⧸ N) < n := by
@@ -125,7 +125,7 @@ theorem solvAFac_le_solvable_aux : ∀ (n : ℕ) (X : Type u) [Group X] [Finite 
       exact Nat.mul_le_mul aFac_le_card hT
   · -- No nontrivial solvable normal subgroup.
     push Not at hrad
-    have radicalFree : ∀ N : Subgroup X, N.Normal → IsSolvable N → N = ⊥ :=
+    have radicalFree : ∀ N : Subgroup X, N.Normal → Group.IsSolvable N → N = ⊥ :=
       fun N h1 h2 => hrad N h1 h2
     by_cases htriv : (⊤ : Subgroup X) = ⊥
     · refine ⟨⊥, (inferInstance : Group.IsSolvable (⊥ : Subgroup X)), ?_⟩
@@ -158,8 +158,8 @@ theorem solvAFac_le_solvable_aux : ∀ (n : ℕ) (X : Type u) [Group X] [Finite 
       haveI : Group.IsSolvable (P : Subgroup N) := by
         haveI := P.isPGroup.isNilpotent
         infer_instance
-      have hP's : IsSolvable P' :=
-        solvable_of_surjective (f := ((P : Subgroup N).equivMapOfInjective N.subtype
+      have hP's : Group.IsSolvable P' :=
+        Group.isSolvable_of_surjective (f := ((P : Subgroup N).equivMapOfInjective N.subtype
           N.subtype_injective).toMonoidHom) (MulEquiv.surjective _)
       exact hN.2.1 (radicalFree N hN.1 (hP'eq ▸ hP's))
     have hlt : Nat.card Y < n := by
@@ -168,7 +168,7 @@ theorem solvAFac_le_solvable_aux : ∀ (n : ℕ) (X : Type u) [Group X] [Finite 
     obtain ⟨S, hSs, hS⟩ := ih _ hlt Y rfl
     refine ⟨S.map Y.subtype, ?_, ?_⟩
     · haveI : Group.IsSolvable S := hSs
-      exact solvable_of_surjective (f := (S.equivMapOfInjective Y.subtype
+      exact Group.isSolvable_of_surjective (f := (S.equivMapOfInjective Y.subtype
         Y.subtype_injective).toMonoidHom) (MulEquiv.surjective _)
     · rw [Subgroup.card_map_of_injective Y.subtype_injective, aFac_mul N, hNa, one_mul]
       exact (solvAFac_quotient_le_of_sup Y hsup).trans hS

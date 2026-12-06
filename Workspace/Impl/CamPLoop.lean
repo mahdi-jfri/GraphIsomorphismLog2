@@ -127,7 +127,7 @@ theorem camLoop_step {ho : GroupOrder} {hp : PointwiseStab} {hncl : NormalClosur
       rw [hcur]; exact (cam_card_cur_eq_one e hm hk1 hkm S).mpr hS0
     have hev : BinOp.eval .eq (Nat.card (gens cur)) 1 = 1 := by
       simp [BinOp.eval, h1]
-    rw [hev, if_neg one_ne_zero]
+    rw [hev, ite_eq_right one_ne_zero]
     have hfull := cam_fsts_full hnd hS0
     refine (Det.arg' (P := P) (vs := [c0, .nat i, acc]) (rest := [.nat (Nat.card (gens cur))])
       (j := 2) rfl).post fun cc hcc => ⟨⟨cur, ps, rfl, hcl, hps, hnd, hcur, by omega⟩, ?_⟩
@@ -160,7 +160,7 @@ theorem camLoop_step {ho : GroupOrder} {hp : PointwiseStab} {hncl : NormalClosur
       rw [hcur]; exact fun h => hS0 ((cam_card_cur_eq_one e hm hk1 hkm S).mp h)
     have hev : BinOp.eval .eq (Nat.card (gens cur)) 1 = 0 := by
       simp [BinOp.eval, h1]
-    rw [hev, if_pos rfl]
+    rw [hev, ite_eq_left rfl]
     have hlt := cam_fsts_lt hnd hne.choose_spec
     -- the direct factor search
     have dFac : EvalAll P [a, .nat (Nat.card (gens cur))] (.call fc (.get (arg 2) (.nat 0)))

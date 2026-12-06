@@ -387,7 +387,7 @@ theorem vsQABlks_spec {P : Program} {f rng mpo fo mpi fi cat flt fn : ℕ}
   clear H hblk
   have hXl : XS.length = Pcs.length := by simp [XS]
   have hsum : (XS.map fun v => 4 * (Val.list [.nat 0, v]).wt + 30).sum ≤ XS.length * (400 * (N + 1) ^ 4) := by
-    have := List.sum_le_card_nsmul (XS.map fun v => 4 * (Val.list [.nat 0, v]).wt + 30) (400 * (N + 1) ^ 4) (by
+    have := List.sum_le_length_nsmul (XS.map fun v => 4 * (Val.list [.nat 0, v]).wt + 30) (400 * (N + 1) ^ 4) (by
       intro x hx
       obtain ⟨v, hv, rfl⟩ := List.mem_map.1 hx
       have hvx : v.wt < (Val.list XS).wt := wt_le_wt_list hv

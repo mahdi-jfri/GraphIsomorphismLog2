@@ -26,7 +26,7 @@ open GI.RadicalSocle GI.SocleOuter GI.RadicalFreeOrder
 theorem le_factorization_factorial (m r : ℕ) (hr : r.Prime) :
     m / r ≤ m.factorial.factorization r := by
   haveI : Fact r.Prime := ⟨hr⟩
-  rw [Nat.factorization_def _ hr, padicValNat_factorial (b := Nat.log r m + 2) (by omega)]
+  rw [Nat.factorization_def _ hr, multiplicity_factorial (b := Nat.log r m + 2) (by omega)]
   have hmem : 1 ∈ Finset.Ico 1 (Nat.log r m + 2) := by
     rw [Finset.mem_Ico]
     omega
@@ -222,7 +222,7 @@ theorem cube_card_le (rf : ∀ N : Subgroup Q, N.Normal → IsSolvable N → N =
   have hprodt : ∏ N, t N ≠ 0 := Finset.prod_ne_zero_iff.2 fun N _ => htpos N
   have hsumv : ∑ N, v N = (∏ N, t N).factorization r := by
     rw [Nat.factorization_prod fun N _ => htpos N]
-    simp [Finsupp.finset_sum_apply, hv]
+    simp [Finsupp.finsetSum_apply, hv]
   have hVle : ∑ N, v N ≤ n.factorization r := by
     rw [hsumv]
     exact (Nat.factorization_le_iff_dvd hprodt hn).2 hdvd' r

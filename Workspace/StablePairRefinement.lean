@@ -53,8 +53,8 @@ theorem settle_stable (fuel : ℕ) (c : Coloring n)
       omega
   | succ fuel ih =>
       by_cases hc : Stable c
-      · simpa only [settle, if_pos hc] using hc
-      · simp only [settle, if_neg hc]
+      · simpa only [settle, ite_eq_left hc] using hc
+      · simp only [settle, ite_eq_right hc]
         apply ih
         have hp := strict_progress c hc
         omega
@@ -65,8 +65,8 @@ theorem settle_refines (fuel : ℕ) (c : Coloring n) {a b : Domain n}
   | zero => exact h
   | succ fuel ih =>
       by_cases hc : Stable c
-      · simpa only [settle, if_pos hc] using h
-      · simp only [settle, if_neg hc] at h
+      · simpa only [settle, ite_eq_left hc] using h
+      · simp only [settle, ite_eq_right hc] at h
         exact step_refines c (ih (step c) h)
 
 theorem settle_transports_iff (fuel : ℕ) (c : Coloring n) (source target : Bool)
@@ -76,8 +76,8 @@ theorem settle_transports_iff (fuel : ℕ) (c : Coloring n) (source target : Boo
   | zero => rfl
   | succ fuel ih =>
       by_cases hc : Stable c
-      · simp only [settle, if_pos hc]
-      · simp only [settle, if_neg hc]
+      · simp only [settle, ite_eq_left hc]
+      · simp only [settle, ite_eq_right hc]
         exact (ih (step c)).trans (step_transports_iff c source target p)
 
 def run (c : Coloring n) : Coloring n := settle ((agreeingPairs c).card) c

@@ -63,7 +63,7 @@ theorem gens_cons_one {n : ℕ} (gs : List (Perm (Fin n))) : gens (1 :: gs) = ge
   apply le_antisymm
   · rw [Subgroup.closure_le]
     rintro g hg
-    simp only [List.mem_cons, Set.mem_setOf_eq] at hg
+    simp only [List.mem_cons, Set.mem_ofPred_eq] at hg
     rcases hg with rfl | hg
     · exact Subgroup.one_mem _
     · exact Subgroup.subset_closure hg
@@ -185,7 +185,7 @@ theorem largest_of_sizes [Finite Ω] (e : Ω ≃ Fin k) {G : Subgroup (Perm Ω)}
   have hMle : ∀ i, sz i ≤ M := fun i => hMall _ (List.mem_map.2 ⟨i, List.mem_finRange i, rfl⟩)
   obtain ⟨v, hv⟩ := hne
   have hpos : 1 ≤ sz (e v) := by
-    rw [hsz, if_pos (by simpa using hv)]
+    rw [hsz, ite_eq_left (by simpa using hv)]
     haveI : Finite (orb G (e.symm (e v))) := Subtype.finite
     exact Nat.card_pos_iff.2 ⟨⟨⟨e.symm (e v), 1, G.one_mem, rfl⟩⟩, inferInstance⟩
   have hM1 : 1 ≤ M := hpos.trans (hMle _)
@@ -206,13 +206,13 @@ theorem largest_of_sizes [Finite Ω] (e : Ω ≃ Fin k) {G : Subgroup (Perm Ω)}
     simpa [a] using this
   have haD : e.symm a ∈ D := by
     by_contra hn
-    have : sz a = 0 := by rw [hsz, if_neg hn]
+    have : sz a = 0 := by rw [hsz, ite_eq_right hn]
     omega
   refine ⟨haD, hsa, hM1, hMk, hMle, hszk, fun b hb => ?_⟩
   have h1 := hMle (e b)
-  rw [hsz, if_pos (by simpa using hb), Equiv.symm_apply_apply] at h1
+  rw [hsz, ite_eq_left (by simpa using hb), Equiv.symm_apply_apply] at h1
   have h2 := hsa
-  rw [hsz, if_pos haD] at h2
+  rw [hsz, ite_eq_left haD] at h2
   change Nat.card (orb G b) ≤ _
   omega
 
@@ -292,15 +292,15 @@ theorem lo_spec {P : Program} {b : ℕ} (h : P.HasAt b (loFuns b)) (e : Ω ≃ F
     have := (hlab a' i).trans (mem_genOrbit_iff hgs a' i)
     simp only [indF, hD₁]
     by_cases hi : lab i = lab a'
-    · rw [if_pos hi, if_pos (this.1 hi.symm)]
-    · rw [if_neg hi, if_neg fun h' => hi (this.2 h').symm]
+    · rw [ite_eq_left hi, ite_eq_left (this.1 hi.symm)]
+    · rw [ite_eq_right hi, ite_eq_right fun h' => hi (this.2 h').symm]
   have hD₁D : D₁ ⊆ D := orb_subset hD haD
   have hd2 : ∀ i : Fin k, indF e D i - indF e D₁ i = indF e (D \ D₁) i := by
     intro i
-    simp only [indF, Set.mem_diff]
+    simp only [indF, Set.mem_sdiff]
     by_cases h1 : e.symm i ∈ D₁
-    · rw [if_pos h1, if_pos (hD₁D h1)]; simp [h1]
-    · rw [if_neg h1]; split_ifs <;> simp_all
+    · rw [ite_eq_left h1, ite_eq_left (hD₁D h1)]; simp [h1]
+    · rw [ite_eq_right h1]; split_ifs <;> simp_all
   refine ⟨D₁, hD₁D, ⟨e.symm a', haD, rfl⟩, hlarge, ?_⟩
   -- Weights.
   have hX1 : 1 ≤ k + 1 := by omega

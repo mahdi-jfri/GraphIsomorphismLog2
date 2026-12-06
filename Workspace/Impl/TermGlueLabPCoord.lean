@@ -89,7 +89,7 @@ theorem tmGLP_pres_ker {n : ℕ} {N : Subgroup (Perm (Fin n))} {A : Type*} [Comm
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [map_zpow]
     congr 1
-    rw [phiT, dif_pos (hGN (hmemG i))]
+    rw [phiT, dite_eq_left (hGN (hmemG i))]
     show φ (Subgroup.inclusion hGN (linIntoSubgroup G' as[i.val])) = φ ⟨as[i.val], _⟩
     congr 1
     apply Subtype.ext
@@ -211,7 +211,7 @@ theorem tmGLPg_surj {t : ℕ} {a : Fin t → P} (ha : ∀ i, a i ∈ N)
   change linCoordMap (fun i => tmGLc N φ x (a i)) z = _
   congr 2
   funext i
-  simp only [tmGLc, dif_pos (ha i)]
+  simp only [tmGLc, dite_eq_left (ha i)]
   rfl
 
 end Label

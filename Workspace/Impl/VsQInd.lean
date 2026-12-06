@@ -60,9 +60,9 @@ theorem vsQF_act (hα : VsQPAct K α) {g : Perm (Fin n)} (hg : g ∈ K) (y : Y) 
   simp only [vsQIndAct, vsQF]
   by_cases hh : h ∈ K
   · have : g⁻¹ * h ∈ K := K.mul_mem (K.inv_mem hg) hh
-    rw [if_pos this, if_pos hh, mul_inv_rev, inv_inv, hα.mul _ (K.inv_mem hh) _ hg]
+    rw [ite_eq_left this, ite_eq_left hh, mul_inv_rev, inv_inv, hα.mul _ (K.inv_mem hh) _ hg]
   · have : g⁻¹ * h ∉ K := fun h' => hh (by simpa using K.mul_mem hg h')
-    rw [if_neg this, if_neg hh]
+    rw [ite_eq_right this, ite_eq_right hh]
 
 open Classical in
 /-- The key: `0 :: keyY y` on `F y`, `1 :: code` elsewhere. -/
@@ -74,7 +74,7 @@ noncomputable def vsQIndKey [Countable Y] (K : Subgroup (Perm (Fin n))) (α : Pe
 theorem vsQIndKey_F [Countable Y] (hα : VsQPAct K α) (keyY : Y → List ℕ) (y : Y) :
     vsQIndKey K α keyY (vsQF K α y) = 0 :: keyY y := by
   have h : ∃ y', vsQF K α y' = vsQF K α y := ⟨y, rfl⟩
-  rw [vsQIndKey, dif_pos h, vsQF_injective hα h.choose_spec]
+  rw [vsQIndKey, dite_eq_left h, vsQF_injective hα h.choose_spec]
 
 theorem vsQIndKey_injective [Countable Y] (hα : VsQPAct K α) {keyY : Y → List ℕ}
     (hk : Function.Injective keyY) : Function.Injective (vsQIndKey K α keyY) := by
@@ -85,13 +85,13 @@ theorem vsQIndKey_injective [Countable Y] (hα : VsQPAct K α) {keyY : Y → Lis
     · obtain ⟨z, rfl⟩ := hg
       rw [vsQIndKey_F hα, vsQIndKey_F hα] at hfg
       rw [hk (List.cons.inj hfg).2]
-    · rw [vsQIndKey_F hα, vsQIndKey, dif_neg hg] at hfg
+    · rw [vsQIndKey_F hα, vsQIndKey, dite_eq_right hg] at hfg
       simp at hfg
   · by_cases hg : ∃ y, vsQF K α y = g
     · obtain ⟨z, rfl⟩ := hg
-      rw [vsQIndKey_F hα, vsQIndKey, dif_neg hf] at hfg
+      rw [vsQIndKey_F hα, vsQIndKey, dite_eq_right hf] at hfg
       simp at hfg
-    · rw [vsQIndKey, vsQIndKey, dif_neg hf, dif_neg hg] at hfg
+    · rw [vsQIndKey, vsQIndKey, dite_eq_right hf, dite_eq_right hg] at hfg
       exact (Countable.exists_injective_nat _).choose_spec (List.cons.inj (List.cons.inj hfg).2).1
 
 /-- The orbit of `y₀` under `⟨gs⟩` through `α`. -/

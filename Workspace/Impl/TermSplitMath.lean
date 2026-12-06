@@ -76,7 +76,7 @@ theorem tmDomSet_iUnion {S : State Ω C} {B : Type} {q : ℕ} (e : B × Fin q �
     (l : List ι) (X : ι → Set ((Fin q → Perm B) × Perm (Fin q))) :
     tmDomSet e (⋃ r ∈ l, X r) = ⋃ r ∈ l, tmDomSet e (X r) := by
   ext σ
-  simp only [tmDomSet, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+  simp only [tmDomSet, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
   constructor
   · rintro ⟨p, ⟨r, hr, hp⟩, h⟩; exact ⟨r, hr, p, hp, h⟩
   · rintro ⟨r, hr, p, hp, h⟩; exact ⟨p, ⟨r, hr, hp⟩, h⟩

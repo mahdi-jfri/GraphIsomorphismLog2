@@ -272,7 +272,7 @@ theorem hierQ_split (pre post js : List (Interval Ω)) (I : Interval Ω) {e r : 
       apply mul_le_mul_of_nonneg_left _ (Real.log_natCast_nonneg _)
       apply Real.log_le_log (by positivity)
       exact_mod_cast max_le_max (hjc J hJ) le_rfl
-    have := List.sum_le_card_nsmul _ _ hbound
+    have := List.sum_le_length_nsmul _ _ hbound
     rw [List.length_map, hjs, nsmul_eq_mul] at this
     exact this
   linarith

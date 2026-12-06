@@ -49,10 +49,10 @@ theorem vsUnitPairs_span (vs : List (List ℕ)) (x t : ℕ → ZMod p) :
     intro v hv
     induction hv using Submodule.span_induction with
     | mem v hv =>
-      simp only [Set.mem_setOf_eq, List.mem_map, vsUnitPairs, List.mem_range] at hv
+      simp only [Set.mem_ofPred_eq, List.mem_map, vsUnitPairs, List.mem_range] at hv
       obtain ⟨_, ⟨i, hi, rfl⟩, rfl⟩ := hv
       simp only [vsP, vsF_vsUnit hi]
-      refine ⟨fun j hj => by rw [Pi.single_apply, if_neg (by omega)], ?_⟩
+      refine ⟨fun j hj => by rw [Pi.single_apply, ite_eq_right (by omega)], ?_⟩
       unfold vsComb
       rw [Finset.sum_eq_single i]
       · simp
@@ -86,7 +86,7 @@ theorem vsUnitPairs_span (vs : List (List ℕ)) (x t : ℕ → ZMod p) :
           simp [vsF_vsUnit (Finset.mem_range.mp hb), hbj]
     rw [e]
     refine Submodule.sum_mem _ fun i hi => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
-    simp only [Set.mem_setOf_eq, List.mem_map, vsUnitPairs, List.mem_range]
+    simp only [Set.mem_ofPred_eq, List.mem_map, vsUnitPairs, List.mem_range]
     exact ⟨_, ⟨i, Finset.mem_range.mp hi, rfl⟩, rfl⟩
 
 theorem vsUnitPairs_fit {vs : List (List ℕ)} {lx : ℕ}

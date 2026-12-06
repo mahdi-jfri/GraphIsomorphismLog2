@@ -124,7 +124,7 @@ theorem tmJL_rk_spec {P : Program} {f en : ℕ} (hf : P.funs[f]? = some (tmJLRkF
       boolVal (decide (a' < a) && decide (M a' = M a)) := by
     by_cases hlt : (a' : ℕ) < a
     · have hlt' : a' < a := hlt
-      simp only [hlt, if_true, one_ne_zero, if_false, hlt', decide_true, Bool.true_and]
+      simp only [hlt, ite_true, one_ne_zero, ite_false, hlt', decide_true, Bool.true_and]
       congr 2
       exact propext (tmJLRowN_inj M a a')
     · have hlt' : ¬ a' < a := hlt

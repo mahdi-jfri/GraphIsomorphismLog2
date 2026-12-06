@@ -74,8 +74,8 @@ noncomputable def itHvChoice (L : GiantLabels S) (Φ Φ' : Finset (Fin L.q)) (τ
     by_cases hab : a = Φ ∧ b = Φ'
     · obtain ⟨rfl, rfl⟩ := hab
       obtain ⟨t', ht', him⟩ := hal h1 h2
-      exact ⟨t', by rw [if_pos ⟨rfl, rfl⟩, ht'], him, it_hv_align_all t' him⟩
-    · simp only [if_neg hab]
+      exact ⟨t', by rw [ite_eq_left ⟨rfl, rfl⟩, ht'], him, it_hv_align_all t' him⟩
+    · simp only [ite_eq_right hab]
       exact (HalvingChoice.default S L).align_spec a b h1 h2
   twist a := if a = Φ then t else (HalvingChoice.default S L).twist a
   twist_spec a h2 := by
@@ -83,7 +83,7 @@ noncomputable def itHvChoice (L : GiantLabels S) (Φ Φ' : Finset (Fin L.q)) (τ
     · subst ha
       simp only [↓reduceIte]
       exact htw h2
-    · simp only [if_neg ha]
+    · simp only [ite_eq_right ha]
       exact (HalvingChoice.default S L).twist_spec a h2
 
 theorem itHvChoice_align (L : GiantLabels S) (Φ Φ' : Finset (Fin L.q)) (τ₀ t : Perm Ω) hal htw :
@@ -279,7 +279,7 @@ noncomputable def itHvChi (Φ : Finset (Fin q)) (p : Perm (Fin k) × Perm (Fin q
 theorem itHvR_apply {Φ : Finset (Fin q)} {σ : Perm (Fin q)} (h : ∀ a, σ a ∈ Φ ↔ a ∈ Φ)
     (a : Fin q) : itHvR Φ σ a = if a ∈ Φ then σ a else a := by
   classical
-  rw [itHvR, dif_pos h]
+  rw [itHvR, dite_eq_left h]
   split_ifs with ha
   · exact ofSubtype_apply_of_mem _ ha
   · exact ofSubtype_apply_of_not_mem _ ha
@@ -290,14 +290,14 @@ theorem itHvR_mul {Φ : Finset (Fin q)} {σ τ : Perm (Fin q)} (hσ : ∀ a, σ 
   ext a
   rw [Perm.mul_apply, itHvR_apply hστ, itHvR_apply hσ, itHvR_apply hτ]
   by_cases ha : a ∈ Φ
-  · rw [if_pos ha, if_pos ha, if_pos ((hτ a).2 ha)]; rfl
-  · rw [if_neg ha, if_neg ha, if_neg ha]
+  · rw [ite_eq_left ha, ite_eq_left ha, ite_eq_left ((hτ a).2 ha)]; rfl
+  · rw [ite_eq_right ha, ite_eq_right ha, ite_eq_right ha]
 
 /-- On a permitted permutation, the sign of the `Φ`-side is the sign of the side action. -/
 theorem itHvR_sign_side {Φ : Finset (Fin q)} (g : permitted Φ Φᶜ) (h : ∀ a, (g : Perm (Fin q)) a ∈ Φ ↔ a ∈ Φ) :
     sign (itHvR Φ (g : Perm (Fin q))) = sign (sideAction g).1 := by
   classical
-  rw [itHvR, dif_pos h, sign_ofSubtype]
+  rw [itHvR, dite_eq_left h, sign_ofSubtype]
   congr 1
 
 /-- A permutation in the setwise stabilizer of `Φ` maps `Φ` onto itself, pointwise. -/
@@ -572,7 +572,7 @@ theorem it_hv_piece_some (hA : H.A ≤ H.even) (hAx : ∀ a ∈ H.A, ∀ v ∈ S
     rw [h₁]; exact ⟨1, (gens gs₁).one_mem, mul_one _⟩
   obtain ⟨b', hb', hb'x⟩ := hx1
   have hne : (H.kerState z).answer.Nonempty := ⟨b', hb'⟩
-  rw [Halving.piece, dif_pos hne, it_hv_AK_mul H hA hAx, image_toFin_smul]
+  rw [Halving.piece, dite_eq_left hne, it_hv_AK_mul H hA hAx, image_toFin_smul]
   set b := hne.some
   have hb : b ∈ (H.kerState z).answer := hne.some_mem
   have hB : (H.kerState z).answer = b • (itHvAK H : Set (Perm Ω)) := by
@@ -608,7 +608,7 @@ theorem it_hv_piece_none (ρ : Perm Ω) (z : Ω → C) (h₁ : (H.kerState z).an
       toFin e '' H.piece ρ (H.kerState S.x).answer (H.kerState z).answer := by
   have hne : ¬ (H.kerState z).answer.Nonempty := by
     rw [h₁]; exact Set.not_nonempty_empty
-  rw [Halving.piece, dif_neg hne, Set.image_empty, ceSet, accSet, Set.smul_set_empty]
+  rw [Halving.piece, dite_eq_right hne, Set.image_empty, ceSet, accSet, Set.smul_set_empty]
 
 end Piece
 

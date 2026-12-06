@@ -378,7 +378,7 @@ theorem tmCs_objs_spec (hst : PointwiseStab) {P : Program}
   have hbw : (boolVal bx).wt + (boolVal bY).wt ≤ 6 := by omega
   by_cases h0 : bx.toNat * bY.toNat = 0
   · -- some row has no partner
-    rw [if_pos h0]
+    rw [ite_eq_left h0]
     refine Det.nil.post fun c' hc' => ⟨Or.inr ⟨rfl, fun h => (hiff.2 h) h0⟩, ?_⟩
     have : (Val.list []).wt ≤ 5 := by decide
     have hz3 : bx.toNat * bY.toNat ≤ 1 := by cases bx <;> cases bY <;> simp
@@ -389,7 +389,7 @@ theorem tmCs_objs_spec (hst : PointwiseStab) {P : Program}
         _ = 10 ^ 7 * (X + 1) ^ 3 * K := by ring
     rw [← hK]
     omega
-  rw [if_neg h0]
+  rw [ite_eq_right h0]
   obtain ⟨hallx, hally⟩ := hiff.1 h0
   -- the objects of the rows of `x`
   have hfx : ∀ x ∈ xs, FunAll P fx (.list [c, x]) (fun w cost =>

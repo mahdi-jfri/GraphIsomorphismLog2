@@ -288,10 +288,10 @@ theorem colAk_det {mp fp : ℕ} (hmp : P.HasAt mp (mapFuns mp fp))
   have w2 := tZero.wt_lt
   have hval0 : (k : ℕ) = 0 → (encFun fun i : Fin m => (i : ℕ) + (m + 1)) =
       encFun fun c => colAk labs r0 k c + (m + 1) := fun h => by
-    unfold colAk; simp only [h, if_true]
+    unfold colAk; simp only [h, ite_true]
   have hval1 : (k : ℕ) ≠ 0 → (encFun fun i => labs ((k : ℕ) - 1) (r0 i) + (m + 1)) =
       encFun fun c => colAk labs r0 k c + (m + 1) := fun h => by
-    unfold colAk; simp only [h, if_false]
+    unfold colAk; simp only [h, ite_false]
   by_cases hk0 : (k : ℕ) = 0
   · have d := Det.ite_zero (t := .call mp (mk2 (mk3 (.get (.get (colC 0) (.arith .sub (arg 1)
       (.nat 1))) (.nat 0)) (colC 1) colM1E) (colC 7))) (hk0 ▸ dk) tZero

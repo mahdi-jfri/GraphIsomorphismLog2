@@ -39,7 +39,7 @@ theorem linObjectLift_spec (hH : HermiteFullRank) {P : Program} {b jh n p r : �
   have hq' : q = as.length * p := Val.nat.inj hq
   subst q
   by_cases hz : as.length * p = 0
-  · rw [if_pos hz]
+  · rw [ite_eq_left hz]
     have dg := Det.arg' (P := P)
       (vs := [encGroup as, linObjectBlockInput L, linVecVal w]) (rest := []) (j := 0) rfl
     have di := Det.get' (Det.get' dg (Det.nat 1) rfl) (Det.nat 0)
@@ -60,7 +60,7 @@ theorem linObjectLift_spec (hH : HermiteFullRank) {P : Program} {b jh n p r : �
     dsimp only [a, W, linVecVal] at *
     have hnat : (Val.nat 1).wt = 3 := rfl
     omega
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     apply EvalAll.call_funAll (Det.var' (P := P) (env := [a]) (i := 0) rfl)
     intro v ca hv
     obtain ⟨rfl, hca⟩ := hv

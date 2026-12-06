@@ -50,10 +50,10 @@ theorem itCfD_core_calls {P : Program} {f fh rb atf B : ℕ}
   have gc := StDC.arith' gm (gk [.nat m]) (op := .lt) (z := BinOp.eval .lt m κ) rfl
     (by simp only [BinOp.eval]; split_ifs <;> omega)
   unfold itCfDOut
-  rw [if_pos hkl]
+  rw [ite_eq_left hkl]
   change FunDet P f A (if m < κ then _ else _) _
   by_cases hmk : m < κ
-  · rw [if_pos hmk]
+  · rw [ite_eq_left hmk]
     have ha := hat m hmk
     have wo := ha.wt_lt
     have ga := StDC.call (StDC.mk2 (g0 [.nat m]) gm (by dsimp [W]; change A.wt ≤ B at hA; omega)
@@ -62,7 +62,7 @@ theorem itCfD_core_calls {P : Program} {f fh rb atf B : ℕ}
     have gi := StDC.ite (e := .snoc .nil (.nat 0)) (ne := 0) (Ee := 0) gc
       (fun _ => ga) (fun h => absurd h hx) (by dsimp [W]; omega)
     exact StDC.funDet hf (StDC.letE gf gi (by show (itCfDAt dl tl q κ m).wt ≤ W; dsimp [W]; omega)) (by dsimp [W]; omega)
-  · rw [if_neg hmk]
+  · rw [ite_eq_right hmk]
     have gn : StDC P [A, .nat m] (.snoc .nil (.nat 0)) (.list [.nat 0]) 3 0 W :=
       StDC.snoc (StDC.nil (by omega)) (StDC.nat 0 (by omega))
         (by

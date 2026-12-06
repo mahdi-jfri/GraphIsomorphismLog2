@@ -71,8 +71,8 @@ theorem camSmall_spec {P : Program} {b : ℕ} (h : P.HasAt b (camSmallFuns b)) (
   have hval : Val.nat (BinOp.eval .lt ord m) = boolVal (decide (ord < d ^ (1 + L))) := by
     simp only [BinOp.eval, boolVal]
     by_cases hle : ord < d ^ (1 + L)
-    · rw [if_pos ((cam_lt_iff_lt_min ord _).1 hle), decide_eq_true hle]; rfl
-    · rw [if_neg (fun h' => hle ((cam_lt_iff_lt_min ord _).2 h')), decide_eq_false hle]; rfl
+    · rw [ite_eq_left ((cam_lt_iff_lt_min ord _).1 hle), decide_eq_true hle]; rfl
+    · rw [ite_eq_right (fun h' => hle ((cam_lt_iff_lt_min ord _).2 h')), decide_eq_false hle]; rfl
   rw [← hval]
   refine FunDet.intro hbody ((Det.letE dLog (Det.letE dPow dT)).mono ?_)
   clear h hbody hlog hpow dX dDd dLog dX2 dO2 dD2 dLg dL dE dArg dPow dX3 dO3 dM dT hval

@@ -78,7 +78,7 @@ theorem sum_lt_of_round_ne {hs : List (Perm (Fin n))} {lab : Fin n → ℕ}
     ∑ x, orbitRound hs lab x < ∑ x, lab x := by
   have hle : ∀ x, orbitRound hs lab x ≤ lab x := foldl_minStep_le hs lab
   obtain ⟨x, hx⟩ : ∃ x, orbitRound hs lab x ≠ lab x := by
-    by_contra h; push_neg at h; exact hne (funext h)
+    by_contra h; push Not at h; exact hne (funext h)
   exact Finset.sum_lt_sum (fun x _ => hle x) ⟨x, Finset.mem_univ _, lt_of_le_of_ne (hle x) hx⟩
 
 /-- After `n * n + 1` rounds from the identity labels, a round changes nothing. -/

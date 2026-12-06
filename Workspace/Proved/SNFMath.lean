@@ -72,7 +72,7 @@ theorem snfRes_spec (hn : 0 < n) {A : _root_.Matrix (Fin n) (Fin n) ℤ} (hA : A
   set t := snfCount A
   have ht : 1 ≤ t := by unfold t snfCount; omega
   obtain ⟨e, hP, hQ, hHf⟩ := snfIt_inv hn hA t
-  have hX : snfX A t = A := by unfold snfX t snfCount; rw [if_pos (by omega)]
+  have hX : snfX A t = A := by unfold snfX t snfCount; rw [ite_eq_left (by omega)]
   rw [hX] at e
   have hD := snfIt_diag hn hA ht (snf_det_big hn A)
   have hpos : ∀ l, 0 < (snfIt A t).H l l := fun l => (hHf ht).2.1 l l rfl

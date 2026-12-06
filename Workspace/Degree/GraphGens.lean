@@ -39,7 +39,7 @@ theorem gens_slotGens (hD : 0 < D) (gs : List (Perm (Fin n))) :
   rw [gens, gens, ← closure_slotGens (z0 hD), MonoidHom.map_closure]
   congr 1
   ext t
-  simp only [slotGens, List.mem_append, List.mem_map, List.mem_finRange, true_and, Set.mem_setOf_eq,
+  simp only [slotGens, List.mem_append, List.mem_map, List.mem_finRange, true_and, Set.mem_ofPred_eq,
     Set.mem_image, Set.mem_union, slotSwaps]
   constructor
   · rintro (⟨a, ha, rfl⟩ | ⟨x, rfl⟩)

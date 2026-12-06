@@ -27,7 +27,7 @@ theorem kref_forall₂_eq {xs ws : List Val} {F : Val → Val}
 
 theorem kref_sum_wt_le {xs : List Val} {F : Val → Val} {C : ℕ} (h : ∀ x ∈ xs, (F x).wt ≤ C) :
     ((xs.map F).map Val.wt).sum ≤ xs.length * C := by
-  have := List.sum_le_card_nsmul ((xs.map F).map Val.wt) C (by
+  have := List.sum_le_length_nsmul ((xs.map F).map Val.wt) C (by
     simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
       forall_apply_eq_imp_iff₂]
     exact h)
@@ -257,7 +257,7 @@ theorem kref_mapL {α : Type} {P : Program} {b f : ℕ} (h : P.HasAt b (mapFuns 
   have hG : ∀ a ∈ l, G (enc a) = F a := by
     intro a ha
     have hv : ∃ a' ∈ l, enc a' = enc a := ⟨a, ha, rfl⟩
-    simp only [G, dif_pos hv]
+    simp only [G, dite_eq_left hv]
     exact henc _ hv.choose_spec.1 _ ha hv.choose_spec.2
   have := kref_mapA h (F := G) hA (fun x hx => by
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hx

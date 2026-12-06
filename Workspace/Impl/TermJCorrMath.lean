@@ -100,7 +100,7 @@ theorem tmJ_lab_range {lg : List (Fin q × Perm B)} (hlg : ∀ k : Fin lg.length
         unfold tmJSumT; simp⟩
   | one =>
     refine ⟨0, ?_⟩
-    rw [tmJLabOf, dif_pos (tmJW N).one_mem]
+    rw [tmJLabOf, dite_eq_left (tmJW N).one_mem]
     rw [show tmJLabHom φ (q := q) ⟨1, (tmJW N).one_mem⟩ = 1 from map_one _]
     unfold tmJSumT; simp
   | mul σ τ hσ hτ ihσ ihτ =>
@@ -122,7 +122,7 @@ theorem tmJ_odd_ne {L0 : Set (Perm (B × Fin q))} (h0 : ∀ σ ∈ L0, σ ∈ tm
     ext σ; simp
   rw [this, Subgroup.closure_empty, Subgroup.mem_bot] at hw
   subst hw
-  rw [← hwt, tmJTop, dif_pos (tmJW N).one_mem] at hodd
+  rw [← hwt, tmJTop, dite_eq_left (tmJW N).one_mem] at hodd
   rw [show tmJTopHom (N := N) (q := q) ⟨1, _⟩ = 1 from map_one _, Perm.sign_one] at hodd
   exact absurd hodd (by decide)
 
@@ -174,10 +174,10 @@ theorem tmJ_corrE_spec {Tl : List (Fin q × Fin q × Perm B)}
   unfold tmJCorrE
   cases odd with
   | false =>
-    simp only [Bool.false_eq_true, if_false, one_mul]
+    simp only [Bool.false_eq_true, ite_false, one_mul]
     exact ⟨hlam, tmJLabOf_lam hlgN c, by rw [hlamt, Perm.sign_one]⟩
   | true =>
-    simp only [if_true]
+    simp only [ite_true]
     obtain ⟨m1, l1, s1⟩ := hs0 rfl
     refine ⟨⟨(tmJW N).mul_mem m1.1 hlam.1, (tmJStab _).mul_mem m1.2 hlam.2⟩, ?_, ?_⟩
     · rw [tmJLabOf_mul m1.1 hlam.1, l1, one_mul, tmJLabOf_lam hlgN c]

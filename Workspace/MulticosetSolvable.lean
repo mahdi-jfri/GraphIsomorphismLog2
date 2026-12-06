@@ -124,7 +124,7 @@ theorem pairStep_set {H N A : Subgroup G} (hNn : Normalizes H N)
     (pairStep rec H A S T).set = Iso H S T := by
   unfold pairStep
   by_cases hex : ∃ x, x ∈ S
-  · rw [dif_pos hex]
+  · rw [dite_eq_left hex]
     set x := hex.choose with hxdef
     have hx : x ∈ S := hex.choose_spec
     -- the kernel `A ∩ H_x` fixes the whole `A`-orbit of `x`
@@ -141,7 +141,7 @@ theorem pairStep_set {H N A : Subgroup G} (hNn : Normalizes H N)
     constructor
     · rintro ⟨y, hy, hh⟩
       by_cases hyτ : ∃ τ ∈ H, x ↼ τ = y
-      · rw [dif_pos hyτ] at hh
+      · rw [dite_eq_left hyτ] at hh
         obtain ⟨hτH, hτ⟩ := hyτ.choose_spec
         set τ := hyτ.choose
         obtain ⟨k, hk, rfl⟩ := hh
@@ -160,12 +160,12 @@ theorem pairStep_set {H N A : Subgroup G} (hNn : Normalizes H N)
         obtain ⟨hkH, hkS⟩ := hk
         refine ⟨H.mul_mem (aut_le H x hkH) hτH, ?_⟩
         rw [← act_act, hkS, act_inv_act]
-      · rw [dif_neg hyτ] at hh; exact absurd hh (Set.notMem_empty _)
+      · rw [dite_eq_right hyτ] at hh; exact absurd hh (Set.notMem_empty _)
     · rintro ⟨hhH, hhS⟩
       have hyT : x ↼ h ∈ T := by rw [← hhS]; exact act_mem_act h hx
       have hyτ : ∃ τ ∈ H, x ↼ τ = x ↼ h := ⟨h, hhH, rfl⟩
       refine ⟨x ↼ h, hyT, ?_⟩
-      rw [dif_pos hyτ]
+      rw [dite_eq_left hyτ]
       obtain ⟨hτH, hτ⟩ := hyτ.choose_spec
       set τ := hyτ.choose
       have hsub := hrec (Aut H x) S (T ↼ τ⁻¹) (aut_le H x)
@@ -184,7 +184,7 @@ theorem pairStep_set {H N A : Subgroup G} (hNn : Normalizes H N)
       refine ⟨⟨H.mul_mem hhH (H.inv_mem hτH), ?_⟩, ?_⟩
       · rw [← act_act, ← hτ, act_act_inv]
       · rw [← act_act, hhS]
-  · rw [dif_neg hex]
+  · rw [dite_eq_right hex]
     have hS0 : S = 0 := by
       by_contra h
       exact hex (Multiset.exists_mem_of_ne_zero h)
@@ -193,7 +193,7 @@ theorem pairStep_set {H N A : Subgroup G} (hNn : Normalizes H N)
     simp only [mem_iso, zero_act]
     by_cases hT0 : T = 0
     · subst hT0; simp
-    · rw [if_neg hT0]
+    · rw [ite_eq_right hT0]
       simp only [Set.mem_empty_iff_false, false_iff, not_and]
       intro _ h0; exact hT0 h0.symm
 
@@ -225,7 +225,7 @@ variable {Ω Ω' : Type u} [RAct G Ω] [RAct G Ω']
 theorem corr_spec {A : Subgroup G} {X : Multiset Ω} {g : G}
     (hD : DCond A X (coord A (X ↼ g))) :
     corr A X g ∈ A ∧ ∀ S ∈ pieces A X, coord A (X ↼ g) S * corr A X g ∈ Aut A S := by
-  rw [corr, dif_pos hD]
+  rw [corr, dite_eq_left hD]
   exact hD.choose_spec
 
 theorem mem_inf_iInf_pieces {A : Subgroup G} {X : Multiset Ω} {x : G} :
@@ -272,7 +272,7 @@ theorem glue_eq {H A : Subgroup G} (hAH : A ≤ H) (hAn : Normalizes H A)
     glue A X Y (Iso H U V) = Iso H X Y := by
   unfold glue
   by_cases hR : (Iso H U V).Nonempty
-  · rw [dif_pos hR]
+  · rw [dite_eq_left hR]
     have hτ : hR.some ∈ Iso H U V := hR.some_mem
     set τ := hR.some with hτdef
     have hBX : ∀ g, g ∈ (fun r => r * τ⁻¹) '' Iso H U V ↔ g ∈ Aut H U := by
@@ -289,7 +289,7 @@ theorem glue_eq {H A : Subgroup G} (hAH : A ≤ H) (hAn : Normalizes H A)
     have hconfτ : Conf A Y (X ↼ τ) := hP2 τ hτ
     by_cases hg : ∃ g ∈ (fun r => τ⁻¹ * r) '' Iso H U V,
         DCond A Y (affine A Y g (coord A (X ↼ τ)))
-    · rw [dif_pos hg]
+    · rw [dite_eq_left hg]
       obtain ⟨hgB, hgD⟩ := hg.choose_spec
       set g := hg.choose
       obtain ⟨haA, ha⟩ := hgD.choose_spec
@@ -305,7 +305,7 @@ theorem glue_eq {H A : Subgroup G} (hAH : A ≤ H) (hAn : Normalizes H A)
       have ht : τ * g * a ∈ Iso H X Y :=
         ⟨H.mul_mem (H.mul_mem hτ.1 hgH) (hAH haA), by rw [← act_act, ← act_act, hfinal]⟩
       rw [haut, iso_eq_aut_mul ht]
-    · rw [dif_neg hg]
+    · rw [dite_eq_right hg]
       ext h
       simp only [Set.mem_empty_iff_false, false_iff]
       intro hh
@@ -318,7 +318,7 @@ theorem glue_eq {H A : Subgroup G} (hAH : A ≤ H) (hAn : Normalizes H A)
       refine dcond_congr (fun T hT => (hequiv T hT).2) ?_
       rw [hXY]
       exact (dcond_iff (conf_self A Y)).mpr ⟨1, A.one_mem, act_one Y⟩
-  · rw [dif_neg hR]
+  · rw [dite_eq_right hR]
     ext h
     simp only [Set.mem_empty_iff_false, false_iff]
     exact fun hh => hR ⟨h, hP4 hh⟩
@@ -374,7 +374,7 @@ theorem profObj_act (hpair : ∀ S ∈ P, ∀ T ∈ P, pairf S T = Iso H S T) {S
     simp only [profObj, ← hrep]
     rw [hpair _ hrP _ hSh, hpair _ hrP _ hS]
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_image]
+    simp only [Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨a, ha, g, hg, rfl⟩
       refine ⟨a * (g * h⁻¹), ⟨a, ha, g * h⁻¹, ?_, rfl⟩, by group⟩
@@ -393,7 +393,7 @@ theorem profObj_fix (hpair : ∀ S ∈ P, ∀ T ∈ P, pairf S T = Iso H S T) (h
     simp only [profObj]
     rw [hpair _ hrP _ hS]
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_image]
+    simp only [Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨_, ⟨a', ha', g, hg, rfl⟩, rfl⟩
       exact ⟨a' * (g * a * g⁻¹), A.mul_mem ha' (hAn g hg.1 a ha), g, hg, by group⟩

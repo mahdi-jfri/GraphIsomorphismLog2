@@ -221,7 +221,7 @@ theorem tmGl_cosetT_eq (r : Perm I.B) :
       have hc : r * μ I.i0 * r⁻¹ ∈ tmRad I := hNR (I.normalizes r hr _ hμ)
       exact ⟨x * (r * μ I.i0 * r⁻¹), (tmRad I).mul_mem hx hc, by group⟩
   ext ⟨d, π⟩
-  simp only [tmCosetT, tmExactT, tableTransport, tmGlLab, tmGlRes, Set.mem_setOf_eq, hset]
+  simp only [tmCosetT, tmExactT, tableTransport, tmGlLab, tmGlRes, Set.mem_ofPred_eq, hset]
   constructor
   · rintro ⟨⟨h, hh, μ, hJ, hd, hT⟩, hR⟩
     subst hd

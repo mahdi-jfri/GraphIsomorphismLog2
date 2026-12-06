@@ -224,7 +224,7 @@ theorem cp_fz_step {Pg : Program} {f b jp jpre jm : ℕ} (hat : CpMvAt Pg b jp j
           (40 * (W + 20) + cpG hst hpre hm W + W + 1) + W + 1)
         (CpFzInv e S L πd logs z (i + 1)) := by
     intro hx
-    have hcfe : cf = D := by by_contra h; exact hx (if_neg h)
+    have hcfe : cf = D := by by_contra h; exact hx (ite_eq_right h)
     have hfull : IsFull (cpPhi S πd l.1) (dstr S z) :=
       (cp_isFull_iff πd l.1 (dstr S z)).2 (by rw [hD]; exact hcfe)
     have dSt := Det.mk3 (gKQ [gpV pz, lgv, osv, .nat cf])
@@ -267,7 +267,7 @@ theorem cp_fz_step {Pg : Program} {f b jp jpre jm : ℕ} (hat : CpMvAt Pg b jp j
       CpEB Pg [A, gpV pz, lgv, osv, .nat cf] (arg 2) W (40 * (W + 20))
         (CpFzInv e S L πd logs z (i + 1)) := by
     intro hx
-    have hcfe : cf ≠ D := by intro h; rw [if_pos h] at hx; exact one_ne_zero hx
+    have hcfe : cf ≠ D := by intro h; rw [ite_eq_left h] at hx; exact one_ne_zero hx
     have hnf : ¬ IsFull (cpPhi S πd l.1) (dstr S z) := fun h =>
       hcfe (by rw [← hD]; exact (cp_isFull_iff πd l.1 (dstr S z)).1 h)
     refine CpEB.det (Det.arg' (P := Pg) (vs := [cV, .nat i, gpV qs0])

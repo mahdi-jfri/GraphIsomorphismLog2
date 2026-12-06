@@ -305,7 +305,7 @@ theorem vsQA2A_spec [Fact I.p.Prime] {P : Program} {x : VsQA2AX} {hps : Pointwis
     by_cases hm2 : (vsQAPcs s Lb).length < 2
     · -- one piece: `L` is a field
       have ev : GI.Machine.BinOp.lt.eval (vsFEigL I.p D (vsFFixL I.p D Lb)).length 2 = 1 := by
-        simp only [GI.Machine.BinOp.eval]; exact if_pos hm2
+        simp only [GI.Machine.BinOp.eval]; exact ite_eq_left hm2
       rw [ev] at dlt2
       have dout := Det.mk2 (Det.nat (P := P) (env := E3) 2) (Det.var' (P := P) (env := E3) (i := 1) rfl)
       refine Det.post (Det.ite_pos dlt2 one_ne_zero dout) fun c hc => ⟨Or.inr ⟨rfl, ?_⟩, ?_, ?_⟩
@@ -349,7 +349,7 @@ theorem vsQA2A_spec [Fact I.p.Prime] {P : Program} {x : VsQA2AX} {hps : Pointwis
         omega
     · -- two or more pieces
       have ev : GI.Machine.BinOp.lt.eval (vsFEigL I.p D (vsFFixL I.p D Lb)).length 2 = 0 := by
-        simp only [GI.Machine.BinOp.eval]; exact if_neg hm2
+        simp only [GI.Machine.BinOp.eval]; exact ite_eq_right hm2
       rw [ev] at dlt2
       have hPcw : PcV.wt < 10 ^ 17 * (N + 1) ^ 8 :=
         FunDet.wt_lt' (vsFEig_spec L.heig I.prime hpN hDN (vsQAFix_sq (s := s) Lb) (by omega))

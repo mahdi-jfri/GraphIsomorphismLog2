@@ -112,10 +112,10 @@ theorem updE_lv {P : Program} (X : SimpleGraph (Fin n)) (v : Fin n) (τ : Perm (
   have hv := lev_le X v u
   have c1 := Lv.arith (op := .lt) (z := if lev X v u < n then 1 else 0) gv gn rfl (by split <;> omega)
   by_cases h1 : X.Reachable v u
-  · rw [if_pos (lev_lt_iff.2 h1)] at c1
+  · rw [ite_eq_left (lev_lt_iff.2 h1)] at c1
     rw [addComp_new h1]
     exact Lv.mono (e := updE) (Lv.ite_pos (e := .get _ _) c1 (by omega) gt) (by norm_num)
-  · rw [if_neg (fun h => h1 (lev_lt_iff.1 h))] at c1
+  · rw [ite_eq_right (fun h => h1 (lev_lt_iff.1 h))] at c1
     rw [addComp_old h1]
     exact Lv.mono (e := updE) (Lv.ite_zero (t := _) c1 gp) (by norm_num)
 
@@ -233,7 +233,7 @@ theorem isoTest_spec {P : Program} {f anyB ri fd j S : ℕ} (h : Membership)
   · have e1 : k1 = 1 := by
       have : k1 ≠ 0 := fun h0 => hk0.1 h0 hex
       omega
-    rw [if_neg (show k1 ≠ 0 by omega)]
+    rw [ite_eq_right (show k1 ≠ 0 by omega)]
     have hq : ¬IsoQ X Y pn v w := fun hq => hq.1 hex
     rw [show boolVal (@decide (IsoQ X Y pn v w) (Classical.propDecidable _)) = .nat 0 by
       simp [hq, boolVal]]
@@ -242,7 +242,7 @@ theorem isoTest_spec {P : Program} {f anyB ri fd j S : ℕ} (h : Membership)
     show _ ≤ 10000000 * T
     omega
   · have e1 : k1 = 0 := hk0.2 hex
-    rw [if_pos e1]
+    rw [ite_eq_left e1]
     have hri := ri_spec h hRi hj hSol hS X Y dX dY v w
     have cA := Lv.mono (Lv.mk3 (gc [.nat k1] 0 (by omega) rfl) (gc [.nat k1] 2 (by omega) rfl)
       (a1 [.nat k1]) (by omega)) (show _ ≤ 1000 by norm_num)
@@ -266,13 +266,13 @@ theorem isoTest_spec {P : Program} {f anyB ri fd j S : ℕ} (h : Membership)
     · obtain ⟨hRO, hco, hwo⟩ := hout
       rcases hRO with ⟨rfl, hno⟩ | ⟨τ, gs, rfl, hτ, -, -⟩
       · refine ⟨[], rfl, ?_, ?_⟩
-        · rw [if_neg (fun ⟨g, hg⟩ => hno g hg)]
+        · rw [ite_eq_right (fun ⟨g, hg⟩ => hno g hg)]
           rfl
         · have := wt_nat_levB (n := n) (k := 0) (by omega)
           simp only [List.length_nil]
           omega
       · refine ⟨_, rfl, ?_, ?_⟩
-        · rw [if_pos ⟨τ, hτ⟩]
+        · rw [ite_eq_left ⟨τ, hτ⟩]
           rfl
         · have := wt_nat_levB (n := n) (k := 2) (by omega)
           simp only [List.length_cons, List.length_nil, zero_add, Nat.reduceAdd]
@@ -280,9 +280,9 @@ theorem isoTest_spec {P : Program} {f anyB ri fd j S : ℕ} (h : Membership)
     · obtain ⟨hx2, hcx2⟩ := hx'
       have hxv : x = if ∃ g, IsRooted X v Y w g then 2 else 0 := by injection hx2
       by_cases hg : ∃ g, IsRooted X v Y w g
-      · rw [if_pos hg] at hxv
+      · rw [ite_eq_left hg] at hxv
         subst hxv
-        rw [if_neg (by norm_num)]
+        rw [ite_eq_right (by norm_num)]
         have hq : IsoQ X Y pn v w := ⟨hex, hg⟩
         rw [show boolVal (@decide (IsoQ X Y pn v w) (Classical.propDecidable _)) = .nat 1 by
           simp [hq, boolVal]]
@@ -290,9 +290,9 @@ theorem isoTest_spec {P : Program} {f anyB ri fd j S : ℕ} (h : Membership)
         have := wt_nat_levB (n := n) (k := 1) (by omega)
         show _ ≤ 10000000 * T
         omega
-      · rw [if_neg hg] at hxv
+      · rw [ite_eq_right hg] at hxv
         subst hxv
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         have hq : ¬IsoQ X Y pn v w := fun hq => hg hq.2
         rw [show boolVal (@decide (IsoQ X Y pn v w) (Classical.propDecidable _)) = .nat 0 by
           simp [hq, boolVal]]
@@ -312,9 +312,9 @@ theorem giIte_lv {P : Program} {env : List Val} {T : ℕ} {c t e : Expr} {x m K 
   have hyx : y = x := by injection hy1
   subst hyx
   by_cases h0 : y = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     exact (he h0).mono fun w cb hw => ⟨hw.1, by omega⟩
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     exact (ht h0).mono fun w cb hw => ⟨hw.1, by omega⟩
 
 /-- A `let` whose bound value is known. -/
@@ -543,7 +543,7 @@ theorem search_spec {P : Program} {a fnd ext tst anyB ri lv upd fd j S : ℕ} (h
     omega
   · have hkl : k < n := by
       by_contra hc
-      exact hx (if_neg hc)
+      exact hx (ite_eq_right hc)
     have hq := hkq hkl
     have hext := ext_spec h hE hRi hLv hU hj hSol hS X Y dX dY p v ⟨k, hkl⟩ hq.2
     have cA := Lv.mk4 (ga [.nat k] (k := 0) rfl (by omega)) (ga [.nat k] (k := 2) rfl (by omega))
@@ -562,7 +562,7 @@ theorem search_spec {P : Program} {a fnd ext tst anyB ri lv upd fd j S : ℕ} (h
       omega
   · have hkl : k = n := by
       by_contra hc
-      rw [if_pos (show k < n by omega)] at hx
+      rw [ite_eq_left (show k < n by omega)] at hx
       exact absurd hx (by norm_num)
     have cO := Lv.mono (Lv.mk2 (ga [.nat k] (k := 1) rfl (by omega)) (n9 [A, .nat k] 0 (by omega))
       (by omega)) (show _ ≤ 100 by norm_num)
@@ -709,7 +709,7 @@ theorem isoStep_spec {P : Program} {a fd j S : ℕ} (h : Membership)
     · -- `v` is not mapped: search for an image
       have hpv' : p v = none := by
         by_contra hne
-        rw [if_pos (show optN n (p v) < n by
+        rw [ite_eq_left (show optN n (p v) < n by
           obtain ⟨x, hx'⟩ := Option.ne_none_iff_exists'.1 hne
           rw [hx']
           exact x.isLt)] at hx

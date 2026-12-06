@@ -41,16 +41,16 @@ theorem Det.swapE {P : Program} {env : List Val} {x i j : Expr} {a ii jj ca ci c
   have w2 := wt_nat_le ii
   have w3 := wt_nat_le jj
   by_cases h1 : a = ii
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     have ht := Det.arith' (op := .eq) (z := 1) hx hi (by simp [BinOp.eval, h1])
     exact (Det.ite_pos ht one_ne_zero hj).mono (by omega)
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     have ht := Det.arith' (op := .eq) (z := 0) hx hi (by simp [BinOp.eval, h1])
     by_cases h2 : a = jj
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       have ht' := Det.arith' (op := .eq) (z := 1) hx hj (by simp [BinOp.eval, h2])
       exact (Det.ite_zero ht (Det.ite_pos ht' one_ne_zero hi)).mono (by omega)
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       have ht' := Det.arith' (op := .eq) (z := 0) hx hj (by simp [BinOp.eval, h2])
       exact (Det.ite_zero ht (Det.ite_zero ht' hx)).mono (by omega)
 

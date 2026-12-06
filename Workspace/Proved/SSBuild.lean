@@ -60,7 +60,7 @@ theorem ssInsert_of_thru (st : SsState n) {g : Perm (Fin n)} (ins0 : SlpInstr)
     (h : ssThru st.1 B 0 g = true) : ssInsert B st g ins0 = st := by
   unfold ssInsert
   have : (ssSift B st.1 g).2.2 = 0 := by rw [ssSift_eq, ssSiftR_stop]; exact h
-  simp only [this, if_true]
+  simp only [this, ite_true]
 
 theorem ssInv_init : SsInv B gs (ssInit B) := by
   refine ⟨by simp [ssInit], ⟨fun i j e he => ?_⟩, ⟨[], rfl, fun i j e he => ?_⟩, by simp [ssInit]⟩

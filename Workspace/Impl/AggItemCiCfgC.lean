@@ -42,7 +42,7 @@ theorem itcq_sw_closure (n : ℕ) : Subgroup.closure {s | s ∈ itcqSw n} = ⊤ 
   refine Subgroup.closure_le _ |>.2 fun σ ⟨x, y, _, h⟩ => ?_
   subst h
   refine Subgroup.subset_closure ?_
-  simp only [Set.mem_setOf_eq, itcqSw, List.mem_map, List.mem_finRange, true_and]
+  simp only [Set.mem_ofPred_eq, itcqSw, List.mem_map, List.mem_finRange, true_and]
   exact ⟨itciPE n (x, y), by simp⟩
 
 /-- The generators of the diagonal group, numbered. -/
@@ -78,14 +78,14 @@ def itcqCode (l : List ℕ) (v : ℕ) : ℕ := if v ∈ l then l.idxOf v else l.
 theorem itcqCode_injective (l : List ℕ) : Function.Injective (itcqCode l) := by
   intro v w h
   unfold itcqCode at h
-  by_cases hv : v ∈ l <;> by_cases hw : w ∈ l <;> simp only [hv, hw, if_true, if_false] at h
+  by_cases hv : v ∈ l <;> by_cases hw : w ∈ l <;> simp only [hv, hw, ite_true, ite_false] at h
   · exact (List.idxOf_inj hv).1 h
   · have := List.idxOf_lt_length_iff.2 hv; omega
   · have := List.idxOf_lt_length_iff.2 hw; omega
   · omega
 
 theorem itcqCode_lt {l : List ℕ} {v : ℕ} (hv : v ∈ l) : itcqCode l v < l.length := by
-  rw [itcqCode, if_pos hv]; exact List.idxOf_lt_length_iff.2 hv
+  rw [itcqCode, ite_eq_left hv]; exact List.idxOf_lt_length_iff.2 hv
 
 /-- The colors of the pair structure, as numbers. -/
 def itcqXV (X Y : PairCfg q) (hc : X.fiber.card = Y.fiber.card) : Val :=
@@ -126,7 +126,7 @@ theorem itcq_size (X Y : PairCfg q) (hc : X.fiber.card = Y.fiber.card) :
 /-- `q² < N` from the exact test `q⁵ ≤ N²` (for `q ≥ 2`). -/
 theorem itcq_sq_lt {N : ℕ} (h : q ^ 5 ≤ N ^ 2) (hq : 2 ≤ q) : q * q < N := by
   by_contra hN
-  push_neg at hN
+  push Not at hN
   have h1 : N ^ 2 ≤ (q * q) ^ 2 := Nat.pow_le_pow_left hN 2
   have h2 : (q * q) ^ 2 < q ^ 5 := by
     have : (q * q) ^ 2 = q ^ 4 := by ring

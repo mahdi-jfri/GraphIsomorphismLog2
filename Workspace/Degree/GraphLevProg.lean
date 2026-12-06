@@ -66,17 +66,17 @@ theorem levAt_succ (X : SimpleGraph (Fin n)) (v u : Fin n) {r : ℕ} (hr : r < n
     · rename_i h
       constructor <;> omega
   by_cases h1 : lev X v u ≤ r
-  · rw [if_pos ((hlt u).2 h1)]
+  · rw [ite_eq_left ((hlt u).2 h1)]
     simp [levAt, h1, show lev X v u ≤ r + 1 by omega]
-  rw [if_neg (fun h => h1 ((hlt u).1 h))]
+  rw [ite_eq_right (fun h => h1 ((hlt u).1 h))]
   by_cases h2 : ∃ z, levAt X v r z = r ∧ X.Adj z u
-  · rw [if_pos h2]
+  · rw [ite_eq_left h2]
     obtain ⟨z, hz, ha⟩ := h2
     have h3 := (heq z).1 hz
     have h4 := hL.step z u ha (by omega)
     have h5 : lev X v u = r + 1 := by omega
     simp [levAt, h5]
-  · rw [if_neg h2]
+  · rw [ite_eq_right h2]
     unfold levAt
     split
     · rename_i h3
@@ -305,24 +305,24 @@ theorem levEntry_lv {P : Program} {a : ℕ} (hP : P.HasAt a (anyFuns a (a + 3)))
   have hsucc := levAt_succ X v u hr
   beta_reduce at hcall
   by_cases h1 : levAt X v r u < n
-  · rw [if_pos h1] at hsucc
+  · rw [ite_eq_left h1] at hsucc
     rw [hsucc]
     have hlt := Lv.arith (op := .lt) (z := 1) tu g1 (by simp [BinOp.eval, h1]) (by omega)
     have := Lv.ite_pos (e := .ite (.call a (mk2 (mk2 (arg 0) (arg 1)) (.get (arg 0) (.nat 2))))
       (.arith .add (.get (arg 0) (.nat 3)) (.nat 1)) (.get (arg 0) (.nat 1))) hlt (by omega) tu
     exact Lv.mono (e := levEntryE a) this (by norm_num)
-  · rw [if_neg h1] at hsucc
+  · rw [ite_eq_right h1] at hsucc
     have hlt := Lv.arith (op := .lt) (z := 0) tu g1 (by simp [BinOp.eval, h1]) (by omega)
     by_cases h2 : ∃ z, levAt X v r z = r ∧ X.Adj z u
-    · rw [if_pos h2] at hsucc
+    · rw [ite_eq_left h2] at hsucc
       rw [hsucc]
-      rw [if_pos h2] at hcall
+      rw [ite_eq_left h2] at hcall
       have hadd := Lv.arith (op := .add) (z := r + 1) g3 (n0 1 (by omega)) rfl (by omega)
       have h3 := Lv.ite_pos (e := .get (arg 0) (.nat 1)) hcall (by omega) hadd
       exact Lv.mono (e := levEntryE a) (Lv.ite_zero hlt h3) (by norm_num)
-    · rw [if_neg h2] at hsucc
+    · rw [ite_eq_right h2] at hsucc
       rw [hsucc]
-      rw [if_neg h2] at hcall
+      rw [ite_eq_right h2] at hcall
       have h3 := Lv.ite_zero (t := .arith .add (.get (arg 0) (.nat 3)) (.nat 1)) hcall g1
       exact Lv.mono (e := levEntryE a) (Lv.ite_zero hlt h3) (by norm_num)
 
@@ -420,12 +420,12 @@ theorem levInit_fun {P : Program} {a : ℕ} (h : P.HasAt a (tabFuns a levInitE))
   · have h1 := Lv.arith (op := .eq) (z := 1) a1 g1 (by simp [BinOp.eval, he]) (by omega)
     have h2 := Lv.ite_pos (e := .get (arg 0) (.nat 0)) h1 (by omega)
       (Lv.nat 0 (env := E) (show 0 + 3 ≤ levT n by omega))
-    rw [if_pos he]
+    rw [ite_eq_left he]
     exact Lv.mono (e := levInitE) h2 (by norm_num)
   · have hne : (u : ℕ) ≠ v := fun h => he (Fin.ext h)
     have h1 := Lv.arith (op := .eq) (z := 0) a1 g1 (by simp [BinOp.eval, hne]) (by omega)
     have h2 := Lv.ite_zero (t := .nat 0) h1 g0
-    rw [if_neg he]
+    rw [ite_eq_right he]
     exact Lv.mono (e := levInitE) h2 (by norm_num)
 
 /-- **The distance levels.** -/

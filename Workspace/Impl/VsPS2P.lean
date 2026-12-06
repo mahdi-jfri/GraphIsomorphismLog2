@@ -314,7 +314,7 @@ theorem vsPS2_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {f : ℕ}
         rw [decide_eq_true hab]; rfl
       rw [e] at hxb'; injection hxb'
     subst hx
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have gas := Det.get' g1 (Det.nat 1) (show [vsQLCV s, encGroup as, vsFMatsVal Lb, encGroup ccs,
       Val.list (tcs.map encPerm)][1]? = some (encGroup as) from rfl)
     have g5 : Det P E5 (.get (.var 5) (.nat 1)) (.list (encPerm 1 :: ns2.map encPerm)) _ :=
@@ -376,7 +376,7 @@ theorem vsPS2_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {f : ℕ}
         rw [decide_eq_false hab]; rfl
       rw [e] at hxb'; injection hxb'
     subst hx
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have g3 := Det.var' (P := P) (env := E5) (i := 3) (v := OV) rfl
     have g5 := Det.var' (P := P) (env := E5) (i := 5) (v := encGroup ns2) rfl
     refine EvalAll.call_funAll (Det.mk4 g0 g1 g5 g3) fun v ca hv => ?_

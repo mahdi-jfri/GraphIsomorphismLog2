@@ -30,12 +30,12 @@ theorem itcs_align_os {W R W' R' : Finset (Fin q)}
   obtain ⟨a, ha⟩ := itcs_side_odd (R := R) h3
   have hal : ∀ a, itcsSide W' R' (itciAl (itcsSide W R) (itcsSide W' R') a) =
       itcsSide W R a := itci_al_apply hc
-  simp only [itciOs, if_pos hal, ha]
+  simp only [itciOs, ite_eq_left hal, ha]
   by_cases hs : sign (itciAl (itcsSide W R) (itcsSide W' R')) = 1
-  · simp only [dif_pos hs, itcsAlign, if_pos hs, ha]
+  · simp only [dite_eq_left hs, itcsAlign, ite_eq_left hs, ha]
   · have hs' : sign (itciAl (itcsSide W R) (itcsSide W' R') * itciTr (itcsSide W R) a) = 1 := by
-      simpa only [itcsAlign, if_neg hs, ha] using itcs_align_sign (R := R) (W' := W') (R' := R') h3
-    simp only [dif_neg hs, dif_pos hs', itcsAlign, if_neg hs, ha]
+      simpa only [itcsAlign, ite_eq_right hs, ha] using itcs_align_sign (R := R) (W' := W') (R' := R') h3
+    simp only [dite_eq_right hs, dite_eq_left hs', itcsAlign, ite_eq_right hs, ha]
 
 /-- On the two side-color tables, return the fixed alignment as a permutation table. -/
 def itcsAlignF (part : ℕ) : Expr :=

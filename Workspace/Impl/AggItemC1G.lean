@@ -65,7 +65,7 @@ theorem itcGp_mem (lab : Fin q → ℕ) (g : Perm (Fin q)) : g ∈ itcGp lab ↔
       rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt y.isLt]
     refine ⟨x * q + y, hj, ?_⟩
     have hc : ((x : ℕ) * q + y) / q < q ∧ ((x : ℕ) * q + y) % q < q := by rw [h1, h2]; exact ⟨x.isLt, y.isLt⟩
-    rw [itcGenN, dif_pos hc]
+    rw [itcGenN, dite_eq_left hc]
     congr 1 <;> exact Fin.ext (by simp [h1, h2])
 
 /-- **The program's list generates the stabilizer.** -/
@@ -226,13 +226,13 @@ theorem it_genB_spec {P : Program} {f bs bb : ℕ} (hf : P.funs[f]? = some (itGe
       have h2 := wt_list2_le (itBsCtx lab (itcC lab x) (itcC lab y)) (natList (List.range q))
       have m := StDC.mk2 m5 gR (by omega) (by omega)
       have hv : itcGenN lab j = itpBs lab (itcC lab x) (itcC lab y) := by
-        rw [itcGenN, dif_pos ⟨hx, hy⟩, itcGen, if_pos hs]
+        rw [itcGenN, dite_eq_left ⟨hx, hy⟩, itcGen, ite_eq_left hs]
       rw [hv]
       exact StDC.call m (it_bsTab_spec hbs hbb hlt hok) (by
         have := wt_encPerm_le (itpBs lab (itcC lab x) (itcC lab y)); omega))
     (fun hs => by
       have hv : itcGenN lab j = 1 := by
-        rw [itcGenN, dif_pos ⟨hx, hy⟩, itcGen, if_neg hs]
+        rw [itcGenN, dite_eq_left ⟨hx, hy⟩, itcGen, ite_eq_right hs]
       rw [hv, ← it_range_one]
       exact gR) (by omega)
   refine StDC.funDet hf outer ?_

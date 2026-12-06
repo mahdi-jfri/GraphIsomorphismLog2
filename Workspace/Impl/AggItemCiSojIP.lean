@@ -146,7 +146,7 @@ theorem itcs_imp_part_prog {Pg : Program} {Ii : itcsCompIdx} {f mn mt fb B : ℕ
           change decide (∀ b ∈ Y.fiber, 2 ≤ (Y.comp v b).card) = false
           exact decide_eq_false hh
         simp only [hz, Bool.toNat_false, ne_eq, not_true_eq_false] at hne
-      rw [if_pos hmY]
+      rw [ite_eq_left hmY]
       exact pc.mono (by omega) (by omega)
     · intro hz
       have hmY : ¬ ∀ b ∈ Y.fiber, 2 ≤ (Y.comp v b).card := by
@@ -156,7 +156,7 @@ theorem itcs_imp_part_prog {Pg : Program} {Ii : itcsCompIdx} {f mn mt fb B : ℕ
           exact decide_eq_true hh
         simp only [ht, Bool.toNat_true] at hz
         omega
-      rw [if_neg hmY]
+      rw [ite_eq_right hmY]
       exact StDC.nil (by omega)
 
   have body := StDC.letE rg (StDC.letE xc (StDC.letE yc (StDC.letE mc result wr) wr) wr) wr

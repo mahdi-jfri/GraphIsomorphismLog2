@@ -150,7 +150,7 @@ theorem orbit_specD {Pg : Program} {F : Funs} {f bl bs bg bc : ℕ}
       fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    simp only [List.length_nil, if_true]
+    simp only [List.length_nil, ite_true]
     refine (Det.var' (i := 5) (v := .list []) rfl).post fun c' hc' => ?_
     refine ⟨Or.inl ⟨rfl, (step_orbitStop hD₁ hin₁ hE₁.symm).symm⟩, D₁, hD₁, [T₁], Or.inl rfl, ?_⟩
     have key : ∀ n : ℕ, n ≤ orbK * (stateW k S + ansW k + 1) ^ 15 + cb₁ →
@@ -173,7 +173,7 @@ theorem orbit_specD {Pg : Program} {F : Funs} {f bl bs bg bc : ℕ}
       (fun _ _ h => ⟨_, h.1⟩) fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    rw [if_neg (show [encPerm x₁, encGroup gs₁].length ≠ 0 by simp)]
+    rw [ite_eq_right (show [encPerm x₁, encGroup gs₁].length ≠ 0 by simp)]
     refine EvalAll.letE (Det.get' (Det.var' (i := 5) (v := .list [encPerm x₁, encGroup gs₁]) rfl)
       (Det.nat 0) (v := encPerm x₁) rfl) fun xv₁ cx₁ hx₁ => ?_
     obtain ⟨rfl, hcx₁⟩ := hx₁
@@ -230,7 +230,7 @@ theorem orbit_specD {Pg : Program} {F : Funs} {f bl bs bg bc : ℕ}
         (fun _ _ h => ⟨_, h.1⟩) fun x cc' hx => ?_
       obtain ⟨hx, hcc'⟩ := hx
       cases hx
-      simp only [List.length_nil, if_true]
+      simp only [List.length_nil, ite_true]
       refine (Det.var' (i := 9) (v := .list []) rfl).post fun c' hc' => ?_
       have hE : (∅ : Set (Perm Ω)) = S.answer := by
         rw [← hch, hE₂, Set.smul_set_empty]
@@ -254,7 +254,7 @@ theorem orbit_specD {Pg : Program} {F : Funs} {f bl bs bg bc : ℕ}
         (v := .list [encPerm x₂, encGroup gs₂]) rfl)) (fun _ _ h => ⟨_, h.1⟩) fun x cc' hx => ?_
       obtain ⟨hx, hcc'⟩ := hx
       cases hx
-      rw [if_neg (show [encPerm x₂, encGroup gs₂].length ≠ 0 by simp)]
+      rw [ite_eq_right (show [encPerm x₂, encGroup gs₂].length ≠ 0 by simp)]
       refine (Det.mk2 (Det.call (Det.mk2 (Det.var' (i := 6) rfl)
         (Det.get' (Det.var' (i := 9) (v := .list [encPerm x₂, encGroup gs₂]) rfl) (Det.nat 0)
           (v := encPerm x₂) rfl)) (compose_spec hco x₁ x₂))

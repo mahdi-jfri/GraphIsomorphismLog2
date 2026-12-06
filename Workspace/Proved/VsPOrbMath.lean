@@ -48,7 +48,7 @@ theorem vsPOIns_inv (hK : ∀ z ∈ T, kf z ∈ K) (hcap : K.card < cap)
   unfold vsPOIns
   by_cases hnew : (O.map Prod.snd).findIdx (fun κ => decide (κ = kf c)) = O.length
   · have hlt : O.length < cap ∧ _ := ⟨by omega, hnew⟩
-    rw [if_pos hlt]
+    rw [ite_eq_left hlt]
     have hno : ∀ κ ∈ O.map Prod.snd, κ ≠ kf c := by
       have := List.findIdx_eq_length.mp (by rw [List.length_map]; exact hnew)
       intro κ hκ e; have := this κ hκ; simp [e] at this
@@ -62,7 +62,7 @@ theorem vsPOIns_inv (hK : ∀ z ∈ T, kf z ∈ K) (hcap : K.card < cap)
       simp at hb; subst hb; exact hno a ha e
   · have hnot : ¬ (O.length < cap ∧
         (O.map Prod.snd).findIdx (fun κ => decide (κ = kf c)) = O.length) := fun h' => hnew h'.2
-    rw [if_neg hnot]
+    rw [ite_eq_right hnot]
     refine ⟨h, List.prefix_refl _, ?_⟩
     have hlt : (O.map Prod.snd).findIdx (fun κ => decide (κ = kf c)) < (O.map Prod.snd).length := by
       have := List.findIdx_le_length (p := fun κ => decide (κ = kf c)) (xs := O.map Prod.snd)

@@ -63,7 +63,7 @@ theorem radicalPreimage_spec [Finite G] {H N : Subgroup G} (hNH : N ≤ H) (hn :
     radicalPreimage H N ≤ H ∧ N ≤ radicalPreimage H N ∧
       ∃ ℓ, relDerived (radicalPreimage H N) N ℓ ≤ N := by
   haveI hN := normal_of_normalizes hn
-  rw [radicalPreimage, dif_pos hN]
+  rw [radicalPreimage, dite_eq_left hN]
   set Q := H ⧸ N.subgroupOf H
   set Rad := GI.RadicalSocle.solvableRadical Q
   refine ⟨Subgroup.map_subtype_le _, ?_, ?_⟩
@@ -74,16 +74,17 @@ theorem radicalPreimage_spec [Finite G] {H N : Subgroup G} (hNH : N ≤ H) (hn :
       (QuotientGroup.eq_one_iff _).mpr hnN
     rw [this]
     exact Rad.one_mem
-  · let D : ℕ → Subgroup Q := fun i => (derivedSeries Rad i).map Rad.subtype
+  · let D : ℕ → Subgroup Q := fun i => (Subgroup.derivedSeries Rad i).map Rad.subtype
     have hD0 : D 0 = Rad := by
-      simp only [D, derivedSeries_zero, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
+      simp only [D, Subgroup.derivedSeries_zero, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
     have hDs : ∀ i, ⁅D i, D i⁆ ≤ D (i + 1) := by
       intro i
-      simp only [D, derivedSeries_succ, Subgroup.map_commutator]
+      simp only [D, Subgroup.derivedSeries_succ, Subgroup.map_commutator]
       exact le_rfl
     refine ⟨derivedLength Rad, ?_⟩
     refine (relDerived_le_preimage_of hNH D (by rw [hD0]) hDs _).trans ?_
-    simp only [D, derivedSeries_derivedLength, Subgroup.map_bot, MonoidHom.comap_bot,
+    have hdl : Subgroup.derivedSeries Rad (derivedLength Rad) = ⊥ := derivedSeries_derivedLength Rad
+    simp only [D, hdl, Subgroup.map_bot, MonoidHom.comap_bot,
       QuotientGroup.ker_mk', Subgroup.subgroupOf_map_subtype]
     exact inf_le_left
 
@@ -340,7 +341,7 @@ theorem radicalSubgroup_spec [Finite G] {H N : Subgroup G} (hNH : N ≤ H) (hn :
     radicalSubgroup H N ≤ H ∧ N ≤ radicalSubgroup H N ∧
       ∃ ℓ, relDerived (radicalSubgroup H N) N ℓ ≤ N := by
   have hN : (N.subgroupOf H).Normal := normal_of_normalizes hn
-  rw [radicalSubgroup, dif_pos hN]
+  rw [radicalSubgroup, dite_eq_left hN]
   obtain ⟨hS₁, hsolv, -⟩ :=
     Classical.choose_spec (exists_solvable_supplement_radicalOuter (H := H) (N := N))
   set S₁ := Classical.choose (exists_solvable_supplement_radicalOuter (H := H) (N := N))

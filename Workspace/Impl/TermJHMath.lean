@@ -109,16 +109,16 @@ theorem tmJH_corr {r h : Perm I.B} (hr : r ∈ I.Hb) (hL : h ∈ tmGlLab I r)
     intro ho
     obtain ⟨a0, ha0, -, hs0⟩ := tmJ_corr_exists I hr hL hg hw hf hzY hzc hu
     have hodd' : sign (tmJTop I.Nb a0) = -1 := by
-      rw [tmJTop, dif_pos (show a0 ∈ tmJW I.Nb from ha0.1), hs0, htu]
+      rw [tmJTop, dite_eq_left (show a0 ∈ tmJW I.Nb from ha0.1), hs0, htu]
       exact hodd.1 ho
     exact tmJ_odd_ne (tmJH_locs_top fun k => (hlg k).1) hTl' (hAut ha0) hodd'
   obtain ⟨ha, hla, hsa⟩ := tmJ_corrE_spec (φ := I.φ) hTl hlg odd hne c
   refine tmJ_corr_lab I hr hL hg hw hf hzY hzc hu ha ?_ ?_
-  · rw [hlu, ← hc, ← hla, tmJLabOf, dif_pos (show tmJCorrE Tl odd lg c ∈ tmJW I.Nb from ha.1)]
+  · rw [hlu, ← hc, ← hla, tmJLabOf, dite_eq_left (show tmJCorrE Tl odd lg c ∈ tmJW I.Nb from ha.1)]
   · rw [htu]
     have e : sign (tmJTop I.Nb (tmJCorrE Tl odd lg c)) =
         sign (tmJTopHom (⟨tmJCorrE Tl odd lg c, ha.1⟩ : tmJW (q := L.q) I.Nb)) := by
-      rw [tmJTop, dif_pos (show tmJCorrE Tl odd lg c ∈ tmJW I.Nb from ha.1)]
+      rw [tmJTop, dite_eq_left (show tmJCorrE Tl odd lg c ∈ tmJW I.Nb from ha.1)]
     rw [← e, hsa]
     cases odd with
     | true => exact (hodd.1 rfl).symm
@@ -147,7 +147,7 @@ theorem tmJH_exists {r h : Perm I.B} (hr : r ∈ I.Hb) (hL : h ∈ tmGlLab I r)
   obtain ⟨a0, ha0, hl0, -⟩ := tmJ_corr_exists I hr hL hg hw hf hzY hzc hu
   obtain ⟨e, he'⟩ := tmJ_lab_range (φ := I.φ) hlg hTl (hAut ha0)
   refine ⟨e, ?_⟩
-  rw [← he', ← hlu, ← hl0, tmJLabOf, dif_pos (show a0 ∈ tmJW I.Nb from ha0.1)]
+  rw [← he', ← hlu, ← hl0, tmJLabOf, dite_eq_left (show a0 ∈ tmJW I.Nb from ha0.1)]
 
 end RT
 
@@ -175,7 +175,7 @@ noncomputable abbrev tmJHPsi (σS σN : List (Perm (Fin m))) [((gens σS).subgro
 theorem tmJH_phiT_into {g : Perm (Fin m)} (hg : g ∈ gens σN) :
     phiT (gens σN) (tmJHPsi σS σN) g =
       QuotientGroup.mk' ((gens σS).subgroupOf (gens σN)) (linIntoSubgroup (gens σN) g) := by
-  rw [phiT, dif_pos hg, tmJV_into_eq _ _ hg]
+  rw [phiT, dite_eq_left hg, tmJV_into_eq _ _ hg]
 
 /-- The image of the stored offset vector `s` is `lab'(u)⁻¹`. -/
 theorem tmJH_f_s (d : Fin q → Perm (Fin m)) (hd : ∀ i, d i ∈ gens σN) {s : Fin σN.length → ℤ}
@@ -308,7 +308,7 @@ theorem tmJHLamDi_succ (lg : List (Fin q × Perm B)) (c : Fin lg.length → ℤ)
     congr 1
     by_cases ha : a = (lg.get ⟨i, hi⟩).1
     · subst ha; simp [Fin.cast]
-    · rw [Pi.mulSingle_eq_of_ne ha, if_neg]
+    · rw [Pi.mulSingle_eq_of_ne ha, ite_eq_right]
       · intro h; apply ha; rw [← h]; rfl
   · simp
 

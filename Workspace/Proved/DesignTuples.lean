@@ -69,14 +69,14 @@ theorem designUpdate_pad₂_succ (x : Fin ℓ → Fin n) (q q' z : Fin n) (h : �
   funext i
   simp only [Function.comp_apply, designSwapMap]
   by_cases h1 : i.val < ℓ
-  · rw [if_pos h1, Function.update_of_ne (fun e => by
+  · rw [ite_eq_left h1, Function.update_of_ne (fun e => by
       have := congrArg Fin.val e; simp only at this; omega)]
-    simp only [padTuple₂, dif_pos h1]
-  · rw [if_neg h1]
+    simp only [padTuple₂, dite_eq_left h1]
+  · rw [ite_eq_right h1]
     by_cases h2 : i.val = ℓ
-    · rw [if_pos h2, Function.update_self]
-      simp only [padTuple₂, dif_neg h1, if_pos h2]
-    · rw [if_neg h2, Function.update_of_ne (fun e => by
+    · rw [ite_eq_left h2, Function.update_self]
+      simp only [padTuple₂, dite_eq_right h1, ite_eq_left h2]
+    · rw [ite_eq_right h2, Function.update_of_ne (fun e => by
         have := congrArg Fin.val e; simp only at this; omega)]
       simp [padTuple₂, h1, h2]
 
@@ -90,7 +90,7 @@ theorem designPad₂_proj (x : Fin ℓ → Fin n) (p q : Fin n) (h : ℓ < k) :
   funext i
   simp only [Function.comp_apply, designProj]
   by_cases h1 : i.val < ℓ
-  · simp only [if_pos h1, padTuple, padTuple₂, dif_pos h1]
+  · simp only [ite_eq_left h1, padTuple, padTuple₂, dite_eq_left h1]
   · simp [h1, padTuple, padTuple₂]
 
 /-- `(x, z₁, z₂, …, z₂)` for `x : Fin (ℓ + 1) → Fin n` written as `(init x, last x, …)`. -/
@@ -100,17 +100,17 @@ theorem designPad_snoc (x : Fin ℓ → Fin n) (z w : Fin n) :
   simp only [padTuple, padTuple₂]
   by_cases h1 : i.val < ℓ
   · have h2 : i.val < ℓ + 1 := by omega
-    rw [dif_pos h2, dif_pos h1]
+    rw [dite_eq_left h2, dite_eq_left h1]
     have : (⟨i.val, h2⟩ : Fin (ℓ + 1)) = Fin.castSucc ⟨i.val, h1⟩ := rfl
     rw [this, Fin.snoc_castSucc]
-  · rw [dif_neg h1]
+  · rw [dite_eq_right h1]
     by_cases h2 : i.val = ℓ
     · have h3 : i.val < ℓ + 1 := by omega
-      rw [dif_pos h3, if_pos h2]
+      rw [dite_eq_left h3, ite_eq_left h2]
       have : (⟨i.val, h3⟩ : Fin (ℓ + 1)) = Fin.last ℓ := Fin.ext h2
       rw [this, Fin.snoc_last]
     · have h3 : ¬ i.val < ℓ + 1 := by omega
-      rw [dif_neg h3, if_neg h2]
+      rw [dite_eq_right h3, ite_eq_right h2]
 
 /-- A transposition of two points that `x` avoids swaps the last two entries. -/
 theorem designSwap_pad₂ (x : Fin ℓ → Fin n) (u v : Fin n) (hx : ∀ i, x i ≠ u ∧ x i ≠ v) :

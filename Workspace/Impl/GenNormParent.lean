@@ -27,10 +27,10 @@ theorem normActList_eq {Ω C : Type} {S : State Ω C} {n : ℕ} (en : Ω ≃ Fin
     have hgr : (toFin en).symm g (en.symm r) = en.symm (g r) := by
       simp [toFin, Equiv.permCongrHom, Equiv.permCongr_apply]
     unfold homFin
-    rw [dif_pos hg, h1, ← Q.equivariant ⟨_, hg⟩ _ hR]
+    rw [dite_eq_left hg, h1, ← Q.equivariant ⟨_, hg⟩ _ hR]
     rw [hgr, hb _ (by rw [← hgr]; exact (S.dom_inv _ hg _).2 hR), Equiv.apply_symm_apply]
   have h := actList_eq hd hr hg ha
-  simpa only [homFin, dif_pos ha] using h
+  simpa only [homFin, dite_eq_left ha] using h
 
 /-- On `[[num,reps,E,blockIds,pointIds],a]`, attach the point action of `a`. -/
 def normParentF (act recover : ℕ) : Expr :=

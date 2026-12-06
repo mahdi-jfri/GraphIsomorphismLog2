@@ -137,7 +137,7 @@ theorem formPerm_val_eq {q : ℕ} (t : List (Fin q)) (hnd : t.Nodup) (x : Fin q)
   · have hlt : i < (t.map Fin.val).length :=
       List.findIdx_lt_length.2 ⟨x, List.mem_map_of_mem hx, by simp⟩
     rw [List.length_map] at hlt
-    rw [if_pos hlt]
+    rw [ite_eq_left hlt]
     have hi : t[i] = x := by
       have := List.findIdx_getElem (w := by rw [List.length_map]; exact hlt)
         (p := fun y => decide (y = (x : ℕ)))
@@ -155,7 +155,7 @@ theorem formPerm_val_eq {q : ℕ} (t : List (Fin q)) (hnd : t.Nodup) (x : Fin q)
       obtain ⟨z, hz, rfl⟩ := List.mem_map.mp hy
       simp only [decide_eq_true_eq] at hyx
       exact hx (Fin.ext hyx ▸ hz)
-    rw [if_neg hge, List.formPerm_apply_of_notMem hx]
+    rw [ite_eq_right hge, List.formPerm_apply_of_notMem hx]
 
 theorem cycStep_spec {P : Program} {f fd : ℕ} (hf : P.funs[f]? = some (cycStepF fd))
     (hfd : P.HasAt fd (findEqFuns fd)) {q : ℕ} (t : List (Fin q)) (hnd : t.Nodup)
@@ -187,10 +187,10 @@ theorem cycStep_spec {P : Program} {f fd : ℕ} (hf : P.funs[f]? = some (cycStep
         (by simpa using hm)]
       simp)
     have dite := Det.iteS dlt dget h1
-    rw [if_pos hlt] at dite
-    simp only [one_ne_zero, if_false] at dite
+    rw [ite_eq_left hlt] at dite
+    simp only [one_ne_zero, ite_false] at dite
     have hval : ((t.formPerm x : Fin q) : ℕ) = (t.map Fin.val).getD ((i + 1) % t.length) 0 := by
-      rw [formPerm_val_eq t hnd x, ← hi, if_pos hlt]
+      rw [formPerm_val_eq t hnd x, ← hi, ite_eq_left hlt]
     rw [← hval] at dite
     refine FunDet.intro hf ((Det.letE dfind dite).mono ?_)
     -- the cost
@@ -221,11 +221,11 @@ theorem cycStep_spec {P : Program} {f fd : ℕ} (hf : P.funs[f]? = some (cycStep
     have hm : (i + 1) % t.length ≤ i + 1 := Nat.mod_le _ _
     have w1' : tv.wt ≤ 5 * (q + 1) ^ 2 := w1
     omega
-  · rw [if_neg hlt] at dlt
+  · rw [ite_eq_right hlt] at dlt
     have dite := Det.ite_zero (t := .get (arg 0) (.arith .mod (.arith .add (.var 1) (.nat 1))
       (.length (arg 0)))) dlt h1
     have hval : ((t.formPerm x : Fin q) : ℕ) = x := by
-      rw [formPerm_val_eq t hnd x, ← hi, if_neg hlt]
+      rw [formPerm_val_eq t hnd x, ← hi, ite_eq_right hlt]
     rw [hval]
     refine FunDet.intro hf ((Det.letE dfind dite).mono ?_)
     have w1 : tv.wt ≤ 5 * (q + 1) ^ 2 := wt_rowsV_le t ht
@@ -330,7 +330,7 @@ theorem outTest_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some outTestF) {
   rw [List.length_map, List.length_finRange] at hlen
   have dlt := Det.arith' (op := .lt) hv1 hlen (z := if r < q then 1 else 0) rfl
   by_cases hq : r < q
-  · rw [if_pos hq] at dlt
+  · rw [ite_eq_left hq] at dlt
     have dsr := Det.get' hs hv1 (v := .nat (σ ⟨r, hq⟩)) (by
       rw [List.getElem?_map, List.getElem?_eq_getElem (by simpa using hq)]; simp)
     have deq := Det.arith' (op := .eq) dsr hv1
@@ -338,7 +338,7 @@ theorem outTest_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some outTestF) {
     have dite := Det.ite_pos (e := .nat 0) dlt one_ne_zero deq
     have hval : (Val.nat (if ((σ ⟨r, hq⟩ : Fin q) : ℕ) = r then 1 else 0)) =
         boolVal (outP rl σ i) := by
-      unfold outP; rw [← hr, dif_pos hq]; by_cases h : ((σ ⟨r, hq⟩ : Fin q) : ℕ) = r <;> simp [h]
+      unfold outP; rw [← hr, dite_eq_left hq]; by_cases h : ((σ ⟨r, hq⟩ : Fin q) : ℕ) = r <;> simp [h]
     rw [hval] at dite
     refine FunDet.intro hf ((Det.letE dr dite).mono ?_)
     have w1 := wt_list2_le c (.nat i)
@@ -355,11 +355,11 @@ theorem outTest_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some outTestF) {
     have e9 : (Val.list [c, Val.nat i]).wt = inp.wt := rfl
     unfold outK
     omega
-  · rw [if_neg hq] at dlt
+  · rw [ite_eq_right hq] at dlt
     have dite := Det.ite_zero (t := .arith .eq (.get (.get (arg 0) (.nat 1)) (.var 1)) (.var 1))
       dlt (Det.nat (P := P) (env := [inp, .nat r]) 0)
     have hval : (Val.nat 0) = boolVal (outP rl σ i) := by
-      unfold outP; rw [← hr, dif_neg hq]; rfl
+      unfold outP; rw [← hr, dite_eq_right hq]; rfl
     rw [hval] at dite
     refine FunDet.intro hf ((Det.letE dr dite).mono ?_)
     have w1 := wt_list2_le c (.nat i)

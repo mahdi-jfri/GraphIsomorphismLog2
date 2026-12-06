@@ -36,7 +36,7 @@ theorem domOfPos_toFin {g : Perm Ω} (hg : g ∈ S.G) :
   unfold domOfPos
   have e0 : (toFin e).symm (toFin e g) = g := (toFin e).symm_apply_apply g
   have h : (toFin e).symm (toFin e g) ∈ S.G := by rw [e0]; exact hg
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   congr 1
   exact Subtype.ext e0
 

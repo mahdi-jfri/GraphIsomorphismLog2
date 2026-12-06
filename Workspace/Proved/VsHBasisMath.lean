@@ -46,7 +46,7 @@ theorem vsH_W_inj' {S : Subgroup G} {r : ℕ} (hr : r.Prime) :
     set T := Subgroup.closure {a | a ∈ gs ++ [x]}
     set K := Subgroup.closure {a | a ∈ gs}
     have hKT : K ≤ T :=
-      Subgroup.closure_mono fun a ha => by simp [Set.mem_setOf_eq] at ha ⊢; exact Or.inl ha
+      Subgroup.closure_mono fun a ha => by simp [Set.mem_ofPred_eq] at ha ⊢; exact Or.inl ha
     have hxT : x ∈ T := Subgroup.subset_closure (by simp)
     have hW : vsPW gs c' ∈ K := vsPW_mem (fun g hg => Subgroup.subset_closure hg) c'
     have hV : vsPW gs d' ∈ K := vsPW_mem (fun g hg => Subgroup.subset_closure hg) d'
@@ -171,7 +171,7 @@ theorem vsHBas_inv (Pr : α → Prop)
         Subgroup.closure (f '' T) ⊔ S ≤ Subgroup.closure (f '' T') ⊔ S := fun T T' hT =>
       sup_le_sup_right (Subgroup.closure_mono (Set.image_mono hT)) S
     by_cases hy : t kept y = true
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       have hn := (ht kept y hPk hPy).1 hy
       refine ⟨fun e he => ?_, fun i hi => ?_, fun z hz => ?_⟩
       · rcases List.mem_append.1 he with he | he
@@ -190,7 +190,7 @@ theorem vsHBas_inv (Pr : α → Prop)
         · exact hmono _ _ (fun e he => List.mem_append_left _ he) (h.cov z hz)
         · simp at hz; subst hz
           exact Subgroup.mem_sup_left (Subgroup.subset_closure ⟨z, by simp, rfl⟩)
-    · rw [if_neg hy]
+    · rw [ite_eq_right hy]
       refine ⟨fun e he => List.mem_append_left _ (h.sub e he), h.indep, fun z hz => ?_⟩
       rcases List.mem_append.1 hz with hz | hz
       · exact h.cov z hz

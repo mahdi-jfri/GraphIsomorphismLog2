@@ -231,7 +231,7 @@ theorem vsFAInner_spec {P : Program} {f mm fl sa : ℕ} (hf : P.funs[f]? = some 
   rw [hval] at wout
   simp only [List.length_map] at dlt
   by_cases hlt : st.1.1.length < a.1.length
-  · rw [if_pos hlt] at wout ⊢
+  · rw [ite_eq_left hlt] at wout ⊢
     have dite := Det.ite_pos (e := .get (arg 1) (.nat 1)) dlt (by simp [hlt]) (Det.snoc cB v1')
     refine FunDet.intro hf ((Det.letE d1 (Det.letE d2 (Det.letE d3 (Det.mk2 v3 dite)))).mono ?_)
     have wMg := wt_vsFSq_le hpN hd hMg
@@ -290,7 +290,7 @@ theorem vsFAInner_spec {P : Program} {f mm fl sa : ℕ} (hf : P.funs[f]? = some 
     have hz2 : BinOp.lt.eval st.1.1.length a.1.length ≤ 1 := by
       rw [BinOp.eval_lt]; split <;> omega
     omega
-  · rw [if_neg hlt] at wout ⊢
+  · rw [ite_eq_right hlt] at wout ⊢
     have dite := Det.ite_zero (t := .snoc (.get (arg 1) (.nat 1)) (.var 1)) (by simpa [hlt] using dlt) cB
     refine FunDet.intro hf ((Det.letE d1 (Det.letE d2 (Det.letE d3 (Det.mk2 v3 dite)))).mono ?_)
     have wMg := wt_vsFSq_le hpN hd hMg

@@ -66,10 +66,10 @@ theorem itHv_cnt_eq (Φ : Finset (Fin q)) (s : ℕ) : itpCnt (itHvLab Φ) s =
   rw [itpCnt, Finset.card_filter, ← Finset.sum_add_sum_compl Φ]
   congr 1
   · rw [Finset.sum_congr rfl (g := fun _ => if Φ.card = s then 1 else 0)
-      (fun y hy => by rw [itHv_sz, if_pos hy])]
+      (fun y hy => by rw [itHv_sz, ite_eq_left hy])]
     simp
   · rw [Finset.sum_congr rfl (g := fun _ => if Φᶜ.card = s then 1 else 0)
-      (fun y hy => by rw [itHv_sz, if_neg (Finset.mem_compl.1 hy)])]
+      (fun y hy => by rw [itHv_sz, ite_eq_right (Finset.mem_compl.1 hy)])]
     simp
 
 /-- Two indicators of sets of the same size have the same number of points in blocks of each
@@ -85,9 +85,9 @@ theorem itHv_cnt {Φ Φ' : Finset (Fin q)} (h : Φ.card = Φ'.card) (s : ℕ) :
 theorem itHv_align_mem {Φ Φ' : Finset (Fin q)} (h : Φ.card = Φ'.card) (hd : q < 2 * Φ.card)
     {a : Fin q} (ha : a ∈ Φ) : itpAlign (itHvLab Φ) (itHvLab Φ') a ∈ Φ' := by
   have hs := itpSz_of_smul (itpAlign_smul (itHv_cnt h)) a
-  rw [itHv_sz, itHv_sz, if_pos ha] at hs
+  rw [itHv_sz, itHv_sz, ite_eq_left ha] at hs
   by_contra hn
-  rw [if_neg hn, Finset.card_compl, Fintype.card_fin] at hs
+  rw [ite_eq_right hn, Finset.card_compl, Fintype.card_fin] at hs
   omega
 
 open Classical in
@@ -157,7 +157,7 @@ theorem itHv_posInv_not_mem {Φ : Finset (Fin q)} (hd : q < 2 * Φ.card) (j : Fi
     intro y hy
     rw [Finset.mem_filter]
     refine ⟨Finset.mem_univ _, itpKey_lt_iff.2 (Or.inl ?_)⟩
-    rw [itHv_sz, itHv_sz, if_neg (Finset.mem_compl.1 hy), if_pos hxΦ, Finset.card_compl,
+    rw [itHv_sz, itHv_sz, ite_eq_right (Finset.mem_compl.1 hy), ite_eq_left hxΦ, Finset.card_compl,
       Fintype.card_fin]
     omega
   have := Finset.card_le_card hsub
@@ -196,8 +196,8 @@ theorem itHv_count (Φ : Finset (Fin q)) (i : Fin q) :
       rw [← Fin.ext hyi]; exact (Finset.mem_sort _).1 hy
     · intro hi; exact ⟨i, (Finset.mem_sort _).2 hi, rfl⟩
   by_cases hi : i ∈ Φ
-  · rw [if_pos (hm.2 hi), if_pos hi]
-  · rw [if_neg (fun h => hi (hm.1 h)), if_neg hi]
+  · rw [ite_eq_left (hm.2 hi), ite_eq_left hi]
+  · rw [ite_eq_right (fun h => hi (hm.1 h)), ite_eq_right hi]
 
 /-- On `[c, i]` with `c` the sorted list of `Φ`: `1` if `i ∈ Φ`, else `0`. -/
 def itHvIndB (cnt : ℕ) : Expr := .call cnt (mk2 (arg 1) (arg 0))
@@ -433,11 +433,11 @@ theorem it_hvSg_spec {P : Program} {f dat swt cmp par : ℕ}
   have z6 : StDC P E6 (.var 6) (encPerm cd) 1 0 W := StDC.var' rfl (by omega)
   have zi := StDC.ite (v := encPerm (itHvSig Φ Φ' a b)) z4
     (fun hp => by
-      have hv : itHvSig Φ Φ' a b = σ₀ * t := by rw [itHvSig, if_neg hp]
+      have hv : itHvSig Φ Φ' a b = σ₀ * t := by rw [itHvSig, ite_eq_right hp]
       rw [hv]
       exact StDC.call (StDC.mk2 z3 z5 (by omega) hW4) (compose_spec hcmp σ₀ t) (by omega))
     (fun hp => by
-      have hv : itHvSig Φ Φ' a b = σ₀ := by rw [itHvSig, if_pos hp]
+      have hv : itHvSig Φ Φ' a b = σ₀ := by rw [itHvSig, ite_eq_left hp]
       rw [hv]; exact z3) (by omega)
   have zc := StDC.call (StDC.mk2 z5 z6 (by omega) hW4) (compose_spec hcmp t cd) (by omega)
   have d7 := StDC.mk2 zi zc (by omega) hW4

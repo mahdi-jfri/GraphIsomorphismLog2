@@ -13,7 +13,7 @@ theorem linObjectColor_append_left {n : ℕ} (Y X : List (TmRiO n)) (o : TmRiO n
   unfold linObjectColor
   have hl := linObjectColor_lt ho
   unfold linObjectColor at hl
-  rw [List.findIdx_append,if_pos hl]
+  rw [List.findIdx_append,ite_eq_left hl]
 
 theorem linObjectNorm_rec_ok {n : ℕ} (Z : List (TmRiO n)) :
     TmRecObjOK Z.length (Z.map (linObjectNorm (linObjectColor Z))) := by

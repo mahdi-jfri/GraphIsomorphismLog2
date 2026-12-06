@@ -22,7 +22,7 @@ open GI.Cited (Val encPerm encGroup gens SolvableCosetIntersection DerivedSubgro
 variable {n : ℕ}
 
 theorem tmRi_gens_append (as bs : List (Perm (Fin n))) : gens (as ++ bs) = gens as ⊔ gens bs := by
-  simp only [gens, List.mem_append, Set.setOf_or, Subgroup.closure_union]
+  simp only [gens, List.mem_append, Set.ofPred_or, Subgroup.closure_union]
 
 theorem tmRi_reduceCost_mono (h : Membership) (n : ℕ) {m m' : ℕ} (hm : m ≤ m') :
     reduceCost h n m ≤ reduceCost h n m' := by

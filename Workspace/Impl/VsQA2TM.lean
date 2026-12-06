@@ -50,7 +50,7 @@ theorem vsQABlks_length_le (Pcs : List (List (List ℕ))) (labL : List ℕ) :
 theorem vsQABlks_sum_le {Pcs : List (List (List ℕ))} {labL : List ℕ} {D : ℕ}
     (hsum : (Pcs.map List.length).sum ≤ D) :
     ((vsQABlks Pcs labL).map List.length).sum ≤ Pcs.length * D := by
-  have h1 := List.sum_le_card_nsmul ((vsQABlks Pcs labL).map List.length) D (by
+  have h1 := List.sum_le_length_nsmul ((vsQABlks Pcs labL).map List.length) D (by
     intro x hx
     obtain ⟨b, hb, rfl⟩ := List.mem_map.1 hx
     unfold vsQABlks at hb

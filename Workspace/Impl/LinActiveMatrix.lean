@@ -35,13 +35,13 @@ theorem linActiveMatrix_mul (active : Fin d → Prop) [DecidablePred active]
   ext i j
   by_cases hi : active i
   · by_cases hj : active j
-    · simp only [linActiveMatrix, hi, hj, if_pos, Matrix.mul_apply]
+    · simp only [linActiveMatrix, hi, hj, ite_eq_left, Matrix.mul_apply]
       apply Finset.sum_congr rfl
       intro k _
       by_cases hk : active k
       · simp [linActiveMatrix, hi, hj, hk]
       · simp [linActiveMatrix, hi, hj, hk, hdrop i k hi hk]
-    · simp only [linActiveMatrix, hi, hj, if_pos, if_neg, Matrix.mul_apply]
+    · simp only [linActiveMatrix, hi, hj, ite_eq_left, ite_eq_right, Matrix.mul_apply]
       symm
       apply Finset.sum_eq_zero
       intro k _

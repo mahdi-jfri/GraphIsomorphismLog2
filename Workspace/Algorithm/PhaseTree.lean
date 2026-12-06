@@ -171,7 +171,7 @@ theorem orbitReps_sum_le {Ω C : Type} [Finite Ω] (S : State Ω C) :
   haveI : Fintype Ω := Fintype.ofFinite Ω
   have h : S.dom.Finite := Set.toFinite _
   unfold orbitReps
-  rw [dif_pos h, Finset.sum_map_toList]
+  rw [dite_eq_left h, Finset.sum_map_toList]
   set F := h.toFinset.filter fun v => orbRep S.G v = v
   have hF : ∀ a ∈ F, a ∈ S.dom ∧ orbRep S.G a = a := fun a ha => by simpa [F] using ha
   have hcard : ∀ a, Nat.card (orb S.G a) = (orb S.G a).toFinset.card := fun a => by
@@ -336,7 +336,7 @@ theorem forest_spec :
     · rcases List.mem_append.1 hℓ with h | h
       · exact (ih₁.2.1 (by simp) ℓ h).mono hN₁ hhier₁ hG₁.le (hdom₁ ▸ hD₁.subset)
       · exact (ih₂.2.1 (by simp) ℓ h).mono hN₂ hhier₂ (hG₂ ▸ autGroup_le _ _ _ _)
-          (hdom₂ ▸ Set.diff_subset)
+          (hdom₂ ▸ Set.sdiff_subset)
     · have hsz := orbitChain_sizes hint hD₁ hdom₁ hdom₂
       have e₁ := ih₁.2.2 hfin
       have e₂ := ih₂.2.2 hfin
@@ -1442,7 +1442,7 @@ theorem phaseTree_hyp {cc : GI.Paper.ChargingConstants} (hc : Compat P cc)
         refine le_trans ?_ (hthr hr)
         change ((Nat.card (orb S.G a) : ℕ) : ℝ) ≤ ((Nat.card S.dom : ℕ) : ℝ)
         exact_mod_cast Nat.card_mono (Set.toFinite _) (orb_subset S.dom_inv ha)
-    · simp only [phaseTree, if_neg hv, CharP.cast_eq_zero]
+    · simp only [phaseTree, ite_eq_right hv, CharP.cast_eq_zero]
       exact Real.rpow_nonneg (Nat.cast_nonneg _) _
   · intro v hk
     by_cases hv : v.Inv N

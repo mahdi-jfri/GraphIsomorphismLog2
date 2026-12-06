@@ -31,7 +31,7 @@ theorem map_img_det {P : Program} {b f : ℕ} (hb : P.HasAt b (mapFuns b f)) {c 
   have hF : ∀ p ∈ L, F (g p) = h p := fun p hp => by
     have hx : ∃ q ∈ L, g q = g p := ⟨p, hp, rfl⟩
     show (if hx : ∃ q ∈ L, g q = g p then h hx.choose else g p) = h p
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     exact hinj _ hx.choose_spec.1 _ hp hx.choose_spec.2
   have hmap : (L.map g).map F = L.map h := by
     rw [List.map_map]; exact List.map_congr_left fun p hp => hF p hp

@@ -90,7 +90,7 @@ theorem linElementList_spec (hm : ConstructiveMembership) {P : Program} {b jm n 
     obtain ⟨⟨prog, z, rfl, hp, hz⟩, hc⟩ := ho
     refine ⟨⟨z, rfl, ?_⟩, hc.trans (linElementListBudget_bound hm I W hw)⟩
     have he := linElementCoordinates_map as π x (hbs x hx) prog z hp hz
-    simpa only [R, linIntoSubgroup, dif_pos (hbs x hx)] using he
+    simpa only [R, linIntoSubgroup, dite_eq_left (hbs x hx)] using he
   refine (linMapAll_spec h.map encPerm encPerm_injective
     (fun x out => ∃ z : Fin as.length → ℤ, out = linVecVal z ∧ R x z)
     (encGroup as) bs (linElementListBudget hm W) hs).mono fun out cost ho => ?_

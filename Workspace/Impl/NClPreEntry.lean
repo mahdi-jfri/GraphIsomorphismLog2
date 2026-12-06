@@ -37,7 +37,7 @@ theorem nclTake_encPerm (I : PreimageInst) {y : Perm (Fin (I.n + I.n'))} (hy : y
     have e := nclSumToFin_sumCongr_castAdd g h ⟨i, h2⟩
     simp only [List.getElem_take, List.getElem_map, List.getElem_finRange]
     have e' := congrArg (fun p : Fin (I.n + I.n') => (p : ℕ)) e
-    simp only [Fin.coe_castAdd] at e'
+    simp only [Fin.val_castAdd] at e'
     simp only [Fin.cast_mk]
     rw [show (⟨i, by omega⟩ : Fin (I.n + I.n')) = Fin.castAdd I.n' ⟨i, h2⟩ from rfl, e']
 
@@ -87,7 +87,7 @@ theorem nclWt_perms_le {N Y K : ℕ} (L : List (Perm (Fin N))) (hN : N + 1 ≤ Y
     (Val.list (L.map encPerm)).wt ≤ 8 * (K * Y ^ 2) + K + 4 := by
   have h1 := wt_list_le (L.map encPerm)
   have h2 : ((L.map encPerm).map Val.wt).sum ≤ L.length * (4 * Y ^ 2) := by
-    have := List.sum_le_card_nsmul ((L.map encPerm).map Val.wt) (4 * Y ^ 2) (by
+    have := List.sum_le_length_nsmul ((L.map encPerm).map Val.wt) (4 * Y ^ 2) (by
       intro x hx
       simp only [List.map_map, List.mem_map, Function.comp] at hx
       obtain ⟨p, -, rfl⟩ := hx

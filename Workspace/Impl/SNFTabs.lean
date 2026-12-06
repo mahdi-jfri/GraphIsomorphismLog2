@@ -122,12 +122,12 @@ theorem snfEmbCell_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some snfEmbCe
         (encInt (if j = p then x else if j = q then y else 0)) (100 * (Z + 40)) := by
     intro a b x y hx hy hcx hcy ha hb
     refine (hnf_det_ite_eq dj d4 (ct := 6 * Z + 40) (ce := 30 * (Z + 40)) ?_ ?_).mono ?_
-    · intro h; rw [if_pos h]; exact hcx.mono (by omega)
+    · intro h; rw [ite_eq_left h]; exact hcx.mono (by omega)
     · intro h
-      rw [if_neg h]
+      rw [ite_eq_right h]
       refine (hnf_det_ite_eq dj d5 (ct := 6 * Z + 40) (ce := 50) ?_ ?_).mono ?_
-      · intro h'; rw [if_pos h']; exact hcy.mono (by omega)
-      · intro h'; rw [if_neg h']; exact hnf_det_zero
+      · intro h'; rw [ite_eq_left h']; exact hcy.mono (by omega)
+      · intro h'; rw [ite_eq_right h']; exact hnf_det_zero
       · split_ifs <;> omega
     · split_ifs <;> omega
   have r1 := hrow 0 1 α β (by omega) (by omega) d0 d1 (by omega) (by omega)
@@ -137,18 +137,18 @@ theorem snfEmbCell_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some snfEmbCe
   have hval := hv (snfEmbV p q α β γ δ i j) (by unfold snfEmbV; split_ifs <;> simp)
   apply FunDet.intro hf
   refine (hnf_det_ite_eq di d4 (ct := 100 * (Z + 40)) (ce := 300 * (Z + 40)) ?_ ?_).mono ?_
-  · intro h; unfold snfEmbV; rw [if_pos h]; exact r1
+  · intro h; unfold snfEmbV; rw [ite_eq_left h]; exact r1
   · intro h
     have hv2 := hv (if i = q then (if j = p then γ else if j = q then δ else 0)
       else if i = j then 1 else 0) (by split_ifs <;> simp)
-    unfold snfEmbV; rw [if_neg h]
+    unfold snfEmbV; rw [ite_eq_right h]
     refine (hnf_det_ite_eq di d5 (ct := 100 * (Z + 40)) (ce := 100 * (Z + 40)) ?_ ?_).mono ?_
-    · intro h'; rw [if_pos h']; exact r2
+    · intro h'; rw [ite_eq_left h']; exact r2
     · intro h'
-      rw [if_neg h']
+      rw [ite_eq_right h']
       refine (hnf_det_ite_eq di dj (ct := 100) (ce := 50) ?_ ?_).mono ?_
-      · intro h''; rw [if_pos h'']; exact hnf_det_one
-      · intro h''; rw [if_neg h'']; exact hnf_det_zero
+      · intro h''; rw [ite_eq_left h'']; exact hnf_det_one
+      · intro h''; rw [ite_eq_right h'']; exact hnf_det_zero
       · split_ifs <;> omega
     · omega
   · unfold snfEmbCellCost; omega

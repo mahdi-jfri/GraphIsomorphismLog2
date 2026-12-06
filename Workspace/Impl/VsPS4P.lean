@@ -370,7 +370,7 @@ theorem vsPS4_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {f : ℕ}
   · -- the hand-off
     have hx : xb = 0 := by rw [hiso] at hxb; simpa using hxb
     subst hx
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have cLC : Det P E3 (.get (arg 1) (.nat 0)) LC _ := Det.get' c1 (Det.nat 0) rfl
     have cSt : Det P E3 (.get (.get (arg 1) (.nat 0)) (.nat 0)) St _ := Det.get' cLC (Det.nat 0) rfl
     have k0 := Det.get' cSt (Det.nat 0) (show [vsQGam I, encGroup s.hs, vsWVs s.ws', vsWVs s.ws,
@@ -418,7 +418,7 @@ theorem vsPS4_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {f : ℕ}
   · -- grow with `x₀`
     have hx : xb = 1 := by rw [hiso] at hxb; simpa using hxb
     subst hx
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have d0 : Det P E3 (arg 0) C _ := Det.arg' (P := P) (vs := vs) (rest := [Qv, encPerm x0, Fv]) (j := 0) rfl
     have g1 := Det.get' c1 (Det.nat 1) (show Al[1]? = some (encGroup as) from rfl)
     have gx : Det P E3 (mk1 (.var 2)) (.list ([x0].map encPerm)) _ :=

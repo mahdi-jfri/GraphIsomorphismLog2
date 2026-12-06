@@ -145,14 +145,14 @@ theorem vsSpan_nil (p : ℕ) : vsSpan p [] = ⊥ := by
 
 theorem vsF_mem_vsSpan (p : ℕ) {rows : List VsRow} {r : VsRow} (hr : r ∈ rows) :
     vsF p r.x ∈ vsSpan p rows :=
-  Submodule.subset_span (by simp only [Set.mem_setOf_eq, List.mem_map]; exact ⟨r, hr, rfl⟩)
+  Submodule.subset_span (by simp only [Set.mem_ofPred_eq, List.mem_map]; exact ⟨r, hr, rfl⟩)
 
 /-- A vector in the span of rows that are all `0` at `j` is `0` at `j`. -/
 theorem vsSpan_apply_zero {p : ℕ} {rows : List VsRow} {j : ℕ} (h : ∀ r ∈ rows, vsF p r.x j = 0)
     {v : ℕ → ZMod p} (hv : v ∈ vsSpan p rows) : v j = 0 := by
   induction hv using Submodule.span_induction with
   | mem x hx =>
-    simp only [Set.mem_setOf_eq, List.mem_map] at hx
+    simp only [Set.mem_ofPred_eq, List.mem_map] at hx
     obtain ⟨r, hr, rfl⟩ := hx
     exact h r hr
   | zero => rfl
@@ -228,7 +228,7 @@ theorem vsSift_sub_mem {p : ℕ} (hp : 0 < p) (rows : List VsRow) {xt : List ℕ
     rw [(vsSiftStep_vsF hb hr0.1 hr0.2).1] at h1
     have hmono : vsSpan p rs ≤ vsSpan p (r :: rs) :=
       Submodule.span_mono fun v hv => by
-        simp only [Set.mem_setOf_eq, List.mem_map, List.mem_cons] at hv ⊢
+        simp only [Set.mem_ofPred_eq, List.mem_map, List.mem_cons] at hv ⊢
         obtain ⟨r', hr', rfl⟩ := hv
         exact ⟨r', Or.inr hr', rfl⟩
     have h2 : vsF p xt.1 r.j • vsF p r.x ∈ vsSpan p (r :: rs) :=

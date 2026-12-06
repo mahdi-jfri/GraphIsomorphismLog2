@@ -106,9 +106,9 @@ theorem call_stepD {μ : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ ×
   have hcc' : cc ≤ w.wt + 10 := by
     have := wt_nat_le 1; omega
   rcases hm with rfl | rfl
-  · simp only [modeCode, if_true]
+  · simp only [modeCode, ite_true]
     refine (key F.solve rfl).mono fun u cu ⟨cb, hA, hcb, hcu⟩ => ⟨cb, hA, hcb, by omega⟩
-  · simp only [modeCode, one_ne_zero, if_false]
+  · simp only [modeCode, one_ne_zero, ite_false]
     refine (key F.cont rfl).mono fun u cu ⟨cb, hA, hcb, hcu⟩ => ⟨cb, hA, hcb, by omega⟩
 
 /-- **The script runner with choices.** As `run_specC` of the general algorithm: on a program state
@@ -157,7 +157,7 @@ theorem run_specCD {d stp : ℕ} (hd : Pg.funs[d]? = some (runBody F d stp))
     refine EvalAll.ite dc (fun _ _ h => ⟨_, h.1⟩) fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     have hcc' : cc ≤ w.wt + 10 := by have := wt_nat_le 1; have := wt_nat_le 0; omega
     obtain ⟨k₀, hk₀⟩ := hKs
     have hp₀ : Pr m T := (hPr _ (hKS k₀ hk₀)).1

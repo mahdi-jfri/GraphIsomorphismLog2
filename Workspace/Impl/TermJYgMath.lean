@@ -65,12 +65,18 @@ theorem tmJYgList_closure (O : Fin q → Fin q → Option (Perm B × List (Perm 
   set ls : Fin q → List (Perm B) := fun a => (gs a).map (·⁻¹) with hls
   have hls' : ∀ a, Subgroup.closure {s | s ∈ ls a} = tmJRowAut N (x a) := by
     intro a
-    have : {s | s ∈ ls a} = ({g | g ∈ gs a} : Set (Perm B))⁻¹ := by
-      ext s; simp only [hls, List.mem_map, Set.mem_setOf_eq, Set.mem_inv]
-      constructor
-      · rintro ⟨g, hg, rfl⟩; simpa using hg
-      · intro hs; exact ⟨s⁻¹, hs, inv_inv s⟩
-    rw [this, Subgroup.closure_inv, hgs]
+    rw [← hgs a]
+    refine le_antisymm ?_ ?_
+    · rw [Subgroup.closure_le]
+      intro s hs
+      rw [Set.mem_ofPred_eq, hls, List.mem_map] at hs
+      rcases hs with ⟨g, hg, rfl⟩
+      exact Subgroup.inv_mem _ (Subgroup.subset_closure hg)
+    · rw [Subgroup.closure_le]
+      intro g hg
+      have h1 : g⁻¹ ∈ Subgroup.closure {s | s ∈ ls a} :=
+        Subgroup.subset_closure (by rw [Set.mem_ofPred_eq, hls]; exact List.mem_map.mpr ⟨g, hg, rfl⟩)
+      simpa using Subgroup.inv_mem _ h1
   have hq0 : ∀ t : Fin (q * q), 0 < q := fun t => Nat.pos_of_ne_zero (by rintro rfl; exact t.elim0)
   set trs : List (Fin q × Fin q × Perm B) := (List.finRange q).flatMap fun a =>
     (List.finRange q).filterMap fun a' => (O a a').map fun p => (a, a', p.1) with htrs
@@ -121,7 +127,7 @@ theorem tmJYgList_closure (O : Fin q → Fin q → Option (Perm B × List (Perm 
     rintro σ (⟨a, g, hg, rfl⟩ | ⟨⟨a, a', b⟩, ht, rfl⟩)
     · obtain ⟨s, hs, rfl⟩ := List.mem_map.1 hg
       refine Subgroup.subset_closure ?_
-      simp only [Set.mem_setOf_eq, tmJYgList, List.mem_append, List.mem_flatten, List.mem_map,
+      simp only [Set.mem_ofPred_eq, tmJYgList, List.mem_append, List.mem_flatten, List.mem_map,
         List.mem_finRange, true_and]
       refine Or.inl ⟨tmJYgLoc O a, ⟨a, rfl⟩, ?_⟩
       unfold tmJYgLoc
@@ -129,7 +135,7 @@ theorem tmJYgList_closure (O : Fin q → Fin q → Option (Perm B × List (Perm 
       exact List.mem_map.2 ⟨s, List.mem_cons_of_mem _ hs, rfl⟩
     · obtain ⟨gs', h⟩ := (mem_trs a a' b).1 ht
       refine Subgroup.subset_closure ?_
-      simp only [Set.mem_setOf_eq, tmJYgList, List.mem_append, List.mem_flatten, List.mem_map,
+      simp only [Set.mem_ofPred_eq, tmJYgList, List.mem_append, List.mem_flatten, List.mem_map,
         List.mem_finRange, true_and]
       have hq : 0 < q := Nat.pos_of_ne_zero (by rintro rfl; exact a.elim0)
       refine Or.inr ⟨⟨a * q + a', by nlinarith [a.2, a'.2]⟩, ?_⟩

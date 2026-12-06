@@ -42,18 +42,21 @@ theorem solv_derivedSeries_add_le {G : Type*} [Group G] (K : Subgroup G) (a : �
     (h : derivedSeries G a ≤ K) :
     ∀ b, derivedSeries G (a + b) ≤ (derivedSeries K b).map K.subtype := by
   intro b
+  dsimp only [derivedSeries] at h ⊢
   induction b with
   | zero =>
-    simpa [derivedSeries_zero, ← MonoidHom.range_eq_map] using h
+    simpa [Subgroup.derivedSeries_zero, ← MonoidHom.range_eq_map] using h
   | succ b ih =>
-    rw [← add_assoc, derivedSeries_succ, derivedSeries_succ, Subgroup.map_commutator]
+    rw [← add_assoc, Subgroup.derivedSeries_succ, Subgroup.derivedSeries_succ,
+      Subgroup.map_commutator]
     exact Subgroup.commutator_mono ih ih
 
 /-- Derived series through an injective homomorphism. -/
 theorem solv_derivedSeries_eq_bot_of_injective {G G' : Type*} [Group G] [Group G']
     (f : G →* G') (hf : Function.Injective f) (n : ℕ) (h : derivedSeries G' n = ⊥) :
     derivedSeries G n = ⊥ := by
-  have h1 := map_derivedSeries_le_derivedSeries f n
+  dsimp only [derivedSeries] at h ⊢
+  have h1 := Subgroup.map_derivedSeries_le_derivedSeries f n
   rw [h, le_bot_iff, Subgroup.map_eq_bot_iff_of_injective _ hf] at h1
   exact h1
 
@@ -65,21 +68,22 @@ def SolvDLIH (n : ℕ) : Prop :=
 theorem SolvDLIH.range {n : ℕ} (ih : SolvDLIH.{u} n) {H : Type*} [Group H] [Group.IsSolvable H]
     {β : Type u} [Finite β] (hβ : 1 ≤ Nat.card β) (hβn : Nat.card β < n)
     (ρ : H →* Equiv.Perm β) : derivedSeries ρ.range (solvL (Nat.card β)) = ⊥ :=
-  ih β hβ hβn ρ.range (solvable_of_surjective ρ.rangeRestrict_surjective)
+  ih β hβ hβn ρ.range (Group.isSolvable_of_surjective ρ.rangeRestrict_surjective)
 
 /-- `derivedSeries` vanishes from a smaller index on. -/
 theorem solv_derivedSeries_bot_mono {G : Type*} [Group G] {a b : ℕ} (hab : a ≤ b)
     (h : derivedSeries G a = ⊥) : derivedSeries G b = ⊥ :=
-  le_bot_iff.mp (h ▸ derivedSeries_antitone G hab)
+  le_bot_iff.mp (h ▸ Subgroup.derivedSeries_antitone G hab)
 
 /-- An element of `G^{(t)}` is killed by every homomorphism whose image has trivial `t`-th
 derived subgroup. -/
 theorem solv_map_derived_eq_one {G H : Type*} [Group G] [Group H] (ρ : G →* H) (t : ℕ)
     (h : derivedSeries ρ.range t = ⊥) {x : G} (hx : x ∈ derivedSeries G t) : ρ x = 1 := by
-  have h1 := map_derivedSeries_le_derivedSeries ρ.rangeRestrict t
+  dsimp only [derivedSeries] at h hx
+  have h1 := Subgroup.map_derivedSeries_le_derivedSeries ρ.rangeRestrict t
   rw [h, le_bot_iff] at h1
   have h2 : ρ.rangeRestrict x = 1 := by
-    have : ρ.rangeRestrict x ∈ (derivedSeries G t).map ρ.rangeRestrict := ⟨x, hx, rfl⟩
+    have : ρ.rangeRestrict x ∈ (Subgroup.derivedSeries G t).map ρ.rangeRestrict := ⟨x, hx, rfl⟩
     rw [h1] at this
     exact this
   exact congrArg Subtype.val h2
@@ -141,7 +145,7 @@ theorem solvDL_imprimitive {α : Type u} [Finite α] (ih : SolvDLIH.{u} (Nat.car
   let φ := MulAction.toPermHom G Ω
   have hφ := ih.range hk1 hkn φ
   let K := φ.ker
-  haveI : Group.IsSolvable K := solvable_of_solvable_injective K.subtype_injective
+  have : Group.IsSolvable K := Group.isSolvable_of_isSolvable_injective K.subtype_injective
   let ψ : ∀ C : Ω, K →* Equiv.Perm C.1 :=
     fun C => solvRes C.1 (fun x v => solvKer_mem_iff G B x C v)
   have hCcard : ∀ C : Ω, Nat.card C.1 = m := by

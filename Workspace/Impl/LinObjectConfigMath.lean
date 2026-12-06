@@ -65,7 +65,7 @@ theorem linObjectConfigCoord_surjective (A : Subgroup (Equiv.Perm (Fin n)))
   let Z := ∑ T ∈ pieces A Y, T ↼ v T
   have hv : ∀ T ∈ pieces A Y, v T ∈ A := by
     intro T hT
-    simpa only [v, dif_pos hT] using (a ⟨T, hT⟩).property
+    simpa only [v, dite_eq_left hT] using (a ⟨T, hT⟩).property
   have hZ : Conf A Y Z := ⟨v, hv, rfl⟩
   refine ⟨Z, hZ, ?_⟩
   funext T
@@ -76,7 +76,7 @@ theorem linObjectConfigCoord_surjective (A : Subgroup (Equiv.Perm (Fin n)))
   have hp := partAt_conf T.property hv
   have he : T.val ↼ coord A Z T.val = T.val ↼ (a T).val := by
     rw [← hc]
-    simpa only [Z, v, dif_pos T.property] using hp
+    simpa only [Z, v, dite_eq_left T.property] using hp
   change T.val ↼ (linIntoSubgroup A (coord A Z T.val)).val = T.val ↼ (a T).val
   have hh := linIntoSubgroup_val A _ (coord_spec hZ T.property).1
   change (linIntoSubgroup A (coord A Z T.val)).val = coord A Z T.val at hh

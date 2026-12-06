@@ -43,7 +43,7 @@ noncomputable def colCfOf (e : Ω ≃ Fin n) (S : State Ω C) (E : Fin m × Fin 
 theorem colCfOf_dom (e : Ω ≃ Fin n) (S : State Ω C) (E : Fin m × Fin q ≃ S.dom) (h0 : 0 < m)
     (v : S.dom) : colCfOf e S E h0 (e v) = (E.symm v).1 := by
   unfold colCfOf
-  rw [dif_pos (by simp)]
+  rw [dite_eq_left (by simp)]
   congr 2
   ext; simp
 
@@ -55,7 +55,7 @@ theorem colCf_inv (e : Ω ≃ Fin n) (S : State Ω C) {L : GiantLabels S}
     (colCfOf e S E h0 i : ℕ) = colInvv (colRowsR e S E) (indF e S.dom) rl i := by
   unfold colInvv indF
   by_cases h : e.symm i ∈ S.dom
-  · rw [if_neg (by simp [h])]
+  · rw [ite_eq_right (by simp [h])]
     set v : S.dom := ⟨e.symm i, h⟩ with hv
     have hi : e v = i := by simp [hv]
     rcases hE : E.symm v with ⟨β, j⟩
@@ -70,9 +70,9 @@ theorem colCf_inv (e : Ω ≃ Fin n) (S : State Ω C) {L : GiantLabels S}
       simp [colRowsR, rowList, List.map_map, Function.comp_def]
     have hiv : (i : ℕ) = (e (E (β, j)) : ℕ) := by rw [hEv, hi]
     rw [hrow, hiv, findIdx_rowList]
-  · rw [if_pos (by simp [h])]
+  · rw [ite_eq_left (by simp [h])]
     unfold colCfOf
-    rw [dif_neg h]
+    rw [dite_eq_right h]
 
 /-! ### Reading the hierarchy value -/
 
@@ -567,9 +567,9 @@ theorem colBr_spec {b : ℕ} (hA : ColBrAt Pg b F.cont)
   have hch : I.childCost (Run.rowColumns (S' := S') hth htr L hrow Ic ⟨rfl, rfl, rfl, rfl⟩ rfl hh1
       rfl rfl rfl r) = r.total I.work := by
     simp only [childCost, Run.children, List.map_cons, List.map_nil, List.sum_cons,
-      List.sum_nil, add_zero, charge, reduceCtorEq, if_false]
+      List.sum_nil, add_zero, charge, reduceCtorEq, ite_false]
   rw [hch]
-  simp only [excess, reduceCtorEq, if_false, add_zero] at hcs
+  simp only [excess, reduceCtorEq, ite_false, add_zero] at hcs
   have hu : u.wt ≤ 1000 * (S.N + 2) ^ 6 := hAns.wt_le.trans (ansW_le_N hkN)
   have hCo : orbitK * ((σN.length + 1) * (m + 1)) ^ 5 ≤ orbitK * (4 * (S.N + 2) ^ 3) ^ 5 := by
     refine Nat.mul_le_mul_left _ (Nat.pow_le_pow_left ?_ 5)

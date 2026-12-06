@@ -112,7 +112,7 @@ theorem scosNode_node_spec {v : Val} {𝒢 : Subgroup (ScosPair n)} {x : ScosPai
   · -- The orbit is `Φ`: the transitive case.
     have htr := scosTrans_of_eq (scosNodeO_eq_iff.mpr hEq)
     have e1 : BinOp.eval .eq (scosNodeO 𝒢 Φ a₀).card Φ.card = 1 := by simp [BinOp.eval, hEq]
-    rw [e1, if_neg one_ne_zero]
+    rw [e1, ite_eq_right one_ne_zero]
     refine scosNode_call (Det.var' (P := 𝒫) (env := [.list [encGroup gs, encPerm (nintSum x),
       scosInd Φ], encFun lab, .nat (Fin.castAdd n a₀ : ℕ), scosInd (scosNodeO 𝒢 Φ a₀)])
       (i := 0) rfl) fun ca hca => ?_
@@ -124,7 +124,7 @@ theorem scosNode_node_spec {v : Val} {𝒢 : Subgroup (ScosPair n)} {x : ScosPai
     · exact Or.inr ⟨htr, h2, cg, hRg, by omega⟩
   · -- The orbit is smaller than `Φ`: the intransitive case.
     have e1 : BinOp.eval .eq (scosNodeO 𝒢 Φ a₀).card Φ.card = 0 := by simp [BinOp.eval, hEq]
-    rw [e1, if_pos rfl]
+    rw [e1, ite_eq_left rfl]
     have hsub := scosNodeO_subset 𝒢 Φ a₀
     have hss : scosNodeO 𝒢 Φ a₀ ⊂ Φ :=
       Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun h => hEq (by rw [h])⟩
@@ -178,7 +178,7 @@ theorem scos_solve_step {v : Val} {𝒢 : Subgroup (ScosPair n)} {x : ScosPair n
   refine scosNode_ite (scosNode_countDet a2) fun cc hcc => ?_
   by_cases h0 : Φ.card = 0
   · -- `Φ = ∅`: the answer `[xv, gv]`.
-    rw [if_pos h0]
+    rw [ite_eq_left h0]
     have hΦ : Φ = ∅ := Finset.card_eq_zero.mp h0
     have a0 : Det 𝒫 [.list [encGroup gs, encPerm (nintSum x), scosInd Φ]] (arg 0)
         (encGroup gs) _ := Det.arg' (rest := []) (j := 0) rfl
@@ -193,7 +193,7 @@ theorem scos_solve_step {v : Val} {𝒢 : Subgroup (ScosPair n)} {x : ScosPair n
     · unfold scosOwnE
       omega
   · -- `Φ ≠ ∅`: call `nodeF`.
-    rw [if_neg h0]
+    rw [ite_eq_right h0]
     have hne : Φ.Nonempty := Finset.card_pos.mp (Nat.pos_of_ne_zero h0)
     refine scosNode_call (Det.var' (P := 𝒫) (env := [.list [encGroup gs, encPerm (nintSum x),
       scosInd Φ]]) (i := 0) rfl) fun ca hca => ?_

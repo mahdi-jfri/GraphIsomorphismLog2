@@ -117,7 +117,7 @@ theorem itcs_bal_script {k : ℕ} (e : Ω ≃ Fin k) {L : GiantLabels S}
     itcsSb e X Y x₀ y₀ ch =
       (objItem (P := P₀) (X.balPart x₀) (Y.balPart y₀) : AuxItem P₀ S L).script := by
   classical
-  simp only [itcsSb, sojItem, dif_pos hx, if_pos hp, if_pos hb]
+  simp only [itcsSb, sojItem, dite_eq_left hx, ite_eq_left hp, ite_eq_left hb]
 
 /-- All context preconditions of the representation contract are supplied at this call.
 The caller only has to establish the rectangle conditions, for example by `itcs_rect_conds`. -/

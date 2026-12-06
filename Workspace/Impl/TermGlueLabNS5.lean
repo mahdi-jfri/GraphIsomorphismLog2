@@ -47,7 +47,7 @@ theorem tmGLN_ite_pos {P : Program} {env : List Val} {c t e : Expr} {x cc : ℕ}
   EvalAll.ite hc (fun _ _ h => ⟨x, h.1⟩) fun y cc' h => by
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     exact ht.mono fun w ct hw => ⟨ct, hw, by omega⟩
 
 /-- A trampoline call `.call f (.var 0)` on the input. -/

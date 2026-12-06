@@ -101,11 +101,11 @@ theorem caseOneItem_valid (hβ : 1 / 2 ≤ P.β) {X Y : Canon L.q P.κ ℓ} {B :
   have hdom : domSet X.grp = ∅ := by
     unfold aggCase at hcase
     by_contra hne
-    rw [if_pos (Finset.nonempty_iff_ne_empty.2 hne)] at hcase
+    rw [ite_eq_left (Finset.nonempty_iff_ne_empty.2 hne)] at hcase
     split_ifs at hcase
   have hsupp : L.q ≤ 2 * (suppSet X.grp).card := by
     unfold aggCase at hcase
-    rw [if_neg (by rw [hdom]; simp)] at hcase
+    rw [ite_eq_right (by rw [hdom]; simp)] at hcase
     split_ifs at hcase with h
     exact h
   have hcap := labelOrbitPart_cap X.grp hdom hsupp
@@ -309,7 +309,7 @@ theorem twist_facts' (H : Halving S L) (ht : H.t = twist (L := L) H.Φ) (h2 : 2 
     have htw : H.t = L.rep ⟨swap hx.choose hx.choose_spec.choose *
         swap hx.choose_spec.choose_spec.choose hx.choose_spec.choose_spec.choose_spec.choose,
         by rw [Perm.mem_alternatingGroup, Perm.sign_mul, sign_swap hab, sign_swap hcd]; rfl⟩ := by
-      rw [ht, twist, dif_pos hx]
+      rw [ht, twist, dite_eq_left hx]
     have htG : H.t ∈ S.G := htw ▸ L.rep_mem _
     refine H.twist_facts ha hb hab hc hd hcd htG ?_
     have := L.π_rep ⟨swap hx.choose hx.choose_spec.choose *
@@ -317,7 +317,7 @@ theorem twist_facts' (H : Halving S L) (ht : H.t = twist (L := L) H.Φ) (h2 : 2 
         by rw [Perm.mem_alternatingGroup, Perm.sign_mul, sign_swap hab, sign_swap hcd]; rfl⟩
     have e : (⟨H.t, htG⟩ : S.G) = ⟨L.rep _, L.rep_mem _⟩ := Subtype.ext htw
     rw [e, this]
-  · have h1 : H.t = 1 := by rw [ht, twist, dif_neg hx]
+  · have h1 : H.t = 1 := by rw [ht, twist, dite_eq_right hx]
     refine H.no_twist_facts ?_ h1
     by_contra hC
     push Not at hC
@@ -330,7 +330,7 @@ open Classical in
 noncomputable def HalvingChoice.default (S : State Ω C) (L : GiantLabels S) : HalvingChoice S L where
   align Φ Φ' := if h : Φ.card = Φ'.card ∧ 2 ≤ Φ.card then
     ((lem_large_symmetry_constant_cert_align L.π L.π_surj h.1 h.2).choose : Perm Ω) else 1
-  align_spec Φ Φ' h1 h2 := ⟨_, by rw [dif_pos ⟨h1, h2⟩],
+  align_spec Φ Φ' h1 h2 := ⟨_, by rw [dite_eq_left ⟨h1, h2⟩],
     (lem_large_symmetry_constant_cert_align L.π L.π_surj h1 h2).choose_spec⟩
   twist Φ := GI.Algorithm.twist (L := L) Φ
   twist_spec Φ h2 := twist_facts' ⟨Φ, 1, GI.Algorithm.twist (L := L) Φ, ⊥⟩ rfl h2
@@ -379,11 +379,11 @@ theorem halvingItem_valid (fin : Finite Ω) (πd : S.domGroup →* alternatingGr
   have hne : Φ.Nonempty := by
     unfold aggCase at hcase
     by_contra h
-    rw [if_neg h] at hcase
+    rw [ite_eq_right h] at hcase
     split_ifs at hcase
   have hgiant : GiantOn X.grp Φ := by
     unfold aggCase at hcase
-    rw [if_pos hne] at hcase
+    rw [ite_eq_left hne] at hcase
     split_ifs at hcase with h
     exact h
   have hdomq : L.q < 2 * Φ.card := domSet_card_lt hne

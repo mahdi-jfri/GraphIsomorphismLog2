@@ -71,7 +71,7 @@ theorem scosBM_ncard_le {c : ℕ} (hc : ScosPalfyC c) (htr : ScosTrans 𝒢 Φ)
     intro y hy
     have hy' := hex y hy
     refine ⟨hy'.choose, hy'.choose_spec.choose, hy'.choose_spec.choose_spec, ?_⟩
-    simp only [sel, dif_pos hy']
+    simp only [sel, dite_eq_left hy']
   have hinj : ∀ y ∈ O, ∀ z ∈ O, (∀ i, lab (sel y i) = lab (sel z i)) → y = z := by
     intro y hy z hz hag
     obtain ⟨g, hg, rfl, hgy⟩ := hsel y hy
@@ -170,7 +170,7 @@ theorem scosBM_block_card_le {k : ℕ} {H : Subgroup (Perm (Fin k))} {f : Fin k 
   obtain ⟨h, hh, rfl⟩ := htr i j
   refine Finset.card_le_card_of_injOn h ?_ (fun x _ y _ hxy => h.injective hxy)
   intro x hx
-  simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hx ⊢
+  simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hx ⊢
   exact (hf h hh x i).2 hx
 
 /-- **The blocks.** `2 ≤ m`, and there is a block size `s ≥ 1` with `m s ≤ |Φ|` that bounds
@@ -213,16 +213,16 @@ theorem scosBM_blocks (htr : ScosTrans 𝒢 Φ) (h2 : 2 ≤ Φ.card)
       if hb : b ∈ Φ then (scosBME Φ).symm ⟨b, hb⟩ else (scosBME Φ).symm ⟨a, ha⟩
     refine Finset.card_le_card_of_injOn f ?_ ?_
     · intro b hb
-      simp only [Finset.coe_filter, Set.mem_setOf_eq] at hb
+      simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hb
       obtain ⟨hbΦ, g, hgK, rfl⟩ := hb
       have hg := scosBMKer_le 𝒢 Φ lab hgK
       have hfix := ((mem_scosBMKer 𝒢 Φ lab).1 hgK).2 (Fin.castAdd n a)
       rw [scosBMLab_nint 𝒢 Φ hinv lab hg ha, scosBMLab_castAdd Φ lab ha, scosBMPsi_symm] at hfix
-      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq, f, dif_pos hbΦ]
+      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq, f, dite_eq_left hbΦ]
       exact hfix
     · intro b hb b' hb' hbb
-      simp only [Finset.coe_filter, Set.mem_setOf_eq] at hb hb'
-      simp only [f, dif_pos hb.1, dif_pos hb'.1] at hbb
+      simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hb hb'
+      simp only [f, dite_eq_left hb.1, dite_eq_left hb'.1] at hbb
       exact congrArg Subtype.val ((scosBME Φ).symm.injective hbb)
 
 /-- **The orbits of `K` on `Φ` are smaller than `Φ`.** -/

@@ -34,7 +34,7 @@ theorem itcs_min_all (Y : PairCfg q) (v : ℕ) :
       decide (∀ a ∈ Y.fiber, 2 ≤ (Y.comp v a).card) := by
   apply Bool.eq_iff_iff.2
   simp only [List.all_map, List.all_eq_true, List.mem_finRange, true_implies,
-    Function.comp_apply, itcsMinQ, dif_pos (Fin.isLt _), decide_eq_true_eq]
+    Function.comp_apply, itcsMinQ, dite_eq_left (Fin.isLt _), decide_eq_true_eq]
 
 open Classical in
 /-- Every callback and weight premise of the target-size conjunction follows from
@@ -74,7 +74,7 @@ theorem itcs_min_prog {Pg : Program} {all f fb sz cnt B : ℕ}
     (q := itcsMinQ Y v) (B := fun _ => 200 * (itcsMinW q B + 1) + (countK + 1000) * (q + 1) ^ 3)
     (fun a ha => by
       obtain ⟨i, -, rfl⟩ := List.mem_map.1 ha
-      simpa only [itcsMinQ, dif_pos i.isLt] using
+      simpa only [itcsMinQ, dite_eq_left i.isLt] using
         itcs_min_spec hf hb hs hc Y y₀ i v hin hfb hsz (by unfold itcsMinW; omega))
   rw [itcs_min_all Y v] at hh
   have hmain : (Val.list [ctx, .list ((List.finRange q).map fun a => Val.nat a.val)]).wt ≤ itcsMinW q B := by

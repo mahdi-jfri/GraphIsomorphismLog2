@@ -49,7 +49,8 @@ theorem three_valuation_small (G : Subgroup (Equiv.Perm (Fin n))) (hn : n ≤ 2)
       have := G.card_subgroup_dvd_card
       rwa [Nat.card_perm, Nat.card_eq_fintype_card (α := Fin n), Fintype.card_fin] at this
     exact h1.trans (by interval_cases n <;> decide)
-  apply padicValNat.eq_zero_of_not_dvd
+  rw [Nat.padicValNat_def]
+  apply multiplicity_eq_zero_of_not_dvd
   intro h3
   have := Nat.le_of_dvd (by norm_num) (h3.trans hdvd)
   omega

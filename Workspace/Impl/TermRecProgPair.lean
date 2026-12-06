@@ -180,7 +180,7 @@ theorem tmRi_pair_spec {P : Program} {b jsci jder jmem gObj : ℕ}
   have hU : unionSet ps = Iso H (tmGlMs Sl) (tmGlMs Tl) := by
     rw [← tmRi_union_eq hxT]
     ext g
-    simp only [unionSet, Set.mem_setOf_eq]
+    simp only [unionSet, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨q, hq, hg⟩
       obtain ⟨oy, hy, hQ⟩ := (tmRi_forall₂_mem hps).1 q hq

@@ -87,7 +87,7 @@ theorem minimalNormal_nonabelian
   classical
   by_contra hn
   push Not at hn
-  exact minimalNormal_not_solvable radicalFree hN (isSolvable_of_comm hn)
+  exact minimalNormal_not_solvable radicalFree hN (Group.isSolvable_of_comm hn)
 
 theorem minimalNormal_center_eq_bot
     (radicalFree : ∀ N : Subgroup G, N.Normal → Group.IsSolvable N → N = ⊥)
@@ -105,7 +105,7 @@ instance solvableRadical_characteristic [Finite G] : (solvableRadical G).Charact
   haveI : (R.map e.toMonoidHom).Normal :=
     (inferInstance : R.Normal).map e.toMonoidHom e.surjective
   haveI : Group.IsSolvable (R.map e.toMonoidHom) :=
-    solvable_of_surjective (e.toMonoidHom.subgroupMap_surjective R)
+    Group.isSolvable_of_surjective (e.toMonoidHom.subgroupMap_surjective R)
   exact le_solvableRadical (R.map e.toMonoidHom)
 
 end GI.RadicalSocle

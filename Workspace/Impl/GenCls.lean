@@ -188,7 +188,7 @@ theorem isRep_det {P : Program} {f : ℕ} (hf : P.funs[f]? = some isRepF) (dm ke
     (by simp [BinOp.eval])
   have hout := Det.ite' hd he (Det.nat 0)
   refine FunDet.intro hf (hout.post fun c hc => ⟨?_, ?_⟩)
-  · simp only [repQ, Cls.repTest, dif_pos j.isLt]
+  · simp only [repQ, Cls.repTest, dite_eq_left j.isLt]
     by_cases hz : dm j = 0
     · simp [hz]
     · have hb : (dm j != 0) = true := bne_iff_ne.2 hz
@@ -599,7 +599,7 @@ theorem wt_list_map_le' {α : Type*} (l : List α) (f : α → Val) {W : ℕ}
     (hf : ∀ a ∈ l, (f a).wt ≤ W) : (Val.list (l.map f)).wt ≤ l.length * (2 * W + 1) + 4 := by
   have h1 := wt_list_le (l.map f)
   have h2 : ((l.map f).map Val.wt).sum ≤ l.length * W := by
-    have := List.sum_le_card_nsmul ((l.map f).map Val.wt) W (by
+    have := List.sum_le_length_nsmul ((l.map f).map Val.wt) W (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
         forall_apply_eq_imp_iff₂]
       exact hf)

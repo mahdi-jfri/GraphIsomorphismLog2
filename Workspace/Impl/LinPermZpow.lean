@@ -122,7 +122,7 @@ theorem linPermZpow_spec {P : Program} {b n : ℕ} (h : linPermZpowAt P b)
   have hmcost : max (2 * W + 0 + 5 + IB + (encPerm a⁻¹).wt + 1)
       (2 * W + 0 + 5) ≤ 100 * (W + IB + 1) := max_le (by omega) (by omega)
   have wbase : (encPerm base).wt ≤ W + IB := by
-    by_cases hz : (-z).toNat = 0 <;> simp only [base, hz, if_true, if_false] <;> omega
+    by_cases hz : (-z).toNat = 0 <;> simp only [base, hz, ite_true, ite_false] <;> omega
   have wpos : (Val.nat z.toNat).wt < parts.wt := wt_le_wt_list (by simp [parts, linIntParts])
   have wneg : (Val.nat (-z).toNat).wt < parts.wt := wt_le_wt_list (by simp [parts, linIntParts])
   have wabs : (Val.nat z.natAbs).wt ≤ W + 2 := by

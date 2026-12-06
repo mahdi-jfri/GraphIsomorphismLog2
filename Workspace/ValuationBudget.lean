@@ -8,26 +8,28 @@ public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 namespace GI
 
 theorem primeValuation_mono {p a b : ℕ} [Fact p.Prime] (hb : b ≠ 0) (hab : a ∣ b) :
-    padicValNat p a ≤ padicValNat p b :=
-  (padicValNat_dvd_iff_le hb).mp (pow_padicValNat_dvd.trans hab)
+    padicValNat p a ≤ padicValNat p b := by
+  simp only [Nat.padicValNat_def]
+  exact (multiplicity_dvd_iff_le hb).mp ((pow_multiplicity_dvd p a).trans hab)
 
 theorem factorial_primeValuation_lower (p k : ℕ) [Fact p.Prime] :
     k / p ≤ padicValNat p k.factorial := by
-  have h := padicValNat_factorial_mul (p := p) (k / p)
-  rw [padicValNat_mul_div_factorial] at h
+  simp only [Nat.padicValNat_def]
+  have h := multiplicity_factorial_mul (p := p) (k / p)
+  rw [multiplicity_mul_div_factorial] at h
   omega
 
 theorem alternating_odd_primeValuation {p k : ℕ} [Fact p.Prime]
     (hp : p ≠ 2) (hk : 2 ≤ k) :
     padicValNat p (Nat.card (alternatingGroup (Fin k))) = padicValNat p k.factorial := by
-  haveI : Nontrivial (Fin k) := Fintype.one_lt_card_iff_nontrivial.mp
+  have : Nontrivial (Fin k) := Fintype.one_lt_card_iff_nontrivial.mp
     (by simpa using (show 1 < k by omega))
   have hc := two_mul_card_alternatingGroup (α := Fin k)
   rw [Fintype.card_perm, Fintype.card_fin, ← Nat.card_eq_fintype_card] at hc
-  have hv := congrArg (padicValNat p) hc
-  rw [padicValNat.mul (by decide) (Nat.ne_of_gt Nat.card_pos)] at hv
-  haveI : Fact (Nat.Prime 2) := ⟨by decide⟩
-  rw [padicValNat_primes hp, zero_add] at hv
+  simp only [Nat.padicValNat_def]
+  have hv := congrArg (multiplicity p) hc
+  rw [Nat.multiplicity_mul (by decide) (Nat.ne_of_gt (Nat.card_pos (α := alternatingGroup (Fin k))))] at hv
+  rw [multiplicity_primes hp, zero_add] at hv
   exact hv
 
 theorem alternating_weight_valuation {p k : ℕ} (hp : p = 3 ∨ p = 5) (hk : 64 ≤ k) :
@@ -46,8 +48,10 @@ theorem visible_primeValuation_add {p : ℕ} [Fact p.Prime]
     (step : VisibleStep a H L k) :
     padicValNat p (Nat.card H) = padicValNat p (Nat.card L) +
       padicValNat p (Nat.card (alternatingGroup (Fin k))) := by
+  simp only [Nat.padicValNat_def]
   rw [← visible_card_factorization step]
-  exact padicValNat.mul (Nat.ne_of_gt Nat.card_pos) (Nat.ne_of_gt Nat.card_pos)
+  exact Nat.multiplicity_mul (Nat.ne_of_gt (Nat.card_pos (α := L)))
+    (Nat.ne_of_gt (Nat.card_pos (α := alternatingGroup (Fin k))))
 
 /-- Equation (23): the actual chain's total marked weight is bounded by either
 the 3-adic or 5-adic valuation of the group's order. -/

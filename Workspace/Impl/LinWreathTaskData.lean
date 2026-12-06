@@ -83,7 +83,7 @@ theorem linWreathVecInst_matrices (I : VecStabInst) [Nonempty (Fin I.n)]
     have he : linWreathBlock hd (I.φ (1 : gens I.gs)).val 2 =
         linWreathBlock hd (0 : Matrix (Fin I.d) (Fin I.d) (ZMod I.p)) 2 := by
       funext i j
-      simp only [linWreathBlock, show ¬ (2 < 2) by decide, if_false]
+      simp only [linWreathBlock, show ¬ (2 < 2) by decide, ite_false]
     change (linWreathMatrixRep I.φ linWreathSwap).val =
       linWreathBlock hd (I.φ (1 : gens I.gs)).val 2 at hh
     exact hh.trans he

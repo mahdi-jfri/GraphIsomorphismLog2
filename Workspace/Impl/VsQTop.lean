@@ -199,10 +199,11 @@ theorem vsQL_one_tr {p d : ℕ} (hp : 1 < p) :
   simp only [vsQL, vsWId, List.getElem_map, List.getElem_finRange, List.getElem_range, vsUnit]
   apply List.ext_getElem (by simp)
   intro j k1 k2
-  simp only [List.getElem_map, List.getElem_finRange, List.getElem_range, transpose_apply, one_apply]
+  simp only [List.getElem_map, List.getElem_finRange, List.getElem_range, transpose_apply,
+    Matrix.one_apply]
   by_cases hij : j = i
   · subst hij; simp [ZMod.val_one]
-  · rw [if_neg (fun h => hij (by simpa [Fin.ext_iff] using h)), if_neg hij]; simp
+  · rw [ite_eq_right (fun h => hij (by simpa [Fin.ext_iff] using h)), ite_eq_right hij]; simp
 
 /-- The task input. -/
 noncomputable def vsQTaskIn (I : VecStabInst) : Val :=

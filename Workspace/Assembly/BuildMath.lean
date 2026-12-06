@@ -98,7 +98,7 @@ theorem mem_pairGens {g : Perm (Fin (n * n))} :
 theorem gens_pairGens : gens (pairGens n) = (pairHom n).range := by
   have hS : {g | g ∈ pairGens n} = pairHom n '' {σ | ∃ a b : Fin n, swap a b = σ} := by
     ext g
-    simp only [Set.mem_setOf_eq, mem_pairGens, Set.mem_image]
+    simp only [Set.mem_ofPred_eq, mem_pairGens, Set.mem_image]
     constructor
     · rintro ⟨a, b, rfl⟩; exact ⟨_, ⟨a, b, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨a, b, rfl⟩, rfl⟩; exact ⟨a, b, rfl⟩

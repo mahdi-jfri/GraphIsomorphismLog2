@@ -182,7 +182,7 @@ theorem VsHHyp.iso (h : VsHHyp hs as Lb ys r) :
   · have e : (fun i : Fin K.length => vsPRho hs K[i]) '' {j | j < i} =
         vsPRho hs '' {x | x ∈ K.take i} := by
       ext u
-      simp only [Set.mem_image, Set.mem_setOf_eq, List.mem_take_iff_getElem]
+      simp only [Set.mem_image, Set.mem_ofPred_eq, List.mem_take_iff_getElem]
       constructor
       · rintro ⟨j, hj, rfl⟩
         exact ⟨K[j], ⟨j, by have := j.2; simp only [lt_min_iff]; exact ⟨hj, this⟩, rfl⟩, rfl⟩
@@ -192,7 +192,7 @@ theorem VsHHyp.iso (h : VsHHyp hs as Lb ys r) :
     rw [e]; exact h4 i i.2
   · have e : Set.range (fun i : Fin K.length => vsPRho hs K[i]) = vsPRho hs '' {x | x ∈ K} := by
       ext u
-      simp only [Set.mem_range, Set.mem_image, Set.mem_setOf_eq]
+      simp only [Set.mem_range, Set.mem_image, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨i, rfl⟩; exact ⟨K[i], List.getElem_mem i.2, rfl⟩
       · rintro ⟨x, hx, rfl⟩

@@ -148,14 +148,14 @@ theorem floorSpec {f : ℕ} (hf : Pg.funs[f]? = some (floorBody F)) (hW : I.Floo
   have hown : ((50 * stateW k S + ansW k + 700 : ℕ) : ℝ) ≤
       I.own .cont (Run.floorReset (S' := S.floorCleared) hs htr hfl ⟨rfl, rfl, rfl, rfl⟩ rfl rfl
         rfl rfl rfl r) v := by
-    simp only [own, reduceCtorEq, if_false]
+    simp only [own, reduceCtorEq, ite_false]
     exact hWn.trans (le_max_right _ _)
   have hch : I.childCost (Run.floorReset (S' := S.floorCleared) hs htr hfl ⟨rfl, rfl, rfl, rfl⟩
       rfl rfl rfl rfl rfl r) = r.total I.work := by
     simp only [childCost, Run.children, List.map_cons, List.map_nil, List.sum_cons,
-      List.sum_nil, add_zero, charge, reduceCtorEq, if_false]
+      List.sum_nil, add_zero, charge, reduceCtorEq, ite_false]
   rw [hch]
-  simp only [excess, reduceCtorEq, if_false, add_zero] at hcs
+  simp only [excess, reduceCtorEq, ite_false, add_zero] at hcs
   have hrest : ((ca + cs + u.wt + 1 : ℕ) : ℝ) ≤ ((50 * stateW k S + ansW k + 700 : ℕ) : ℝ) + cs := by
     have h1 : ca + u.wt + 1 ≤ 50 * stateW k S + ansW k + 700 := by omega
     have h2 : ((ca + u.wt + 1 : ℕ) : ℝ) ≤ ((50 * stateW k S + ansW k + 700 : ℕ) : ℝ) := by

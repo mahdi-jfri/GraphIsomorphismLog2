@@ -2,7 +2,7 @@ module
 
 public import Workspace.Cited.CoherentConfig
 public import Mathlib.Logic.Equiv.Fintype
-public import Mathlib.Data.Countable.Basic
+public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Data.Multiset.Basic
 public import Mathlib.Logic.Encodable.Pi
 public import Mathlib.Data.Fintype.Basic
@@ -155,7 +155,7 @@ theorem kcrStable_round {c : (Fin k → Fin n) → ℕ} (hc : KcrStable c) :
   have hg : ∀ u, kcrRound c u = g (c u) := by
     intro u
     have h : ∃ v, c v = c u := ⟨u, rfl⟩
-    simp only [g, dif_pos h]
+    simp only [g, dite_eq_left h]
     exact hc _ _ h.choose_spec.symm
   intro x y hxy
   have hd := kcrData_eq_of_round_eq hxy
@@ -190,7 +190,7 @@ theorem kcrClasses_lt {c : (Fin k → Fin n) → ℕ} (hc : ¬ KcrStable c) :
   have hh : ∀ u, c u = h (kcrRound c u) := by
     intro u
     have hb : ∃ v, kcrRound c v = kcrRound c u := ⟨u, rfl⟩
-    simp only [h, dif_pos hb]
+    simp only [h, dite_eq_left hb]
     exact kcrRound_refines hb.choose_spec.symm
   have himg : Finset.univ.image c = (Finset.univ.image (kcrRound c)).image h := by
     rw [Finset.image_image]

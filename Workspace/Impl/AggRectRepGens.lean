@@ -102,7 +102,7 @@ theorem rcR_sides_le (W R : Finset (Fin q)) : sides W R ≤ Subgroup.closure (rc
     · rw [h1]; exact Subgroup.one_mem _
     obtain ⟨a, ha⟩ : ∃ a, σ a ≠ a := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact h1 (Perm.ext hc)
     have hsame : rcRSame W R a (σ a) :=
       ⟨((rcR_sides_iff.1 hσ).1 a).symm, ((rcR_sides_iff.1 hσ).2 a).symm⟩
@@ -146,7 +146,7 @@ theorem rcR_t0_swap_mem {σ : Perm (Fin q)} (hσ : σ ∈ rcRSwaps W R) :
   obtain ⟨a, b, hab, hs, rfl⟩ := hσ
   have := rcR_gen_memK (W := W) (R := R) (w₀ := w₀) (w₁ := w₁) a b
   unfold rcRGen at this
-  rwa [if_pos ⟨hab, hs⟩] at this
+  rwa [ite_eq_left ⟨hab, hs⟩] at this
 
 /-- Conjugation by `t₀` keeps `K`. -/
 theorem rcR_conj_mem {x : Perm (Fin q)} (hx : x ∈ rcRK W R w₀ w₁) :
@@ -164,7 +164,7 @@ theorem rcR_conj_mem {x : Perm (Fin q)} (hx : x ∈ rcRK W R w₀ w₁) :
       refine Subgroup.inv_mem _ ?_
       have := rcR_gen_memK (W := W) (R := R) (w₀ := w₀) (w₁ := w₁) a b
       unfold rcRGen at this
-      rwa [if_pos h] at this
+      rwa [ite_eq_left h] at this
     · rw [mul_one, swap_mul_self]; exact Subgroup.one_mem _
   | one => rw [mul_one, swap_mul_self]; exact Subgroup.one_mem _
   | mul y z _ _ hy hz =>

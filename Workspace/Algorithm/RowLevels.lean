@@ -47,7 +47,7 @@ def levOf (f : Setoid Ω) (l : List (Interval Ω)) : ℕ → Setoid Ω
   | k + 1 => if h : k < l.length then l[k].part else ⊤
 
 theorem levOf_succ_of_lt {f : Setoid Ω} {l : List (Interval Ω)} {k : ℕ} (h : k < l.length) :
-    levOf f l (k + 1) = l[k].part := dif_pos h
+    levOf f l (k + 1) = l[k].part := dite_eq_left h
 
 theorem levOf_cons_succ (f : Setoid Ω) (I : Interval Ω) (l : List (Interval Ω)) (k : ℕ) :
     levOf f (I :: l) (k + 1) = levOf I.part l k := by
@@ -56,8 +56,8 @@ theorem levOf_cons_succ (f : Setoid Ω) (I : Interval Ω) (l : List (Interval Ω
   | succ k =>
     simp only [levOf, List.length_cons, List.getElem_cons_succ]
     by_cases h : k < l.length
-    · rw [dif_pos (by omega), dif_pos h]
-    · rw [dif_neg (by omega), dif_neg h]
+    · rw [dite_eq_left (by omega), dite_eq_left h]
+    · rw [dite_eq_right (by omega), dite_eq_right h]
 
 /-- **The chain conditions at one index.** -/
 theorem chain_getElem {G : Subgroup (Perm Ω)} {D : Set Ω} :
@@ -82,7 +82,7 @@ theorem levOf_inv {G : Subgroup (Perm Ω)} {D : Set Ω} {l : List (Interval Ω)}
   | succ k =>
     by_cases hk : k < l.length
     · rw [levOf_succ_of_lt hk]; exact (chain_getElem _ _ h.chain k hk).1
-    · rw [show levOf ⊥ l (k + 1) = ⊤ from dif_neg hk]; exact fun _ _ _ _ _ _ => Iff.rfl
+    · rw [show levOf ⊥ l (k + 1) = ⊤ from dite_eq_right hk]; exact fun _ _ _ _ _ _ => Iff.rfl
 
 /-- The levels are nested. -/
 theorem levOf_mono {G : Subgroup (Perm Ω)} {D : Set Ω} {l : List (Interval Ω)}

@@ -47,7 +47,7 @@ theorem foldl_ssSiftStep_stopped (B : List (Fin n)) (T : List (SsSlot n)) (l : L
     (acc : Perm (Fin n) × List ℕ × ℕ) (h : acc.2.2 ≠ 0) : l.foldl (ssSiftStep B T) acc = acc := by
   induction l with
   | nil => rfl
-  | cons i l ih => simp only [List.foldl_cons, ssSiftStep, if_neg h]; exact ih
+  | cons i l ih => simp only [List.foldl_cons, ssSiftStep, ite_eq_right h]; exact ih
 
 theorem foldl_ssSiftStep_range' (B : List (Fin n)) (T : List (SsSlot n)) :
     ∀ d i g u, B.length - i = d →
@@ -62,7 +62,7 @@ theorem foldl_ssSiftStep_range' (B : List (Fin n)) (T : List (SsSlot n)) :
     intro i g u hd
     have hi : i < B.length := by omega
     rw [List.range'_succ, List.foldl_cons, List.drop_eq_getElem_cons hi]
-    simp only [ssSiftStep, if_true, List.getElem?_eq_getElem hi, ssSiftR]
+    simp only [ssSiftStep, ite_true, List.getElem?_eq_getElem hi, ssSiftR]
     split_ifs with h1
     · exact ih _ _ _ (by omega)
     · cases ssGet T i (g B[i]) with
@@ -206,7 +206,7 @@ theorem ssThru_one (T : List (SsSlot n)) (bs : List (Fin n)) (i : ℕ) :
     ssThru T bs i 1 = true := by
   induction bs generalizing i with
   | nil => rfl
-  | cons b bs ih => simp only [ssThru, Perm.coe_one, id, if_true]; exact ih _
+  | cons b bs ih => simp only [ssThru, Perm.coe_one, id, ite_true]; exact ih _
 
 /-- After the remainder is put in the empty slot where sifting stopped, the permutation sifts
 through. -/

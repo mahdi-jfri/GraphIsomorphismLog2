@@ -555,7 +555,7 @@ theorem vsBOrb_spec (hps : PointwiseStab) (hm : Membership) {P : Program} {b phi
       (show [vsQPairs vsQVec L, encGroup ks][1]? = some (encGroup ks) from rfl)
     have dthen := Det.mk2 (Det.nat (P := P) (env := env5) 0) (Det.mk3 (Det.nat 1) dh dks)
     have hx1 : (if i < (L.map (GI.Lang.encPair key)).length then 1 else 0) ≠ 0 := by
-      rw [List.length_map, if_pos hfound]; exact one_ne_zero
+      rw [List.length_map, ite_eq_left hfound]; exact one_ne_zero
     refine (GI.Impl.EvalAll.vsQ_ite_pos' dlt hx1 dthen).mono ?_
     rintro w cb ⟨ct, ⟨rfl, hct⟩, hcb⟩
     refine ⟨some (L[i].2, ks), rfl, ?_, ?_⟩
@@ -576,7 +576,7 @@ theorem vsBOrb_spec (hps : PointwiseStab) (hm : Membership) {P : Program} {b phi
       omega
   · -- not found
     have hx0 : (if i < (L.map (GI.Lang.encPair key)).length then 1 else 0) = 0 := by
-      rw [List.length_map, if_neg hfound]
+      rw [List.length_map, ite_eq_right hfound]
     rw [hx0] at dlt
     have delse := (Det.mk2 (Det.nat (P := P) (env := env5) 0)
       (Det.mk1 (Det.nat (P := P) (env := env5) 0))).mono (c' := 200) (by decide)

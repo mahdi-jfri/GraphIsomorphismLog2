@@ -218,7 +218,7 @@ theorem chkStep_spec {P : Program} {b : ℕ} (hf : P.funs[b + 60]? = some (chkSt
       (z := if lab i = lab ⟨repOf lbl i, hr⟩ then 1 else 0) (by simp [BinOp.eval])
     have din := Det.ite' deq (Det.nat (P := P) 0) (Det.nat 1)
     refine FunDet.intro hf ((Det.ite_pos dli h0' din).post fun c hc => ⟨?_, ?_⟩)
-    · simp only [chkVal, h0', if_false]
+    · simp only [chkVal, h0', ite_false]
       split_ifs <;> simp_all
     · have wr := wt_nat_le (repOf lbl i)
       have wlr := wt_nat_le (lab ⟨repOf lbl i, hr⟩)
@@ -242,7 +242,7 @@ theorem findIdx_indicator {q : ℕ} (a : Fin q) (ind : Fin q → ℕ)
   rw [List.findIdx_eq (by simp)]
   simp only [List.getElem_map, List.getElem_finRange, hind, decide_eq_true_eq, decide_eq_false_iff_not]
   refine ⟨by simp, fun j hj => ?_⟩
-  rw [if_neg]
+  rw [ite_eq_right]
   · omega
   · intro h
     have := congrArg Fin.val h
@@ -256,9 +256,9 @@ theorem chk_iff (lbl lab : Fin k → ℕ) :
   · intro h i j hi hij
     have hci := h i
     have hcj := h j
-    simp only [chkVal, hi, if_false] at hci
+    simp only [chkVal, hi, ite_false] at hci
     have hj0 : lbl j ≠ 0 := hij ▸ hi
-    simp only [chkVal, hj0, if_false] at hcj
+    simp only [chkVal, hj0, ite_false] at hcj
     have hrep : repOf lbl i = repOf lbl j := by simp [repOf, hij]
     have e1 : lab i = lab ⟨repOf lbl i, repOf_lt lbl i⟩ := by by_contra hc; simp [hc] at hci
     have e2 : lab j = lab ⟨repOf lbl j, repOf_lt lbl j⟩ := by by_contra hc; simp [hc] at hcj
@@ -268,7 +268,7 @@ theorem chk_iff (lbl lab : Fin k → ℕ) :
     unfold chkVal
     by_cases hi : lbl i = 0
     · simp [hi]
-    · rw [if_neg hi, if_pos (h i _ hi (lbl_repOf lbl i).symm)]
+    · rw [ite_eq_right hi, ite_eq_left (h i _ hi (lbl_repOf lbl i).symm)]
 
 /-- **The checks decide the fiber condition**, for labels `a + 1` on the domain (with block
 `{a}`), `0` off the domain, and orbit labels of the kernel. -/
@@ -568,15 +568,15 @@ theorem natTail_det {P : Program} {b jpre : ℕ} (hb : NatAt P b jpre) (e : Ω �
     have hite : ((if 0 = 1 ∨ 1 ∈ (List.finRange k).map (chkVal (lblOf e J) lab) then 1 else 0) = 0)
         ↔ ¬ (0 = 1 ∨ 1 ∈ (List.finRange k).map (chkVal (lblOf e J) lab)) := by
       by_cases hc : (0 = 1 ∨ 1 ∈ (List.finRange k).map (chkVal (lblOf e J) lab))
-      · rw [if_pos hc]; exact ⟨fun h => absurd h one_ne_zero, fun h => absurd hc h⟩
-      · rw [if_neg hc]; exact ⟨fun _ => hc, fun _ => rfl⟩
+      · rw [ite_eq_left hc]; exact ⟨fun h => absurd h one_ne_zero, fun h => absurd hc h⟩
+      · rw [ite_eq_right hc]; exact ⟨fun _ => hc, fun _ => rfl⟩
     rw [hite, hall]
     refine chk_iff_fibers e J (lblOf e J) lab (fun i hi => ?_) (fun i hi => ?_) (fun v w => ?_)
     · obtain ⟨a, ha⟩ := Finset.card_eq_one.mp ((J.card ⟨_, hi⟩).trans hh)
       refine ⟨a, ha, ?_⟩
       unfold lblOf
-      rw [dif_pos hi, findIdx_indicator a _ (fun t => by simp [ha])]
-    · unfold lblOf; rw [dif_neg hi]
+      rw [dite_eq_left hi, findIdx_indicator a _ (fun t => by simp [ha])]
+    · unfold lblOf; rw [dite_eq_right hi]
     · exact (hlabO (e v) (e w)).trans (kerRel_iff_orbit e L.toGiantLabels hK v w).symm
   · -- bounds on the pieces, in terms of `T`
     clear dtail d1 d2 d3 d3a hchk hmax hmap drange dblk dK dV3 dK3 dV5 dV4 hO hlabO hK hπ hgen

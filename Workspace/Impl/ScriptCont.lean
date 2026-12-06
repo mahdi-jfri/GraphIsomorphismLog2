@@ -173,7 +173,7 @@ theorem epFrom_succ_bind_empty {β : Type} (AW : Subgroup (Perm S.dom) × Finset
   classical
   rw [epFrom_succ, scr_bind_assoc]
   unfold epStep
-  simp only [h, if_true]
+  simp only [h, ite_true]
   rfl
 
 /-- **A round with a nonempty increment** starts with the window calls of all representatives of
@@ -188,9 +188,9 @@ theorem epFrom_succ_bind_window {β : Type} (AW : Subgroup (Perm S.dom) × Finse
   classical
   rw [epFrom_succ, scr_bind_assoc]
   unfold epStep
-  simp only [h, if_false]
+  simp only [h, ite_false]
   unfold checkNewWindowLift
-  rw [dif_pos hV]
+  rw [dite_eq_left hV]
   unfold winCont
   simp only [scr_bind_assoc, scr_done_bind, List.nil_append]
   rfl

@@ -202,7 +202,7 @@ theorem scosBM_solvable (hsol : IsSolvable (𝒢.map (MonoidHom.fst (Perm (Fin n
       (restrK (Equiv.refl _) (𝒢.map nintSum) (scosPhiF Φ) (scosBM_invariant 𝒢 Φ hinv)).range := by
   haveI : Group.IsSolvable (𝒢.map (MonoidHom.fst (Perm (Fin n)) (Perm (Fin n)))) := hsol
   rw [scosBM_range 𝒢 Φ hinv]
-  exact solvable_of_surjective (scosBMPsi 𝒢 Φ hinv).rangeRestrict_surjective
+  exact Group.isSolvable_of_surjective (scosBMPsi 𝒢 Φ hinv).rangeRestrict_surjective
 
 /-- **The restricted group is transitive.** -/
 theorem scosBM_trans (htr : ScosTrans 𝒢 Φ) (i j : Fin (scosBMk Φ)) :

@@ -114,7 +114,7 @@ theorem rcR_pair_cells {W R : Finset (Fin L.q)} (hc : RectConds P₀ S L W R) {d
   have hgx : ∀ g : S.G, (g : Perm Ω) x ∈ S.dom := fun g => (S.dom_inv g.1 g.2 x).2 hx
   by_cases ho : Nonempty (KernelQuotient I.πd S.dom (GI.Pairs.OrderedPair (Fin L.q)))
   · have hrep : rcRRep I hx nat W R hc = RectRep.ordered I.πd_spec I.θ_half (rcRQo I hx ho) hc :=
-      dif_pos ho
+      dite_eq_left ho
     set p := ho.some.map ⟨x, hx⟩ with hp
     have hP := rcR_stab_pt I.πd_spec ho.some hx
     rw [← hp] at hP
@@ -146,7 +146,7 @@ theorem rcR_pair_cells {W R : Finset (Fin L.q)} (hc : RectConds P₀ S L W R) {d
       (Subtype.ext hmap)
   by_cases hu : Nonempty (KernelQuotient I.πd S.dom (GI.Johnson.SubsetVertex (Fin L.q) 2))
   · have hrep : rcRRep I hx nat W R hc = RectRep.unordered I.πd_spec I.θ_half hu.some hc := by
-      unfold rcRRep; rw [dif_neg ho, dif_pos hu]
+      unfold rcRRep; rw [dite_eq_right ho, dite_eq_left hu]
     obtain ⟨⟨⟨a, b⟩, hab⟩, hab'⟩ := GI.Pairs.unorderedOfOrdered_surjective (hu.some.map ⟨x, hx⟩)
     have hP := rcR_stab_set I.πd_spec hu.some hx hab hab'.symm
     have hsm' := hsm
@@ -195,7 +195,7 @@ theorem rcR_nat_of_small {W R : Finset (Fin L.q)} (hc : RectConds P₀ S L W R) 
     rw [rcR_stab_set I.πd_spec f hx hab hab'.symm, rcR_small_set hab hq8] at hsm
     unfold rcRPair at hsm; split_ifs at hsm <;> simp at hsm
   unfold rcRRep
-  rw [dif_neg ho, dif_neg hu]
+  rw [dite_eq_right ho, dite_eq_right hu]
 
 end Cells
 

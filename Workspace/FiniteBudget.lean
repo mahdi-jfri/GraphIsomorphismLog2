@@ -1,7 +1,7 @@
 module
 
 public import Workspace.MarkedChains
-public import Mathlib.Data.Nat.Lattice
+public import Mathlib.Order.Lattice.Nat
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum

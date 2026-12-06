@@ -70,7 +70,7 @@ def projectSolution {x y : W → C} (s : Solution G (x ∘ f) (y ∘ f)) : Solut
   generates := by
     have hs : {k : K | k ∈ s.generators.map π} = π '' {g : G | g ∈ s.generators} := by
       ext k
-      simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+      simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
     rw [hs, ← MonoidHom.map_closure, s.generates]
     exact map_aut π surjective f onto equivariant x
 

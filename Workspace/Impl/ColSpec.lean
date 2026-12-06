@@ -140,12 +140,12 @@ theorem colChild_hierVal :
     intro k hk c d
     rcases k with _ | k
     · refine (Col.colBlk_zero I.toColumnPre c d).trans ?_
-      simp only [colAk, if_true]
+      simp only [colAk, ite_true]
       exact ⟨fun h => h ▸ rfl, fun h => Fin.ext h⟩
     · have hk' : k < S.hier.length := by omega
       refine (Col.colBlk_lab F hint htr hinv hne b₀ J hJl hlowJ hhighJ eΩ (labs k) hk'
         (hlabs k hk') c d).trans ?_
-      simp only [colAk, Nat.add_sub_cancel, Nat.succ_ne_zero, if_false]
+      simp only [colAk, Nat.add_sub_cancel, Nat.succ_ne_zero, ite_false]
       rw [hr0 c, hr0 d]
   have hbk : ∀ k c, colBk labs r0 k c = labs k (eΩ (F.e (c, F.i0))) := fun k c => by
     simp only [colBk, hr0]
@@ -166,13 +166,13 @@ theorem colChild_hierVal :
       rw [colCount']
       congr 2
       ext c
-      simp only [Set.mem_setOf_eq, colEqv_ne_zero, and_self, hbk]
+      simp only [Set.mem_ofPred_eq, colEqv_ne_zero, and_self, hbk]
       rfl
     · unfold colLowRat
       rw [colCount']
       congr 2
       ext c
-      simp only [Set.mem_setOf_eq, colEqv_ne_zero, hbk]
+      simp only [Set.mem_ofPred_eq, colEqv_ne_zero, hbk]
       rfl
   refine colHierVal eΩ I.toColumnPre _ _ _ _ _ (fun k => ?_) (fun k => ?_) ?_ (fun k => (hrat k).2.symm)
     (fun k => ?_)

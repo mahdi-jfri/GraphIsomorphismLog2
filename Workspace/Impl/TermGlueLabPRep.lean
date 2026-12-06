@@ -82,7 +82,7 @@ theorem tmGLP_rep_eq {N : Subgroup (Perm (Fin n))} {q : ℕ} {X : Fin q → Ω} 
   have hT := tmGLP_firstT_of h
   have hex : ∃ j, TmGLPFirstT N X (orbitN N z) j := ⟨j, hT⟩
   unfold tmGLPRep
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   congr 1
   have hc := hex.choose_spec
   rcases lt_trichotomy hex.choose.1 j.1 with hl | he | hl

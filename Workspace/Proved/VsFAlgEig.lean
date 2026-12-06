@@ -74,7 +74,7 @@ theorem vsFA_maxGen_eq (s : End (ZMod p) V) (hs : s ^ p = s) (μ : ZMod p) :
     have := vsFA_sub_scalar_pow (p := p) s μ
     rwa [hs, Algebra.algebraMap_eq_smul_one] at this
   have hk' : k ≤ p ^ k := (Nat.lt_pow_self hp.out.one_lt).le
-  rw [← vsFA_pow_pow_eq ht k, ← Nat.sub_add_cancel hk', pow_add, Module.End.mul_apply, hk,
+  rw [← vsFA_pow_pow_eq ht k, ← Nat.sub_add_cancel hk', pow_add, mul_apply_eq_comp, hk,
     map_zero]
 
 theorem vsFA_ker_prod (s : End (ZMod p) V) (S : Finset (ZMod p)) :
@@ -98,7 +98,7 @@ theorem vsFA_prod_X_sub_C : (∏ c : ZMod p, (X - C c)) = (X ^ p - X : (ZMod p)[
   rw [ZMod.card] at hr
   rw [← prod_multiset_X_sub_C_of_monic_of_roots_card_eq hm, hr, Finset.prod_eq_multiset_prod]
   rw [hr, Finset.card_val, Finset.card_univ, ZMod.card,
-    FiniteField.X_pow_card_sub_X_natDegree_eq _ hp.out.one_lt]
+    Polynomial.natDegree_X_pow_sub_X hp.out.one_lt]
 
 /-- For `s ^ p = s`, the eigenspaces of `s` span the space: the kernel of `s ^ p - s` is
 everything, and it is the sum of the kernels of the coprime factors `s - c`. -/

@@ -49,7 +49,7 @@ theorem itcq_natList_wt {l : List ℕ} {B : ℕ} (h : ∀ x ∈ l, (Val.nat x).w
     (natList l).wt ≤ 2 * (l.length * B) + l.length + 4 := by
   have h1 := wt_list_le (l.map Val.nat)
   have h2 : ((l.map Val.nat).map Val.wt).sum ≤ l.length * B := by
-    have := List.sum_le_card_nsmul ((l.map Val.nat).map Val.wt) B (by
+    have := List.sum_le_length_nsmul ((l.map Val.nat).map Val.wt) B (by
       intro x hx
       simp only [List.map_map, List.mem_map, Function.comp_apply] at hx
       obtain ⟨y, hy, rfl⟩ := hx
@@ -110,7 +110,7 @@ theorem itcq_pcs_spec {mb fpc : ℕ} (hm : P.HasAt mb (mapFuns mb fpc))
       refine FunAll.mono (itcq_pcF_spec hf Z ⟨t, ht'⟩ (W := 4 * W + 10) hx)
         fun w cost ⟨hw, hc⟩ => ⟨?_, hc⟩
       subst hw
-      simp only [F, dif_pos ht'])
+      simp only [F, dite_eq_left ht'])
   refine key.mono fun w cost ⟨ws, hw, h2, hc⟩ => ?_
   have hws := itcq_f2_map h2
   have hval : w = natList (itcqPcsV Z Z.fiber.card rfl) := by
@@ -118,7 +118,7 @@ theorem itcq_pcs_spec {mb fpc : ℕ} (hm : P.HasAt mb (mapFuns mb fpc))
     simp only [List.map_map]
     congr 1
     refine List.map_congr_left fun t _ => ?_
-    simp only [Function.comp_apply, F, dif_pos t.isLt, Fin.eta]
+    simp only [Function.comp_apply, F, dite_eq_left t.isLt, Fin.eta]
   refine ⟨hval, ?_⟩
   have hlen : (itcqPcsV Z Z.fiber.card rfl).length = m := by simp [itcqPcsV, m]
   have hout := itcq_natList_wt (l := itcqPcsV Z Z.fiber.card rfl) (B := W) (by

@@ -53,10 +53,10 @@ theorem rcR_carCodeN {m : ℕ} (W R : Finset (Fin L.q)) (r : Fin m) (c : Fin L.q
     rcRCarCodeN (rcRInd W) (rcRInd R) L.q r c = rcRCarCode W R r c := by
   unfold rcRCarCodeN rcRCarCode
   by_cases h : (r : ℕ) < L.q
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     have : (rcRInd W).getD r 0 = 1 ↔ (⟨r, h⟩ : Fin L.q) ∈ W := rcR_ind_getD W ⟨r, h⟩
     simp only [h, true_and, this, rcR_ind_getD]
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     simp [h]
 
 /-- **The cell the program writes at position `i`.** -/
@@ -109,7 +109,7 @@ theorem rcR_twist (hsm : (∃ d₁ d₂, d₁ < d₂ ∧ rcRSmall (rcRStab S L x
     rw [rcR_nat_of_small I hx (rcRNat e I) hc hsm]
     obtain ⟨f, -⟩ := rcR_one_of_small I hx hc.1 hsm
     unfold rcRNat
-    rw [dif_pos ⟨f⟩]
+    rw [dite_eq_left ⟨f⟩]
     rfl
 
 /-- The domain indicator. -/
@@ -144,12 +144,12 @@ theorem rcR_cells_pair {d₁ d₂ : Fin L.q} (hsm : rcRSmall (rcRStab S L x) = [
   obtain ⟨-, hoff, hcode⟩ := rcR_pair_cells I hx (rcRNat e I) hc hsm
   unfold rcRCellN rcRRf
   by_cases hv : e.symm i ∈ S.dom
-  · rw [if_neg (fun h => ((rcR_dom_getD e i).1 h) hv), if_neg (by simp)]
+  · rw [ite_eq_right (fun h => ((rcR_dom_getD e i).1 h) hv), ite_eq_right (by simp)]
     obtain ⟨g', hg'x, hlk⟩ := rcR_look_dom e I hx hT hv
     have hi : (i : ℕ) = (e (e.symm i) : ℕ) := by simp
     rw [hi, hlk, rcR_key_getD1, rcR_key_getD2, Nat.add_sub_cancel_left, Nat.add_sub_cancel_left,
       rcR_codeN, ← hg'x, hcode g']
-  · rw [if_pos ((rcR_dom_getD e i).2 hv), hoff _ hv]
+  · rw [ite_eq_left ((rcR_dom_getD e i).2 hv), hoff _ hv]
 
 include hc in
 /-- In the single-label case the representation is the carrier representation of a one-label
@@ -168,7 +168,7 @@ theorem rcR_rf_car {a : Fin L.q} (hsm : rcRSmall (rcRStab S L x) = [a]) :
   · unfold rcRRf
     rw [rcR_nat_of_small I hx (rcRNat e I) hc hsm]
     unfold rcRNat
-    rw [dif_pos hne]
+    rw [dite_eq_left hne]
 
 include hc in
 /-- **The cells in the single-label case.** -/
@@ -186,7 +186,7 @@ theorem rcR_cells_car {a : Fin L.q} (hsm : rcRSmall (rcRStab S L x) = [a])
   have hrec : rcRRec I hc.1 f = R₀ := Option.some_injective _ ((rcR_rec_spec I hc.1 f).1.symm.trans hR₀)
   unfold rcRCellN
   by_cases hv : e.symm i ∈ S.dom
-  · rw [if_neg (fun h => ((rcR_dom_getD e i).1 h) hv), if_pos rfl, rcR_car_code e I hc.1 f hv]
+  · rw [ite_eq_right (fun h => ((rcR_dom_getD e i).1 h) hv), ite_eq_left rfl, rcR_car_code e I hc.1 f hv]
     obtain ⟨g', hg'x, hlk⟩ := rcR_look_dom e I hx hT hv
     have hi : (i : ℕ) = (e (e.symm i) : ℕ) := by simp
     -- the row
@@ -199,11 +199,11 @@ theorem rcR_cells_car {a : Fin L.q} (hsm : rcRSmall (rcRStab S L x) = [a])
     -- the label
     have hlab : rcRLab (rcR_q_pos I) f (e.symm i) = rcRPi L g' a := by
       rw [← hg'x, (rcR_natRows I.πd_spec (rcR_q_pos I) f).equivariant g' x hx]
-      simp only [rcRLab, dif_pos hx, hfx]
+      simp only [rcRLab, dite_eq_left hx, hfx]
     rw [hrow]
     conv_lhs => rw [hi, hlk]
     rw [rcR_key_getD1, Nat.add_sub_cancel_left, ← hlab, rcR_carCodeN]
-  · rw [if_pos ((rcR_dom_getD e i).2 hv), rcR_car_off e I hc.1 f hv]
+  · rw [ite_eq_left ((rcR_dom_getD e i).2 hv), rcR_car_off e I hc.1 f hv]
 
 end Rf
 

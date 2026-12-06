@@ -160,7 +160,7 @@ theorem vsQAll_spec {P : Program} {x : VsQAllX} {hps : PointwiseStab} {hm : Memb
         hm' (by simp [gens]) (by intro h _ y hy; simp [gens] at hy; simp [gens, hy]) (by simp)
         (by
           have : vsPBar hs (gens ([] : List (Perm (Fin I.n)))) = ⊥ := by
-            simp only [vsPBar, gens, List.not_mem_nil, Set.setOf_false, Subgroup.closure_empty, Subgroup.subgroupOf]
+            simp only [vsPBar, gens, List.not_mem_nil, Set.ofPred_false, Subgroup.closure_empty, Subgroup.subgroupOf]
             rw [eq_bot_iff]
             rintro _ ⟨y, hy, rfl⟩
             have : y = 1 := Subtype.ext hy

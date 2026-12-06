@@ -213,7 +213,7 @@ theorem stDHor_spec {P : Program} {b : ℕ} (hb : P.HasAt b (stDHorFuns b)) {dl 
       have hlt : i' < m := by by_contra h; simp [BinOp.eval, h] at hx
       refine StDC.get gtl gI (v := .nat E) ?_ (by omega)
       rw [← hE]
-      simp only [natList, List.getElem?_map, stDE, if_pos hlt,
+      simp only [natList, List.getElem?_map, stDE, ite_eq_left hlt,
         List.getElem?_eq_getElem hi'tl, Option.map_some, List.getD_eq_getElem _ _ hi'tl]
     have gF : BinOp.eval .lt i' m = 0 → StDC P [Val.list [stDCA dl tl q κ m z₁ z₂, .nat i, .nat H]]
         (.ite (.arith .eq stDIE (stDXE 1)) (stDXE 2) (stDXE 3)) (.nat E) 30 0 Wd := by

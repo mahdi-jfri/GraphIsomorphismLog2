@@ -100,12 +100,12 @@ theorem cond {e : Expr}
 theorem cond_true {e : Expr} (he : (evalExpr st e).1 ≠ 0)
     (h : WP p s st (fun o st' c => Q o st' ((evalExpr st e).2 + c + 1))) :
     WP p (.cond e s t) st Q :=
-  cond (by rw [if_neg he]; exact h)
+  cond (by rw [ite_eq_right he]; exact h)
 
 theorem cond_false {e : Expr} (he : (evalExpr st e).1 = 0)
     (h : WP p t st (fun o st' c => Q o st' ((evalExpr st e).2 + c + 1))) :
     WP p (.cond e s t) st Q :=
-  cond (by rw [if_pos he]; exact h)
+  cond (by rw [ite_eq_left he]; exact h)
 
 /-- The loop rule. `I st a` is the invariant at the start of an iteration in state `st`, after
 the loop has spent cost `a`. Each iteration that ends normally keeps the invariant and lowers

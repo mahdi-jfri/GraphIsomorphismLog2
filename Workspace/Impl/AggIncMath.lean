@@ -79,25 +79,25 @@ theorem incList_toFinset [Finite Q] [DecidableEq V] [Fintype V] (A : Subgroup (P
     rfl
   unfold incList increment
   by_cases h1 : Full phi A
-  · rw [if_neg (not_not.2 h1), if_neg (not_not.2 (hfull.1 h1))]
+  · rw [ite_eq_right (not_not.2 h1), ite_eq_right (not_not.2 (hfull.1 h1))]
     by_cases h2 : (affectedSet phi A W).Nonempty
     · have h2' : os.filter (fun v => cardFix phi A {v} ≠ Nat.card Q) ≠ [] := by
         obtain ⟨v, hv⟩ := h2
         exact List.ne_nil_of_mem ((haff v).1 hv)
-      rw [if_pos h2, if_pos h2']
+      rw [ite_eq_left h2, ite_eq_left h2']
       ext v
       rw [List.mem_toFinset, haff]
     · have h2' : ¬ os.filter (fun v => cardFix phi A {v} ≠ Nat.card Q) ≠ [] := by
         intro h
         obtain ⟨v, hv⟩ := List.exists_mem_of_ne_nil _ h
         exact h2 ⟨v, (haff v).2 hv⟩
-      rw [if_neg h2, if_neg h2']
+      rw [ite_eq_right h2, ite_eq_right h2']
       by_cases h3 : Full phi (fix A (outside W))
-      · rw [if_pos h3, if_pos (hout.1 h3)]; rfl
-      · rw [if_neg h3, if_neg (fun h => h3 (hout.2 h))]
+      · rw [ite_eq_left h3, ite_eq_left (hout.1 h3)]; rfl
+      · rw [ite_eq_right h3, ite_eq_right (fun h => h3 (hout.2 h))]
         ext v
         rw [List.mem_toFinset, hext]
-  · rw [if_pos h1, if_pos (fun h => h1 (hfull.2 h))]; rfl
+  · rw [ite_eq_left h1, ite_eq_left (fun h => h1 (hfull.2 h))]; rfl
 
 /-! ### Orbits of positions under a graph-form generating list -/
 

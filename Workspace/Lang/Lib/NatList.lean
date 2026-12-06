@@ -29,7 +29,7 @@ theorem wt_natList_le {xs : List ℕ} {B : ℕ} (h : ∀ x ∈ xs, x ≤ B) :
     (natList xs).wt ≤ xs.length * (2 * B + 5) + 4 := by
   have h1 := wt_list_le (xs.map Val.nat)
   have h2 : ((xs.map Val.nat).map Val.wt).sum ≤ xs.length * (B + 2) := by
-    have := List.sum_le_card_nsmul ((xs.map Val.nat).map Val.wt) (B + 2) (by
+    have := List.sum_le_length_nsmul ((xs.map Val.nat).map Val.wt) (B + 2) (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
         forall_apply_eq_imp_iff₂]
       intro x hx; have := wt_nat_le x; have := h x hx; omega)
@@ -443,7 +443,7 @@ theorem gather_spec {P : Program} {b : ℕ} (h : P.HasAt b (gatherFuns b)) {L : 
   have hres : (Val.list (is.map fun i => L.getD i (.nat 0))).wt ≤ 3 * A * A + 4 := by
     have h1 := wt_list_le (is.map fun i => L.getD i (.nat 0))
     have h2 : ((is.map fun i => L.getD i (.nat 0)).map Val.wt).sum ≤ is.length * A := by
-      have := List.sum_le_card_nsmul ((is.map fun i => L.getD i (.nat 0)).map Val.wt) A (by
+      have := List.sum_le_length_nsmul ((is.map fun i => L.getD i (.nat 0)).map Val.wt) A (by
         simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
           forall_apply_eq_imp_iff₂]
         intro i hiis

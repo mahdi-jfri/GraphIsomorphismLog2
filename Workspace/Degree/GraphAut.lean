@@ -86,18 +86,18 @@ theorem swapE_lv {P : Program} (X : SimpleGraph (Fin n)) (v w : Fin n) (τ : Per
   have c1 := Lv.arith (op := .lt) (z := if lev X v u < n then 1 else 0) gv gn rfl (by split <;> omega)
   have c2 := Lv.arith (op := .lt) (z := if lev X w u < n then 1 else 0) gw gn rfl (by split <;> omega)
   by_cases h1 : X.Reachable v u
-  · rw [if_pos (lev_lt_iff.2 h1)] at c1
+  · rw [ite_eq_left (lev_lt_iff.2 h1)] at c1
     have e : swMap X v w τ u = τ u := by simp [swMap, h1]
     rw [e]
     exact Lv.mono (e := swapE) (Lv.ite_pos (e := .ite _ _ _) c1 (by omega) gt) (by norm_num)
-  · rw [if_neg (fun h => h1 (lev_lt_iff.1 h))] at c1
+  · rw [ite_eq_right (fun h => h1 (lev_lt_iff.1 h))] at c1
     by_cases h2 : X.Reachable w u
-    · rw [if_pos (lev_lt_iff.2 h2)] at c2
+    · rw [ite_eq_left (lev_lt_iff.2 h2)] at c2
       have e : swMap X v w τ u = τ⁻¹ u := by simp [swMap, h1, h2]
       rw [e]
       exact Lv.mono (e := swapE) (Lv.ite_zero (t := _) c1 (Lv.ite_pos (e := arg 1) c2 (by omega) gi))
         (by norm_num)
-    · rw [if_neg (fun h => h2 (lev_lt_iff.1 h))] at c2
+    · rw [ite_eq_right (fun h => h2 (lev_lt_iff.1 h))] at c2
       have e : swMap X v w τ u = u := by simp [swMap, h1, h2]
       rw [e]
       exact Lv.mono (e := swapE) (Lv.ite_zero (t := _) c1 (Lv.ite_zero (t := _) c2 a1)) (by norm_num)

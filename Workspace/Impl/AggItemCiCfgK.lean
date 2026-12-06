@@ -124,7 +124,7 @@ theorem itcq_cd_spec {fpc fb fe fcd : ℕ} (hfp : P.funs[fpc]? = some itcqPcF)
           st_wt_mem (List.mem_map_of_mem (f := Val.nat) hy)
         omega)
     refine FunAll.mono hfs fun w c ⟨hw, hc⟩ => ⟨?_, ?_⟩
-    · rw [hw, itcq_findIdx, itcqCode, if_pos hmem]
+    · rw [hw, itcq_findIdx, itcqCode, ite_eq_left hmem]
     · simp only [List.map_const', List.sum_replicate, List.length_map, smul_eq_mul] at hc
       have := Nat.mul_le_mul_left (loopModK * (CL.length + 1))
         (show (Val.list [.nat v, .list (CL.map Val.nat)]).wt + 2 * CL.length + 3 ≤
@@ -154,14 +154,14 @@ theorem itcq_mapPos_spec {mb fp : ℕ} (hm : P.HasAt mb (mapFuns mb fp)) {c : Va
       have ht' := List.mem_range.1 ht
       refine FunAll.mono (hf ⟨t, ht'⟩) fun w cost ⟨hw, hc⟩ => ⟨?_, hc⟩
       subst hw
-      simp only [F, dif_pos ht'])
+      simp only [F, dite_eq_left ht'])
   refine key.mono fun w cost ⟨ws, hw, h2, hc⟩ => ?_
   have hval : w = .list ((List.finRange m).map fun t => .nat (g t)) := by
     rw [hw, itcq_f2_map h2, ← List.map_coe_finRange_eq_range]
     simp only [List.map_map]
     congr 1
     refine List.map_congr_left fun t _ => ?_
-    simp only [Function.comp_apply, F, dif_pos t.isLt, Fin.eta]
+    simp only [Function.comp_apply, F, dite_eq_left t.isLt, Fin.eta]
   refine ⟨hval, ?_⟩
   simp only [List.map_const', List.sum_replicate, List.length_map, List.length_range,
     smul_eq_mul] at hc

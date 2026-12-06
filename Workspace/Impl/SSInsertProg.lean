@@ -230,7 +230,7 @@ theorem ssInsertF_spec {P : Program} {f sift chain setb app comp inv : ℕ}
   by_cases hstop : stop = 0
   · -- `g` passes: the state is returned
     have hres : ssInsert B (T, prog) g ins0 = (T, prog) := by
-      simp only [ssInsert, hr, hstop, if_true]
+      simp only [ssInsert, hr, hstop, ite_true]
     rw [hres]
     refine StDC.funDet hP.fn (StDC.letE dR (StDC.ite (nt := 0) (Et := 0) dStop
       (fun h => absurd hstop h) (fun _ => dArg 1 _ rfl hSw [R]) (by omega)) (by omega))
@@ -246,7 +246,7 @@ theorem ssInsertF_spec {P : Program} {f sift chain setb app comp inv : ℕ}
   set loc := used.foldl (ssChain prog.length) [ins0] with hloc
   have hres : ssInsert B (T, prog) g ins0 =
       (T.set ((stop - 1) * n + (h b : ℕ)) (some (h, prog.length + loc.length - 1)), prog ++ loc) := by
-    simp only [ssInsert, hr, hstop, if_false, hBi]; rfl
+    simp only [ssInsert, hr, hstop, ite_false, hBi]; rfl
   rw [hres] at hsm' ⊢
   set T' := T.set ((stop - 1) * n + (h b : ℕ)) (some (h, prog.length + loc.length - 1)) with hT'
   have hpl2 : (prog ++ loc).length * 9 + 3 ≤ Z := by rw [hZdef]; exact hsm'.plen

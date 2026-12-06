@@ -79,7 +79,7 @@ theorem itcs_pull_table {Pg : Program} {mp f pull Bw : ℕ}
       .nat (itcsQCode ((cells i).map fun c => decide (X.col (p c.1.val) (p c.2.val) = v))) := by
     have hx : ∃ j, rcCellCode (cells j) = rcCellCode (cells i) := ⟨i, rfl⟩
     dsimp only [F]
-    rw [dif_pos hx, rcCellCode_injective hx.choose_spec]
+    rw [dite_eq_left hx, rcCellCode_injective hx.choose_spec]
   have hm' := map_det hm (c := itcsPullCtx X v p)
     (xs := (List.finRange k).map fun i => Val.nat (rcCellCode (cells i)))
     (F := F) (B := 200 * (Bw + 1)) (fun a ha => by

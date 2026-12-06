@@ -72,7 +72,7 @@ theorem der_wt_perms {Y : ℕ} (hn : n + 1 ≤ Y) {ps : List (Perm (Fin n))}
     (hl : ps.length ≤ Y ^ 2 + 1) : (Val.list (ps.map encPerm)).wt ≤ 30 * Y ^ 4 := by
   have h1 := wt_list_le (ps.map encPerm)
   have h2 : ((ps.map encPerm).map Val.wt).sum ≤ ps.length * (4 * Y ^ 2) := by
-    have := List.sum_le_card_nsmul ((ps.map encPerm).map Val.wt) (4 * Y ^ 2) (by
+    have := List.sum_le_length_nsmul ((ps.map encPerm).map Val.wt) (4 * Y ^ 2) (by
       intro x hx
       simp only [List.map_map, List.mem_map, Function.comp] at hx
       obtain ⟨σ, -, rfl⟩ := hx

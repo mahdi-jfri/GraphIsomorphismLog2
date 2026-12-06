@@ -133,8 +133,8 @@ theorem call_cost {m : Mode} {Ω' C' : Type} {T : State Ω' C'} {k' : ℕ} {e' :
     (hc : (cost : ℝ) ≤ r.total I.work + I.excess m arg) :
     (cost : ℝ) ≤ r.total I.work + I.charge ⟨m, Ω', C', T, none, A, r⟩ := by
   rcases hm with rfl | rfl
-  · simp only [excess, if_true] at hc
-    simp only [charge, if_true]
+  · simp only [excess, ite_true] at hc
+    simp only [charge, ite_true]
     have hw : (arg.wt : ℝ) ≤ stateW (Nat.card Ω') T := by
       rw [card_eq e']; exact_mod_cast hcan.wt_le
     have hp : ((arg.wt : ℝ) + 1) ^ I.d₀ ≤ ((stateW (Nat.card Ω') T : ℝ) + 1) ^ I.d₀ :=
@@ -190,9 +190,9 @@ theorem call_step {μ : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × 
   have hcc' : cc ≤ w.wt + 10 := by
     have := wt_nat_le 1; omega
   rcases hm with rfl | rfl
-  · simp only [modeCode, if_true]
+  · simp only [modeCode, ite_true]
     refine (key F.solve rfl).mono fun u cu ⟨r, cb, hA, hcb, hcu⟩ => ⟨r, cb, hA, hcb, by omega⟩
-  · simp only [modeCode, one_ne_zero, if_false]
+  · simp only [modeCode, one_ne_zero, ite_false]
     refine (key F.cont rfl).mono fun u cu ⟨r, cb, hA, hcb, hcu⟩ => ⟨r, cb, hA, hcb, by omega⟩
 
 /-- **The script runner meets its specification.** If the step function meets `StepOK` and the
@@ -249,7 +249,7 @@ theorem run_spec {d stp : ℕ} (hd : Pg.funs[d]? = some (runBody F d stp))
     refine EvalAll.ite dc (fun _ _ h => ⟨_, h.1⟩) fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     have hcc' : cc ≤ w.wt + 10 := by have := wt_nat_le 1; have := wt_nat_le 0; omega
     refine EvalAll.letE (I.call_step Pg F ih hc' (st := st) hm hcan hg hlt) fun u cu hu => ?_
     obtain ⟨r, cb, hA, hcb, hcu⟩ := hu
@@ -355,7 +355,7 @@ theorem run_specC {d stp : ℕ} (hd : Pg.funs[d]? = some (runBody F d stp))
     refine EvalAll.ite dc (fun _ _ h => ⟨_, h.1⟩) fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     have hcc' : cc ≤ w.wt + 10 := by have := wt_nat_le 1; have := wt_nat_le 0; omega
     refine EvalAll.letE (I.call_step Pg F ih hc' (st := st) hm hcan hg hlt) fun u cu hu => ?_
     obtain ⟨r, cb, hA, hcb, hcu⟩ := hu

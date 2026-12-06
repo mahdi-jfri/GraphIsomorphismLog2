@@ -58,7 +58,7 @@ theorem tmJ_topF_spec {P : Program} {f ne : ℕ} (hf : P.funs[f]? = some (tmJTop
     obtain ⟨h1, h2⟩ := h
     injection h1 with h1
     subst h1
-    rw [if_neg (by simp)]
+    rw [ite_eq_right (by simp)]
     refine hcall.wt_lt.mono fun u c hu => ⟨hu.1.1, ?_⟩
     have := hu.1.2
     have := hu.2

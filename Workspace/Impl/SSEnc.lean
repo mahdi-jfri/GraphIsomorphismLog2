@@ -58,7 +58,7 @@ theorem size_list_eq (vs : List Val) : (Val.list vs).size = (vs.map Val.size).su
 theorem size_list_le {vs : List Val} {B : ℕ} (h : ∀ v ∈ vs, v.size ≤ B) :
     (Val.list vs).size ≤ vs.length * B + 3 := by
   rw [size_list_eq]
-  have := List.sum_le_card_nsmul (vs.map Val.size) B (by
+  have := List.sum_le_length_nsmul (vs.map Val.size) B (by
     intro x hx; obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hx; exact h v hv)
   simp only [List.length_map, smul_eq_mul] at this
   omega

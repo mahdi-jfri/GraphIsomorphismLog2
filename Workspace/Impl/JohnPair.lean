@@ -180,7 +180,7 @@ open GI.Lang GI.Cited GI.Proved Equiv
 
 theorem john_sum_le {α : Type} {l : List α} {f : α → ℕ} {B : ℕ} (h : ∀ x ∈ l, f x ≤ B) :
     (l.map f).sum ≤ l.length * B := by
-  have := List.sum_le_card_nsmul (l.map f) B (by simpa using h)
+  have := List.sum_le_length_nsmul (l.map f) B (by simpa using h)
   simpa using this
 
 /-- The weight of a list whose entries weigh at most `B`. -/

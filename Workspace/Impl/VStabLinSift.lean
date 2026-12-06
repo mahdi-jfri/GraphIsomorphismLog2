@@ -247,7 +247,7 @@ theorem vsSift_take_succ (p : ℕ) (rows : List VsRow) (xt : List ℕ × List �
 theorem vs_wt_list_le_of (vs : List Val) {c : ℕ} (h : ∀ v ∈ vs, v.wt ≤ c) :
     (Val.list vs).wt ≤ vs.length * (2 * c + 1) + 4 := by
   have h1 := wt_list_le vs
-  have h2 := List.sum_le_card_nsmul (vs.map Val.wt) c (by
+  have h2 := List.sum_le_length_nsmul (vs.map Val.wt) c (by
     simp only [List.mem_map, forall_exists_index, and_imp]
     rintro _ v hv rfl; exact h v hv)
   simp only [List.length_map, smul_eq_mul] at h2

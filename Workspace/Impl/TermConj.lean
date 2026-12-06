@@ -155,9 +155,9 @@ theorem sup_ite {P : Program} {env : List Val} {c t e : Expr} {x cc : ℕ}
     obtain ⟨h1, h2⟩ := h
     cases h1
     by_cases hx : x = 0
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       exact (he hx).mono fun w ce hw => ⟨ce, hw, by omega⟩
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       exact (ht hx).mono fun w ce hw => ⟨ce, hw, by omega⟩
 
 end GI.Impl

@@ -104,10 +104,10 @@ theorem first_parts (S : State Ω C) {D₁ : Set Ω} (hD₁ : S.LargestOrbit D�
   have hb := first_book S hD₁
   simp only [State.orbitBook, State.book, State.resetBook] at hb
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · rw [if_pos h] at hb
+  · rw [ite_eq_left h] at hb
     simp only [Prod.mk.injEq] at hb
     exact hb
-  · rw [if_neg h] at hb
+  · rw [ite_eq_right h] at hb
     simp only [Prod.mk.injEq] at hb
     exact hb
 
@@ -457,7 +457,7 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
       fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    simp only [List.length_nil, if_true]
+    simp only [List.length_nil, ite_true]
     refine (Det.var' (i := 5) (v := .list []) rfl).post fun c' hc' => ?_
     let r := Run.orbitStop hs hint hD₁ (S₁ := T₁) (S.inherit_inst _ _ _ _ _) hT₁N
       (State.inherit_hier _ _ _ _ _ _) (first_book S hD₁) r₁
@@ -467,11 +467,11 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
     rw [hk] at hWn
     have hown : ∀ v', ((orbK * (stateW k S + ansW k + 1) ^ 15 : ℕ) : ℝ) ≤ I.own .cont r v' := by
       intro v'
-      simp only [own, reduceCtorEq, if_false]
+      simp only [own, reduceCtorEq, ite_false]
       exact hWn.trans (le_max_right _ _)
     have hch : I.childCost r = r₁.total I.work := by
       simp only [r, childCost, Run.children, List.map_cons, List.map_nil, List.sum_cons,
-        List.sum_nil, add_zero, charge, reduceCtorEq, if_false]
+        List.sum_nil, add_zero, charge, reduceCtorEq, ite_false]
     rw [hch]
     have key : ∀ n : ℕ, n ≤ orbK * (stateW k S + ansW k + 1) ^ 15 + cb₁ →
         (n : ℝ) ≤ I.own .cont r (.list [.nat k, encGroup gs, indVal e S.dom, xv, yv, hv0, rv,
@@ -494,7 +494,7 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
       (fun _ _ h => ⟨_, h.1⟩) fun x cc hx => ?_
     obtain ⟨hx, hcc⟩ := hx
     cases hx
-    rw [if_neg (show [encPerm x₁, encGroup gs₁].length ≠ 0 by simp)]
+    rw [ite_eq_right (show [encPerm x₁, encGroup gs₁].length ≠ 0 by simp)]
     refine EvalAll.letE (Det.get' (Det.var' (i := 5) (v := .list [encPerm x₁, encGroup gs₁]) rfl)
       (Det.nat 0) (v := encPerm x₁) rfl) fun xv₁ cx₁ hx₁ => ?_
     obtain ⟨rfl, hcx₁⟩ := hx₁
@@ -515,7 +515,7 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
     have hsz := orbitChain_sizes (S₁ := T₁)
       (S₂ := S.resetChild _ _ hinv S.x (S.y ∘ t)) hint hD₁ (State.inherit_dom _ _ _ _ _ _) rfl
     have hgood₂ : Good P₀ .cont (S.resetChild _ _ hinv S.x (S.y ∘ t)) :=
-      ⟨hN, show _ ≤ S.N by omega, HierInv.mono hhi (autGroup_le S.G D₁ hD₁.invariant S.x) Set.diff_subset⟩
+      ⟨hN, show _ ≤ S.N by omega, HierInv.mono hhi (autGroup_le S.G D₁ hD₁.invariant S.x) Set.sdiff_subset⟩
     have hcan₂ := canon_resetChild hv' (D' := S.dom \ D₁) (hD' := hinv) (y' := S.y ∘ t)
       (gv' := encGroup gs₁) (yv' := encFun fun i => c ((S.y ∘ t) (e.symm i)))
       ⟨gs₁, rfl, hgens₁, hl₁⟩ rfl (fun a => (hv'.colors (t a)).2)
@@ -554,7 +554,7 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
         (fun _ _ h => ⟨_, h.1⟩) fun x cc' hx => ?_
       obtain ⟨hx, hcc'⟩ := hx
       cases hx
-      simp only [List.length_nil, if_true]
+      simp only [List.length_nil, ite_true]
       refine (Det.var' (i := 9) (v := .list []) rfl).post fun c' hc' => ?_
       let r := Run.orbitChain hs hint hD₁ (S₁ := T₁)
         (S₂ := S.resetChild _ _ hinv S.x (S.y ∘ t)) (S.inherit_inst _ _ _ _ _) hT₁N
@@ -566,11 +566,11 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
       rw [hk] at hWn
       have hown : ∀ v', ((orbK * (stateW k S + ansW k + 1) ^ 15 : ℕ) : ℝ) ≤ I.own .cont r v' := by
         intro v'
-        simp only [own, reduceCtorEq, if_false]
+        simp only [own, reduceCtorEq, ite_false]
         exact hWn.trans (le_max_right _ _)
       have hch : I.childCost r = r₁.total I.work + r₂.total I.work := by
         simp only [r, childCost, Run.children, List.map_cons, List.map_nil, List.sum_cons,
-          List.sum_nil, add_zero, charge, reduceCtorEq, if_false]
+          List.sum_nil, add_zero, charge, reduceCtorEq, ite_false]
       rw [hch]
       have key : ∀ n : ℕ, n ≤ orbK * (stateW k S + ansW k + 1) ^ 15 + cb₁ + cb₂ →
           (n : ℝ) ≤ I.own .cont r (.list [.nat k, encGroup gs, indVal e S.dom, xv, yv, hv0, rv,
@@ -589,7 +589,7 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
         (v := .list [encPerm x₂, encGroup gs₂]) rfl)) (fun _ _ h => ⟨_, h.1⟩) fun x cc' hx => ?_
       obtain ⟨hx, hcc'⟩ := hx
       cases hx
-      rw [if_neg (show [encPerm x₂, encGroup gs₂].length ≠ 0 by simp)]
+      rw [ite_eq_right (show [encPerm x₂, encGroup gs₂].length ≠ 0 by simp)]
       refine (Det.mk2 (Det.call (Det.mk2 (Det.var' (i := 6) rfl)
         (Det.get' (Det.var' (i := 9) (v := .list [encPerm x₂, encGroup gs₂]) rfl) (Det.nat 0)
           (v := encPerm x₂) rfl)) (compose_spec hco x₁ x₂))
@@ -606,11 +606,11 @@ theorem orbitSpec {f bl bs bg bc : ℕ} (hf : Pg.funs[f]? = some (orbitBody F bl
       rw [hk] at hWn
       have hown : ∀ v', ((orbK * (stateW k S + ansW k + 1) ^ 15 : ℕ) : ℝ) ≤ I.own .cont r v' := by
         intro v'
-        simp only [own, reduceCtorEq, if_false]
+        simp only [own, reduceCtorEq, ite_false]
         exact hWn.trans (le_max_right _ _)
       have hch : I.childCost r = r₁.total I.work + r₂.total I.work := by
         simp only [r, childCost, Run.children, List.map_cons, List.map_nil, List.sum_cons,
-          List.sum_nil, add_zero, charge, reduceCtorEq, if_false]
+          List.sum_nil, add_zero, charge, reduceCtorEq, ite_false]
       rw [hch]
       have key : ∀ n : ℕ, n ≤ orbK * (stateW k S + ansW k + 1) ^ 15 + cb₁ + cb₂ →
           (n : ℝ) ≤ I.own .cont r (.list [.nat k, encGroup gs, indVal e S.dom, xv, yv, hv0, rv,

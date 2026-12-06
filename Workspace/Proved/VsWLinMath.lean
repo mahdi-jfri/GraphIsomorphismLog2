@@ -145,7 +145,7 @@ theorem vsWBas_indep (hp : p.Prime) {d : ℕ} {us : List (List ℕ)} (h : VsWFit
     rw [map_sum, ← hg, ← Fin.sum_univ_eq_sum_range (fun i => vsWR p d (g' i • vsF p
       (rows.getD i ⟨0, [], []⟩).x))]
     refine Fintype.sum_equiv (finCongr hlen.symm) _ _ fun i => ?_
-    simp only [map_smul, g', finCongr_apply, Fin.coe_cast, i.2, hlen, dite_true]
+    simp only [map_smul, g', finCongr_apply, Fin.val_cast, i.2, hlen, dite_true]
     congr 1
     funext j
     simp [vsWBas, List.getD_eq_getElem _ _ i.2, rows, Fin.cast]
@@ -251,8 +251,8 @@ theorem vsWSolve_none (hp : p.Prime) {d : ℕ} {us : List (List ℕ)} (h : VsWFi
   rw [hiff, ← vsWUnitRows_span hp h, ← hs.1]
   unfold vsWSolve
   by_cases h1 : vsNzIdx (vsWSolveSift p us u).1 < (vsWSolveSift p us u).1.length
-  · rw [if_pos h1]; simp only [true_iff]; exact (vsNzIdx_lt_iff hb).mp h1
-  · rw [if_neg h1]; simp only [reduceCtorEq, false_iff, not_not]
+  · rw [ite_eq_left h1]; simp only [true_iff]; exact (vsNzIdx_lt_iff hb).mp h1
+  · rw [ite_eq_right h1]; simp only [reduceCtorEq, false_iff, not_not]
     by_contra hne; exact h1 ((vsNzIdx_lt_iff hb).mpr hne)
 
 /-- **Solving: the coefficients.** -/
@@ -300,7 +300,7 @@ theorem vsWZas_span {d : ℕ} (us ws : List (List ℕ)) (x t : ℕ → ZMod p) :
       (vsWSpN p us).comap (LinearMap.snd _ _ _)
   have hle : vsPairSpan p (vsWZas d us ws) ≤ S := by
     refine Submodule.span_le.mpr fun v hv => ?_
-    simp only [vsWZas, List.map_append, List.map_map, Set.mem_setOf_eq, List.mem_append,
+    simp only [vsWZas, List.map_append, List.map_map, Set.mem_ofPred_eq, List.mem_append,
       List.mem_map, Function.comp_apply, vsP] at hv
     rcases hv with ⟨u, hu, rfl⟩ | ⟨w, hw, rfl⟩
     · refine ⟨?_, ?_⟩
@@ -325,7 +325,7 @@ theorem vsWZas_span {d : ℕ} (us ws : List (List ℕ)) (x t : ℕ → ZMod p) :
         refine Submodule.span_le.mpr ?_
         rintro _ ⟨_, ⟨u, hu, rfl⟩, rfl⟩
         refine Submodule.subset_span ?_
-        simp only [vsWZas, Set.mem_setOf_eq, List.map_append, List.mem_append, List.mem_map]
+        simp only [vsWZas, Set.mem_ofPred_eq, List.map_append, List.mem_append, List.mem_map]
         exact Or.inl ⟨(u, u), ⟨u, hu, rfl⟩, rfl⟩
       exact this ⟨t, ht, rfl⟩
     · have : (vsWSpN p ws).map (LinearMap.inl (ZMod p) (ℕ → ZMod p) (ℕ → ZMod p)) ≤
@@ -334,7 +334,7 @@ theorem vsWZas_span {d : ℕ} (us ws : List (List ℕ)) (x t : ℕ → ZMod p) :
         refine Submodule.span_le.mpr ?_
         rintro _ ⟨_, ⟨w, hw, rfl⟩, rfl⟩
         refine Submodule.subset_span ?_
-        simp only [vsWZas, Set.mem_setOf_eq, List.map_append, List.mem_append, List.mem_map]
+        simp only [vsWZas, Set.mem_ofPred_eq, List.map_append, List.mem_append, List.mem_map]
         refine Or.inr ⟨(w, vsWZ d), ⟨w, hw, rfl⟩, ?_⟩
         simp [vsP, vsWZ_vsF]
       exact this ⟨x - t, hxt, rfl⟩
@@ -379,7 +379,7 @@ theorem vsWImg_span {d : ℕ} {A : List (List ℕ)} (hA : VsWSq p d A) (us : Lis
   rw [vsWSp, vsWSp, Submodule.map_span]
   congr 1
   ext v
-  simp only [vsWImg, List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+  simp only [vsWImg, List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨_, ⟨u, hu, rfl⟩, rfl⟩
     exact ⟨_, ⟨u, hu, rfl⟩, (vsWV_img hA.2 (fun r hr => (hA.1 r hr).2.le) u).symm⟩
@@ -423,7 +423,7 @@ theorem vsWCut_span (hp : p.Prime) {d : ℕ} {us A : List (List ℕ)} (hu : VsWF
     rw [vsWSp, vsWSp, Submodule.map_span]
     congr 1
     ext v
-    simp only [vsWCut, List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [vsWCut, List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
     have key : ∀ a, vsWV p d (vsFRowMul p a us (vsWZ d)) =
         (vsWComb p d us ∘ₗ LinearMap.funLeft (ZMod p) (ZMod p) (Fin.cast hlen.symm))
           (vsWV p (vsWImg p d A us).length a) := by

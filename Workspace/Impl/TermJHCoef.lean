@@ -203,7 +203,7 @@ theorem tmJH_coef_spec (hm : GI.Cited.ConstructiveMembership) (hH : GI.Cited.Her
   cases hx1
   by_cases ht : σN.length = 0
   · -- no generators: `c = 0`
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
     have h0 : σN = [] := List.length_eq_zero_iff.1 ht
     have hz : ∀ x ∈ lg.map (fun p => Val.list [.nat p.1, encPerm p.2]),
         FunAll P z0 (.list [.list [], x]) (fun w cost => w = encInt 0 ∧ cost ≤ 100) := by
@@ -260,7 +260,7 @@ theorem tmJH_coef_spec (hm : GI.Cited.ConstructiveMembership) (hH : GI.Cited.Her
     unfold tmJHCoefBud
     omega
   · -- generators: write the offset vector and solve
-    rw [if_neg ht]
+    rw [ite_eq_right ht]
     have hus : ∀ u ∈ (List.finRange q).map (fun i => (d i)⁻¹), u ∈ gens σN := by
       intro u hu
       obtain ⟨i, -, rfl⟩ := List.mem_map.1 hu

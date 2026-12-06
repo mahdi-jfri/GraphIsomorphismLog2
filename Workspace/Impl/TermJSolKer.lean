@@ -213,7 +213,7 @@ theorem tmJSol_ker_spec (hH : GI.Cited.HermiteFullRank) {P : Program} {b j : ℕ
         omega
       have hsum : (rows.map fun x => tmJSolDropCost (Val.list [.nat t, x]).wt).sum ≤
           W * tmJSolDropCost (tmJSolKerDI hH W) := by
-        have h := List.sum_le_card_nsmul (rows.map fun x => tmJSolDropCost (Val.list [.nat t, x]).wt)
+        have h := List.sum_le_length_nsmul (rows.map fun x => tmJSolDropCost (Val.list [.nat t, x]).wt)
           (tmJSolDropCost (tmJSolKerDI hH W)) (by
             intro y hy
             obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hy

@@ -117,15 +117,15 @@ theorem one_mem_ssS {i : ℕ} : (1 : Perm (Fin n)) ∈ ssS B T i := by
   clear hd
   induction bs generalizing i with
   | nil => rfl
-  | cons b bs ih => simp only [ssThru, Perm.coe_one, id, if_true]; exact ih
+  | cons b bs ih => simp only [ssThru, Perm.coe_one, id, ite_true]; exact ih
 
 /-- A permutation that also fixes `B[i]` is in `ssS` at level `i` iff it is at level `i + 1`. -/
 theorem mem_ssS_succ_iff {i : ℕ} (hi : i < B.length) {g : Perm (Fin n)} :
     g ∈ ssS B T (i + 1) ↔ g ∈ ssS B T i ∧ g B[i] = B[i] := by
   rw [mem_ssS, mem_ssS, take_succ_fix hi, ssThru_drop hi]
   constructor
-  · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨⟨h1, by rw [if_pos h2]; exact h3⟩, h2⟩
-  · rintro ⟨⟨h1, h3⟩, h2⟩; rw [if_pos h2] at h3; exact ⟨⟨h1, h2⟩, h3⟩
+  · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨⟨h1, by rw [ite_eq_left h2]; exact h3⟩, h2⟩
+  · rintro ⟨⟨h1, h3⟩, h2⟩; rw [ite_eq_left h2] at h3; exact ⟨⟨h1, h2⟩, h3⟩
 
 theorem ssS_succ_subset {i : ℕ} (hi : i < B.length) {g : Perm (Fin n)}
     (hg : g ∈ ssS B T (i + 1)) : g ∈ ssS B T i := ((mem_ssS_succ_iff hi).mp hg).1
@@ -149,9 +149,9 @@ theorem ssS_decomp (hwf : SsWF B T) {i : ℕ} (hi : i < B.length) {g : Perm (Fin
   rw [mem_ssS, ssThru_drop hi] at hg
   obtain ⟨h1, h2⟩ := hg
   by_cases hd : g B[i] = B[i]
-  · rw [if_pos hd] at h2
+  · rw [ite_eq_left hd] at h2
     exact Or.inl (by rw [mem_ssS, take_succ_fix hi]; exact ⟨⟨h1, hd⟩, h2⟩)
-  · rw [if_neg hd] at h2
+  · rw [ite_eq_right hd] at h2
     right
     cases he : ssGet T i (g B[i]) with
     | none => rw [he] at h2; simp at h2
@@ -175,9 +175,9 @@ theorem ssS_mul_entry (hwf : SsWF B T) {i : ℕ} {j : Fin n} {e : Perm (Fin n) �
   rw [mem_ssS, ssThru_drop hi]
   have hv : (e.1 * h) B[i] = j := by rw [Perm.mul_apply, h3, he2]
   refine ⟨fun b hb => by rw [Perm.mul_apply, h1 b hb, he1 b hb], ?_⟩
-  rw [if_neg (by rw [hv]; exact he3), hv, he]
+  rw [ite_eq_right (by rw [hv]; exact he3), hv, he]
   simp only [inv_mul_cancel_left]
-  rw [ssThru_drop hi, if_pos h3] at h2
+  rw [ssThru_drop hi, ite_eq_left h3] at h2
   exact h2
 
 /-- An entry of level `k` is in every level `i ≤ k`. -/

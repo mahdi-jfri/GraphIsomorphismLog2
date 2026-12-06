@@ -19,11 +19,11 @@ theorem linSumPerm_value {n : ℕ} (a b : Perm (Fin n)) :
   simp only [List.getElem_map, List.getElem_finRange]
   by_cases h : k < n
   · rw [List.getElem_append_left (by simpa using h)]
-    simp only [List.getElem_map, List.getElem_finRange, sumToFin_sumCongr_apply, Fin.coe_cast, Fin.val_mk, h, dif_pos]
+    simp only [List.getElem_map, List.getElem_finRange, sumToFin_sumCongr_apply, Fin.val_cast, Fin.val_mk, h, dite_eq_left]
     rfl
   · rw [List.getElem_append_right (by simpa using Nat.le_of_not_gt h)]
     simp only [List.length_map, List.length_finRange, List.getElem_map, List.getElem_finRange,
-      sumToFin_sumCongr_apply, Fin.coe_cast, Fin.val_mk, h, dif_neg]
+      sumToFin_sumCongr_apply, Fin.val_cast, Fin.val_mk, h, dite_eq_right]
     rfl
 
 def linSumPermPointF : Expr := .arith .add (arg 0) (arg 1)

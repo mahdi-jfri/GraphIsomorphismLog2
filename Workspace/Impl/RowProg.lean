@@ -246,15 +246,15 @@ theorem mem_outPts {rl : List ℕ} (h : RowLabs e S label rl) (σ : Perm (Fin q)
   have hr := h.2 i
   simp only [outPts, List.mem_filter, List.mem_finRange, true_and, outP]
   by_cases hi : e.symm i ∈ S.dom
-  · rw [if_pos hi] at hr
+  · rw [ite_eq_left hi] at hr
     have hlt : rl.getD i 0 < q := by rw [hr]; exact (label _).2
-    rw [dif_pos hlt]
+    rw [dite_eq_left hlt]
     have heq : (⟨rl.getD i 0, hlt⟩ : Fin q) = label (e.symm i) := Fin.ext hr
     rw [heq, hr, decide_eq_true_iff]
     exact ⟨fun h' => ⟨hi, Fin.ext h'⟩, fun ⟨_, h'⟩ => congrArg Fin.val h'⟩
-  · rw [if_neg hi] at hr
+  · rw [ite_eq_right hi] at hr
     have hlt : ¬ rl.getD i 0 < q := by omega
-    rw [dif_neg hlt]
+    rw [dite_eq_right hlt]
     simp only [Bool.false_eq_true, false_iff, not_exists]
     exact fun h' => absurd h' hi
 

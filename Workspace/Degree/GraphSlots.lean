@@ -184,7 +184,7 @@ theorem fiberHom_swap (u : V) (i j : Fin D) :
   ext ⟨v, l⟩ : 1
   by_cases h : v = u
   · subst h
-    simp only [fiberHom, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk, if_true]
+    simp only [fiberHom, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk, ite_true]
     by_cases h1 : l = i
     · simp [h1]
     · by_cases h2 : l = j
@@ -192,7 +192,7 @@ theorem fiberHom_swap (u : V) (i j : Fin D) :
       · rw [swap_apply_of_ne_of_ne h1 h2, swap_apply_of_ne_of_ne (by simp [h1]) (by simp [h2])]
   · have h1 : (v, l) ≠ (u, i) := fun e => h (congrArg Prod.fst e)
     have h2 : (v, l) ≠ (u, j) := fun e => h (congrArg Prod.fst e)
-    simp only [fiberHom, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk, h, if_false]
+    simp only [fiberHom, MonoidHom.coe_mk, OneHom.coe_mk, Equiv.coe_fn_mk, h, ite_false]
     rw [swap_apply_of_ne_of_ne h1 h2]
 
 /-- The transpositions of the slots of a fiber with the slot number `z`. -/

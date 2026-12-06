@@ -166,7 +166,7 @@ theorem mem_offPts {Ω C : Type} {n : ℕ} {e : Ω ≃ Fin n} {S : State Ω C} {
   have hr := hrl.2 i
   simp only [offPts, List.mem_filter, List.mem_finRange, true_and, offP, decide_eq_true_eq]
   by_cases hi : e.symm i ∈ S.dom
-  · rw [if_pos hi] at hr
+  · rw [ite_eq_left hi] at hr
     have hl : label (e.symm i) = (E.symm ⟨e.symm i, hi⟩).2 := label_of_coords E hE ⟨_, hi⟩
     rw [hr, hl]
     have := (E.symm ⟨e.symm i, hi⟩).2.2
@@ -175,7 +175,7 @@ theorem mem_offPts {Ω C : Type} {n : ℕ} {e : Ω ≃ Fin n} {S : State Ω C} {
       exact ⟨hi, fun h => by rw [h] at h1; exact absurd h1 (lt_irrefl 0)⟩
     · rintro ⟨_, h⟩
       refine ⟨Nat.pos_of_ne_zero fun h0 => h (Fin.ext h0), this⟩
-  · rw [if_neg hi] at hr
+  · rw [ite_eq_right hi] at hr
     rw [hr]
     simp [hi]
 

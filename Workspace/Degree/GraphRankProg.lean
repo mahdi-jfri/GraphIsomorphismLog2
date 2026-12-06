@@ -101,15 +101,15 @@ theorem idxTest_lv {P : Program} {ℓ : Fin n → ℕ} (hℓ : ∀ u, ℓ u ≤ 
   classical
   rw [boolVal_ite]
   by_cases h : ℓ u' = ℓ u
-  · rw [if_pos h] at e1
+  · rw [ite_eq_left h] at e1
     have e3 : (if ℓ u' = ℓ u ∧ u' < u then 1 else 0) = if (u' : ℕ) < u then 1 else 0 := by
       by_cases h2 : (u' : ℕ) < u
-      · rw [if_pos ⟨h, h2⟩, if_pos h2]
-      · rw [if_neg (fun h' => h2 h'.2), if_neg h2]
+      · rw [ite_eq_left ⟨h, h2⟩, ite_eq_left h2]
+      · rw [ite_eq_right (fun h' => h2 h'.2), ite_eq_right h2]
     rw [e3]
     exact Lv.mono (e := idxTestE) (Lv.ite_pos (e := .nat 0) e1 (by omega) e2) (by norm_num)
-  · rw [if_neg h] at e1
-    rw [if_neg (fun h' => h h'.1)]
+  · rw [ite_eq_right h] at e1
+    rw [ite_eq_right (fun h' => h h'.1)]
     exact Lv.mono (e := idxTestE) (Lv.ite_zero (t := _) e1 (n0 0 (by omega))) (by norm_num)
 
 /-- The context of `rhoN`. -/
@@ -170,16 +170,16 @@ theorem rhoTest_lv {P : Program} {lX lY : Fin n → ℕ} (hX : ∀ u, lX u ≤ n
   classical
   rw [boolVal_ite]
   by_cases h : lY y = lX u
-  · rw [if_pos h] at e1
+  · rw [ite_eq_left h] at e1
     have e3 : (if lY y = lX u ∧ idx lY y = idx lX u then 1 else 0) =
         if idx lY y = idx lX u then 1 else 0 := by
       by_cases h2 : idx lY y = idx lX u
-      · rw [if_pos ⟨h, h2⟩, if_pos h2]
-      · rw [if_neg (fun h' => h2 h'.2), if_neg h2]
+      · rw [ite_eq_left ⟨h, h2⟩, ite_eq_left h2]
+      · rw [ite_eq_right (fun h' => h2 h'.2), ite_eq_right h2]
     rw [e3]
     exact Lv.mono (e := rhoTestE) (Lv.ite_pos (e := .nat 0) e1 (by omega) e2) (by norm_num)
-  · rw [if_neg h] at e1
-    rw [if_neg (fun h' => h h'.1)]
+  · rw [ite_eq_right h] at e1
+    rw [ite_eq_right (fun h' => h h'.1)]
     exact Lv.mono (e := rhoTestE) (Lv.ite_zero (t := _) e1 (n0 0 (by omega))) (by norm_num)
 
 theorem chkTest_lv {P : Program} {f : Fin n → ℕ} (hf : ∀ u, f u ≤ n) (u : Fin n) :

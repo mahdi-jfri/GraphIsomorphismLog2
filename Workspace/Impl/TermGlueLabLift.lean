@@ -87,7 +87,7 @@ theorem tmGL_J_transport (hn : Normalizes H N) (hker : TmGLKer N H φ) {h : P} (
   obtain ⟨μ, π, ⟨hμN, hμ1, hπ⟩, huv⟩ := huv
   have hz := tmGL_conj_zero hn hker hh he ⟨hμN, hμ1⟩ π
   refine ⟨_, π, ⟨hz.1, hz.2, hπ⟩, rowAct_eq_iff.mpr fun i => ?_⟩
-  simp only [rowAct, Perm.one_symm, Perm.one_apply]
+  simp only [rowAct, ← Equiv.Perm.inv_def, inv_one, Perm.one_apply]
   rw [act_act, show e i * ((e i)⁻¹ * μ i * e (π i)) = μ i * e (π i) by group, ← act_act,
     rowAct_eq_iff.mp huv i]
 
@@ -95,7 +95,7 @@ theorem tmGL_J_transport (hn : Normalizes H N) (hker : TmGLKer N H φ) {h : P} (
 theorem tmGL_rowAct_inv (e : Fin q → P) (z : Fin q → Ω) :
     rowAct (fun i => (e i)⁻¹) 1 (rowAct e 1 z) = z := by
   funext i
-  simp [rowAct, Perm.one_symm]
+  simp [rowAct, ← Equiv.Perm.inv_def, inv_one]
 
 /-- The inverse tuple has class `h⁻¹`. -/
 theorem tmGL_cls_inv (hn : Normalizes H N) {h : P} (hh : h ∈ H) {e : Fin q → P}
@@ -148,7 +148,7 @@ variable {hn hker}
 theorem tmGLtch_spec (hn : Normalizes H N) {rep : Set Ω → Ω} (hrep : TmGLRep N x rep) {h : P}
     (hD : h ∈ Aut H (types N x)) : TmGLT N x rep h (tmGLtch N x rep h) := by
   have ht := tmGLT_exists hrep hD hn
-  simp only [tmGLtch, dif_pos ht]
+  simp only [tmGLtch, dite_eq_left ht]
   exact ht.choose_spec
 
 /-- The label point `(s(z), o(z))`. -/
@@ -259,7 +259,7 @@ theorem tmGL_trans_supp (hNH : N ≤ H) {k : P → Fin q → P} (hk : TmGLLift N
     {g | g ∈ D' ∧ tmGLF hn hker rep k g p = p'} =
       {g | ∃ s ∈ Sg, tmGLF hn hker rep k s p = p' ∧ ∃ n ∈ N, g = s * n} := by
   ext g
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hg, he⟩
     obtain ⟨s, hs, n, hnN, rfl⟩ := hcov g hg

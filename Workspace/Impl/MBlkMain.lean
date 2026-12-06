@@ -145,7 +145,7 @@ theorem mblk_S_le_wt (gs : List (Perm (Fin n))) :
     ((gs.length + 1 + 1) * (n + 1)) ≤ (encGroup gs).wt := by
   have h1 : (((1 :: gs).map encPerm).map Val.wt).length • (2 * n + 3) ≤
       (((1 :: gs).map encPerm).map Val.wt).sum :=
-    List.card_nsmul_le_sum (((1 :: gs).map encPerm).map Val.wt) _ (by
+    List.length_nsmul_le_sum (((1 :: gs).map encPerm).map Val.wt) _ (by
       intro x hx
       obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
       obtain ⟨g, -, rfl⟩ := List.mem_map.mp hy

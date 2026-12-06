@@ -36,7 +36,7 @@ noncomputable def tmRiDec (v : Val) : TmRiO n :=
 
 theorem tmRiDec_val (o : TmRiO n) : tmRiDec (n := n) (tmGlObjVal o) = o := by
   have h : ∃ o' : TmRiO n, tmGlObjVal o' = tmGlObjVal o := ⟨o, rfl⟩
-  rw [tmRiDec, dif_pos h]
+  rw [tmRiDec, dite_eq_left h]
   exact tmRi_objVal_inj h.choose_spec
 
 open Classical in
@@ -202,7 +202,7 @@ theorem tmRi_pcsStep_spec {P : Program} {b jsci jder jmem gObj : ℕ}
 theorem tmRi_wt_list_le (vs : List Val) {c : ℕ} (h : ∀ v ∈ vs, v.wt ≤ c) :
     (Val.list vs).wt ≤ vs.length * (2 * c + 1) + 4 := by
   have h1 := wt_list_le vs
-  have h2 := List.sum_le_card_nsmul (vs.map Val.wt) c (by
+  have h2 := List.sum_le_length_nsmul (vs.map Val.wt) c (by
     simp only [List.mem_map, forall_exists_index, and_imp]
     rintro _ v hv rfl; exact h v hv)
   simp only [List.length_map, smul_eq_mul] at h2

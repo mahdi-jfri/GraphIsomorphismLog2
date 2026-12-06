@@ -267,7 +267,7 @@ theorem branch_spec (I : Iface) (hp : Preimage) (hm : Membership) {Pg : Program}
     refine EvalAll.ite dc (fun _ _ h => ⟨0, h.1⟩) fun y cc h => ?_
     obtain ⟨h1, hcc⟩ := h
     cases h1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have dargs := Det.mk4 (hA 0 v rfl []) (Det.get' (hA 1 x rfl []) (Det.nat 1)
       (show [gv', rep, hv', encFun (Q.labFin e), .nat Q.pre.length][1]? = some rep from rfl))
       (Det.get' (hA 1 x rfl []) (Det.nat 2)
@@ -289,7 +289,7 @@ theorem branch_spec (I : Iface) (hp : Preimage) (hm : Membership) {Pg : Program}
     have key : cc + (ca + enumCost hp hm k (Val.list [v, rep, hv', .nat B]).wt B + u.wt + 1) +
         u.wt + 1 ≤ brCost hp hm Cn k W B (caseR (.list [.nat 0])) := by
       have h0 : caseR (Val.list [.nat 0]) = 0 := rfl
-      unfold brCost; rw [h0, if_pos rfl]; omega
+      unfold brCost; rw [h0, ite_eq_left rfl]; omega
     have key' := (Nat.cast_le (α := ℝ)).mpr key
     push_cast at key' ⊢
     linarith
@@ -302,7 +302,7 @@ theorem branch_spec (I : Iface) (hp : Preimage) (hm : Membership) {Pg : Program}
     refine EvalAll.ite dc (fun _ _ h => ⟨1, h.1⟩) fun y cc h => ?_
     obtain ⟨h1, hcc⟩ := h
     cases h1
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have wz := sum_wt_lt_wt_list [Val.nat 1, .nat m, .nat l, .nat r, encKSetTuples E]
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at wz
     have ez : (Val.list [Val.nat 1, .nat m, .nat l, .nat r, encKSetTuples E]).wt = z.wt := rfl
@@ -321,8 +321,8 @@ theorem branch_spec (I : Iface) (hp : Preimage) (hm : Membership) {Pg : Program}
     by_cases hr2 : 2 ≤ r
     · -- the product step
       have h1 : GI.Machine.BinOp.eval .lt 1 r = 1 := by
-        show (if 1 < r then 1 else 0) = 1; rw [if_pos (by omega)]
-      rw [h1, if_neg one_ne_zero]
+        show (if 1 < r then 1 else 0) = 1; rw [ite_eq_left (by omega)]
+      rw [h1, ite_eq_right one_ne_zero]
       refine EvalAll.call_funAll dargs fun v0 ca h0 => ?_
       obtain ⟨rfl, hca⟩ := h0
       have hkeep : CarrierOK (Q.coordinateGroup E hS (Q.two_le_choose E)) S.dom S.rows
@@ -338,14 +338,14 @@ theorem branch_spec (I : Iface) (hp : Preimage) (hm : Membership) {Pg : Program}
       rw [h1'] at hc2
       have key : cc + (c2 + (ca + prodCost hp hm k (Val.list [v, x, z]).wt r.factorial +
           u.wt + 1) + u.wt + 1) + u.wt + 1 ≤ brCost hp hm Cn k W B r := by
-        unfold brCost; rw [if_neg (by omega)]; have := wt_nat_le 1; omega
+        unfold brCost; rw [ite_eq_right (by omega)]; have := wt_nat_le 1; omega
       have key' := (Nat.cast_le (α := ℝ)).mpr key
       push_cast at key' ⊢
       linarith
     · -- the normalization
       obtain rfl : r = 1 := by omega
       have h0 : GI.Machine.BinOp.eval .lt 1 1 = 0 := rfl
-      rw [h0, if_pos rfl]
+      rw [h0, ite_eq_left rfl]
       refine EvalAll.call_funAll dargs fun v0 ca h0 => ?_
       obtain ⟨rfl, hca⟩ := h0
       refine (hno e c hc hcan hgood hs htr hfl hIH Q hkc hkl ⟨gv', rep, hv', rfl, hgv', hrep, hnum, hH⟩
@@ -357,7 +357,7 @@ theorem branch_spec (I : Iface) (hp : Preimage) (hm : Membership) {Pg : Program}
       rw [h0] at hc2
       have key : cc + (c2 + (ca + Cn k (Val.list [v, x, z]).wt + u.wt + 1) + u.wt + 1) +
           u.wt + 1 ≤ brCost hp hm Cn k W B 1 := by
-        unfold brCost; rw [if_neg one_ne_zero]; have := wt_nat_le 1; omega
+        unfold brCost; rw [ite_eq_right one_ne_zero]; have := wt_nat_le 1; omega
       have key' := (Nat.cast_le (α := ℝ)).mpr key
       push_cast at key' ⊢
       linarith

@@ -33,7 +33,7 @@ theorem ss_stab_set {B : List (Fin n)} {T : List (SsSlot n)} (hwf : SsWF B T) {k
     (hk : k0 ≤ B.length) :
     {g | SsEnt T k0 g} = {g | g ∈ ssStabList T k0 ((B.length - k0) * n)} := by
   ext g
-  simp only [Set.mem_setOf_eq, ssStabList, List.mem_filterMap, List.mem_range]
+  simp only [Set.mem_ofPred_eq, ssStabList, List.mem_filterMap, List.mem_range]
   constructor
   · rintro ⟨i, j, e, hki, he, rfl⟩
     obtain ⟨hi, -⟩ := hwf.slot i j e he

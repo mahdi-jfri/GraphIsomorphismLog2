@@ -45,7 +45,7 @@ theorem itcMs_gens (labX : Fin q → ℕ) (a : Fin q) :
   unfold gens
   congr 1
   ext g
-  simp only [Set.mem_setOf_eq, itp_mem_sch, itcGp_mem]
+  simp only [Set.mem_ofPred_eq, itp_mem_sch, itcGp_mem]
 
 theorem itcOs_snd {gx : List (Perm (Fin q))} {labX : Fin q → ℕ} {h : ItcLab gx labX}
     {labY : Fin q → ℕ} {a : Fin q} {ha : labX a ≠ a} {E₀ : Subgroup (alternatingGroup (Fin q))}
@@ -278,12 +278,12 @@ theorem it_c1_spec {P : Program} {f dat chk fnd ft swt gen sch cmp par : ℕ}
       (StDC.var' (W := W) (env := E9) (i := 9) rfl hpw)
       (fun hp => by
         have hs : sign (itpAlign labX labY) ≠ 1 := it_parity_ne.1 hp
-        have hv : itcSig labX labY a = (itpAlign labX labY) * (itcT labX a) := by rw [itcSig, if_neg hs]
+        have hv : itcSig labX labY a = (itpAlign labX labY) * (itcT labX a) := by rw [itcSig, ite_eq_right hs]
         rw [hv]
         exact StDC.call (StDC.mk2 p8 p5 (by omega) hW4) (compose_spec hcmp (itpAlign labX labY) (itcT labX a)) (by omega))
       (fun hp => by
         have hs : sign (itpAlign labX labY) = 1 := by by_contra h; exact it_parity_ne.2 h hp
-        have hv : itcSig labX labY a = (itpAlign labX labY) := by rw [itcSig, if_pos hs]
+        have hv : itcSig labX labY a = (itpAlign labX labY) := by rw [itcSig, ite_eq_left hs]
         rw [hv]; exact p8) (by omega)
     set E10 := E9 ++ [encPerm (itcSig labX labY a)]
     have r10 : StDC P E10 (.var 10) (encPerm (itcSig labX labY a)) 1 0 W := StDC.var' rfl (by omega)
@@ -302,11 +302,11 @@ theorem it_c1_spec {P : Program} {f dat chk fnd ft swt gen sch cmp par : ℕ}
     (fun hC => by
       have hC' : C = true := by
         by_contra h; rw [Bool.not_eq_true] at h; rw [h] at hC; exact hC rfl
-      rw [hout, if_pos hC']; exact hthen)
+      rw [hout, ite_eq_left hC']; exact hthen)
     (fun hC => by
       have hC' : ¬ C = true := by
         intro h; rw [h] at hC; exact absurd hC (by decide)
-      rw [hout, if_neg hC']; exact StDC.nil hW4)
+      rw [hout, ite_eq_right hC']; exact StDC.nil hW4)
     (by rw [hout]; split_ifs; exacts [hlcw, hnil])
   have hw' : (Val.list ((itcOsM hlX labY ha E₀ (itcMs labX a)).map
       fun o => lcOv (o.1 : Perm (Fin q)) o.2.2)).wt ≤ W := by

@@ -200,7 +200,7 @@ theorem hnfEuclid_spec (k : Fin n) {m : ℤ} (hm : 0 < m) :
       · simp [ha', hnfRed, show ¬ (k : ℕ) < j by omega, (hp.low j hj).1, (hp.low j hj).2]
       · rw [hkey]
         exact ⟨Int.emod_nonneg _ hg, (Int.emod_lt_of_pos _ hgpos).trans hp.gkey.2⟩
-      · simp only [ha', hnfRed, if_pos hj]
+      · simp only [ha', hnfRed, ite_eq_left hj]
         exact ⟨Int.emod_nonneg _ hm.ne', Int.emod_lt_of_pos _ hm⟩
     obtain ⟨h1, h2, h3⟩ := ih _ hlt g a' rfl hp'
     refine ⟨h1, h2, h3.trans ?_⟩
@@ -382,7 +382,7 @@ theorem hnfStep_inv (k : Fin n) {m : ℤ} (hm : 0 < m) {L : Submodule ℤ (Fin n
           simp only [hnfRed_key]
           rw [mul_comm, ← Int.emod_def]
           exact ⟨Int.emod_nonneg _ hak.1.ne', Int.emod_lt_of_pos _ hak.1⟩
-      · simp only [hnfRed, if_pos (show (k : ℕ) < j by omega)]
+      · simp only [hnfRed, ite_eq_left (show (k : ℕ) < j by omega)]
         exact ⟨Int.emod_nonneg _ hm.ne', Int.emod_lt_of_pos _ hm⟩
     · -- the new pivot row
       have hik' : (i : ℕ) = k := by omega
@@ -483,7 +483,7 @@ theorem hnfModMat_spec {m : ℤ} (hm : 0 < m) (M : Matrix (Fin n) (Fin n) ℤ)
     rw [← hspan, hnfSpan]
     congr 1
     ext v
-    simp only [Set.mem_range, Set.mem_setOf_eq, List.mem_iff_getElem]
+    simp only [Set.mem_range, Set.mem_ofPred_eq, List.mem_iff_getElem]
     constructor
     · rintro ⟨i, rfl⟩; exact ⟨i, by omega, (hget i).symm⟩
     · rintro ⟨i, hi, rfl⟩; exact ⟨⟨i, by omega⟩, hget ⟨i, by omega⟩⟩

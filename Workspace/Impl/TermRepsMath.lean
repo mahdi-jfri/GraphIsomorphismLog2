@@ -83,13 +83,13 @@ theorem tmRpAdd_of_cov {y : G} {reps : List G} (h : TmRpCov R reps y) :
   classical
   obtain ⟨r', hr', hy⟩ := h
   unfold tmRpAdd
-  rw [if_pos (List.any_eq_true.2 ⟨r', hr', decide_eq_true hy⟩)]
+  rw [ite_eq_left (List.any_eq_true.2 ⟨r', hr', decide_eq_true hy⟩)]
 
 theorem tmRpAdd_of_not_cov {y : G} {reps : List G} (h : ¬ TmRpCov R reps y) :
     tmRpAdd R y reps = reps ++ [y] := by
   classical
   unfold tmRpAdd
-  rw [if_neg]
+  rw [ite_eq_right]
   intro ha
   obtain ⟨r', hr', hy⟩ := List.any_eq_true.1 ha
   exact h ⟨r', hr', of_decide_eq_true hy⟩
@@ -214,7 +214,7 @@ theorem tmRp_mk_eq_iff (a b : H) :
 theorem tmRpQ_eq_iff {a b : G} (ha : a ∈ H) (hb : b ∈ H) :
     tmRpQ H R a = tmRpQ H R b ↔ a * b⁻¹ ∈ R := by
   unfold tmRpQ
-  rw [dif_pos ha, dif_pos hb]
+  rw [dite_eq_left ha, dite_eq_left hb]
   exact tmRp_mk_eq_iff ⟨a, ha⟩ ⟨b, hb⟩
 
 theorem tmRpQuot_nodup {reps : List G} (hsub : ∀ r ∈ reps, r ∈ H)
@@ -305,7 +305,7 @@ theorem tmRp_final [Finite G] {gs : List G}
       have key := (tmRp_mk_eq_iff (R := R) ⟨r, h.sub r hr⟩ (z⁻¹)).2
       simp only [inv_inv] at key
       unfold tmRpQ
-      rw [dif_pos (h.sub r hr)]
+      rw [dite_eq_left (h.sub r hr)]
       exact key (by simpa using R.inv_mem hzr)
 
 end final

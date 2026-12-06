@@ -94,7 +94,7 @@ theorem palfy_stab_irr (hH : palfyIrr H) (hR : PalfyAlg H R) {e : Module.End K V
   have hU' : palfyInv (palfyStab H e) U' := palfyInv_map _ hU
   have heW : ∀ w ∈ LinearMap.range e, e w = w := by
     rintro _ ⟨v, rfl⟩
-    rw [← Module.End.mul_apply, he.2.1.eq]
+    rw [← mul_apply_eq_comp, he.2.1.eq]
   have hU'W : U' ≤ LinearMap.range e := by
     rintro _ ⟨u, -, rfl⟩
     exact u.2
@@ -113,18 +113,18 @@ theorem palfy_stab_irr (hH : palfyIrr H) (hR : PalfyAlg H R) {e : Module.End K V
       rintro _ ⟨h, hh, u, hu, rfl⟩
       change e ((h : Module.End K V) u) ∈ U'
       by_cases hs : (h : Module.End K V) * e = e * (h : Module.End K V)
-      · rw [← Module.End.mul_apply, ← hs, Module.End.mul_apply, heW u (hU'W hu)]
+      · rw [← mul_apply_eq_comp, ← hs, mul_apply_eq_comp, heW u (hU'W hu)]
         exact hU' h ⟨hh, hs⟩ u hu
       · have hne : (h : Module.End K V) * e * ((h⁻¹ : (Module.End K V)ˣ) : Module.End K V) ≠ e :=
           fun h1 => hs ((palfy_conj_eq_iff h e).mp h1)
         have h0 := palfy_minIdem_mul hR he (palfy_minIdem_conj hR hh he) hne.symm
         have : e ((h : Module.End K V) u) = (e * ((h : Module.End K V) * e *
             ((h⁻¹ : (Module.End K V)ˣ) : Module.End K V))) ((h : Module.End K V) u) := by
-          simp only [Module.End.mul_apply]
+          simp only [mul_apply_eq_comp]
           congr 1
           change _ = (h : Module.End K V) (e ((((h⁻¹ * h : (Module.End K V)ˣ)) :
             Module.End K V) u))
-          rw [inv_mul_cancel, Units.val_one, Module.End.one_apply, heW u (hU'W hu)]
+          rw [inv_mul_cancel, Units.val_one, one_apply_eq_self, heW u (hU'W hu)]
         rw [this, h0]
         exact zero_mem _
     exact this hy
@@ -201,11 +201,11 @@ theorem palfy_prod_card_le (hR : PalfyAlg H R) :
     intro f
     rw [map_sum, Finset.sum_eq_single e']
     · obtain ⟨v, hv⟩ := (f e').2
-      rw [← hv, ← Module.End.mul_apply,
+      rw [← hv, ← mul_apply_eq_comp,
         ((Set.Finite.mem_toFinset _).mp e'.2).2.1.eq]
     · intro b _ hb
       obtain ⟨v, hv⟩ := (f b).2
-      rw [← hv, ← Module.End.mul_apply, palfy_minIdem_mul hR ((Set.Finite.mem_toFinset _).mp e'.2)
+      rw [← hv, ← mul_apply_eq_comp, palfy_minIdem_mul hR ((Set.Finite.mem_toFinset _).mp e'.2)
         ((Set.Finite.mem_toFinset _).mp b.2) (fun h => hb (Subtype.ext h).symm)]
       rfl
     · intro h; exact absurd (Finset.mem_univ _) h
@@ -230,10 +230,10 @@ theorem palfy_imprimitive [Finite K] [Finite V] [Nontrivial V] {E : ℕ} (ih : P
   -- the pieces
   let G : (e : T) → Subgroup (Module.End K (LinearMap.range e.1))ˣ := fun e =>
     palfyResGrp (palfyStab H e.1) _ (palfyStab_inv H e.1)
-  have hGsolv : ∀ e : T, IsSolvable (G e) := by
+  have hGsolv : ∀ e : T, Group.IsSolvable (G e) := by
     intro e
     haveI : Group.IsSolvable (palfyStab H e.1) :=
-      solvable_of_solvable_injective (Subgroup.inclusion_injective (palfyStab_le H e.1))
+      Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective (palfyStab_le H e.1))
     exact palfyResGrp_solvable _ _ _
   have hWne : ∀ e : T, Nontrivial (LinearMap.range e.1) := by
     intro e
@@ -258,8 +258,8 @@ theorem palfy_imprimitive [Finite K] [Finite V] [Nontrivial V] {E : ℕ} (ih : P
       rintro ⟨v, rfl⟩
       obtain ⟨u, hu⟩ := hw
       apply hw0'
-      have h1 : e.1 (e.1 v) = e.1 v := by rw [← Module.End.mul_apply, (hP e).2.1.eq]
-      rw [← h1, ← hu, ← Module.End.mul_apply,
+      have h1 : e.1 (e.1 v) = e.1 v := by rw [← mul_apply_eq_comp, (hP e).2.1.eq]
+      rw [← h1, ← hu, ← mul_apply_eq_comp,
         palfy_minIdem_mul hR (hP e) (hP e') (fun h => he' (Subtype.ext h).symm)]
       rfl
     have := Nat.card_le_card_of_injective _ (Subtype.val_injective (p := (· ∈ LinearMap.range e.1)))
@@ -279,7 +279,7 @@ theorem palfy_imprimitive [Finite K] [Finite V] [Nontrivial V] {E : ℕ} (ih : P
   set φ := palfyPermHom hR
   have hS : Nat.card φ.range ^ 3 ≤ 24 ^ (Fintype.card T - 1) := by
     have := solvOrder_bound (α := T) (by rw [Nat.card_eq_fintype_card]; omega) φ.range
-      (solvable_of_surjective φ.rangeRestrict_surjective)
+      (Group.isSolvable_of_surjective φ.rangeRestrict_surjective)
     rwa [Nat.card_eq_fintype_card (α := T)] at this
   -- the kernel
   have hL : Nat.card φ.ker ≤ ∏ e : T, Nat.card (G e) := by
@@ -318,7 +318,7 @@ theorem palfy_imprimitive [Finite K] [Finite V] [Nontrivial V] {E : ℕ} (ih : P
         ← pow_succ']
       congr 2
       omega
-    _ ≤ ∏ e : T, Nat.card (LinearMap.range e.1) ^ E := Finset.prod_le_prod' (fun e _ => hGbound e)
+    _ ≤ ∏ e : T, Nat.card (LinearMap.range e.1) ^ E := Finset.prod_le_prod (fun e _ => hGbound e)
     _ = (∏ e : T, Nat.card (LinearMap.range e.1)) ^ E := Finset.prod_pow _ _ _
     _ ≤ Nat.card V ^ E := Nat.pow_le_pow_left hprodW E
 

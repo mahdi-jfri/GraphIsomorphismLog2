@@ -83,7 +83,7 @@ theorem itcs_bal_all (X : PairCfg q) (x₀ : Fin q) (hx : x₀ ∈ X.fiber) :
       decide (∀ i, ((colorClass X.coloring false (X.idx hx) i).card : ℝ) ≤ etaB * X.fiber.card) := by
   apply Bool.eq_iff_iff.2
   simp only [List.all_eq_true, List.mem_map, forall_exists_index, and_imp,
-    forall_apply_eq_imp_iff₂, itcsBTQ, dif_pos (Fin.isLt _), decide_eq_true_eq]
+    forall_apply_eq_imp_iff₂, itcsBTQ, dite_eq_left (Fin.isLt _), decide_eq_true_eq]
   rw [itcs_bal_test X x₀ hx]
   simp only [itci_mem_fl]
 
@@ -101,7 +101,7 @@ theorem itcs_bal_all_prog {Pg : Program} {all f Ct : ℕ}
     (xs := (itciFl X.fiber).map fun a => Val.nat a.val) (q := itcsBTQ X x₀)
     (B := fun _ => Ct) (fun a ha => by
       obtain ⟨i, hi, rfl⟩ := List.mem_map.1 ha
-      simpa only [itcsBTQ, dif_pos i.isLt] using hf i (itci_mem_fl.1 hi))
+      simpa only [itcsBTQ, dite_eq_left i.isLt] using hf i (itci_mem_fl.1 hi))
   simpa only [List.map_map, Function.comp_def, List.map_const', List.sum_replicate, List.length_map, itciFl_length,
     itcqFV, natList, smul_eq_mul] using h
 

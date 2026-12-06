@@ -39,13 +39,13 @@ theorem normModeCall_specD {Pg : Program} {F : Funs} {env : List Val}
   subst hy'
   cases b with
   | false =>
-    simp only [Bool.toNat_false, if_pos rfl]
+    simp only [Bool.toNat_false, ite_eq_left rfl]
     change FunAll Pg F.cont sv (ChildPost Bc S en) at hcall
     refine (call_childD hs hcall).mono fun u cu hu => ?_
     obtain ⟨c, hA, hc, hcu⟩ := hu
     exact ⟨c, hA, hc, by omega⟩
   | true =>
-    simp only [Bool.toNat_true, Nat.one_ne_zero, if_false]
+    simp only [Bool.toNat_true, Nat.one_ne_zero, ite_false]
     change FunAll Pg F.giant (.list [sv, lv]) (ChildPost Bc S en) at hcall
     have h1 : EvalAll Pg env (.call F.giant (mk2 se le)) (fun u cu => ∃ cb' : ℕ,
         AnsC en u S.answer ∧ (cb' : ℝ) ≤ Bc S ∧

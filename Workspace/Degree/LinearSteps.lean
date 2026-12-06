@@ -78,8 +78,8 @@ theorem deg_imprimitive [Finite K] [Finite V] [Nontrivial V] {D E : ℕ} (hD : 6
       rintro ⟨v, rfl⟩
       obtain ⟨u, hu⟩ := hw
       apply hw0'
-      have h1 : e.1 (e.1 v) = e.1 v := by rw [← Module.End.mul_apply, (hP e).2.1.eq]
-      rw [← h1, ← hu, ← Module.End.mul_apply,
+      have h1 : e.1 (e.1 v) = e.1 v := by rw [← mul_apply_eq_comp, (hP e).2.1.eq]
+      rw [← h1, ← hu, ← mul_apply_eq_comp,
         palfy_minIdem_mul hR (hP e) (hP e') (fun h => he' (Subtype.ext h).symm)]
       rfl
     have := Nat.card_le_card_of_injective _ (Subtype.val_injective (p := (· ∈ LinearMap.range e.1)))
@@ -140,7 +140,7 @@ theorem deg_imprimitive [Finite K] [Finite V] [Nontrivial V] {D E : ℕ} (hD : 6
         ← pow_succ']
       congr 2
       omega
-    _ ≤ ∏ e : T, Nat.card (LinearMap.range e.1) ^ E := Finset.prod_le_prod' (fun e _ => hGbound e)
+    _ ≤ ∏ e : T, Nat.card (LinearMap.range e.1) ^ E := Finset.prod_le_prod (fun e _ => hGbound e)
     _ = (∏ e : T, Nat.card (LinearMap.range e.1)) ^ E := Finset.prod_pow _ _ _
     _ ≤ Nat.card V ^ E := Nat.pow_le_pow_left hprodW E
 

@@ -62,22 +62,22 @@ theorem domKer_inv {X : Type*} {S : State Ω C} (c : S.dom → X)
     (if h : v ∈ S.dom then some (c ⟨v, h⟩) else none) =
       (if h : w ∈ S.dom then some (c ⟨w, h⟩) else none)
   by_cases hv : v ∈ S.dom <;> by_cases hw : w ∈ S.dom
-  · rw [dif_pos ((hmem v).2 hv), dif_pos ((hmem w).2 hw), dif_pos hv, dif_pos hw,
+  · rw [dite_eq_left ((hmem v).2 hv), dite_eq_left ((hmem w).2 hw), dite_eq_left hv, dite_eq_left hw,
       Option.some_inj, Option.some_inj]
     exact hc' ⟨v, hv⟩ ⟨w, hw⟩
-  · rw [dif_pos ((hmem v).2 hv), dif_neg (fun h => hw ((hmem w).1 h)), dif_pos hv, dif_neg hw]
+  · rw [dite_eq_left ((hmem v).2 hv), dite_eq_right (fun h => hw ((hmem w).1 h)), dite_eq_left hv, dite_eq_right hw]
     simp
-  · rw [dif_neg (fun h => hv ((hmem v).1 h)), dif_pos ((hmem w).2 hw), dif_neg hv, dif_pos hw]
+  · rw [dite_eq_right (fun h => hv ((hmem v).1 h)), dite_eq_left ((hmem w).2 hw), dite_eq_right hv, dite_eq_left hw]
     simp
-  · rw [dif_neg (fun h => hv ((hmem v).1 h)), dif_neg (fun h => hw ((hmem w).1 h)),
-      dif_neg hv, dif_neg hw]
+  · rw [dite_eq_right (fun h => hv ((hmem v).1 h)), dite_eq_right (fun h => hw ((hmem w).1 h)),
+      dite_eq_right hv, dite_eq_right hw]
 
 theorem domKer_r_of_mem {X : Type*} {S : State Ω C} (c : S.dom → X) {v w : Ω}
     (hv : v ∈ S.dom) (hw : w ∈ S.dom) : (S.domKer c).r v w ↔ c ⟨v, hv⟩ = c ⟨w, hw⟩ := by
   classical
   change (if h : v ∈ S.dom then some (c ⟨v, h⟩) else none) =
       (if h : w ∈ S.dom then some (c ⟨w, h⟩) else none) ↔ _
-  rw [dif_pos hv, dif_pos hw, Option.some_inj]
+  rw [dite_eq_left hv, dite_eq_left hw, Option.some_inj]
 
 end State
 

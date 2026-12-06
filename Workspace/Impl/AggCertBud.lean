@@ -85,7 +85,7 @@ theorem CpEB.ite {c t e : Expr} {x cc Ct Ce : ℕ} {Q : Val → Prop} (hc : Det 
     simp only [↓reduceIte]
     exact EvalAll.mono (he rfl) fun w cb h' =>
       ⟨h'.1, h'.2.1, by have := h'.2.2; have := h'.2.1; omega⟩
-  · simp only [if_neg hx]
+  · simp only [ite_eq_right hx]
     exact EvalAll.mono (ht hx) fun w cb h' =>
       ⟨h'.1, h'.2.1, by have := h'.2.2; have := h'.2.1; omega⟩
 

@@ -28,10 +28,10 @@ theorem palfyCR_of_coprime [Finite V] (P : Subgroup (Module.End K V)ˣ) [Finite 
   haveI : Fintype P := Fintype.ofFinite P
   intro W hW
   obtain ⟨W₀, hc⟩ := Submodule.exists_isCompl W
-  let π : V →ₗ[K] V := W.subtype ∘ₗ Submodule.linearProjOfIsCompl W W₀ hc
-  have hπW : ∀ v, π v ∈ W := fun v => (Submodule.linearProjOfIsCompl W W₀ hc v).2
+  let π : V →ₗ[K] V := W.subtype ∘ₗ Submodule.projectionOnto W W₀ hc
+  have hπW : ∀ v, π v ∈ W := fun v => (Submodule.projectionOnto W W₀ hc v).2
   have hπid : ∀ w ∈ W, π w = w := fun w hw => by
-    exact congrArg Subtype.val (Submodule.linearProjOfIsCompl_apply_left hc ⟨w, hw⟩)
+    exact congrArg Subtype.val (Submodule.projectionOnto_apply_left hc ⟨w, hw⟩)
   let ρ₀ : Module.End K V :=
     ∑ g : P, ((g : (Module.End K V)ˣ) : Module.End K V) * π *
       (((g⁻¹ : P) : (Module.End K V)ˣ) : Module.End K V)
@@ -56,8 +56,8 @@ theorem palfyCR_of_coprime [Finite V] (P : Subgroup (Module.End K V)ˣ) [Finite 
         (((g⁻¹ : P) : (Module.End K V)ˣ) : Module.End K V)) w = w := by
       intro g
       have hgw : (((g⁻¹ : P) : (Module.End K V)ˣ) : Module.End K V) w ∈ W := hW _ (g⁻¹).2 _ hw
-      simp only [Module.End.mul_apply]
-      rw [hπid _ hgw, ← Module.End.mul_apply, ← Units.val_mul, ← Subgroup.coe_mul]
+      simp only [mul_apply_eq_comp]
+      rw [hπid _ hgw, ← mul_apply_eq_comp, ← Units.val_mul, ← Subgroup.coe_mul]
       simp
     rw [Finset.sum_congr rfl fun g _ => this g, Finset.sum_const, Finset.card_univ,
       Nat.card_eq_fintype_card, Nat.cast_smul_eq_nsmul]
@@ -70,7 +70,7 @@ theorem palfyCR_of_coprime [Finite V] (P : Subgroup (Module.End K V)ˣ) [Finite 
   rw [LinearMap.mem_ker] at hv ⊢
   have h1 : (c • ρ₀) (((p : (Module.End K V)ˣ) : Module.End K V) v) =
       c • (ρ₀ * ((p : (Module.End K V)ˣ) : Module.End K V)) v := rfl
-  rw [h1, ← hcomm ⟨p, hp⟩, Module.End.mul_apply, ← map_smul]
+  rw [h1, ← hcomm ⟨p, hp⟩, mul_apply_eq_comp, ← map_smul]
   have h2 : c • ρ₀ v = 0 := hv
   rw [h2, map_zero]
 

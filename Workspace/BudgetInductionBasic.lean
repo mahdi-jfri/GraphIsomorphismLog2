@@ -14,10 +14,10 @@ noncomputable def degreeAllowance (C : ℝ) (n : ℕ) : ℝ :=
   if n ≤ 2 then 0 else C * Real.log n - (C + 6)
 
 theorem allowance_small (C : ℝ) {n : ℕ} (hn : n ≤ 2) :
-    degreeAllowance C n = 0 := if_pos hn
+    degreeAllowance C n = 0 := ite_eq_left hn
 
 theorem allowance_large (C : ℝ) {n : ℕ} (hn : 3 ≤ n) :
-    degreeAllowance C n = C * Real.log n - (C + 6) := if_neg (by omega)
+    degreeAllowance C n = C * Real.log n - (C + 6) := ite_eq_right (by omega)
 
 theorem allowance_nonneg {C : ℝ} (hC : 128 ≤ C) (n : ℕ) :
     0 ≤ degreeAllowance C n := by

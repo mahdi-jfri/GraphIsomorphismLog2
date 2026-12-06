@@ -161,7 +161,7 @@ theorem transpFirst_spec {P : Program} {b tf : ℕ} (h : P.HasAt b (transpFirstF
   · have hi : els.findIdx q < els.length := by
       simp only [BinOp.eval, List.length_map] at hx; by_contra h; simp [h] at hx
     have hv : (els.find? q).toList.map encPerm = [encPerm els[els.findIdx q]] := by
-      rw [find?_eq_findIdx, dif_pos hi]; rfl
+      rw [find?_eq_findIdx, dite_eq_left hi]; rfl
     rw [hv]
     have dG := Det.get' (e1 [.nat (els.findIdx q)]) (Det.var' (P := P)
       (env := [.list vs, .nat (els.findIdx q)]) (i := 1) rfl)
@@ -174,7 +174,7 @@ theorem transpFirst_spec {P : Program} {b tf : ℕ} (h : P.HasAt b (transpFirstF
     omega
   · have hi : ¬ els.findIdx q < els.length := fun h => by simp [BinOp.eval, h] at hx
     have hv : (els.find? q).toList.map encPerm = [] := by
-      rw [find?_eq_findIdx, dif_neg hi]; rfl
+      rw [find?_eq_findIdx, dite_eq_right hi]; rfl
     rw [hv]
     exact Det.nil
   · have w6 : (Val.list vs).wt = W := rfl

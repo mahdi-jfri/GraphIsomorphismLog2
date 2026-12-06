@@ -37,23 +37,23 @@ theorem itcqOs_odd_some {X : PairCfg q} {σ₀ t : Perm (Fin q)} {S : List (Perm
   have hs : sign (σ₀ * t) = 1 := by
     rw [Perm.sign_mul, (itp_sign_cases σ₀).resolve_left hp, (itcqOdd_some ht).2]; decide
   have hr : itcqRep σ₀ S = some (σ₀ * t) := by
-    unfold itcqRep; rw [if_neg hp, ht]; rfl
+    unfold itcqRep; rw [ite_eq_right hp, ht]; rfl
   unfold itcqOs
   rw [hr]
-  simp only [dif_pos hs]
+  simp only [dite_eq_left hs]
   rfl
 
 theorem itcqOs_even {X : PairCfg q} {σ₀ : Perm (Fin q)} {S : List (Perm (Fin q))}
     (hp : sign σ₀ = 1) : itciOV (itcqOs X σ₀ S) = .list [lcOv σ₀ (itcqEG S)] := by
-  have hr : itcqRep σ₀ S = some σ₀ := by unfold itcqRep; rw [if_pos hp]
+  have hr : itcqRep σ₀ S = some σ₀ := by unfold itcqRep; rw [ite_eq_left hp]
   unfold itcqOs
   rw [hr]
-  simp only [dif_pos hp]
+  simp only [dite_eq_left hp]
   rfl
 
 theorem itcqOs_odd_none {X : PairCfg q} {σ₀ : Perm (Fin q)} {S : List (Perm (Fin q))}
     (hp : sign σ₀ ≠ 1) (ht : itcqOdd S = none) : itciOV (itcqOs X σ₀ S) = .list [] := by
-  have hr : itcqRep σ₀ S = none := by unfold itcqRep; rw [if_neg hp, ht]; rfl
+  have hr : itcqRep σ₀ S = none := by unfold itcqRep; rw [ite_eq_right hp, ht]; rfl
   unfold itcqOs
   rw [hr]
   rfl

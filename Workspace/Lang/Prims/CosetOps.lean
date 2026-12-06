@@ -262,7 +262,7 @@ theorem cosetInter_spec {P : Program} {b tf : ℕ} (h : P.HasAt b (cosetInterFun
   rotate_left
   · have hY0 : Y ≠ [] := fun h0 => by simp [h0] at hx
     have hv : interVal Y K = .list [encPerm (Y.head hY0), encGroup K] := by
-      unfold interVal; rw [dif_neg hY0]
+      unfold interVal; rw [dite_eq_right hY0]
     rw [hv]
     have dH := Det.get' (Det.var' (P := P) (env := env2) (i := 2) rfl) (Det.nat 0)
       (getElem?_zero_map_head hY0)
@@ -306,7 +306,7 @@ theorem cosetInter_spec {P : Program} {b tf : ℕ} (h : P.HasAt b (cosetInterFun
     simp only [mkGroupK] at h6 ⊢
     omega
   · have hY0 : Y = [] := by simpa using hx
-    have hv : interVal Y K = .list [] := by unfold interVal; rw [dif_pos hY0]
+    have hv : interVal Y K = .list [] := by unfold interVal; rw [dite_eq_left hY0]
     rw [hv]; exact Det.nil
   refine FunAll.intro he ((Det.letE dM (Det.letE dY dIte)).post fun cost hcost => ⟨hval, ?_⟩)
   clear dIte dL dY dM hFY hFK hMap

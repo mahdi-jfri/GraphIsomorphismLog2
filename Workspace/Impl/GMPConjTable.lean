@@ -126,7 +126,7 @@ theorem gmpConjTable_spec {P : Program} {hm : Membership} {b jm n : ℕ}
     have hw := wt_list_le (hs.map f)
     have hsum : ((hs.map f).map Val.wt).sum ≤ hs.length * (5 * (rs.length + 1) ^ 2) := by
       simpa only [List.length_map, smul_eq_mul] using
-        List.sum_le_card_nsmul ((hs.map f).map Val.wt) (5 * (rs.length + 1) ^ 2) (by
+        List.sum_le_length_nsmul ((hs.map f).map Val.wt) (5 * (rs.length + 1) ^ 2) (by
           intro x hx
           obtain ⟨h, _, rfl⟩ := List.mem_map.mp (by simpa only [List.map_map] using hx)
           exact hb h)

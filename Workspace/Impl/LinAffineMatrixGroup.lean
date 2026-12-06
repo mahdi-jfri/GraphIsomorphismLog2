@@ -90,8 +90,8 @@ theorem solvable_range_of_ker_le {G A B : Type*} [Group G] [Group A] [Group B]
   have hf : Function.Surjective f := fun ⟨_, g, rfl⟩ => ⟨QuotientGroup.mk g, rfl⟩
   letI : Group.IsSolvable ρ.range := hsol
   letI : Group.IsSolvable (G ⧸ ρ.ker) :=
-    solvable_of_solvable_injective (QuotientGroup.quotientKerEquivRange ρ).injective
-  exact solvable_of_surjective hf
+    Group.isSolvable_of_isSolvable_injective (QuotientGroup.quotientKerEquivRange ρ).injective
+  exact Group.isSolvable_of_surjective hf
 
 theorem linAffineGLRep_range_solvable {G : Type*} [Group G]
     (ρ : G →* Matrix.GeneralLinearGroup (Fin d) R) (c : G → Fin d → R)
@@ -131,12 +131,12 @@ theorem linAffineGLRep_range_solvable {G : Type*} [Group G]
       linAffineMatrix (ρ (h * g)).val (c (h * g))
     simp [map_mul, hc, hg, hh, Matrix.one_mulVec, add_comm]
   have : Group.IsSolvable π.ker := ⟨⟨1, by
-    rw [derivedSeries_one, eq_bot_iff]
+    rw [Subgroup.derivedSeries_one, eq_bot_iff]
     change ⁅(⊤ : Subgroup π.ker), ⊤⁆ ≤ ⊥
     rw [Subgroup.commutator_le]
     intro a _ b _
     rw [Subgroup.mem_bot, commutatorElement_def, hcomm a b, mul_inv_cancel_right, mul_inv_cancel]⟩⟩
   have : Group.IsSolvable ρ.range := hsol
-  exact solvable_of_ker_le_range π.ker.subtype π (fun x hx => ⟨⟨x, hx⟩, rfl⟩)
+  exact Group.isSolvable_of_ker_le_range π.ker.subtype π (fun x hx => ⟨⟨x, hx⟩, rfl⟩)
 
 end GI.Impl

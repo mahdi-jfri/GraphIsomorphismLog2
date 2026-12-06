@@ -48,7 +48,7 @@ theorem parSlot_ok {X : SimpleGraph (Fin n)} {ℓ : Fin n → ℕ} {r R : ℕ} (
   have h1 : ∃ s, parQ D ℓ r (fwd ℓ X) w s := ⟨slotE n D (par w), by
     simpa [parQ] using hpar w hw⟩
   obtain ⟨hi, hq⟩ := findIdx_finRange (parQ D ℓ r (fwd ℓ X) w) h1
-  have e : parSlot z ℓ r (fwd ℓ X) w = (slotE n D).symm ⟨_, hi⟩ := dif_pos hi
+  have e : parSlot z ℓ r (fwd ℓ X) w = (slotE n D).symm ⟨_, hi⟩ := dite_eq_left hi
   refine ⟨hi, ?_, ?_⟩
   · rw [e]
     simp [parNum]
@@ -144,9 +144,9 @@ theorem parTest_lv {P : Program} (hS : Sz n D) {ℓ : Fin n → ℕ} (hℓ : ∀
     intro b hb
     simp [hb]
   by_cases hl : ℓ q.1 = r
-  · rw [if_pos hl] at e1
+  · rw [ite_eq_left hl] at e1
     by_cases hi : (q.2 : ℕ) < (F q.1).length
-    · rw [if_pos hi] at c1
+    · rw [ite_eq_left hi] at c1
       obtain ⟨w0, ht⟩ : ∃ w0, tgt F q = some w0 := ⟨_, List.getElem?_eq_getElem hi⟩
       have ew := Lv.felem fu di (w := w0) ht
       have eq1 := Lv.arith (op := .eq)
@@ -157,13 +157,13 @@ theorem parTest_lv {P : Program} (hS : Sz n D) {ℓ : Fin n → ℕ} (hℓ : ∀
           omega)
       exact Lv.mono (e := parTestE) (Lv.ite_pos e1 (by omega)
         (Lv.ite_pos (e := .nat 0) c1 (by omega) eq1)) (by norm_num)
-    · rw [if_neg hi] at c1
+    · rw [ite_eq_right hi] at c1
       have ht : tgt F q = none := by
         simp [tgt, show (F q.1).length ≤ (q.2 : ℕ) by omega]
       rw [hval _ (by simp [parQ, ← hq, ht])]
       exact Lv.mono (e := parTestE) (Lv.ite_pos e1 (by omega)
         (Lv.ite_zero (t := _) c1 (n0 0 (by omega)))) (by norm_num)
-  · rw [if_neg hl] at e1
+  · rw [ite_eq_right hl] at e1
     rw [hval _ (by simp [parQ, ← hq, hl])]
     exact Lv.mono (e := parTestE) (Lv.ite_zero (t := _) e1 (n0 0 (by omega))) (by norm_num)
 

@@ -529,7 +529,7 @@ theorem Cst.bound_le (ks : Cst) (c : Child) {K₁ x L C₁ CL Cp Cq : ℝ} (hx :
   unfold Cst.bound
   cases c.giant
   · simpa using h3
-  · simp only [cond_true]
+  · simp only [Bool.cond_true]
     linarith
 
 /-- **The main theorem of the spine.** Under the operations, every call of the recursion returns the

@@ -39,7 +39,7 @@ theorem kref_card_image {α : Type} [Fintype α] [DecidableEq α] (f g : α → 
   have hφ : ∀ a, φ (g a) = f a := by
     intro a
     have h : ∃ a', g a' = g a := ⟨a, rfl⟩
-    simp only [φ, dif_pos h]
+    simp only [φ, dite_eq_left h]
     exact hfine _ _ h.choose_spec
   have himg : Finset.univ.image f = (Finset.univ.image g).image φ := by
     ext v

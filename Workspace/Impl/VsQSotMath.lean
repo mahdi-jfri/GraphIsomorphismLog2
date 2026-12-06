@@ -185,7 +185,7 @@ theorem vsQ_gens_ds : gens (vsQDs hα hK hL) = (⊤ : Subgroup (genGroup gs)).ma
   unfold gens vsQDs
   congr 1
   ext σ
-  simp only [List.mem_map, List.mem_attach, true_and, Set.mem_setOf_eq, Set.mem_image,
+  simp only [List.mem_map, List.mem_attach, true_and, Set.mem_ofPred_eq, Set.mem_image,
     Set.mem_preimage, Subtype.exists]
   constructor
   · rintro ⟨g, hg, rfl⟩
@@ -216,7 +216,7 @@ theorem vsQ_stab_gens (hpos : 0 < L.length) (hs : List (genGroup gs))
   apply le_antisymm
   · apply Subgroup.closure_le _ |>.mpr
     intro x hx
-    simp only [List.mem_map, Set.mem_setOf_eq] at hx
+    simp only [List.mem_map, Set.mem_ofPred_eq] at hx
     obtain ⟨h, hh, rfl⟩ := hx
     have : vsQRho hα hK hL h ∈ gens (hs.map (vsQRho hα hK hL)) :=
       Subgroup.subset_closure (List.mem_map_of_mem hh)

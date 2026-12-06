@@ -122,7 +122,7 @@ theorem john_genGroup_pair (gs : List (Perm (Fin n))) :
   apply le_antisymm
   · rw [Subgroup.closure_le]
     intro h hh
-    simp only [Set.mem_setOf_eq, List.mem_map, List.mem_cons] at hh
+    simp only [Set.mem_ofPred_eq, List.mem_map, List.mem_cons] at hh
     obtain ⟨g, hg | hg, rfl⟩ := hh
     · subst hg
       have h1 : johnPairPerm (1 : Perm (Fin n)) = 1 := map_one johnPairHom

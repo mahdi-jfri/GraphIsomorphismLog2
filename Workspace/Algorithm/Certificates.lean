@@ -103,7 +103,7 @@ theorem checkNewWindow_evalExact (S₀ : State Ω C) {A N : Subgroup (Perm Ω)} 
   classical
   have hVN : GI.Algorithm.Invariant N (V : Set Ω) := hV.mono hNA
   unfold checkNewWindow
-  rw [dif_pos hVN, Script.evalExact_bind, Script.evalExact_seqList, List.map_map]
+  rw [dite_eq_left hVN, Script.evalExact_bind, Script.evalExact_seqList, List.map_map]
   simp only [Function.comp_def, Script.evalExact_bind, Script.call, Script.evalExact,
     State.inherit_answer]
   rw [← answer_cover (ι := {τ // τ ∈ cosetReps A N}) (fun τ => τ.1) (fun _ => N)
@@ -154,12 +154,12 @@ theorem endpointScript_evalExact (S₀ : State Ω C) (x : Ω → C) (t : ℕ) :
     rw [endpointScript, Script.evalExact_bind, ih]
     have hinv := invariant_coe (inc_invariant phi x t)
     by_cases hV : increment phi (stage phi x t).1 (stage phi x t).2 = ∅
-    · simp only [hV, if_true, Script.evalExact]
+    · simp only [hV, ite_true, Script.evalExact]
       change stage phi x t = (automorphisms (grp phi x t) (mask x (inc phi x t)),
         win phi x t ∪ inc phi x t)
       have hV' : inc phi x t = ∅ := hV
       rw [hV', automorphisms_mask_empty, Finset.union_empty]
-    · simp only [hV, if_false, Script.evalExact_bind, Script.evalExact]
+    · simp only [hV, ite_false, Script.evalExact_bind, Script.evalExact]
       rw [checkNewWindow_evalExact S₀
         (show kernelIn phi (grp phi x t) ≤ grp phi x t from inf_le_left) hinv x]
       change (Subgroup.closure _, _) = (automorphisms (grp phi x t) (mask x (inc phi x t)), _)
@@ -210,16 +210,16 @@ theorem lockstepStep_evalExact (S₀ : State Ω C) (j : ℕ) (x y : Ω → C) (t
   have hV : GI.Algorithm.Invariant N (inc (phiT G π T) x j : Set Ω) :=
     (invariant_coe (inc_invariant (phiT G π T) x j)).mono hNA
   unfold lockstepStep
-  rw [dif_pos hV]
+  rw [dite_eq_left hV]
   simp only [Script.evalExact_bind, Script.call, Script.evalExact, State.inherit_answer]
   rw [lockstep_succ (G := G) (π := π)]
   have hcoset := lockstep_eq_coset hg₀
   rw [(automorphisms_J_eq (G := G) (π := π) x T j).1, (automorphisms_J_eq (G := G) (π := π) x T j).2] at hcoset
   ext g
-  simp only [Set.mem_smul_set, smul_eq_mul, Set.mem_setOf_eq, GI.Algorithm.answer,
+  simp only [Set.mem_smul_set, smul_eq_mul, Set.mem_ofPred_eq, GI.Algorithm.answer,
     Function.comp_apply]
   rw [hcoset]
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨n, ⟨hn, hnV⟩, rfl⟩
     exact ⟨⟨n, hn, rfl⟩, fun v hv => by rw [Perm.mul_apply]; exact hnV v hv⟩
@@ -269,7 +269,7 @@ theorem liftPerm_spec {τ : Perm S.dom} (h : τ ∈ S.domGroup) :
     ∃ hm : liftPerm S τ ∈ S.G, S.domHom ⟨liftPerm S τ, hm⟩ = τ := by
   classical
   unfold liftPerm
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact ⟨(Classical.choose h).2, Classical.choose_spec h⟩
 
 /-- The restriction to the domain of a set of elements of `G`. -/
@@ -315,7 +315,7 @@ theorem windowCall_answer {N : Subgroup (Perm S.dom)} (hN : N ≤ S.domGroup) {V
     rfl
   ext p
   simp only [restrictAns, windowCall, State.queryChild_answer, GI.Algorithm.answer,
-    Set.mem_setOf_eq, Function.comp_apply]
+    Set.mem_ofPred_eq, Function.comp_apply]
   constructor
   · rintro ⟨g, hg, ⟨hgL, hcol⟩, rfl⟩
     obtain ⟨_, hgN⟩ := State.mem_liftGroup.1 hgL
@@ -352,7 +352,7 @@ theorem checkNewWindowLift_evalExact (R : CosetRepFn S.dom) {A N : Subgroup (Per
   classical
   have hVN : GI.Algorithm.Invariant N (V : Set S.dom) := hV.mono hNA
   unfold checkNewWindowLift
-  rw [dif_pos hVN, Script.evalExact_bind, Script.evalExact_seqList, List.map_map]
+  rw [dite_eq_left hVN, Script.evalExact_bind, Script.evalExact_seqList, List.map_map]
   simp only [Function.comp_def, Script.evalExact_bind, Script.call, Script.evalExact]
   rw [← answer_cover (ι := {τ // τ ∈ R.reps A N}) (fun τ => τ.1) (fun _ => N)
     (fun τ => R.mem τ.2) (fun _ => hNA) ?_]
@@ -395,12 +395,12 @@ theorem endpointScriptLift_evalExact (hP : P' ≤ S.domGroup) (x : S.dom → C�
     rw [endpointScriptLift, Script.evalExact_bind, ih]
     have hinv := invariant_coe (inc_invariant phi x t)
     by_cases hV : increment phi (stage phi x t).1 (stage phi x t).2 = ∅
-    · simp only [hV, if_true, Script.evalExact]
+    · simp only [hV, ite_true, Script.evalExact]
       change stage phi x t = (automorphisms (grp phi x t) (mask x (inc phi x t)),
         win phi x t ∪ inc phi x t)
       have hV' : inc phi x t = ∅ := hV
       rw [hV', automorphisms_mask_empty, Finset.union_empty]
-    · simp only [hV, if_false, Script.evalExact_bind, Script.evalExact]
+    · simp only [hV, ite_false, Script.evalExact_bind, Script.evalExact]
       rw [checkNewWindowLift_evalExact S R ((grp_le phi x t).trans hP)
         (show kernelIn phi (grp phi x t) ≤ grp phi x t from inf_le_left) hinv x]
       change (Subgroup.closure _, _) = (automorphisms (grp phi x t) (mask x (inc phi x t)), _)
@@ -440,8 +440,8 @@ theorem endpointScriptLift_calls (htr : S.Transitive) (π : S.domGroup →* alte
     rw [endpointScriptLift_evalExact _ _ _ Pgrp_le]
     by_cases hV : increment (phiT S.domGroup π T) (stage (phiT S.domGroup π T) x t).1
         (stage (phiT S.domGroup π T) x t).2 = ∅
-    · simp only [hV, if_true]; trivial
-    · simp only [hV, if_false]
+    · simp only [hV, ite_true]; trivial
+    · simp only [hV, ite_false]
       refine Script.callsExact_bind _ _ ?_ trivial
       unfold checkNewWindowLift
       split_ifs with hW

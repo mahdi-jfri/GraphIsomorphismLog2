@@ -59,13 +59,13 @@ theorem palfy_exists_ker_of_nilpotent {y : Module.End K V} (hy : IsNilpotent y) 
       rw [show Nat.find hex - 1 + 1 = Nat.find hex by omega] at this
       exact this h0
   · have := Nat.find_spec hex
-    rwa [pow_succ', Module.End.mul_apply] at this
+    rwa [pow_succ', mul_apply_eq_comp] at this
 
 theorem palfy_pow_mem {y : Module.End K V} {W : Submodule K V} (hW : ∀ v ∈ W, y v ∈ W) (j : ℕ)
     {v : V} (hv : v ∈ W) : (y ^ j) v ∈ W := by
   induction j with
   | zero => simpa using hv
-  | succ j ih => rw [pow_succ', Module.End.mul_apply]; exact hW _ ih
+  | succ j ih => rw [pow_succ', mul_apply_eq_comp]; exact hW _ ih
 
 /-- Commuting nilpotent operators have a common nonzero kernel vector in every nonzero subspace
 they preserve. -/
@@ -97,7 +97,7 @@ theorem palfy_common_ker (s : Finset (Module.End K V)) (hs : ∀ x ∈ s, IsNilp
       refine ⟨hinv x (Finset.mem_insert_of_mem hx) v hv.1, ?_⟩
       have hxy := hc y (Finset.mem_insert_self y s) x (Finset.mem_insert_of_mem hx)
       change y (x v) = 0
-      rw [← Module.End.mul_apply, hxy, Module.End.mul_apply, LinearMap.mem_ker.mp hv.2,
+      rw [← mul_apply_eq_comp, hxy, mul_apply_eq_comp, LinearMap.mem_ker.mp hv.2,
         map_zero]
     obtain ⟨v, hv, hv0, hvs⟩ := ih hs' hc' _ hW' hinv'
     refine ⟨v, hv.1, hv0, ?_⟩
@@ -215,7 +215,7 @@ theorem palfy_exists_minIdem [Finite V] {H : Subgroup (Module.End K V)ˣ}
   change f' (g v) = g v
   rw [← hw]
   change f' ((f' * g) w) = (f' * g) w
-  rw [← Module.End.mul_apply, ← mul_assoc, hf'.eq]
+  rw [← mul_apply_eq_comp, ← mul_assoc, hf'.eq]
 
 theorem palfy_minIdem_mul {H : Subgroup (Module.End K V)ˣ}
     {R : Subalgebra K (Module.End K V)} (hR : PalfyAlg H R) {e e' : Module.End K V}

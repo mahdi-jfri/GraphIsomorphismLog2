@@ -77,7 +77,7 @@ theorem john_dedup {α β : Type} [DecidableEq β] (P : α → Bool) (F : α →
   | cons p l ih =>
     simp only [List.foldl_cons]
     by_cases hP : P p && !(acc0.any fun v => decide (v = F p))
-    · rw [if_pos hP]
+    · rw [ite_eq_left hP]
       simp only [Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false, decide_eq_true_eq]
         at hP
       have hnd : (acc0 ++ [F p]).Nodup :=
@@ -96,7 +96,7 @@ theorem john_dedup {α β : Type} [DecidableEq β] (P : α → Bool) (F : α →
         · exact Or.inl (Or.inl h)
         · exact Or.inl (Or.inr h.2.symm)
         · exact Or.inr ⟨q, hq, h⟩
-    · rw [if_neg hP]
+    · rw [ite_eq_right hP]
       refine ⟨(ih _ h0).1, fun v => ?_⟩
       rw [(ih _ h0).2]
       simp only [List.mem_cons]
@@ -211,8 +211,8 @@ theorem john_ind_inj (h : JohnHypG ι lab δ υ) {i j : Fin m} (he : johnInd ι 
   obtain ⟨T', hT', hiT', hjT'⟩ := john_exists_set h.one_le (by omega) i j hij
   have hR : #(insert i T') = k := by rw [card_insert_of_notMem hiT']; omega
   have h1 := congrArg (fun l => l.getD (ι.symm ⟨insert i T', hR⟩ : Fin n) 0) he
-  simp only [john_ind_getD, Equiv.apply_symm_apply, mem_insert_self, if_true] at h1
-  rw [if_neg (by simp [Ne.symm hij, hjT'])] at h1
+  simp only [john_ind_getD, Equiv.apply_symm_apply, mem_insert_self, ite_true] at h1
+  rw [ite_eq_right (by simp [Ne.symm hij, hjT'])] at h1
   exact one_ne_zero h1
 
 /-- The pair with index `p`. -/

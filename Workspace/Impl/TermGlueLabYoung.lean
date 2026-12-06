@@ -79,7 +79,7 @@ theorem tmGLSw_mem_aut {j j' : Fin q} (hjj : j ≠ j') {c : Perm B} (hc : y j �
   · subst hi; simpa using hc
   · by_cases hi' : i = j'
     · subst hi'
-      simp only [if_neg hi, ↓reduceIte, swap_apply_right]
+      simp only [ite_eq_right hi, ↓reduceIte, swap_apply_right]
       rw [← hc, Function.comp_assoc, Perm.coe_inv]
       simp
     · simp [hi, hi', swap_apply_of_ne_of_ne hi hi']

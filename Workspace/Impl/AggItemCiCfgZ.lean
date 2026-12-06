@@ -133,12 +133,12 @@ theorem itcq_rhB_spec {f : ℕ} (hf : P.funs[f]? = some itcqRhB) {n : ℕ} (a : 
       have e2 : GI.Machine.BinOp.div.eval (itciD n a ⟨t * (n + 1), hd⟩ : ℕ) (n + 1) =
           itcqRv a t := by
         simp only [GI.Machine.BinOp.eval]
-        rw [itcqRv, dif_pos hlt']
+        rw [itcqRv, dite_eq_left hlt']
         exact itcq_dec_val a ⟨t, hlt'⟩
       exact (StDC.arith e n1 e2 hv).mono (by omega) (by omega)
     · have hge : ¬ t < n := by
         intro h; simp [GI.Machine.BinOp.eval, h] at hz
-      have : itcqRv a t = t := by rw [itcqRv, dif_neg hge]
+      have : itcqRv a t = t := by rw [itcqRv, dite_eq_right hge]
       rw [this]
       exact A1
   exact StDC.funDet hf body (by omega)

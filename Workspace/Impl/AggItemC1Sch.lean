@@ -36,10 +36,10 @@ theorem itSchE_mem (t : Perm (Fin q)) (S : List (Perm (Fin q))) (g : Perm (Fin q
   · rintro ⟨j, hj, rfl⟩
     have hj' : j / 2 < S.length := by have := List.mem_range.1 hj; omega
     refine ⟨S[j / 2], List.getElem_mem hj', ?_⟩
-    rw [itSchE, dif_pos hj']
+    rw [itSchE, dite_eq_left hj']
     by_cases hs : sign S[j / 2] = 1
-    · left; refine ⟨hs, ?_⟩; rw [if_pos hs]; split_ifs <;> simp
-    · right; refine ⟨hs, ?_⟩; rw [if_neg hs]; split_ifs <;> simp
+    · left; refine ⟨hs, ?_⟩; rw [ite_eq_left hs]; split_ifs <;> simp
+    · right; refine ⟨hs, ?_⟩; rw [ite_eq_right hs]; split_ifs <;> simp
   · rintro ⟨s, hs, h⟩
     obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hs
     have e0 : (2 * i) / 2 = i := by omega
@@ -47,14 +47,14 @@ theorem itSchE_mem (t : Perm (Fin q)) (S : List (Perm (Fin q))) (g : Perm (Fin q
     have m0 : 2 * i ∈ List.range (2 * S.length) := List.mem_range.2 (by omega)
     have m1 : 2 * i + 1 ∈ List.range (2 * S.length) := List.mem_range.2 (by omega)
     have v0 : itSchE t S (2 * i) = if sign S[i] = 1 then S[i] else S[i] * t := by
-      rw [itSchE, dif_pos (by omega)]; simp only [e0]; split_ifs <;> simp_all
+      rw [itSchE, dite_eq_left (by omega)]; simp only [e0]; split_ifs <;> simp_all
     have v1 : itSchE t S (2 * i + 1) = if sign S[i] = 1 then t * S[i] * t else t * S[i] := by
-      rw [itSchE, dif_pos (by omega)]; simp only [e1]; split_ifs <;> first | rfl | omega
+      rw [itSchE, dite_eq_left (by omega)]; simp only [e1]; split_ifs <;> first | rfl | omega
     rcases h with ⟨h1, rfl | rfl⟩ | ⟨h1, rfl | rfl⟩
-    · exact ⟨_, m0, by rw [v0, if_pos h1]⟩
-    · exact ⟨_, m1, by rw [v1, if_pos h1]⟩
-    · exact ⟨_, m0, by rw [v0, if_neg h1]⟩
-    · exact ⟨_, m1, by rw [v1, if_neg h1]⟩
+    · exact ⟨_, m0, by rw [v0, ite_eq_left h1]⟩
+    · exact ⟨_, m1, by rw [v1, ite_eq_left h1]⟩
+    · exact ⟨_, m0, by rw [v0, ite_eq_right h1]⟩
+    · exact ⟨_, m1, by rw [v1, ite_eq_right h1]⟩
 
 /-- **The program's Schreier list generates the even part.** -/
 theorem itSchE_gens (t : Perm (Fin q)) (S : List (Perm (Fin q))) :
@@ -127,15 +127,15 @@ theorem it_schB_spec {P : Program} {f par cmp : ℕ} (hf : P.funs[f]? = some (it
       exact StDC.ite gM
         (fun hm => by
           have hv : itSchE t S j = t * s := by
-            rw [itSchE, dif_pos hj2, if_neg hp']; simp only [GI.Machine.BinOp.eval] at hm
-            rw [if_neg (by simpa using hm)]
+            rw [itSchE, dite_eq_left hj2, ite_eq_right hp']; simp only [GI.Machine.BinOp.eval] at hm
+            rw [ite_eq_right (by simpa using hm)]
           rw [hv]
           exact StDC.call (StDC.mk2 gT gs (h2 _ _ hT hs) (by omega)) (compose_spec hcmp t s)
             (by omega))
         (fun hm => by
           have hv : itSchE t S j = s * t := by
-            rw [itSchE, dif_pos hj2, if_neg hp']; simp only [GI.Machine.BinOp.eval] at hm
-            rw [if_pos hm]
+            rw [itSchE, dite_eq_left hj2, ite_eq_right hp']; simp only [GI.Machine.BinOp.eval] at hm
+            rw [ite_eq_left hm]
           rw [hv]
           exact StDC.call (StDC.mk2 gs gT (h2 _ _ hs hT) (by omega)) (compose_spec hcmp s t)
             (by omega)) (by omega))
@@ -145,8 +145,8 @@ theorem it_schB_spec {P : Program} {f par cmp : ℕ} (hf : P.funs[f]? = some (it
       exact StDC.ite gM
         (fun hm => by
           have hv : itSchE t S j = t * s * t := by
-            rw [itSchE, dif_pos hj2, if_pos hp']; simp only [GI.Machine.BinOp.eval] at hm
-            rw [if_neg (by simpa using hm)]
+            rw [itSchE, dite_eq_left hj2, ite_eq_left hp']; simp only [GI.Machine.BinOp.eval] at hm
+            rw [ite_eq_right (by simpa using hm)]
           rw [hv]
           have c1 := StDC.call (StDC.mk2 gT gs (h2 _ _ hT hs) (by omega)) (compose_spec hcmp t s)
             (by omega)
@@ -154,8 +154,8 @@ theorem it_schB_spec {P : Program} {f par cmp : ℕ} (hf : P.funs[f]? = some (it
             (compose_spec hcmp (t * s) t) (by omega))
         (fun hm => by
           have hv : itSchE t S j = s := by
-            rw [itSchE, dif_pos hj2, if_pos hp']; simp only [GI.Machine.BinOp.eval] at hm
-            rw [if_pos hm]
+            rw [itSchE, dite_eq_left hj2, ite_eq_left hp']; simp only [GI.Machine.BinOp.eval] at hm
+            rw [ite_eq_left hm]
           rw [hv]; exact gs) (by omega)) (by omega)
   refine StDC.funDet hf outer ?_
   have : 100 * (W + 1) ≤ 2 * 10 ^ 4 * (q + 1) ^ 4 := by omega

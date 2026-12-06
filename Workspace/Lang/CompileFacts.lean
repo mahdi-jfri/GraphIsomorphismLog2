@@ -94,7 +94,7 @@ theorem wp_sizeInto {q : GI.Machine.Program} {st : State} {r a : ℕ} {v : Val}
   | nat n =>
     rw [ValAt.nat_iff] at h
     apply GI.Machine.WP.cond
-    simp only [GI.Machine.evalExpr_load, GI.Machine.evalExpr_reg, h.1, if_true]
+    simp only [GI.Machine.evalExpr_load, GI.Machine.evalExpr_reg, h.1, ite_true]
     apply GI.Machine.WP.assign
     refine ⟨rfl, by simp, ?_⟩
     simp only [machine_simps, len_zero, show len 2 = 2 from rfl]
@@ -103,7 +103,7 @@ theorem wp_sizeInto {q : GI.Machine.Program} {st : State} {r a : ℕ} {v : Val}
   | list vs =>
     rw [ValAt.list_iff] at h
     apply GI.Machine.WP.cond
-    simp only [GI.Machine.evalExpr_load, GI.Machine.evalExpr_reg, h.1, one_ne_zero, if_false]
+    simp only [GI.Machine.evalExpr_load, GI.Machine.evalExpr_reg, h.1, one_ne_zero, ite_false]
     apply GI.Machine.WP.assign
     refine ⟨rfl, ?_, ?_⟩
     · simp only [machine_simps, h.2.2.1, size_list]

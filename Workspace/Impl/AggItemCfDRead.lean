@@ -114,8 +114,8 @@ theorem itCfD_blocks_spec {P : Program} {f mb rb rw rm ce N : ℕ}
       have hlenw : q < (natList V).wt := by
         have := length_lt_wt_list (V.map Val.nat); simpa [natList, hlen] using this
       by_cases he : V.getD b 0 = V.getD a 0
-      · simp only [if_pos he, wt_nat, GI.Machine.len_one]; omega
-      · simp only [if_neg he, wt_nat, GI.Machine.len_zero]; omega)
+      · simp only [ite_eq_left he, wt_nat, GI.Machine.len_one]; omega
+      · simp only [ite_eq_right he, wt_nat, GI.Machine.len_zero]; omega)
   have he : Val.list ((List.finRange q).map fun a : Fin q => natList
       ((List.finRange q).map fun b : Fin q => if V.getD b 0 = V.getD a 0 then 1 else 0)) =
       itCfDBlocks V q := by

@@ -188,7 +188,7 @@ theorem rcR_pi_spec (hgD : P.funs[I.gD]? = some rcRGetDF) (hf : P.funs[I.piF]? =
   have dite := rcRDW.ite (v := .nat R) dAB
     (fun hx => by
       have h1 : A = B := by by_contra h; exact hx (by simp [BinOp.eval, h])
-      have eR : R = A := by rw [hR, if_pos h1]
+      have eR : R = A := by rw [hR, ite_eq_left h1]
       rw [eR]; exact v3 [])
     (fun hx => by
       have h1 : A ≠ B := by intro h; simp [BinOp.eval, h] at hx
@@ -197,13 +197,13 @@ theorem rcR_pi_spec (hgD : P.funs[I.gD]? = some rcRGetDF) (hf : P.funs[I.piF]? =
           have h2 : A = z2.getD 1 0 ∨ A = z2.getD 2 0 := by
             by_contra h
             rw [not_or] at h
-            exact hx' (by simp only [BinOp.eval, if_neg h.1, if_neg h.2]; rfl)
-          have eR : R = A := by rw [hR, if_neg h1, if_pos h2]
+            exact hx' (by simp only [BinOp.eval, ite_eq_right h.1, ite_eq_right h.2]; rfl)
+          have eR : R = A := by rw [hR, ite_eq_right h1, ite_eq_left h2]
           rw [eR]; exact v3 [natList z2])
         (fun hx' => by
           have h2 : ¬ (A = z2.getD 1 0 ∨ A = z2.getD 2 0) := by
             rintro (h | h) <;> simp [BinOp.eval, h] at hx'
-          have eR : R = B := by rw [hR, if_neg h1, if_neg h2]
+          have eR : R = B := by rw [hR, ite_eq_right h1, ite_eq_right h2]
           rw [eR]; exact v4 [natList z2])))
   have dsub := rcRDW.arith (op := .sub) (z := R - k) dite
     (e0 [natList y1, natList z, .nat A, .nat B] 1 (.nat k) rfl) rfl

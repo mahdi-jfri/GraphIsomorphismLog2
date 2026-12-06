@@ -26,7 +26,7 @@ theorem itcs_bal_block (X : PairCfg q) (x₀ a : Fin q) (ha : a ∈ X.fiber) :
   simp only [itp_mem_blk, Finset.mem_filter]
   change (if b ∈ X.fiber then 2 * X.col x₀ b + 1 else 0) =
       (if a ∈ X.fiber then 2 * X.col x₀ a + 1 else 0) ↔ _
-  rw [if_pos ha]
+  rw [ite_eq_left ha]
   by_cases hb : b ∈ X.fiber
   · simp only [hb, ↓reduceIte, true_and]
     omega

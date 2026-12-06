@@ -96,7 +96,7 @@ theorem vsQPow_spec {M : Type*} [Monoid M] {P : Program} {f mul : ℕ}
         have dd := Det.ite_zero (t := .call mul (mk3 (arg 0) (arg 1) (arg 3))) dm
           (darg 3 [enc s] rfl)
         refine dd.mono ?_
-        simp only [V, t, Bool.false_eq_true, if_false] at *
+        simp only [V, t, Bool.false_eq_true, ite_false] at *
         omega
       | true =>
         have dc := Det.call (Det.mk3 (darg 0 [enc s] rfl) (darg 1 [enc s] rfl)

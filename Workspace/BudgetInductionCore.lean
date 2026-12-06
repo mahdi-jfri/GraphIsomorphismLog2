@@ -51,7 +51,7 @@ theorem natural_bound_of_primitive_steps {cutoff : ℕ} {C : ℝ}
     ∀ n, ∀ a : Fin n, (sigma cutoff a ⊤ : ℝ) ≤ degreeAllowance C n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro a
       by_contra hn
       have hfail := lt_of_not_ge hn

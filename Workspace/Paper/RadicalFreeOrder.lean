@@ -95,7 +95,7 @@ theorem par_radical_preimage_centralizers {B : Type u} [Fintype B]
       ((⨅ (i : ℕ) (_ : i < n) (_ : ¬ ⁅s (i + 1), s (i + 1)⁆ ≤ s i),
         GI.RadicalCentralizers.centPre (s (i + 1)) (s i) (hs.normal i)).comap
           (QuotientGroup.mk' (N.subgroupOf H))).map H.subtype := by
-  rw [radicalPreimage, dif_pos (inferInstance : (N.subgroupOf H).Normal),
+  rw [radicalPreimage, dite_eq_left (inferInstance : (N.subgroupOf H).Normal),
     par_radical_chief_centralizers hs]
 
 /-- **Corollary A.22, first step of the proof**: for `N ◁ H ≤ Sym(B)` with `N` transitive,

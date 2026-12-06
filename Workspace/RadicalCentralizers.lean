@@ -108,8 +108,8 @@ theorem solvable_centralizes {R : Subgroup Q} [R.Normal] [Group.IsSolvable R] {i
   set U := s (i + 1)
   set V := s i
   have hVU : V ≤ U := (hs.lt i hi).le
-  haveI : Group.IsSolvable (R ⊓ U : Subgroup Q) :=
-    solvable_of_solvable_injective (Subgroup.inclusion_injective (inf_le_left : R ⊓ U ≤ R))
+  have : Group.IsSolvable (R ⊓ U : Subgroup Q) :=
+    Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective (inf_le_left : R ⊓ U ≤ R))
   -- `M = (R ∩ U) V` is normal between `V` and `U`
   rcases hs.chief i hi ((R ⊓ U) ⊔ V) (Subgroup.sup_normal _ _) le_sup_right
       (sup_le inf_le_right hVU) with hM | hM
@@ -119,22 +119,22 @@ theorem solvable_centralizes {R : Subgroup Q} [R.Normal] [Group.IsSolvable R] {i
       h (Subgroup.commutator_mem_commutator hx hu)
   · -- `U ≤ (R ∩ U) V`: then `U ≤ D_k V` for every term `D_k` of the derived series of `R ∩ U`
     exfalso
-    let D : ℕ → Subgroup Q := fun k => (derivedSeries (R ⊓ U : Subgroup Q) k).map
+    let D : ℕ → Subgroup Q := fun k => (Subgroup.derivedSeries (R ⊓ U : Subgroup Q) k).map
       (R ⊓ U).subtype
     have hD : ∀ k, U ≤ D k ⊔ V := by
       intro k
       induction k with
       | zero =>
-        simp only [D, derivedSeries_zero, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
+        simp only [D, Subgroup.derivedSeries_zero, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
         exact hM.symm.le
       | succ k ih =>
         -- `⁅U, U⁆ V` is normal between `V` and `U`, and is not `V`
-        haveI : (⁅U, U⁆ ⊔ V).Normal := Subgroup.sup_normal _ _
+        have : (⁅U, U⁆ ⊔ V).Normal := Subgroup.sup_normal _ _
         rcases hs.chief i hi (⁅U, U⁆ ⊔ V) inferInstance le_sup_right
             (sup_le (Subgroup.commutator_le_left U U) hVU) with hW | hW
         · exact absurd (le_sup_left.trans hW.le) hna
         · have hDk : D (k + 1) = ⁅D k, D k⁆ := by
-            simp only [D, derivedSeries_succ, Subgroup.map_commutator]
+            simp only [D, Subgroup.derivedSeries_succ, Subgroup.map_commutator]
           calc U = ⁅U, U⁆ ⊔ V := hW.symm
             _ ≤ ⁅D k ⊔ V, D k ⊔ V⁆ ⊔ V := sup_le_sup_right (Subgroup.commutator_mono ih ih) _
             _ ≤ (⁅D k, D k ⊔ V⁆ ⊔ V) ⊔ V := sup_le_sup_right commutator_sup_le _
@@ -179,16 +179,16 @@ include hs in
 /-- The intersection is solvable: its restricted chief series has abelian factors. -/
 theorem centInter_solvable : Group.IsSolvable (centInter hs) := by
   set C := centInter hs
-  have key : ∀ k, k ≤ n → (derivedSeries C k).map C.subtype ≤ s (n - k) := by
+  have key : ∀ k, k ≤ n → (Subgroup.derivedSeries C k).map C.subtype ≤ s (n - k) := by
     intro k
     induction k with
     | zero => intro _; rw [Nat.sub_zero, hs.top]; exact le_top
     | succ k ih =>
       intro hk
       have h1 := ih (by omega)
-      have hsub : (derivedSeries C k).map C.subtype ≤ C := Subgroup.map_subtype_le _
+      have hsub : (Subgroup.derivedSeries C k).map C.subtype ≤ C := Subgroup.map_subtype_le _
       have heq : n - k = (n - (k + 1)) + 1 := by omega
-      rw [derivedSeries_succ, Subgroup.map_commutator]
+      rw [Subgroup.derivedSeries_succ, Subgroup.map_commutator]
       refine (Subgroup.commutator_mono (le_inf hsub h1) (le_inf hsub h1)).trans ?_
       rw [heq]
       exact centInter_factor hs (by omega)

@@ -500,7 +500,7 @@ theorem camTailG_spec {ho : GroupOrder} {hp : PointwiseStab} {hncl : NormalClosu
     have hlt : tb = true ∧ m + 1 < (k + 1) * (k + 1) := by
       by_contra hc
       exact ht0 (ht.mpr fun h1 h2 => hc ⟨h1, h2⟩)
-    rw [if_neg ht0]
+    rw [ite_eq_right ht0]
     refine (Det.snoc (Det.nil (P := P) (env := E8)) (Det.nat 2)).post fun cc hcc =>
       ⟨Or.inl ⟨hlt.1, by omega, rfl⟩, ?_⟩
     have hW2 : (Val.list ([] ++ [Val.nat 2])).wt ≤ 30 := by decide
@@ -518,7 +518,7 @@ theorem camTailG_spec {ho : GroupOrder} {hp : PointwiseStab} {hncl : NormalClosu
       (by clear * - q2 q4 q6 q7 q8 q9 q13 q42 q0; omega) cam_K0 ?_
     clear * - hcs1 hcN1 hcE1 hcL hco1 hcm1 hcA1 hck1 hct1 hcc hW2
     omega
-  · rw [if_pos ht0]
+  · rw [ite_eq_left ht0]
     have hgo : tb = true → (k + 1) ^ 2 < m + 2 := fun h1 => by
       have := ht.mp ht0 h1
       omega

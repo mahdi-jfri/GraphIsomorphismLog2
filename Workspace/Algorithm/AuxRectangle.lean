@@ -514,7 +514,7 @@ theorem sojItem_valid (O : RectOracle P S L) (ch : SojChoice) {X Y : PairCfg L.q
   have hnon := coloring_nontrivial hX false
   have hi₀ := X.emb_idx hx
   unfold sojItem
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   split_ifs with hp hbal hcert himp
   · refine objItem_valid (fun g hg => ?_) ?_
     · obtain ⟨hgG, hXY, hxy⟩ := hB g hg

@@ -51,7 +51,7 @@ theorem snfUpper_of_hermite {M : Matrix (Fin n) (Fin n) ℤ} (h : IsHermiteForm 
 theorem snf_trunc {k : ℕ} (hk : k ≤ n) (V H : Matrix (Fin n) (Fin n) ℤ) (hH : SnfUpper H)
     (i c : Fin n) (hc : (c : ℕ) < k) :
     (V * H) i c = ∑ m : Fin k, V i (Fin.castLE hk m) * H (Fin.castLE hk m) c := by
-  rw [mul_apply, ← Finset.sum_subset (Finset.subset_univ (Finset.univ.map (Fin.castLEEmb hk))),
+  rw [Matrix.mul_apply, ← Finset.sum_subset (Finset.subset_univ (Finset.univ.map (Fin.castLEEmb hk))),
     Finset.sum_map]
   · rfl
   · intro m _ hm
@@ -64,19 +64,19 @@ theorem snfLead_mul {k : ℕ} (hk : k ≤ n) (V H : Matrix (Fin n) (Fin n) ℤ) 
     snfLead k hk (V * H) = snfLead k hk V * snfLead k hk H := by
   ext i j
   simp only [snfLead, submatrix_apply]
-  rw [snf_trunc hk V H hH _ _ (by simp), mul_apply]
+  rw [snf_trunc hk V H hH _ _ (by simp), Matrix.mul_apply]
   rfl
 
 theorem snfLead_det_upper {k : ℕ} (hk : k ≤ n) {H : Matrix (Fin n) (Fin n) ℤ} (hH : SnfUpper H) :
     (snfLead k hk H).det = snfPre k hk H := by
-  rw [det_of_upperTriangular]
+  rw [det_of_isUpperTriangular]
   · rfl
   · intro i j hij
     exact hH _ _ hij
 
 theorem snfLead_det_lower {k : ℕ} (hk : k ≤ n) {N : Matrix (Fin n) (Fin n) ℤ} (hN : SnfLower N) :
     (snfLead k hk N).det = snfPre k hk N := by
-  rw [← det_transpose, det_of_upperTriangular]
+  rw [← det_transpose, det_of_isUpperTriangular]
   · rfl
   · intro i j hij
     exact hN _ _ hij
@@ -156,13 +156,13 @@ theorem snf_hnf_diag {N U H : Matrix (Fin n) (Fin n) ℤ} (hU : IsUnit U.det) (h
   obtain ⟨hlow, hdiag, hred⟩ := hHf
   have hcol : ∀ i l, N l l ∣ H i l := by
     intro i l
-    rw [hUN, mul_apply]
+    rw [hUN, Matrix.mul_apply]
     exact Finset.dvd_sum fun m _ => Dvd.dvd.mul_left (hdvd m l) _
   have hHpos : ∀ l, 0 < H l l := fun l => hdiag l l rfl
   have hle : ∀ l, N l l ≤ H l l := fun l => Int.le_of_dvd (hHpos l) (hcol l l)
-  have hdetH : H.det = ∏ l, H l l := det_of_upperTriangular fun i j hij => hlow i j hij
+  have hdetH : H.det = ∏ l, H l l := det_of_isUpperTriangular fun i j hij => hlow i j hij
   have hdetN : N.det = ∏ l, N l l := by
-    rw [← det_transpose, det_of_upperTriangular]
+    rw [← det_transpose, det_of_isUpperTriangular]
     · rfl
     · intro i j hij; exact hN j i hij
   have hu : U.det = 1 ∨ U.det = -1 := Int.isUnit_iff.mp hU
@@ -179,13 +179,13 @@ theorem snf_hnf_diag {N U H : Matrix (Fin n) (Fin n) ℤ} (hU : IsUnit U.det) (h
   rw [diagonal_apply]
   rcases lt_trichotomy (i : ℕ) l with hil | hil | hil
   · have hne : i ≠ l := fun h => by rw [h] at hil; exact lt_irrefl _ hil
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     obtain ⟨h0, h1⟩ := hred i l l hil rfl
     rw [heq l] at h1
     exact Int.eq_zero_of_dvd_of_nonneg_of_lt h0 h1 (hcol i l)
-  · rw [Fin.ext hil, if_pos rfl, heq]
+  · rw [Fin.ext hil, ite_eq_left rfl, heq]
   · have hne : i ≠ l := fun h => by rw [h] at hil; exact lt_irrefl _ hil
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     exact hlow i l hil
 
 end GI.Proved

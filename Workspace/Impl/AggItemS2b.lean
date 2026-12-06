@@ -173,9 +173,9 @@ theorem it_s2b_eq (Φ : Finset (Fin n)) (hΦ : 8 ≤ Φ.card) {κ : ℕ} (hκ : 
   refine List.ext_getElem (by simp [stL, hl]; omega) fun i h1 h2 => ?_
   simp only [stL, List.getElem_map, List.getElem_finRange, stSrc2b, Fin.cast_mk]
   by_cases hi : i < 8
-  · rw [dif_pos (by simpa using hi), List.getElem_append_left (by simp [hl]; omega),
+  · rw [dite_eq_left (by simpa using hi), List.getElem_append_left (by simp [hl]; omega),
       List.getElem_take, Finset.orderEmbOfFin_apply, Fin.getElem_fin]
-  · rw [dif_neg (by simpa using hi), List.getElem_append_right (by simp [hl]; omega),
+  · rw [dite_eq_right (by simpa using hi), List.getElem_append_right (by simp [hl]; omega),
       List.getElem_replicate, Finset.orderEmbOfFin_apply, Fin.getElem_fin]
 
 /-- On the sorted dominant orbit (a list of at least eight points): the first eight points, then

@@ -227,7 +227,7 @@ theorem nclLoop_facts {N : Subgroup (Perm (Fin n))} (A L₀ : List (Perm (Fin n)
       · exact hc hiL g hgA
     · -- round `k` found no entry, so `L` did not change
       have hk : ¬ k < (1 :: L).length := fun h => hiL (by omega)
-      have e : nclProc A L k = L := by unfold nclProc; rw [dif_neg hk]
+      have e : nclProc A L k = L := by unfold nclProc; rw [dite_eq_right hk]
       rw [e] at hi'
       exact absurd hi' hiL
 
@@ -252,7 +252,7 @@ theorem nclGens_mem {gs hs : List (Perm (Fin n))} {g : Perm (Fin n)} (hg : g ∈
 theorem gens_le_closure_nclGens (gs hs : List (Perm (Fin n))) :
     gens (gs ++ hs) ≤ Subgroup.closure {g | g ∈ nclGens gs hs} :=
   Subgroup.closure_mono fun g hg => by
-    simp only [Set.mem_setOf_eq, List.mem_append, nclGens, List.mem_cons] at hg ⊢
+    simp only [Set.mem_ofPred_eq, List.mem_append, nclGens, List.mem_cons] at hg ⊢
     tauto
 
 /-- The target is normalized by `⟨gs, hs⟩`. -/

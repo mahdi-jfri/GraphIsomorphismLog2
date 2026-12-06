@@ -227,7 +227,7 @@ theorem ssGet_set (T : List (SsSlot n)) (q : ℕ) (s : SsSlot n) (i : ℕ) (j : 
   by_cases h1 : q = i * n + (j : ℕ)
   · subst h1
     by_cases h2 : i * n + (j : ℕ) < T.length <;> simp [h2]
-  · rw [if_neg h1, if_neg (fun h => h1 h.1.symm)]
+  · rw [ite_eq_right h1, ite_eq_right (fun h => h1 h.1.symm)]
 
 section InsertSpec
 
@@ -252,7 +252,7 @@ theorem ssInsert_spec {st : SsState n} (hinv : SsInv B gs st) {es : List (Perm (
   · -- `g` sifts through: nothing changes
     have hthru : ssThru T B 0 g = true := (ssSiftR_stop T B 0 g []).mp hstop
     have heq : ssInsert B (T, prog) g ins0 = (T, prog) := by
-      unfold ssInsert; simp only [hsift, hstop, if_true]
+      unfold ssInsert; simp only [hsift, hstop, ite_true]
     rw [heq]
     exact ⟨⟨hlen, hwf, ⟨es, hes, hcons⟩, hplen⟩, SsLe.refl _, hthru, Or.inl ⟨hthru, rfl⟩⟩
   · -- `g` stops at level `k`
@@ -285,7 +285,7 @@ theorem ssInsert_spec {st : SsState n} (hinv : SsInv B gs st) {es : List (Perm (
       simpa using this
     have heq : ssInsert B (T, prog) g ins0 = (T.set q (some (r.1, idx)), prog ++ loc) := by
       unfold ssInsert
-      simp only [hsift, hstop, Nat.add_one_ne_zero, if_false, Nat.add_sub_cancel,
+      simp only [hsift, hstop, Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel,
         List.getElem?_eq_getElem hk]
       rw [hX1, List.nil_append]
     rw [heq]
@@ -294,14 +294,14 @@ theorem ssInsert_spec {st : SsState n} (hinv : SsInv B gs st) {es : List (Perm (
       intro i j'
       rw [ssGet_set]
       by_cases h : i = k ∧ j' = j
-      · obtain ⟨rfl, rfl⟩ := h; rw [if_pos ⟨hq.symm, hqT⟩, if_pos ⟨rfl, rfl⟩]
-      · rw [if_neg h, if_neg (fun h' => h (ss_slot_eq h'.1))]
+      · obtain ⟨rfl, rfl⟩ := h; rw [ite_eq_left ⟨hq.symm, hqT⟩, ite_eq_left ⟨rfl, rfl⟩]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h (ss_slot_eq h'.1))]
     have hold : SsLe T (T.set q (some (r.1, idx))) := by
       intro i j' e he
       rw [hgetT]
       by_cases h : i = k ∧ j' = j
       · obtain ⟨rfl, rfl⟩ := h; rw [hempty] at he; simp at he
-      · rw [if_neg h]; exact he
+      · rw [ite_eq_right h]; exact he
     have hlast : (es ++ vg)[idx]? = some r.1 := by
       have hll : loc.length = 1 + 2 * X.length := by
         rw [hloc, length_foldl_ssChain, List.length_singleton]
@@ -313,17 +313,17 @@ theorem ssInsert_spec {st : SsState n} (hinv : SsInv B gs st) {es : List (Perm (
       rw [hgetT] at he
       by_cases h : i = k ∧ j' = j
       · obtain ⟨rfl, rfl⟩ := h
-        rw [if_pos ⟨rfl, rfl⟩] at he
+        rw [ite_eq_left ⟨rfl, rfl⟩] at he
         cases he
         exact ⟨hk, hfix, rfl, by rw [hj]; exact hdiag⟩
-      · rw [if_neg h] at he; exact hwf.slot _ _ _ he
+      · rw [ite_eq_right h] at he; exact hwf.slot _ _ _ he
     · simp only; rw [slpEntries_append, hes, Option.bind_some, hvg]
     · -- consistent
       intro i j' e he
       rw [hgetT] at he
       by_cases h : i = k ∧ j' = j
-      · rw [if_pos h] at he; cases he; exact hlast
-      · rw [if_neg h] at he
+      · rw [ite_eq_left h] at he; cases he; exact hlast
+      · rw [ite_eq_right h] at he
         have h1 := hcons _ _ _ he
         rw [List.getElem?_append_left (List.getElem?_eq_some_iff.mp h1).1]
         exact h1
@@ -340,7 +340,7 @@ theorem ssInsert_spec {st : SsState n} (hinv : SsInv B gs st) {es : List (Perm (
       nlinarith
     · -- `g` sifts through now
       have := ssThru_of_stop (B := B) hold B.length 0 g [] (by omega) k hk
-        (by simpa using hstop) ⟨idx, by simp only [List.drop_zero, ← hr]; rw [hgetT, if_pos ⟨rfl, rfl⟩]⟩
+        (by simpa using hstop) ⟨idx, by simp only [List.drop_zero, ← hr]; rw [hgetT, ite_eq_left ⟨rfl, rfl⟩]⟩
       simpa using this
     · unfold ssFill
       rw [List.countP_set hqT]

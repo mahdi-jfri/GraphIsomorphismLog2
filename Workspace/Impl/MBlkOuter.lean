@@ -183,8 +183,8 @@ theorem mblkOuterF_spec {P : Program} {f mm cl rf gf tst : ℕ}
       simp only [ne_eq, Fin.val_inj]; rfl
     unfold mblkOuterStep
     by_cases h : ∃ x, mblkTry gs z lab b x ≠ mblkTry gs z lab b z
-    · rw [if_pos h, if_neg (by simp [e.mpr h])]; rfl
-    · rw [if_neg h, if_pos (by simp only [decide_eq_false (mt e.mp h)]; rfl)]
+    · rw [ite_eq_left h, ite_eq_right (by simp [e.mpr h])]; rfl
+    · rw [ite_eq_right h, ite_eq_left (by simp only [decide_eq_false (mt e.mp h)]; rfl)]
   rw [hv] at dt
   refine FunDet.intro hf ((Det.letE d1 (Det.letE d2 dt)).mono ?_)
   -- the cost

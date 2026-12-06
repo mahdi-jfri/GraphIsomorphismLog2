@@ -34,7 +34,7 @@ theorem forest_of_bounded_chain {cutoff : ℕ} (hcutoff : 5 ≤ cutoff) (C B : �
   classical
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
       intro H T a w hTne hT hsize chain
       cases chain with
       | stop H =>
@@ -90,7 +90,7 @@ theorem forest_of_bounded_chain {cutoff : ℕ} (hcutoff : 5 ≤ cutoff) (C B : �
             have htrees (i : I) (hi : i ∈ retained) :
                 (trees i).Valid T ∧ (trees i).region = i.val ∧
                   (weights i : ℝ) ≤ (sigma cutoff (reps i) L : ℝ) + (trees i).extraAllowance C B := by
-              simpa only [trees, dif_pos hi] using Classical.choose_spec (outcomes i hi)
+              simpa only [trees, dite_eq_left hi] using Classical.choose_spec (outcomes i hi)
             obtain ⟨t, ht, hregion, hcharge⟩ := assemble_forests C B (sigma cutoff a H : ℝ)
               T (orbitFinset H a) retained hnonempty trees
               (fun i => (weights i : ℝ)) (fun i => (sigma cutoff (reps i) L : ℝ))

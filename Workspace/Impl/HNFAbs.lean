@@ -42,7 +42,7 @@ theorem hnfAbsSum_succ {n : ℕ} (x : Fin n → ℤ) (i : ℕ) (hi : i < n) :
 theorem hnfAbsSum_le {n : ℕ} (x : Fin n → ℤ) (i : ℕ) {B : ℕ} (hB : ∀ j, (x j).natAbs ≤ B) :
     hnfAbsSum x i ≤ n * B := by
   unfold hnfAbsSum
-  have h := List.sum_le_card_nsmul (((List.finRange n).take i).map fun j => (x j).natAbs) B
+  have h := List.sum_le_length_nsmul (((List.finRange n).take i).map fun j => (x j).natAbs) B
     (fun y hy => by obtain ⟨j, -, rfl⟩ := List.mem_map.mp hy; exact hB j)
   simp only [List.length_map, List.length_take, List.length_finRange, smul_eq_mul] at h
   exact h.trans (Nat.mul_le_mul_right _ (min_le_right _ _))
@@ -50,7 +50,7 @@ theorem hnfAbsSum_le {n : ℕ} (x : Fin n → ℤ) (i : ℕ) {B : ℕ} (hB : ∀
 theorem hnfAbsSum_le_mul {n : ℕ} (x : Fin n → ℤ) (i : ℕ) {B : ℕ} (hB : ∀ j, (x j).natAbs ≤ B) :
     hnfAbsSum x i ≤ i * B := by
   unfold hnfAbsSum
-  have h := List.sum_le_card_nsmul (((List.finRange n).take i).map fun j => (x j).natAbs) B
+  have h := List.sum_le_length_nsmul (((List.finRange n).take i).map fun j => (x j).natAbs) B
     (fun y hy => by obtain ⟨j, -, rfl⟩ := List.mem_map.mp hy; exact hB j)
   simp only [List.length_map, List.length_take, List.length_finRange, smul_eq_mul] at h
   exact h.trans (Nat.mul_le_mul_right _ (min_le_left _ _))
@@ -196,7 +196,7 @@ def hnfMatAbsCost (Y : ℕ) : ℕ :=
 theorem hnfAbsTot_le (A : Matrix (Fin r) (Fin c) ℤ) {B : ℕ} (hB : ∀ i j, (A i j).natAbs ≤ B)
     (i : ℕ) : hnfAbsTot A i ≤ r * (c * B) := by
   unfold hnfAbsTot
-  have h := List.sum_le_card_nsmul (((List.finRange r).take i).map fun i => hnfAbsSum (A i) c)
+  have h := List.sum_le_length_nsmul (((List.finRange r).take i).map fun i => hnfAbsSum (A i) c)
     (c * B) (fun y hy => by
       obtain ⟨j, -, rfl⟩ := List.mem_map.mp hy; exact hnfAbsSum_le (A j) c (hB j))
   simp only [List.length_map, List.length_take, List.length_finRange, smul_eq_mul] at h
@@ -246,7 +246,7 @@ theorem hnfMatAbs_spec {P : Program} {b ints : ℕ} (hD : hnfDecAt P ints)
             -- the partial sums over `i + 1 ≤ r` rows are at most `(i + 1) c B`
             have h8 : hnfAbsTot A i ≤ i * (c * B) := by
               unfold hnfAbsTot
-              have h := List.sum_le_card_nsmul (((List.finRange r).take i).map
+              have h := List.sum_le_length_nsmul (((List.finRange r).take i).map
                 fun i => hnfAbsSum (A i) c) (c * B) (fun y hy => by
                   obtain ⟨j, -, rfl⟩ := List.mem_map.mp hy; exact hnfAbsSum_le (A j) c (hAB j))
               simp only [List.length_map, List.length_take, List.length_finRange,

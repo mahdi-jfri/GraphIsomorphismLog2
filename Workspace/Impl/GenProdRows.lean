@@ -81,20 +81,20 @@ theorem rowBit_prodRows (p q : Fin k) {i : ℕ} (hi : i ≤ r) :
   classical
   unfold rowBit pbit
   rcases Nat.lt_or_ge i r with hlt | hge
-  · rw [dif_pos hlt, prodRows_getD_lt Q E e p hlt, prodRows_getD_lt Q E e q hlt]
+  · rw [dite_eq_left hlt, prodRows_getD_lt Q E e p hlt, prodRows_getD_lt Q E e q hlt]
     by_cases hp : e.symm p ∈ S.dom <;> by_cases hq : e.symm q ∈ S.dom
-    · simp only [hp, hq, if_true, true_and, not_true_eq_false, and_false, or_false]
+    · simp only [hp, hq, ite_true, true_and, not_true_eq_false, and_false, or_false]
       simp only [ksList_injective.eq_iff]
-    · simp only [hp, hq, if_true, if_false, true_and, false_and, not_true_eq_false,
+    · simp only [hp, hq, ite_true, ite_false, true_and, false_and, not_true_eq_false,
         not_false_eq_true, and_true, or_false, and_false]
-      rw [if_neg (ksList_ne _)]
-    · simp only [hp, hq, if_true, if_false, false_and, not_true_eq_false,
+      rw [ite_eq_right (ksList_ne _)]
+    · simp only [hp, hq, ite_true, ite_false, false_and, not_true_eq_false,
         not_false_eq_true, true_and, or_false, and_false]
-      rw [if_neg (fun h => ksList_ne _ h.symm)]
+      rw [ite_eq_right (fun h => ksList_ne _ h.symm)]
     · simp [hp, hq]
   · have hir : i = r := le_antisymm hi hge
     subst hir
-    rw [dif_neg (lt_irrefl _), prodRows_getD_r, prodRows_getD_r]
+    rw [dite_eq_right (lt_irrefl _), prodRows_getD_r, prodRows_getD_r]
     by_cases hp : e.symm p ∈ S.dom <;> by_cases hq : e.symm q ∈ S.dom <;> simp [hp, hq]
 
 theorem hornerN_congr' {b b' : ℕ → ℕ} {r : ℕ} (h : ∀ i ≤ r, b i = b' i) :
@@ -114,9 +114,9 @@ theorem pbSel_prodRows (j : Fin (k * k)) :
       pbit Q E i (e.symm (finProdFinEquiv.symm j).1) (e.symm (finProdFinEquiv.symm j).2) :=
     fun i hi => rowBit_prodRows Q E e _ _ hi
   refine ⟨?_, ?_⟩
-  · simp only [pbSel, if_pos rfl, maskF, pmask]
+  · simp only [pbSel, ite_eq_left rfl, maskF, pmask]
     exact hornerN_congr hb _ le_rfl
-  · simp only [pbSel, one_ne_zero, if_false, leadF, plead]
+  · simp only [pbSel, one_ne_zero, ite_false, leadF, plead]
     exact leadN_congr hb _ le_rfl
 
 end rows
@@ -322,11 +322,11 @@ theorem prows_spec {P : Program} {f bm fadd brep bga : ℕ}
     refine List.map_congr_left fun p _ => ?_
     simp only [Function.comp_apply, PrimitiveQuotient.labFin, prodRows]
     by_cases hp : e.symm p ∈ S.dom
-    · rw [if_pos hp, if_pos hp]
+    · rw [ite_eq_left hp, ite_eq_left hp]
       have hlt : (Q.blk (e.symm p) : ℕ) < ext.length := by simp [hext, hxl]
       rw [List.getD_eq_getElem _ _ (by simp; omega), List.getElem_append_left hlt]
       simp [hext, hxs, snocOne, htup, List.map_append, natList]
-    · rw [if_neg hp, if_neg hp]
+    · rw [ite_eq_right hp, ite_eq_right hp]
       rw [List.getD_eq_getElem _ _ (by simp [hext, hxl]), List.getElem_append_right (by simp [hext, hxl])]
       simp [hext, hxl, hoffV, hvm, natList]
   rw [hval] at dg

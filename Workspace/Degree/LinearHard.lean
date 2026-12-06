@@ -45,7 +45,7 @@ theorem solvable_scalar [Finite V] {H N J : Subgroup (Module.End K V)ˣ}
   have hMcomN : ∀ m ∈ M, ∀ n ∈ N, m * n = n * m := by
     intro m hm n hn
     exact (Subgroup.mem_centralizer_iff.mp (Subgroup.mem_inf.mp (hMC hm)).2 n hn).symm
-  haveI : Group.IsSolvable M := solvable_of_solvable_injective (Subgroup.inclusion_injective hMJ)
+  haveI : Group.IsSolvable M := Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective hMJ)
   -- (a) commutators of `M` are scalar
   have hMcomm : ∀ x ∈ M, ∀ y ∈ M,
       palfySc ((y * x * y⁻¹ * x⁻¹ : (Module.End K V)ˣ) : Module.End K V) := by
@@ -204,7 +204,7 @@ theorem deg_hard [Finite K] [Finite V] [Nontrivial V] {H : Subgroup (Module.End 
       exact hCN.1 c.2
     · rintro h hh _ ⟨c, hc, rfl⟩
       exact ⟨conjAut hCN h hh c, map_solvableRadical_le (conjAut hCN h hh) ⟨c, hc, rfl⟩, rfl⟩
-  haveI hRgs : Group.IsSolvable Rg := solvable_of_surjective (C.subtype.subgroupMap_surjective _)
+  haveI hRgs : Group.IsSolvable Rg := Group.isSolvable_of_surjective (C.subtype.subgroupMap_surjective _)
   have hRgC : Rg ≤ C := by
     rintro _ ⟨c, -, rfl⟩
     exact c.2

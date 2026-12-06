@@ -18,7 +18,8 @@ theorem physical_image_three_valuation_le :
     rw [← Nat.card_perm]
     exact (Subgroup.card_range_dvd (MulAction.toPermHom G V)).trans G.card_subgroup_dvd_card
   have hv := GI.primeValuation_mono (p := 3) (Nat.factorial_ne_zero _) hd
-  have hleg := sub_one_mul_padicValNat_factorial (p := 3) (Nat.card A)
+  have hleg := Nat.Prime.sub_one_mul_multiplicity_factorial (n := Nat.card A) Nat.prime_three
+  rw [← Nat.padicValNat_def] at hleg
   have hsub := Nat.sub_le (Nat.card A) ((3 : ℕ).digits (Nat.card A)).sum
   norm_num only at hleg
   omega

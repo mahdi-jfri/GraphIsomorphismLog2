@@ -27,14 +27,14 @@ theorem camX_mem_pi {S : Finset (Fin r)} {h : Fin r → Perm (Fin m)} :
   refine ⟨fun hh i => ?_, fun hh i _ => ?_⟩
   · have := hh i trivial
     by_cases hi : i ∈ S
-    · simp only [hi, if_true] at this
+    · simp only [hi, ite_true] at this
       exact ⟨fun _ => this, fun h' => absurd hi h'⟩
-    · simp only [hi, if_false] at this
+    · simp only [hi, ite_false] at this
       exact ⟨fun h' => absurd h' hi, fun _ => this⟩
   · by_cases hi : i ∈ S
-    · simp only [hi, if_true]
+    · simp only [hi, ite_true]
       exact (hh i).1 hi
-    · simp only [hi, if_false]
+    · simp only [hi, ite_false]
       exact (hh i).2 hi
 
 theorem camX_mem_prod {S : Finset (Fin r)} {g : Perm (Fin n)} :
@@ -70,17 +70,17 @@ private theorem camX_orbit_prod (hm : 3 ≤ m) (S : Finset (Fin r)) (x y : Fin n
     classical
     let h : Fin r → Perm (Fin m) := fun j => if j ∈ S then a j else 1
     have hmem : camHom e h ∈ camProd e S := camX_mem_prod.mpr ⟨h, fun j =>
-      ⟨fun hj => by simp only [h, hj, if_true]; exact ha j,
-       fun hj => by simp only [h, hj, if_false]⟩, rfl⟩
+      ⟨fun hj => by simp only [h, hj, ite_true]; exact ha j,
+       fun hj => by simp only [h, hj, ite_false]⟩, rfl⟩
     refine ⟨⟨camHom e h, hmem⟩, ?_⟩
     change camHom e h x = y
     apply e.injective
     rw [camHom_apply]
     funext j
     by_cases hj : j ∈ S
-    · simp only [h, hj, if_true]
+    · simp only [h, hj, ite_true]
       exact hax j
-    · simp only [h, hj, if_false, cam_kSetPerm_one]
+    · simp only [h, hj, ite_false, cam_kSetPerm_one]
       exact (hy j hj).symm
 
 set_option linter.unusedVariables false in

@@ -625,7 +625,7 @@ theorem alg_auxiliary_lift_and_continue (π : G →* alternatingGroup Γ)
     rw [hE, Subgroup.mem_comap, map_mul, map_inv]
   refine ⟨Set.ext hlift, ?_, fun b hb => ?_⟩
   · ext g
-    simp only [liftAndContinue, continueAnswer, Set.mem_image, Set.mem_setOf_eq]
+    simp only [liftAndContinue, continueAnswer, Set.mem_image, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨h, ⟨hH, hx⟩, rfl⟩
       refine ⟨(hlift _).mpr (by simpa using hH), ?_⟩
@@ -669,7 +669,7 @@ theorem alg_auxiliary_rectangle_branch (π : G →* alternatingGroup Γ)
   have hE : ∀ σ, σ ∈ {σ : alternatingGroup Γ | a₀⁻¹ * σ ∈ leftOvercoset M N} ↔
       (π τ)⁻¹ * σ ∈ leftGroup M := by
     intro σ
-    rw [Set.mem_setOf_eq, leftOvercoset_coset hg₀, hτ, mul_inv_rev, mul_assoc]
+    rw [Set.mem_ofPred_eq, leftOvercoset_coset hg₀, hτ, mul_inv_rev, mul_assoc]
   obtain ⟨-, heq, hcap⟩ := alg_auxiliary_lift_and_continue π _ (leftGroup M) τ hE x y
   refine ⟨fun g hgx hgW hgR hmat => ?_, heq, hcap⟩
   rw [heq]

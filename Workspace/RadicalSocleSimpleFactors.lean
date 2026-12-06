@@ -66,7 +66,7 @@ theorem normal_subgroup_radical_eq_bot [Finite G]
   let R := solvableRadical N
   haveI : (R.map N.subtype).Normal := inferInstance
   have hsolv : Group.IsSolvable (R.map N.subtype) :=
-    solvable_of_surjective (N.subtype.subgroupMap_surjective R)
+    Group.isSolvable_of_surjective (N.subtype.subgroupMap_surjective R)
   exact (Subgroup.map_eq_bot_iff_of_injective R N.subtype_injective).mp
     (radicalFree (R.map N.subtype) inferInstance hsolv)
 

@@ -160,7 +160,7 @@ theorem tmJH_tail_spec (hcm : GI.Cited.ConstructiveMembership) (hH : GI.Cited.He
         tmJCorrE Tl (decide (itpNInv π % 2 ≠ 0)) lg cv := by
       unfold tmJCorrE
       by_cases h0 : itpNInv π % 2 = 0 <;> simp only [h0, ne_eq, not_true_eq_false,
-        not_false_eq_true, decide_false, decide_true, if_true, if_false, Bool.false_eq_true]
+        not_false_eq_true, decide_false, decide_true, ite_true, ite_false, Bool.false_eq_true]
     rw [hEq]
   -- the cost
   have hcv : (linVecVal cv).wt < v2.wt := wt_le_wt_list (by simp [hv2])

@@ -103,9 +103,9 @@ theorem hierValC_clamp {k : ℕ} {e' : S.dom ≃ Fin k} {labv : Val}
   unfold fhierVal freshHier at h
   unfold freshHier
   by_cases h1 : Nat.card (orb S.domGroup a) = 1
-  · simp only [h1, if_true, List.map_nil]
+  · simp only [h1, ite_true, List.map_nil]
     exact ⟨[], rfl, List.Forall₂.nil⟩
-  · simp only [h1, if_false] at h ⊢
+  · simp only [h1, ite_false] at h ⊢
     obtain ⟨vs, hvs, hf⟩ := h
     simp only [hierVal, Val.list.injEq] at hvs
     subst hvs

@@ -122,7 +122,7 @@ noncomputable def unPair (g : Perm (Fin (n * n))) : Perm (Fin n) :=
 
 theorem pairHom_unPair {g : Perm (Fin (n * n))} (h : g ∈ (pairHom n).range) :
     pairHom n (unPair g) = g := by
-  rw [unPair, dif_pos h]; exact Classical.choose_spec h
+  rw [unPair, dite_eq_left h]; exact Classical.choose_spec h
 
 theorem proj_eq_unPair {g : Perm (Fin (n * n))} (h : g ∈ (pairHom n).range) (i : Fin n) :
     proj g i = unPair g i := by
@@ -144,7 +144,7 @@ theorem closure_unPair {G : SimpleGraph (Fin n)} {gs : List (Perm (Fin (n * n)))
   rw [MonoidHom.map_closure, ← h, ← gens_one_cons, gens]
   congr 1
   ext g
-  simp only [Set.mem_image, Set.mem_setOf_eq, List.mem_map]
+  simp only [Set.mem_image, Set.mem_ofPred_eq, List.mem_map]
   constructor
   · rintro ⟨_, ⟨g', hg', rfl⟩, rfl⟩
     rw [pairHom_unPair (hr g' hg')]; exact hg'

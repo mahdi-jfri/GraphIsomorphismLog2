@@ -40,7 +40,7 @@ theorem tmJP_top_conj_loc (π : Perm (Fin q)) (a : Fin q) (g : Perm B) :
   simp only [Pi.mulSingle_apply]
   by_cases h : i = π a
   · subst h; simp
-  · rw [if_neg h, if_neg]
+  · rw [ite_eq_right h, ite_eq_right]
     intro h'
     apply h
     rw [← h']

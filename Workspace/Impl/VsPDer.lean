@@ -119,11 +119,11 @@ theorem vsPBad_spec {P : Program} {f fd nt inl phi Cφ N W : ℕ} (hf : P.funs[f
       simp only [List.mem_map, exists_exists_and_eq_and, vsPQN_enc, Bool.not_eq_eq_eq_not,
         Bool.not_true]
     by_cases hc : ∃ h ∈ 1 :: gs, vsPInLB I ws' cs rows h = false
-    · rw [if_pos (e.2 hc)]
+    · rw [ite_eq_left (e.2 hc)]
       have h1 : (decide (∃ h ∈ 1 :: gs, vsPInLB I ws' cs rows h = false)).toNat = 1 := by
         rw [Bool.toNat_eq_one]; simpa only [decide_eq_true_eq] using hc
       rw [h1]
-    · rw [if_neg (fun h => hc (e.1 h))]; simp only [hc, decide_false, Bool.toNat_false]
+    · rw [ite_eq_right (fun h => hc (e.1 h))]; simp only [hc, decide_false, Bool.toNat_false]
   rw [ev] at dT
   refine FunDet.intro hf (dT.mono ?_)
   -- the cost
@@ -303,7 +303,7 @@ theorem vsPDStep_spec (hd : DerivedSubgroup) {P : Program}
       have dB1 := dB
       rw [show boolVal (decide (∃ h ∈ 1 :: nxt, vsPInLB I ws' cs rows h = false)) = .nat 1 by
         simp only [boolVal, h1]] at dB1
-      refine (Det.ite_pos dB1 one_ne_zero dT).post fun c' hc' => ⟨nxt, hl, hgn, by rw [if_pos hb]; rfl, ?_⟩
+      refine (Det.ite_pos dB1 one_ne_zero dT).post fun c' hc' => ⟨nxt, hl, hgn, by rw [ite_eq_left hb]; rfl, ?_⟩
       unfold vsPDStepCost
       have := wt_nat_le 1
       omega
@@ -312,7 +312,7 @@ theorem vsPDStep_spec (hd : DerivedSubgroup) {P : Program}
       have dB0 := dB
       rw [show boolVal (decide (∃ h ∈ 1 :: nxt, vsPInLB I ws' cs rows h = false)) = .nat 0 by
         simp only [boolVal, h0]] at dB0
-      refine (Det.ite_zero dB0 dF).post fun c' hc' => ⟨nxt, hl, hgn, by rw [if_neg hb]; rfl, ?_⟩
+      refine (Det.ite_zero dB0 dF).post fun c' hc' => ⟨nxt, hl, hgn, by rw [ite_eq_right hb]; rfl, ?_⟩
       unfold vsPDStepCost
       have := wt_nat_le 0
       omega
@@ -420,10 +420,10 @@ theorem vsPDer_spec (hd : DerivedSubgroup) {P : Program}
     have hnC : gens nxt ≤ G := hgn' ▸ vsPDer_le G (i + 1)
     have hbiff := vsP_bad_iff (ib := ib) hSp hnC
     by_cases hb : ∃ h ∈ 1 :: nxt, ib h = false
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       refine ⟨nxt, nxt, i + 1, rfl, hl, hl, hgn', hgn', le_rfl, hgn' ▸ hbiff.1 hb,
         fun j' h1 h2 => by omega⟩
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       refine ⟨nxt, last, j, rfl, hl, h2, hgn', hlast, by omega, hj, fun j' h1' h2' => ?_⟩
       rcases Nat.lt_or_ge j' (i + 1) with hlt | hge
       · exact hgood j' h1' (by omega)

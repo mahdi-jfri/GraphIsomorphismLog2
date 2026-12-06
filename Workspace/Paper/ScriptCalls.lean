@@ -67,7 +67,7 @@ theorem numCalls_eq_numCont : ∀ (s : Script α), s.CallsExact (fun m _ => m = 
   | .ask _ _ k, h => by
     obtain ⟨hm, hk⟩ := h
     subst hm
-    simp only [numCalls, numCont, if_true]
+    simp only [numCalls, numCont, ite_true]
     rw [numCalls_eq_numCont _ hk]
 
 /-- A table asks one call per entry. -/
@@ -157,7 +157,7 @@ theorem numCalls_le (I : AuxItem P S L) (hI : I.Valid B) : I.script.numCalls ≤
       intro x hx
       obtain ⟨Q, -, rfl⟩ := List.mem_map.1 hx
       simp [AuxQuery.script, Script.numCalls]
-    have h := List.sum_le_card_nsmul _ 1 h1
+    have h := List.sum_le_length_nsmul _ 1 h1
     rw [List.length_map, smul_eq_mul, mul_one] at h
     simp only [Script.numCalls]
     omega
@@ -178,7 +178,7 @@ theorem certScript_numCalls : I.certScript.numCalls = I.certScript.numCont := by
 theorem itemsScript_numCalls_le : I.itemsScript.numCalls ≤ 3 * L.q ^ I.ℓ := by
   simp only [itemsScript, Script.numCalls_bind, Script.numCalls_seqList, List.map_map]
   simp only [Script.numCalls, add_zero]
-  have h := List.sum_le_card_nsmul (I.tuples.map (Script.numCalls ∘ fun b => (I.items b).script))
+  have h := List.sum_le_length_nsmul (I.tuples.map (Script.numCalls ∘ fun b => (I.items b).script))
     3 (fun x hx => by
       obtain ⟨b, -, rfl⟩ := List.mem_map.1 hx
       exact (I.items b).numCalls_le (I.items_valid b))

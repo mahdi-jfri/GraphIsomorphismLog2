@@ -10,13 +10,13 @@ open GI.Cited GI.Lang
 theorem linPrimaryCover_solvable {n : ℕ} (gs ks : List (Equiv.Perm (Fin n)))
     (hs : IsSolvable (gens gs)) (hle : gens ks ≤ gens gs) : IsSolvable (gens ks) := by
   letI : Group.IsSolvable (gens gs) := hs
-  exact solvable_of_solvable_injective (Subgroup.inclusion_injective hle)
+  exact Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective hle)
 
 theorem linPrimaryRange_solvable {n : ℕ} {A : Type*} [Group A] (gs ks : List (Equiv.Perm (Fin n)))
     (ρ : gens gs →* A) (hs : IsSolvable ρ.range) (hle : gens ks ≤ gens gs) :
     IsSolvable (ρ.comp (Subgroup.inclusion hle)).range := by
   letI : Group.IsSolvable ρ.range := hs
-  exact solvable_of_solvable_injective
+  exact Group.isSolvable_of_isSolvable_injective
     (Subgroup.inclusion_injective (show (ρ.comp (Subgroup.inclusion hle)).range ≤ ρ.range by
       rintro _ ⟨x, rfl⟩; exact ⟨_, rfl⟩))
 

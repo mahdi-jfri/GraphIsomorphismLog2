@@ -214,7 +214,7 @@ theorem vsPStep4_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {hd : 
         rw [decide_eq_true hab]; rfl
       rw [e] at hxb'; injection hxb'
     subst hx
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have gas := Det.get' (Det.var' (P := P) (env := E2) (i := 0) (v := A) rfl) (Det.nat 1)
       (show [vsQLCV s, encGroup as, vsFMatsVal Lb, encGroup ccs, Val.list (tcs.map encPerm)][1]? =
         some (encGroup as) from rfl)
@@ -270,7 +270,7 @@ theorem vsPStep4_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {hd : 
         rw [decide_eq_false hab]; rfl
       rw [e] at hxb'; injection hxb'
     subst hx
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     refine EvalAll.call_funAll (Det.mk3 (Det.var' (P := P) (env := E2) (i := 1) rfl)
       (Det.var' (P := P) (env := E2) (i := 0) (v := A) rfl)
       (Det.var' (P := P) (env := E2) (i := 2) rfl)) fun v ca hv => ?_

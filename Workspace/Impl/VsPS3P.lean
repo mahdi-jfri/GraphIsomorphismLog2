@@ -382,14 +382,14 @@ theorem vsPS3_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {f : ℕ}
   · -- a relation word outside `L`: grow
     set z := vsPW gs K[J]
     have eRV : RV = .list [.nat 1, encPerm z] := by
-      show vsPRadV I s.ws' (vsQCs s) rows Zp gs r = _; unfold vsPRadV; rw [dif_pos hJ]
+      show vsPRadV I s.ws' (vsQCs s) rows Zp gs r = _; unfold vsPRadV; rw [dite_eq_left hJ]
     have dT8 : Det P E8 (.get (.var 8) (.nat 0)) (.nat 1) _ :=
       Det.get' (Det.var' (P := P) (env := E8) (i := 8) (v := .list [.nat 1, encPerm z]) (by
         rw [← eRV]; rfl)) (Det.nat 0) rfl
     refine EvalAll.ite dT8 (fun vc cc h => ⟨_, h.1⟩) fun xb cc hcc => ?_
     obtain ⟨hxb, hcc⟩ := hcc
     cases hxb
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have hz8 : Det P E8 (.get (.var 8) (.nat 1)) (encPerm z) _ :=
       Det.get' (Det.var' (P := P) (env := E8) (i := 8) (v := .list [.nat 1, encPerm z]) (by
         rw [← eRV]; rfl)) (Det.nat 1) rfl
@@ -452,14 +452,14 @@ theorem vsPS3_spec [Fact I.p.Prime] {P : Program} {hn : NormalClosure} {f : ℕ}
       omega
   · -- the radical lies in `S`: the last stage
     have eRV : RV = .list [.nat 0, encPerm (1 : Perm (Fin I.n))] := by
-      show vsPRadV I s.ws' (vsQCs s) rows Zp gs r = _; unfold vsPRadV; rw [dif_neg hJ]
+      show vsPRadV I s.ws' (vsQCs s) rows Zp gs r = _; unfold vsPRadV; rw [dite_eq_right hJ]
     have dT8 : Det P E8 (.get (.var 8) (.nat 0)) (.nat 0) _ :=
       Det.get' (Det.var' (P := P) (env := E8) (i := 8) (v := .list [.nat 0, encPerm 1]) (by
         rw [← eRV]; rfl)) (Det.nat 0) rfl
     refine EvalAll.ite dT8 (fun vc cc h => ⟨_, h.1⟩) fun xb cc hcc => ?_
     obtain ⟨hxb, hcc⟩ := hcc
     cases hxb
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have hall : ∀ t ∈ K, vsPInLB I s.ws' (vsQCs s) rows (vsPW gs t) = true := by
       have hJe : J = K.length := le_antisymm List.findIdx_le_length (by omega)
       have := List.findIdx_eq_length.1 hJe

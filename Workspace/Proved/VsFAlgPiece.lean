@@ -75,7 +75,7 @@ theorem vsFA_exists_ker (y : End (ZMod p) V) (hy : y ^ p = 0) (W : Submodule (ZM
     intro j
     induction j with
     | zero => simpa using hw
-    | succ j ih => rw [pow_succ', Module.End.mul_apply]; exact hW _ ih
+    | succ j ih => rw [pow_succ', mul_apply_eq_comp]; exact hW _ ih
   set n := Nat.find hex with hn
   have hn0 : n ≠ 0 := by
     intro h
@@ -85,7 +85,7 @@ theorem vsFA_exists_ker (y : End (ZMod p) V) (hy : y ^ p = 0) (W : Submodule (ZM
   refine ⟨(y ^ (n - 1)) w, hmemW _, Nat.find_min hex (by omega), ?_⟩
   have := Nat.find_spec hex
   rw [← hn, ← Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hn0), pow_succ',
-    Module.End.mul_apply] at this
+    mul_apply_eq_comp] at this
   exact this
 
 /-- `vsFAnn B` is nonzero. Take a minimal nonzero subspace `W` that every nilpotent-part element
@@ -112,7 +112,7 @@ theorem vsFAnn_ne_bot [FiniteDimensional (ZMod p) V] [Nontrivial V]
         exact hu0 ((Submodule.mem_bot _).1 this)
       · have hc : y * z = z * y := hB y hy z hz
         show y (z u) = 0
-        rw [← Module.End.mul_apply, hc, Module.End.mul_apply, LinearMap.mem_ker.1 hu.2, map_zero]
+        rw [← mul_apply_eq_comp, hc, mul_apply_eq_comp, LinearMap.mem_ker.1 hu.2, map_zero]
     have hEq : W' = W := eq_of_le_of_not_lt inf_le_left (hmin W' hW')
     have : w ∈ W' := hEq ▸ hw
     exact this.2
@@ -145,9 +145,9 @@ theorem vsFAnn_map (B : Subalgebra (ZMod p) (End (ZMod p) V)) (T : (End (ZMod p)
   have h1 := hv _ (hT y hy) (by rw [vsFA_conj_pow, hyp, mul_zero, zero_mul])
   have h3 : y ((T : End (ZMod p) V) v) =
       (T : End (ZMod p) V) (((↑T⁻¹ : End (ZMod p) V) * y * ↑T) v) := by
-    simp only [Module.End.mul_apply]
-    rw [← Module.End.mul_apply (T : End (ZMod p) V) (↑T⁻¹ : End (ZMod p) V), Units.mul_inv,
-      Module.End.one_apply]
+    simp only [mul_apply_eq_comp]
+    rw [← mul_apply_eq_comp (T : End (ZMod p) V) (↑T⁻¹ : End (ZMod p) V), Units.mul_inv,
+      one_apply_eq_self]
   rw [h3, h1, map_zero]
 
 /-! ### Joint eigenspaces of the Frobenius fixed points -/
@@ -248,7 +248,7 @@ theorem vsFEig_zero_or_inj [FiniteDimensional (ZMod p) V]
   push Not at hall
   obtain ⟨u0, hu0, hu00⟩ := hall
   have hcc : c * c = c := by
-    have h1 : e (e u0) = e u0 := by rw [← Module.End.mul_apply, hee]
+    have h1 : e (e u0) = e u0 := by rw [← mul_apply_eq_comp, hee]
     rw [hc u0 hu0, map_smul, hc u0 hu0, smul_smul] at h1
     have h2 : (c * c - c) • u0 = 0 := by rw [sub_smul, h1, sub_self]
     exact sub_eq_zero.1 ((smul_eq_zero.1 h2).resolve_right hu00)
@@ -261,13 +261,13 @@ theorem vsFEig_zero_or_inj [FiniteDimensional (ZMod p) V]
   · right
     intro u hu hbu
     have h1 := hc u hu
-    rw [h0, zero_smul, he1, LinearMap.add_apply, Module.End.one_apply, LinearMap.smul_apply,
-      ← hcomm', Module.End.mul_apply, hbu, map_zero, smul_zero, add_zero] at h1
+    rw [h0, zero_smul, he1, LinearMap.add_apply, one_apply_eq_self, LinearMap.smul_apply,
+      ← hcomm', mul_apply_eq_comp, hbu, map_zero, smul_zero, add_zero] at h1
     exact h1
   · left
     intro u hu
     have h2 : e u = u := by rw [hc u hu, h1, one_smul]
-    rw [← h2, ← Module.End.mul_apply, hbe, LinearMap.zero_apply]
+    rw [← h2, ← mul_apply_eq_comp, hbe, LinearMap.zero_apply]
 
 /-- A unit `T` with `T⁻¹ B T ⊆ B` maps a nonzero joint eigenspace into a joint eigenspace:
 `f i (T v) = T ((T⁻¹ f_i T) v)`, and `T⁻¹ f_i T` is a fixed point in `B`, so a scalar on the
@@ -288,9 +288,9 @@ theorem vsFEig_map_le (B : Subalgebra (ZMod p) (End (ZMod p) V))
   have h1 := congrArg (T : End (ZMod p) V) (ha' i v hv)
   rw [map_smul] at h1
   rw [← h1]
-  simp only [Module.End.mul_apply]
-  rw [← Module.End.mul_apply (T : End (ZMod p) V) (↑T⁻¹ : End (ZMod p) V), Units.mul_inv,
-    Module.End.one_apply]
+  simp only [mul_apply_eq_comp]
+  rw [← mul_apply_eq_comp (T : End (ZMod p) V) (↑T⁻¹ : End (ZMod p) V), Units.mul_inv,
+    one_apply_eq_self]
 
 theorem vsFEig_disjoint {ι : Type*} (f : ι → End (ZMod p) V) {a b : ι → ZMod p} (hab : a ≠ b)
     {v : V} (ha : v ∈ vsFEig f a) (hb : v ∈ vsFEig f b) : v = 0 := by
@@ -312,9 +312,9 @@ theorem vsFEig_map (B : Subalgebra (ZMod p) (End (ZMod p) V))
   obtain ⟨a', h1⟩ := vsFEig_map_le B f hfB hf hspan T hT a
   obtain ⟨a'', h2⟩ := vsFEig_map_le B f hfB hf hspan T⁻¹ (by simpa using hT') a'
   have hTT : ∀ v, (↑T⁻¹ : End (ZMod p) V) ((T : End (ZMod p) V) v) = v := fun v => by
-    rw [← Module.End.mul_apply, Units.inv_mul, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, Units.inv_mul, one_apply_eq_self]
   have hTT' : ∀ v, (T : End (ZMod p) V) ((↑T⁻¹ : End (ZMod p) V) v) = v := fun v => by
-    rw [← Module.End.mul_apply, Units.mul_inv, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, Units.mul_inv, one_apply_eq_self]
   have h3 : vsFEig f a ≤ vsFEig f a'' := by
     intro v hv
     have : (T : End (ZMod p) V) v ∈ vsFEig f a' := h1 ⟨v, hv, rfl⟩

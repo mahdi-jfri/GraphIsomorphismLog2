@@ -143,7 +143,7 @@ theorem tmGL_enc_trans {X : Type*} (gs : List (Perm (Fin n))) {m : Fin d → ℕ
     {p p' : X} (hp : p ∈ Q) (hp' : p' ∈ Q) :
     tmGLAffTrans gs ρ c (E p') (E p) = {g | g ∈ gens gs ∧ F g p = p'} := by
   ext g
-  simp only [tmGLAffTrans, Set.mem_image, Set.mem_setOf_eq]
+  simp only [tmGLAffTrans, Set.mem_image, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨⟨g, hg⟩, he, rfl⟩
     refine ⟨hg, ?_⟩

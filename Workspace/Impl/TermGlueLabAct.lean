@@ -123,7 +123,7 @@ theorem tmGL_conj_ker (hker : TmGLKer N H φ) {h : P} (hD : h ∈ Aut H (types N
     QuotientGroup.eq_one_iff]
   have h1 : φ n = phiT N φ n := by simp [phiT]
   have := tmGL_conj_lab hn hker hD n.2 (h1 ▸ hk)
-  simpa [phiT, tmGLconj, dif_pos (hn.inv hD.1 n.2)] using this
+  simpa [phiT, tmGLconj, dite_eq_left (hn.inv hD.1 n.2)] using this
 
 open Classical in
 /-- **The linear part** `κ_h : [n] ↦ [h⁻¹ n h]` on `A/B(x)` for `h ∈ D` (the identity off
@@ -137,12 +137,12 @@ variable {hn}
 
 theorem tmGLκ_c (hker : TmGLKer N H φ) {h : P} (hD : h ∈ Aut H (types N x)) {n : P}
     (hnN : n ∈ N) : tmGLκ hn hker h (tmGLc N φ x n) = tmGLc N φ x (h⁻¹ * n * h) := by
-  simp only [tmGLκ, dif_pos hD, tmGLc, dif_pos hnN, dif_pos (hn.inv hD.1 hnN)]
+  simp only [tmGLκ, dite_eq_left hD, tmGLc, dite_eq_left hnN, dite_eq_left (hn.inv hD.1 hnN)]
   rfl
 
 theorem tmGLc_surj (v : tmGLV N φ x) : ∃ n ∈ N, tmGLc N φ x n = v := by
   obtain ⟨⟨n, hnN⟩, rfl⟩ := QuotientGroup.mk_surjective v
-  exact ⟨n, hnN, by simp only [tmGLc, dif_pos hnN]⟩
+  exact ⟨n, hnN, by simp only [tmGLc, dite_eq_left hnN]⟩
 
 /-- **The linear parts compose** as a right action: `κ_{gh} = κ_h ∘ κ_g`. -/
 theorem tmGLκ_mul (hker : TmGLKer N H φ) {g h : P} (hg : g ∈ Aut H (types N x))
@@ -178,14 +178,14 @@ theorem tmGLε_eq (hT : (types N x).Nodup) {h : P} {ρ : Perm (Fin q)}
     (hρ : ∀ i, orbitN N (x (ρ i)) = orbitN N (x i) ↼ h) : tmGLε N x h = sign ρ := by
   have h' : (types N x).Nodup ∧ ∃ ρ : Perm (Fin q), ∀ i, orbitN N (x (ρ i)) = orbitN N (x i) ↼ h :=
     ⟨hT, ρ, hρ⟩
-  simp only [tmGLε, dif_pos h']
+  simp only [tmGLε, dite_eq_left h']
   congr 1
   refine Equiv.ext fun i => tmGL_types_inj rfl hT ?_
   rw [h'.2.choose_spec i, hρ i]
 
 theorem tmGLε_of_not_nodup (hT : ¬ (types N x).Nodup) (h : P) : tmGLε N x h = 1 := by
   simp only [tmGLε]
-  rw [dif_neg (fun h' => hT h'.1)]
+  rw [dite_eq_right (fun h' => hT h'.1)]
 
 /-- The induced permutation of the types exists for `h ∈ D`. -/
 theorem tmGL_ρ_exists {h : P} (hD : h ∈ Aut H (types N x)) :
@@ -229,7 +229,7 @@ theorem tmGLT_exists {rep : Set Ω → Ω} (hrep : TmGLRep N x rep) {h : P}
 theorem tmGL_orbit_d (hn : Normalizes H N) {h : P} (hh : h ∈ H) {d : Fin q → P}
     (hd : ∀ i, h⁻¹ * d i ∈ N) (z : Fin q → Ω) (i : Fin q) :
     orbitN N (rowAct d 1 z i) = orbitN N (z i) ↼ h := by
-  simp only [rowAct, Perm.one_symm, Perm.one_apply]
+  simp only [rowAct, ← Equiv.Perm.inv_def, inv_one, Perm.one_apply]
   rw [show d i = h * (h⁻¹ * d i) by group, ← act_act, orbitN_kernel (hd i), orbitN_act hn hh]
 
 theorem tmGL_types_d' (hn : Normalizes H N) {h : P} (hh : h ∈ H) {d : Fin q → P}
@@ -272,7 +272,7 @@ theorem tmGL_equivariant (hker : TmGLKer N H φ) {rep : Set Ω → Ω} (hrep : T
     rw [tmGL_orbit_d hn hh hd z i, show t (orbitN N (z i)) * (h⁻¹ * n i * h) * (h⁻¹ * d i) =
       t (orbitN N (z i)) * (h⁻¹ * (n i * d i)) by group, ← act_act, ← (ht _ (hmem i)).2, act_act,
       show h * (h⁻¹ * (n i * d i)) = n i * d i by group, ← act_act, (hA i).2]
-    simp [rowAct, Perm.one_symm]
+    simp [rowAct, ← Equiv.Perm.inv_def, inv_one]
   have hbN : ∀ i, t (orbitN N (z i)) * (h⁻¹ * n i * h) * (h⁻¹ * d i) ∈ N := fun i =>
     N.mul_mem (N.mul_mem (ht _ (hmem i)).1 (hn.inv hh (hA i).1)) (hd i)
   rw [tmGLLab_eq hrep hz' hbN hb]

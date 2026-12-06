@@ -85,7 +85,7 @@ theorem vsHBStep_spec {P : Program} {f : ℕ} {x : VsHMX} (hf : P.funs[f]? = som
   | false =>
     have h0 : xb = 0 := by rw [hx, hB]; rfl
     subst h0
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     refine EvalAll.mono (Det.snoc a1 a2) fun w cb hw => ⟨?_, ?_⟩
     · rw [hw.1, vsHBT, show vsHMemB I ws' cs rows r K y = false from hB]
       simp
@@ -98,7 +98,7 @@ theorem vsHBStep_spec {P : Program} {f : ℕ} {x : VsHMX} (hf : P.funs[f]? = som
   | true =>
     have h1 : xb = 1 := by rw [hx, hB]; rfl
     subst h1
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     refine EvalAll.mono a1 fun w cb hw => ⟨?_, ?_⟩
     · rw [hw.1, vsHBT, show vsHMemB I ws' cs rows r K y = true from hB]
       simp
@@ -119,10 +119,10 @@ theorem vsHGreedy_sublist {α : Type*} (t : List α → α → Bool) (L : List �
       intro acc
       rw [List.foldl_cons]
       by_cases hy : t acc y = true
-      · rw [if_pos hy]
+      · rw [ite_eq_left hy]
         obtain ⟨l', e, hl⟩ := ih (acc ++ [y])
         exact ⟨y :: l', by rw [e]; simp, hl.cons_cons y⟩
-      · rw [if_neg hy]
+      · rw [ite_eq_right hy]
         obtain ⟨l', e, hl⟩ := ih acc
         exact ⟨l', e, hl.cons y⟩
   obtain ⟨l', e, hl⟩ := key L []

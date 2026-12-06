@@ -727,7 +727,7 @@ theorem rc_out_eq {q : ℕ} (X : PairCfg q) (i₀ : Fin X.fiber.card) :
   refine ⟨fun h => ?_, fun h => ?_⟩
   · have hlt := rc_exists_cand X i₀ h
     unfold rcOut
-    rw [if_pos hlt]
+    rw [ite_eq_left hlt]
     -- the points of the candidate found
     have ha := rc_pa_lt hlt
     have hb := rc_pb_lt hlt
@@ -750,6 +750,6 @@ theorem rc_out_eq {q : ℕ} (X : PairCfg q) (i₀ : Fin X.fiber.card) :
       intro hlt
       exact h.false (rcMk (rc_tab_pair X) i₀ _ _ _ (rc_pts_ok X i₀ hlt))
     unfold rcOut
-    rw [if_neg hge]
+    rw [ite_eq_right hge]
 
 end GI.Impl

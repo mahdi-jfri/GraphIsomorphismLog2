@@ -231,7 +231,7 @@ theorem nclWt_encPairs_le {N : ℕ} (L : List (Fin N × Perm (Fin N))) (hL : L.l
     (Val.list (L.map (encPair ptKey))).wt ≤ 100 * (N + 1) ^ 3 := by
   have h1 := wt_list_le (L.map (encPair ptKey))
   have h2 : ((L.map (encPair ptKey)).map Val.wt).sum ≤ L.length * (30 * (N + 1) ^ 2) := by
-    have := List.sum_le_card_nsmul ((L.map (encPair ptKey)).map Val.wt) (30 * (N + 1) ^ 2) (by
+    have := List.sum_le_length_nsmul ((L.map (encPair ptKey)).map Val.wt) (30 * (N + 1) ^ 2) (by
       intro x hx
       simp only [List.map_map, List.mem_map, Function.comp] at hx
       obtain ⟨p, -, rfl⟩ := hx
@@ -288,11 +288,11 @@ theorem preSel_spec {P : Program} {b j : ℕ} {h : PointwiseStab} (hP : PreAt P 
         have ht : L.take (i + 1) = L.take i ++ [L[i]] := by
           rw [List.take_add_one, List.getElem?_eq_getElem hi']; rfl
         by_cases hb : (L[i].1 : ℕ) = β
-        · rw [if_pos hb, if_neg one_ne_zero]
+        · rw [ite_eq_left hb, ite_eq_right one_ne_zero]
           have hm : L[i] ∈ L.take (i + 1) := by
             rw [ht]; exact List.mem_append_right _ (List.mem_singleton_self _)
           exact Or.inl ⟨L[i], hm, Fin.ext hb, rfl⟩
-        · rw [if_neg hb, if_pos rfl]
+        · rw [ite_eq_right hb, ite_eq_left rfl]
           rcases hacc with ⟨p, hp, hpb, rfl⟩ | ⟨rfl, hn⟩
           · exact Or.inl ⟨p, by rw [ht]; exact List.mem_append_left _ hp, hpb, rfl⟩
           · refine Or.inr ⟨rfl, fun p hp => ?_⟩

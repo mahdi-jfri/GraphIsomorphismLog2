@@ -162,7 +162,7 @@ theorem nclRestr_sum (g : Perm (Fin n)) (h : Perm (Fin n')) : nclRestr (sumToFin
   have hex : ∃ g' : Perm (Fin n), ∃ h' : Perm (Fin n'),
       sumToFin (sumCongr g h) = sumToFin (sumCongr g' h') := ⟨g, h, rfl⟩
   unfold nclRestr
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   obtain ⟨h', e⟩ := hex.choose_spec
   exact (nclSumToFin_sumCongr_inj e).1.symm
 

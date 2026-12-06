@@ -185,7 +185,7 @@ theorem itcq_item (L : GiantLabels S) {X Y : PairCfg L.q} (hc : X.fiber.card = Y
         List.Forall₂ (asOvAt L) (itcqOs X (itciExt X Y p₁) Sg) ovs := by
   classical
   refine ⟨?_, _, rfl, ?_⟩
-  · simp only [cfgItem, dif_pos hc]
+  · simp only [cfgItem, dite_eq_left hc]
     rfl
   have h₀ := itci_ext_maps hc hp₁ hal
   have hcov := cfgQuery_covers (P := P₀) (S := S) (L := L) hc
@@ -195,7 +195,7 @@ theorem itcq_item (L : GiantLabels S) {X Y : PairCfg L.q} (hc : X.fiber.card = Y
     obtain ⟨hs, hm⟩ := itcq_rep_some h₀ hS hr
     obtain ⟨τ, hτ⟩ := hcov σ ⟨⟨σ, hs⟩, rfl, hm⟩
     have hτm := cfgQuery_read_maps (P := P₀) (S := S) (L := L) hc hτ
-    simp only [dif_pos hs]
+    simp only [dite_eq_left hs]
     change List.Forall₂ _ _ ([(cfgQuery X Y hc).read (cfgQuery X Y hc).T.answer].reduceOption.map _)
     rw [hτ]
     simp only [List.reduceOption_cons_of_some, List.reduceOption_nil, List.map_cons, List.map_nil]

@@ -200,7 +200,7 @@ theorem hierValC_lcHier {e : Ω ≃ Fin k} {S : State Ω C} {vs : List Val}
   obtain ⟨vs', hv, h2⟩ := h
   cases hv
   refine ⟨_, rfl, ?_⟩
-  simp only [lcHier, dif_pos hi]
+  simp only [lcHier, dite_eq_left hi]
   exact lcForall₂_set h2 i hw
 
 /-- **The child value is canonical.** -/

@@ -392,12 +392,12 @@ theorem acp_giant_spec (hst : PointwiseStab) (hO : GroupOrder) {P : Program} {g 
     (fun hx => by
       simp only [BinOp.eval] at hx
       unfold acpGiantV
-      rw [if_pos (by by_contra h'; rw [if_neg h'] at hx; exact hx rfl)]
+      rw [ite_eq_left (by by_contra h'; rw [ite_eq_right h'] at hx; exact hx rfl)]
       exact hv2)
     (fun hx => by
       simp only [BinOp.eval] at hx
       unfold acpGiantV
-      rw [if_neg (by intro h'; rw [if_pos h'] at hx; exact absurd hx (by norm_num))]
+      rw [ite_eq_right (by intro h'; rw [ite_eq_left h'] at hx; exact absurd hx (by norm_num))]
       exact hv1)
     (by omega)
   refine d5.det.post ?_
@@ -573,7 +573,7 @@ theorem acp_case_spec (hst : PointwiseStab) (hO : GroupOrder) {P : Program}
           have := wt_nat_le (acpGiantV (gens gs) (acDom lab))
           have : acpGiantV (gens gs) (acDom lab) ≤ 2 := by unfold acpGiantV; split_ifs <;> omega
           omega)
-      rw [hcase, acp_code_eq, if_neg hx]
+      rw [hcase, acp_code_eq, ite_eq_right hx]
       exact dg.mono (by omega) (by omega))
     (fun hx => by
       have := wt_nat_le (acSupp lab)
@@ -585,14 +585,14 @@ theorem acp_case_spec (hst : PointwiseStab) (hO : GroupOrder) {P : Program}
       have d := StDC.ite (v := .nat (if 2 * acSupp lab < n then 3 else 0)) dl
         (fun hy => by
           simp only [BinOp.eval] at hy
-          rw [if_pos (by by_contra h'; rw [if_neg h'] at hy; exact hy rfl)]
+          rw [ite_eq_left (by by_contra h'; rw [ite_eq_right h'] at hy; exact hy rfl)]
           exact StDC.nat 3 (by omega))
         (fun hy => by
           simp only [BinOp.eval] at hy
-          rw [if_neg (by intro h'; rw [if_pos h'] at hy; exact absurd hy (by norm_num))]
+          rw [ite_eq_right (by intro h'; rw [ite_eq_left h'] at hy; exact absurd hy (by norm_num))]
           exact StDC.nat 0 (by omega))
         (by split_ifs <;> exact (wt_nat_le _).trans (by omega))
-      rw [hcase, acp_code_eq, if_pos hx]
+      rw [hcase, acp_code_eq, ite_eq_left hx]
       exact d.mono (by omega) (by omega))
     (by
       have : AggCase.code (aggCase (gens gs)) ≤ 3 := by

@@ -38,7 +38,7 @@ theorem tmJNq_mem_iff (ns : List (Perm B)) (σ : Perm (B × Fin q)) :
   · intro hσ
     induction hσ using Subgroup.closure_induction with
     | mem τ hτ =>
-      rw [Set.mem_setOf_eq, tmJNqList, List.mem_flatten] at hτ
+      rw [Set.mem_ofPred_eq, tmJNqList, List.mem_flatten] at hτ
       obtain ⟨l, hl, hτl⟩ := hτ
       obtain ⟨a, -, rfl⟩ := List.mem_map.1 hl
       obtain ⟨s, hs, rfl⟩ := List.mem_map.1 hτl
@@ -81,7 +81,7 @@ theorem tmJNq_mem_iff (ns : List (Perm B)) (σ : Perm (B × Fin q)) :
         · simp [Pi.mulSingle_eq_of_ne hj]
       rw [this]
       refine Subgroup.subset_closure ?_
-      rw [Set.mem_setOf_eq, tmJNqList, List.mem_flatten]
+      rw [Set.mem_ofPred_eq, tmJNqList, List.mem_flatten]
       exact ⟨_, List.mem_map.2 ⟨i, List.mem_finRange i, rfl⟩, List.mem_map.2 ⟨g, hg, rfl⟩⟩
     have hd' : d⁻¹ ∈ Subgroup.pi Set.univ (fun _ : Fin q => K) :=
       fun i _ => K.inv_mem (hd i)

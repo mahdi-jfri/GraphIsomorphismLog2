@@ -19,7 +19,7 @@ noncomputable def gmpGraphPerm (g : Perm (Fin n)) : Perm (Fin n ⊕ Fin m) :=
   if hg : g ∈ H then sumCongr g (φ ⟨g, hg⟩) else 1
 
 theorem gmpGraphPerm_of_mem {g : Perm (Fin n)} (hg : g ∈ H) :
-    gmpGraphPerm H φ g = sumCongr g (φ ⟨g, hg⟩) := dif_pos hg
+    gmpGraphPerm H φ g = sumCongr g (φ ⟨g, hg⟩) := dite_eq_left hg
 
 theorem gmpGraphPerm_mul {g h : Perm (Fin n)} (hg : g ∈ H) (hh : h ∈ H) :
     gmpGraphPerm H φ (g * h) = gmpGraphPerm H φ g * gmpGraphPerm H φ h := by
@@ -58,7 +58,7 @@ theorem gmpGraphKernelInst_mem (gs : List (Perm (Fin n)))
       (fun _ hg _ hh => gmpGraphPerm_mul H φ hg hh) hgs x
   change (∃ k ∈ Subgroup.closure {k | k ∈ ([] : List (Perm (Fin m)))},
     sumCongr g k ∈ Subgroup.closure {d | d ∈ gs.map (gmpGraphPerm H φ)}) ↔ _
-  simp only [List.not_mem_nil, Set.setOf_false, Subgroup.closure_empty,
+  simp only [List.not_mem_nil, Set.ofPred_false, Subgroup.closure_empty,
     Subgroup.mem_bot, exists_eq_left, hgraph]
   constructor
   · rintro ⟨a, ha, he⟩

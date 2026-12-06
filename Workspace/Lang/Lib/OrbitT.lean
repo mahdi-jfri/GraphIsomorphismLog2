@@ -55,7 +55,7 @@ theorem encPair_injective {key : X → List ℕ} (hk : Function.Injective key) :
 theorem wt_list_le_of (vs : List Val) {c : ℕ} (h : ∀ v ∈ vs, v.wt ≤ c) :
     (Val.list vs).wt ≤ vs.length * (2 * c + 1) + 4 := by
   have h1 := wt_list_le vs
-  have h2 := List.sum_le_card_nsmul (vs.map Val.wt) c (by
+  have h2 := List.sum_le_length_nsmul (vs.map Val.wt) c (by
     simp only [List.mem_map, forall_exists_index, and_imp]
     rintro _ v hv rfl; exact h v hv)
   simp only [List.length_map, smul_eq_mul] at h2
@@ -493,7 +493,7 @@ theorem orbOuter_det {P : Program} {fb fa : ℕ} (hP : OrbOuterAt P fb fa)
     have hfold := orbFold_spec hP H hBS hB (rest := .list (gs.map encPerm) :: rest) ha hp hL
     have dCall := Det.call dArg hfold
     have e : gs.foldl (addImg act L[i]) L = procStep act gs L i := by
-      unfold procStep; rw [dif_pos hi]
+      unfold procStep; rw [dite_eq_left hi]
     rw [e] at dCall
     refine dCall.mono ?_
     clear dCall hfold dArg dG dA dP e1 dCmp
@@ -503,7 +503,7 @@ theorem orbOuter_det {P : Program} {fb fa : ℕ} (hP : OrbOuterAt P fb fa)
     have w3 := wt_list3_le (.list [a, encPair key L[i]]) (.list (gs.map encPerm)) (encPairs key L)
     omega
   · have hi : ¬ i < L.length := fun h => by simp [BinOp.eval, h] at hx
-    have e : procStep act gs L i = L := by unfold procStep; rw [dif_neg hi]
+    have e : procStep act gs L i = L := by unfold procStep; rw [dite_eq_right hi]
     rw [e]
     exact Det.arg' (j := 2) rfl
   · have hl := length_lt_wt_list (L.map (encPair key))

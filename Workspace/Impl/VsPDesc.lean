@@ -134,7 +134,7 @@ theorem vsPDPred_spec {P : Program} {f : ℕ} {x : VsPDX} (hf : P.funs[f]? = som
       boolVal (vsPDQ I ws' cs rows Zp gs cap hs1 F r d z) := by
     unfold vsPDQ vsPDim
     cases vsPInLB I ws' cs rows z
-    · simp only [Bool.not_false, Bool.true_and, Bool.toNat_true, one_ne_zero, if_false, BinOp.eval]
+    · simp only [Bool.not_false, Bool.true_and, Bool.toNat_true, one_ne_zero, ite_false, BinOp.eval]
       by_cases h : (vsPBasis r (vsPOrbit (vsPKey I ws' cs Zp gs) cap hs1 F z)).2.length < d <;>
         simp [h]
     · rfl
@@ -337,7 +337,7 @@ theorem vsPDsStep_spec {P : Program} {f fnd pr : ℕ} {x : VsPDX} {e : VsPEX}
       have hlt : j < E.length := by
         simp only [BinOp.eval, List.length_map] at hx; split_ifs at hx with h <;> omega
       have hV : V = encPerm E[j] := by
-        show encPerm (vsPDsStepF I ws' cs rows Zp gs cap hs1 F r y) = _; rw [hval, dif_pos hlt]
+        show encPerm (vsPDsStepF I ws' cs rows Zp gs cap hs1 F r y) = _; rw [hval, dite_eq_left hlt]
       have dg := Det.get' t2 t3 (show (E.map encPerm)[j]? = some V by
         rw [hV, List.getElem?_map, List.getElem?_eq_getElem hlt]; rfl)
       refine dg.mono ?_
@@ -347,7 +347,7 @@ theorem vsPDsStep_spec {P : Program} {f fnd pr : ℕ} {x : VsPDX} {e : VsPEX}
       have hge : ¬ j < E.length := by
         simp only [BinOp.eval, List.length_map] at hx; split_ifs at hx with h <;> omega
       have hV : V = encPerm y := by
-        show encPerm (vsPDsStepF I ws' cs rows Zp gs cap hs1 F r y) = _; rw [hval, dif_neg hge]
+        show encPerm (vsPDsStepF I ws' cs rows Zp gs cap hs1 F r y) = _; rw [hval, dite_eq_right hge]
       rw [hV]
       exact (Det.arg' (P := P) (vs := vs) (rest := [GV, Val.list (E.map encPerm), Val.nat j])
         (j := 2) rfl).mono (by omega))
@@ -445,12 +445,12 @@ theorem vsPDsStepF_lt (ws' cs : List (List ℕ)) (rows : List VsRow) (Zp : List 
   by_cases hj : (vsPEnum r (vsPDim I ws' cs Zp gs cap hs1 F r y)).findIdx
       (vsPDQ I ws' cs rows Zp gs cap hs1 F r (vsPDim I ws' cs Zp gs cap hs1 F r y).length) <
       (vsPEnum r (vsPDim I ws' cs Zp gs cap hs1 F r y)).length
-  · rw [hval, dif_pos hj]
+  · rw [hval, dite_eq_left hj]
     have := List.findIdx_getElem (w := hj)
     unfold vsPDQ at this
     simp only [Bool.and_eq_true, decide_eq_true_eq] at this
     exact this.2
-  · rw [hval, dif_neg hj] at h; exact absurd rfl h
+  · rw [hval, dite_eq_right hj] at h; exact absurd rfl h
 
 /-- **The stable value.** When a round does not change `y`, no listed word outside `L` has a
 spin of smaller dimension. -/
@@ -473,7 +473,7 @@ theorem vsPDsStepF_fix {ws' cs : List (List ℕ)} {rows : List VsRow} {Zp : List
   set qq := vsPDQ I ws' cs rows Zp gs cap hs1 F r (vsPDim I ws' cs Zp gs cap hs1 F r y).length
   have hval : vsPDsStepF I ws' cs rows Zp gs cap hs1 F r y =
       if h : E.findIdx qq < E.length then E[E.findIdx qq] else y := rfl
-  rw [hval, dif_pos hj] at h
+  rw [hval, dite_eq_left hj] at h
   have := List.findIdx_getElem (w := hj)
   rw [h] at this
   unfold qq vsPDQ at this

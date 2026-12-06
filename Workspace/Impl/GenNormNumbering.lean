@@ -56,15 +56,15 @@ private theorem normRekey_rep {n : ℕ} (lab dm : Fin n → ℕ) (hl : Cls.LabOK
   have hri := Cls.repOf_lt (Cls.keyOf lab dm) i
   have hrj := Cls.repOf_lt (Cls.keyOf lab dm) j
   by_cases hi : dm i = 0 <;> by_cases hj : dm j = 0
-  · simp only [Cls.keyOf, hi, hj, if_true]
+  · simp only [Cls.keyOf, hi, hj, ite_true]
   · have hlj := hl j hj
-    simp only [Cls.keyOf, hi, hj, if_true, if_false]
+    simp only [Cls.keyOf, hi, hj, ite_true, ite_false]
     exact iff_of_false (by omega) (by omega)
   · have hli := hl i hi
-    simp only [Cls.keyOf, hi, hj, if_true, if_false]
+    simp only [Cls.keyOf, hi, hj, ite_true, ite_false]
     exact iff_of_false (by omega) (by omega)
   · have h := (Cls.repOf_eq_iff (Cls.keyOf lab dm) i j).symm
-    simpa only [Cls.keyOf, hi, hj, if_false] using h
+    simpa only [Cls.keyOf, hi, hj, ite_false] using h
 
 /-- Replacing labels by their least representatives keeps the exact class numbers. -/
 theorem normRenumber_rep {n : ℕ} (lab dm : Fin n → ℕ) (hl : Cls.LabOK lab dm) :
@@ -128,7 +128,7 @@ theorem normNumbering_spec {Pg : Program} {b : ℕ} (hcls : Pg.HasAt b (clsFuns 
   · intro v hv
     have h := hnum (en v)
     unfold PrimitiveQuotient.labFin at h
-    rw [en.symm_apply_apply v, if_pos hv] at h
+    rw [en.symm_apply_apply v, ite_eq_left hv] at h
     exact h
 
 end GI.Impl

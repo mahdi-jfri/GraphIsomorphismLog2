@@ -27,7 +27,7 @@ theorem index_radicalPreimage {H N : Subgroup (Equiv.Perm B)} [(N.subgroupOf H).
     ((radicalPreimage H N).subgroupOf H).index =
       Nat.card ((H ⧸ N.subgroupOf H) ⧸
         GI.RadicalSocle.solvableRadical (H ⧸ N.subgroupOf H)) := by
-  rw [radicalPreimage, dif_pos (inferInstance : (N.subgroupOf H).Normal)]
+  rw [radicalPreimage, dite_eq_left (inferInstance : (N.subgroupOf H).Normal)]
   have h : (((GI.RadicalSocle.solvableRadical (H ⧸ N.subgroupOf H)).comap
       (QuotientGroup.mk' (N.subgroupOf H))).map H.subtype).subgroupOf H =
       (GI.RadicalSocle.solvableRadical (H ⧸ N.subgroupOf H)).comap

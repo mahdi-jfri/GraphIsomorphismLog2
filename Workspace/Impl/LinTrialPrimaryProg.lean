@@ -108,7 +108,7 @@ theorem linTrialPrimaryProg_spec {P : Program} {b : ℕ}
         (Det.arith (op := .div) dc dp)
       have d := Det.ite_pos (e := arg 2) dtest (by decide : 1 ≠ 0) dout
       have hnext : linTrialPrimary p n (j + 1) = (z.1 + 1, z.2 / p) := by
-        simp only [linTrialPrimary, show linTrialPrimary p n j = z from rfl, if_pos hd]
+        simp only [linTrialPrimary, show linTrialPrimary p n j = z from rfl, ite_eq_left hd]
       rw [hnext] at we' wco'
       refine d.post fun cost hc => ⟨?_, ?_⟩
       · simp only [BinOp.eval_add, BinOp.eval_div, linTrialPrimaryVal, hnext]
@@ -125,7 +125,7 @@ theorem linTrialPrimaryProg_spec {P : Program} {b : ℕ}
       have d := Det.ite_zero (t := mk2 (.arith .add (.get (arg 2) (.nat 0)) (.nat 1))
         (.arith .div (.get (arg 2) (.nat 1)) (.get (arg 0) (.nat 0)))) dtest dout
       refine d.post fun cost hc => ⟨?_, ?_⟩
-      · simp only [linTrialPrimary, show linTrialPrimary p n j = z from rfl, if_neg hd]
+      · simp only [linTrialPrimary, show linTrialPrimary p n j = z from rfl, ite_eq_right hd]
       · simp only [BinOp.eval_mod] at hc
         change cost ≤ 10000 * (W + k + M + 1) + 100 * (W + k + M + 1)
         dsimp only [linTrialPrimaryVal, z] at *

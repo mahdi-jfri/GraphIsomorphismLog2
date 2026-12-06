@@ -515,7 +515,7 @@ theorem rowSpec (hst : GI.Cited.PointwiseStab)
   simp only [List.cons_append, List.nil_append]
   by_cases ht : t = 0
   · -- the terminal branch
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
     obtain ⟨ca5, d5, hca5⟩ := rs_termIn_det (P := Pg) (sv := sv) (lv := lv) (rv := natList rlL)
       (cv := coordsVal e S E) (Cs := [Val.nat k, .nat L.q, natList rlL, .list (ps.map pairV),
         pSplitCtx k L.q, encPerm (1 : Perm (Fin L.q)), encPerm (1 : Perm (Fin k))])
@@ -535,10 +535,10 @@ theorem rowSpec (hst : GI.Cited.PointwiseStab)
       hV1
     rw [← hpre] at hX
     have hWn := (hW rr.node).1 hk
-    simp only [Iface.own, reduceCtorEq, if_false]
+    simp only [Iface.own, reduceCtorEq, ite_false]
     exact rs_close hX hcb hWn
   · -- the column branch
-    rw [if_neg ht]
+    rw [ite_eq_right ht]
     obtain ⟨ca5, d5, hca5⟩ := rs_colIn_det (P := Pg) (sv := sv) (lv := lv) (rv := natList rlL)
       (cv := coordsVal e S E) (Cs := [Val.nat k, .nat L.q, natList rlL, .list (ps.map pairV),
         pSplitCtx k L.q, encPerm (1 : Perm (Fin L.q)), encPerm (1 : Perm (Fin k))])
@@ -562,7 +562,7 @@ theorem rowSpec (hst : GI.Cited.PointwiseStab)
       hV1
     rw [← hpre] at hX
     have hWn := (hW rr.node).2 hk
-    simp only [Iface.own, reduceCtorEq, if_false]
+    simp only [Iface.own, reduceCtorEq, ite_false]
     refine rs_close hX hcb ?_
     have : ((colBrPoly S.N + rsPre hst hfac S.N : ℕ) : ℝ) ≤ I.W rr.node := hWn
     push_cast at this

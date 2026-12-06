@@ -191,7 +191,7 @@ theorem homFin_apply (e : Ω ≃ Fin k) {G : Subgroup (Perm Ω)} {d : ℕ}
   unfold homFin
   have h : (toFin e).symm (toFin e (g : Perm Ω)) ∈ G := by
     rw [MulEquiv.symm_apply_apply]; exact g.2
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   congr 1
   exact Subtype.ext (MulEquiv.symm_apply_apply _ _)
 
@@ -211,7 +211,7 @@ theorem range_eq_gens (e : Ω ≃ Fin k) {G : Subgroup (Perm Ω)} {d : ℕ}
     obtain ⟨g', hg', rfl⟩ := Subgroup.mem_map.1 this
     refine ⟨show (toFin e).symm (toFin e g') ∈ G by rw [MulEquiv.symm_apply_apply]; exact hg', ?_⟩
     unfold homFin
-    rw [dif_pos]
+    rw [dite_eq_left]
     change (toFin e).symm (toFin e g') ∈ G
     simpa only [MulEquiv.symm_apply_apply] using hg'
   apply le_antisymm
@@ -328,12 +328,12 @@ theorem mem_repsOf {j : ℕ} : j ∈ repsOf dm key ↔ ∃ h : j < k, dm ⟨j, h
   simp only [List.mem_filter, List.mem_range]
   constructor
   · rintro ⟨hj, h⟩
-    rw [dif_pos hj] at h
+    rw [dite_eq_left hj] at h
     simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, beq_iff_eq] at h
     exact ⟨hj, h⟩
   · rintro ⟨hj, h⟩
     refine ⟨hj, ?_⟩
-    rw [dif_pos hj]
+    rw [dite_eq_left hj]
     simpa using h
 
 theorem nodup_repsOf : (repsOf dm key).Nodup := (List.nodup_range).filter _
@@ -365,17 +365,17 @@ theorem repOf_mem (hl : LabOK lab dm) {i : Fin k} (hi : dm i ≠ 0) :
 theorem numOf_lt (hl : LabOK lab dm) {i : Fin k} (hi : dm i ≠ 0) :
     numOf dm (keyOf lab dm) i < (repsOf dm (keyOf lab dm)).length := by
   unfold numOf
-  rw [if_neg hi]
+  rw [ite_eq_right hi]
   exact List.findIdx_lt_length_of_exists ⟨_, repOf_mem hl hi, by simp⟩
 
 theorem getElem_numOf (hl : LabOK lab dm) {i : Fin k} (hi : dm i ≠ 0) :
     (repsOf dm (keyOf lab dm))[numOf dm (keyOf lab dm) i]'(numOf_lt hl hi) =
       repOf (keyOf lab dm) i := by
   have h := List.findIdx_getElem (p := fun x => decide (x = repOf (keyOf lab dm) i))
-    (xs := repsOf dm (keyOf lab dm)) (w := by have := numOf_lt hl hi; unfold numOf at this; rwa [if_neg hi] at this)
+    (xs := repsOf dm (keyOf lab dm)) (w := by have := numOf_lt hl hi; unfold numOf at this; rwa [ite_eq_right hi] at this)
   simp only [decide_eq_true_eq] at h
   convert h using 2
-  unfold numOf; rw [if_neg hi]
+  unfold numOf; rw [ite_eq_right hi]
 
 /-- **Two points of the domain have the same number exactly when they have the same label.** -/
 theorem numOf_eq_iff (hl : LabOK lab dm) {i j : Fin k} (hi : dm i ≠ 0) (hj : dm j ≠ 0) :
@@ -387,7 +387,7 @@ theorem numOf_eq_iff (hl : LabOK lab dm) {i j : Fin k} (hi : dm i ≠ 0) (hj : d
   · intro h
     rw [← getElem_numOf hl hi, ← getElem_numOf hl hj]
     simp only [h]
-  · intro h; unfold numOf; rw [if_neg hi, if_neg hj, h]
+  · intro h; unfold numOf; rw [ite_eq_right hi, ite_eq_right hj, h]
 
 /-- The number of a point of the domain is its position in the list of representatives. -/
 theorem numOf_getElem {t : ℕ} (ht : t < (repsOf dm (keyOf lab dm)).length) :
@@ -396,7 +396,7 @@ theorem numOf_getElem {t : ℕ} (ht : t < (repsOf dm (keyOf lab dm)).length) :
   obtain ⟨h1, h2, h3⟩ := (mem_repsOf dm _).1 (List.getElem_mem ht)
   refine ⟨h1, h2, ?_⟩
   unfold numOf
-  rw [if_neg h2, h3]
+  rw [ite_eq_right h2, h3]
   rw [List.findIdx_eq ht]
   refine ⟨by simp, fun j hj => ?_⟩
   simp only [decide_eq_false_iff_not]
@@ -406,7 +406,7 @@ theorem numOf_getElem {t : ℕ} (ht : t < (repsOf dm (keyOf lab dm)).length) :
 
 theorem numOf_off {i : Fin k} (hi : dm i = 0) (key : Fin k → ℕ) :
     numOf dm key i = (repsOf dm key).length := by
-  unfold numOf; rw [if_pos hi]
+  unfold numOf; rw [ite_eq_left hi]
 
 end Cls
 
@@ -457,7 +457,7 @@ noncomputable def Numbering.toMap (_h : Numbering e D R num d) (hd : 0 < d) (v :
 
 theorem Numbering.toMap_val (h : Numbering e D R num d) (hd : 0 < d) {v : Ω} (hv : v ∈ D) :
     (h.toMap hd v : ℕ) = num (e v) := by
-  unfold toMap; rw [dif_pos hv]
+  unfold toMap; rw [dite_eq_left hv]
 
 theorem Numbering.toMap_onto (h : Numbering e D R num d) (hd : 0 < d) (t : Fin d) :
     ∃ v ∈ D, h.toMap hd v = t := by
@@ -484,7 +484,7 @@ theorem Numbering.exists_rho {S : State Ω C} (h : Numbering e S.dom R num d) (h
   have h1 : (⟨num r, by simpa using h.lt _ hr⟩ : Fin d) = h.toMap hd (e.symm r) :=
     Fin.ext (by rw [h.toMap_val hd hr]; simp)
   unfold homFin
-  rw [dif_pos hg, h1, hρ ⟨_, hg⟩ _ hr, h.toMap_val hd hgr]
+  rw [dite_eq_left hg, h1, hρ ⟨_, hg⟩ _ hr, h.toMap_val hd hgr]
   congr 1
   simp [toFin, Equiv.permCongrHom, Equiv.permCongr_apply]
 

@@ -53,11 +53,11 @@ theorem it_cfOb_spec {P : Program} {f o2 o3 : ℕ} (hf : P.funs[f]? = some (itCf
   simp only [Val.nat.injEq] at hz
   subst hz
   by_cases h : cd = 2
-  · rw [if_pos h]; simp only [one_ne_zero, if_false]
+  · rw [ite_eq_left h]; simp only [one_ne_zero, ite_false]
     refine EvalAll.call_funAll gv' fun v ca ⟨hv, hca⟩ => ?_
     subst hv
     exact ((h2 h).mono fun w cb hq => ⟨cb, hq, by omega⟩)
-  · rw [if_neg h]; simp only [if_true]
+  · rw [ite_eq_right h]; simp only [ite_true]
     refine EvalAll.call_funAll gv' fun v ca ⟨hv, hca⟩ => ?_
     subst hv
     exact ((h3 h).mono fun w cb hq => ⟨cb, hq, by omega⟩)

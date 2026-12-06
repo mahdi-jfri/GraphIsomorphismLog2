@@ -63,7 +63,7 @@ theorem wp_copy {p : Program} {st : State} {src dst L M : ℕ}
         · intro x hx
           simp only [machine_simps, a0,
             a1, hik, hread, Function.update_apply]
-          rw [if_neg (by omega)]; exact a4 x (by omega)
+          rw [ite_eq_right (by omega)]; exact a4 x (by omega)
     · rintro st' c ⟨a0, a1, a2, a3, a4⟩ _ _ hc
       rw [h2] at a3 a4 hc
       refine ⟨rfl, a3, a4, ?_⟩

@@ -30,7 +30,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {V : Type*} [AddCommGroup V] [Module (ZMo
 theorem vsT_unit_inj (u : (End (ZMod p) V)ˣ) : Function.Injective (u : End (ZMod p) V) := by
   intro x y h
   have := congrArg (↑u⁻¹ : End (ZMod p) V) h
-  simpa [← Module.End.mul_apply] using this
+  simpa [← mul_apply_eq_comp] using this
 
 theorem vsT_map_eq_bot (u : (End (ZMod p) V)ˣ) (W : Submodule (ZMod p) V) :
     W.map (u : End (ZMod p) V) = ⊥ ↔ W = ⊥ := by

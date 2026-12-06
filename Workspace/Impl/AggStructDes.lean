@@ -64,7 +64,7 @@ theorem st_exists_des {c : (Fin k → Fin q) → ℕ} (hkl : k < ℓ) (hq : 2 �
   have hpre : preT t₁ h0 m = x := by
     funext i
     simp only [preT, t₁]
-    rw [dif_pos (by omega : i.val < ℓ), dif_pos i.2]
+    rw [dite_eq_left (by omega : i.val < ℓ), dite_eq_left i.2]
   have hex₁ : ∃ m', Hit c t₁ h0 m' := ⟨m, hm, by rw [hpre]; exact hx⟩
   by_cases hb : Balanced c (preT t₁ h0 (Nat.find hex₁))
   · exact ⟨t₁, hex₁, fun h => absurd hb h⟩
@@ -76,7 +76,7 @@ theorem st_exists_des {c : (Fin k → Fin q) → ℕ} (hkl : k < ℓ) (hq : 2 �
     intro m' hm'
     funext i
     simp only [preT, t]
-    rw [dif_pos (by omega : i.val < ℓ), dif_pos (by omega : i.val < ℓ)]
+    rw [dite_eq_left (by omega : i.val < ℓ), dite_eq_left (by omega : i.val < ℓ)]
     rw [Function.update_of_ne]
     intro e
     have := congrArg Fin.val e
@@ -167,7 +167,7 @@ theorem stSrcGood_three' (hD : DesignLemma) {Ω C : Type} (fin : Finite Ω) (S :
   have hdom : domSet (idealGrp S πd κ (dstr S S.x)) = ∅ := by
     unfold aggCase at hc
     by_contra hne
-    rw [if_pos (Finset.nonempty_iff_ne_empty.2 hne)] at hc
+    rw [ite_eq_left (Finset.nonempty_iff_ne_empty.2 hne)] at hc
     split_ifs at hc
   obtain ⟨hconf, hcoh⟩ := rcol_coherent S πd κ J nm (dstr S S.x) (dstr S S.y)
   refine stDes_good hconf hcoh hkl hβ (by omega) (stSrc3_des hkl (by omega) ?_)

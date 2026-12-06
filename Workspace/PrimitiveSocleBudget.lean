@@ -11,7 +11,9 @@ open RadicalSocle
 
 theorem valuation_log_bound {p n : ℕ} (hp : 2 ≤ p) (hn : 0 < n) :
     (padicValNat p n : ℝ) * Real.log (p : ℝ) ≤ Real.log (n : ℝ) := by
-  have hpow : p ^ padicValNat p n ≤ n := Nat.le_of_dvd hn pow_padicValNat_dvd
+  have hpow : p ^ padicValNat p n ≤ n := by
+    rw [Nat.padicValNat_def]
+    exact Nat.le_of_dvd hn (pow_multiplicity_dvd p n)
   have hpowR : (p : ℝ) ^ padicValNat p n ≤ (n : ℝ) := by exact_mod_cast hpow
   have hpos : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (show 0 < p by omega)
   have hlog := Real.log_le_log (pow_pos hpos _) hpowR

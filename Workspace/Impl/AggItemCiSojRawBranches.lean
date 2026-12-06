@@ -39,7 +39,7 @@ theorem itcs_soj_imp_raw {Pg : Program} {Ii : itcsCompIdx} {item mn mt fb B : �
     (itcsImpValue X himp) hx hcolX hcolY (itcs_imp_value_le X x₀ hcolX himp)
     (itcs_imp_value_components X himp)
   refine ⟨ovs,os,?_,ho,hg,hp⟩
-  simpa only [sojItem,dif_pos hx,if_neg hprim,dif_pos himp,itcsChoices,itcsImpValue] using hs
+  simpa only [sojItem,dite_eq_left hx,ite_eq_right hprim,dite_eq_left himp,itcsChoices,itcsImpValue] using hs
 
 
 /-- The singleton-block item computes the exact balanced branch before the
@@ -65,7 +65,7 @@ theorem itcs_soj_bal_raw {Pg : Program} {Ii : ItciIdx} {item rng mp fb fe B : �
   have hp := itcs_bal_part_prog hi hitem hr hm he hb X Y x₀ y₀ hcolX hcolY
     (evenStab (q:=L.q) (X.balPart x₀))
   refine ⟨ovs,_,?_,ho,hg,hp⟩
-  simpa only [sojItem,dif_pos hx,if_pos hprim,if_pos hbal] using hs
+  simpa only [sojItem,dite_eq_left hx,ite_eq_left hprim,ite_eq_left hbal] using hs
 
 
 end GI.Impl

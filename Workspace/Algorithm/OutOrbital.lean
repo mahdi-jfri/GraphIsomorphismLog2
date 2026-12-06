@@ -296,14 +296,14 @@ theorem orbCol_anchor (H : Subgroup (Perm (Fin q))) (C A : Finset (Fin q)) (as :
   classical
   have e : orbCol H C A as u v (fun _ => a) = 8 + as.idxOf a := by
     show (if a = a ∧ a ∈ as then 8 + as.idxOf a else _) = _
-    rw [if_pos ⟨rfl, ha⟩]
+    rw [ite_eq_left ⟨rfl, ha⟩]
   rw [e] at hw
   unfold orbCol at hw
   by_cases h : w 0 = w 1 ∧ w 0 ∈ as
-  · rw [if_pos h] at hw
+  · rw [ite_eq_left h] at hw
     have e : w 0 = a := (List.idxOf_inj h.2).1 (by omega)
     exact ⟨e, h.1 ▸ e⟩
-  · rw [if_neg h] at hw
+  · rw [ite_eq_right h] at hw
     split_ifs at hw <;> omega
 
 /-- A binary refinement: one side of the joint binary coherent refinement (`JointFn`, `k = 2`). -/
@@ -417,9 +417,9 @@ theorem orbColAt_conj (H : Subgroup (Perm (Fin q))) (t : Fin ℓ → Fin q) (d :
   classical
   unfold orbColAt
   by_cases hd : d < ℓ
-  · rw [dif_pos hd, dif_pos hd, domSet_conj, ancSet_rel, ancList_rel, ← Finset.map_sdiff]
+  · rw [dite_eq_left hd, dite_eq_left hd, domSet_conj, ancSet_rel, ancList_rel, ← Finset.map_sdiff]
     exact orbCol_conj σ H _ _ _ _ _
-  · rw [dif_neg hd, dif_neg hd]
+  · rw [dite_eq_right hd, dite_eq_right hd]
     rfl
 
 /-- **Relabeling the refined orbital configuration.** The refiners `R` (for the first structure)
@@ -444,12 +444,12 @@ theorem orbitalAt_conj (R R' : Refiner2 q) (H : Subgroup (Perm (Fin q)))
   unfold orbitalAt
   by_cases hd : d < ℓ
   · unfold orbColAt at hR
-    rw [dif_pos hd] at hR
-    rw [dif_pos hd, dif_pos hd, CfgOut.smul_pair, domSet_conj, ancSet_rel, ancList_rel,
+    rw [dite_eq_left hd] at hR
+    rw [dite_eq_left hd, dite_eq_left hd, CfgOut.smul_pair, domSet_conj, ancSet_rel, ancList_rel,
       ← Finset.map_sdiff]
     simp only [Function.comp]
     rw [orbitalCfg_conj σ R R' _ _ _ _ _ _ hR]
-  · rw [dif_neg hd, dif_neg hd, CfgOut.smul_none]
+  · rw [dite_eq_right hd, dite_eq_right hd, CfgOut.smul_none]
 
 /-- The binary coloring of the object of Case 2b. -/
 noncomputable def orbColOut (H : Subgroup (Perm (Fin q))) (t : Fin ℓ → Fin q) :
@@ -526,7 +526,7 @@ theorem orbitalAt_good {R : Refiner2 q} (hR : SideOK R) {H : Subgroup (Perm (Fin
     (orbitalAt R H t d).Good β := by
   classical
   unfold orbitalAt
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   set Φ := domSet H with hΦdef
   set A := ancSet t d with hAdef
   set C := Φ \ A with hCdef
@@ -612,8 +612,8 @@ theorem orbitalAt_good {R : Refiner2 q} (hR : SideOK R) {H : Subgroup (Perm (Fin
         (if Orb H A u v (h⁻¹ (w 0)) (h⁻¹ (w 1)) then 1 else 0)) = _
     by_cases hw : w 0 = w 1 ∧ w 0 ∈ as
     · have hm := h5.2 hw.2
-      rw [if_pos ⟨h4.2 hw.1, hm.1⟩, if_pos hw, hm.2]
-    · rw [if_neg (fun hc => hw ⟨h4.1 hc.1, h5.1 ⟨hc.2, ?_⟩⟩), if_neg hw]
+      rw [ite_eq_left ⟨h4.2 hw.1, hm.1⟩, ite_eq_left hw, hm.2]
+    · rw [ite_eq_right (fun hc => hw ⟨h4.1 hc.1, h5.1 ⟨hc.2, ?_⟩⟩), ite_eq_right hw]
       · simp only [h1, h2, h3]
       · exact (h5.2 (by
           have hfix := hh.2 _ ((mem_ancList t d _).1 hc.2)
@@ -631,11 +631,11 @@ theorem orbitalAt_good {R : Refiner2 q} (hR : SideOK R) {H : Subgroup (Perm (Fin
       intro i j e
       simp only [β'] at e
       by_cases hi : i.val + 1 < d <;> by_cases hj : j.val + 1 < d
-      · rw [if_pos hi, if_pos hj] at e
+      · rw [ite_eq_left hi, ite_eq_left hj] at e
         exact Fin.ext (hinj' _ _ _ _ (by omega) (by omega) e)
-      · rw [if_pos hi, if_neg hj] at e
+      · rw [ite_eq_left hi, ite_eq_right hj] at e
         exact absurd ((memA a).2 ⟨_, hi, e⟩) haA
-      · rw [if_neg hi, if_pos hj] at e
+      · rw [ite_eq_right hi, ite_eq_left hj] at e
         exact absurd ((memA a).2 ⟨_, hj, e.symm⟩) haA
       · exact Fin.ext (by omega)
     obtain ⟨h, hh, hhab⟩ := htr α β' hα hβ (fun i => hin' _ _ (by omega)) (fun i => by
@@ -645,10 +645,10 @@ theorem orbitalAt_good {R : Refiner2 q} (hR : SideOK R) {H : Subgroup (Perm (Fin
     refine ⟨h, ⟨hh, fun x hx => ?_⟩, ?_⟩
     · obtain ⟨i, hi, rfl⟩ := (memA x).1 hx
       have := hhab ⟨i.val, by omega⟩
-      simp only [α, β', if_pos hi] at this
+      simp only [α, β', ite_eq_left hi] at this
       exact this
     · have := hhab ⟨d - 1, by omega⟩
-      simp only [α, β', show ¬ (d - 1 + 1 < d) by omega, if_false] at this
+      simp only [α, β', show ¬ (d - 1 + 1 < d) by omega, ite_false] at this
       exact this
   -- `C` lies in the fiber
   have hCfib : ∀ a ∈ C, a ∈ (orbitalCfg R H C A as u v).fiber := by
@@ -741,8 +741,8 @@ theorem orbitalAt_good {R : Refiner2 q} (hR : SideOK R) {H : Subgroup (Perm (Fin
     have hO : Orb H A u v u v := ⟨1, ⟨H.one_mem, fun _ _ => rfl⟩, rfl, rfl⟩
     have hne1 : ¬ (u = v ∧ u ∈ as) := fun h => huv h.1
     have hne2 : ¬ (u = w ∧ u ∈ as) := fun h => hwu h.1.symm
-    simp only [hc0def, orbCol, padTuple₂_nil_zero, padTuple₂_nil_one, if_neg hne1, if_neg hne2,
-      if_pos huC, if_pos hvC, if_pos hwC, if_pos hO, if_neg hwO] at h7
+    simp only [hc0def, orbCol, padTuple₂_nil_zero, padTuple₂_nil_one, ite_eq_right hne1, ite_eq_right hne2,
+      ite_eq_left huC, ite_eq_left hvC, ite_eq_left hwC, ite_eq_left hO, ite_eq_right hwO] at h7
     omega
 
 /-- **A good source tuple exists for Case 2b** (Section A.3: "Fix an ordered source tuple of
@@ -779,10 +779,10 @@ theorem exists_orbitalOut_good
   unfold orbitalOut
   refine orbitalAt_good hR hq (by omega) hd1 hd7 hdom htr hntr (fun i j hi hj e => ?_)
     (fun i hi => ?_)
-  · simp only [t, dif_pos (show i.val < d + 1 by omega), dif_pos (show j.val < d + 1 by omega)]
+  · simp only [t, dite_eq_left (show i.val < d + 1 by omega), dite_eq_left (show j.val < d + 1 by omega)]
       at e
     exact Fin.ext (Fin.mk.inj_iff.1 (hf e))
-  · simp only [t, dif_pos (show i.val < d + 1 by omega)]
+  · simp only [t, dite_eq_left (show i.val < d + 1 by omega)]
     exact (Φ.equivFin.symm _).2
 
 end Good

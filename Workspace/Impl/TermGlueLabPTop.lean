@@ -123,7 +123,7 @@ theorem tmGLP_top_spec {P : Program} {f ne K D : ℕ} (hf : P.funs[f]? = some (t
     refine EvalAll.ite dl (fun _ _ h => ⟨2, h.1⟩) fun y cc h => ?_
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_neg (by decide)]
+    rw [ite_eq_right (by decide)]
     apply EvalAll.call_funAll (Det.var' (P := P) (env := [a]) (i := 0) rfl)
     intro v ca hv
     obtain ⟨rfl, hca⟩ := hv

@@ -233,19 +233,19 @@ theorem vsM_card_scal [FiniteDimensional (ZMod p) V] [Nontrivial V] {A : Subgrou
   haveI : Finite (vsTAlg A) := Finite.of_injective (fun x : vsTAlg A => (x : 𝔼)) Subtype.val_injective
   have himg : Set.range (vsMScalHom A) = Set.univ \ {0} := by
     ext l
-    simp only [Set.mem_range, Set.mem_diff, Set.mem_univ, Set.mem_singleton_iff, true_and]
+    simp only [Set.mem_range, Set.mem_sdiff, Set.mem_univ, Set.mem_singleton_iff, true_and]
     constructor
     · rintro ⟨s, rfl⟩ h0
       have h1 : ((s : 𝔼ˣ) : 𝔼) = 0 := congrArg Subtype.val h0
       obtain ⟨v, hv⟩ := exists_ne (0 : V)
       apply hv
       have := congrArg (fun f : 𝔼 => ((s⁻¹ : 𝔼ˣ) : 𝔼) (f v)) h1
-      simpa [← Module.End.mul_apply] using this
+      simpa [← mul_apply_eq_comp] using this
     · intro h0
       have hl0 : (l : 𝔼) ≠ 0 := fun h => h0 (Subtype.ext h)
       obtain ⟨u, hu, hul⟩ := vsM_exists_scal hdom l.2 hl0
       exact ⟨⟨u, hu⟩, Subtype.ext hul⟩
-  have h1 := Set.ncard_diff_singleton_add_one (Set.mem_univ (0 : vsTAlg A)) Set.finite_univ
+  have h1 := Set.ncard_sdiff_singleton_add_one (Set.mem_univ (0 : vsTAlg A)) Set.finite_univ
   rw [← himg, Set.ncard_univ, Set.ncard_range_of_injective (vsMScalHom_inj A)] at h1
   exact h1
 

@@ -87,7 +87,7 @@ theorem itcs_pull_spec {Pg : Program} {f : ℕ} (hf : Pg.funs[f]? = some itcsPul
     | some c =>
       obtain ⟨w, r⟩ := c
       have hne : rcCellCode (some (w, r)) ≠ 0 := by simp [rcCellCode]
-      simp only [if_neg hne] at gc
+      simp only [ite_eq_right hne] at gc
       have hraw : rcCellCode (some (w, r)) - 1 ≤ q * q := by
         change 1 + (w.val : ℕ) * q + (r.val : ℕ) - 1 ≤ q * q
         have hmul := Nat.mul_le_mul_right q (Nat.succ_le_of_lt w.val.isLt)

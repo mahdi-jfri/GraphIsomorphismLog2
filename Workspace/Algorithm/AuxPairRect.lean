@@ -73,7 +73,7 @@ theorem pairCell_eq_some {v : Ω} (hv : v ∈ S.dom) (c : W × R) :
     pairCell f e v = some c ↔ f.map ⟨v, hv⟩ = e c := by
   classical
   unfold pairCell
-  rw [dif_pos hv]
+  rw [dite_eq_left hv]
   split_ifs with h
   · rw [Option.some.injEq]
     constructor
@@ -91,7 +91,7 @@ theorem pairCell_eq_none {v : Ω} (hv : v ∈ S.dom) :
     pairCell f e v = none ↔ f.map ⟨v, hv⟩ ∉ Set.range e := by
   classical
   unfold pairCell
-  rw [dif_pos hv]
+  rw [dite_eq_left hv]
   split_ifs with h <;> simp [h]
 
 /-- The group of the query: `H = π⁻¹(P)`. -/
@@ -256,13 +256,13 @@ theorem naturalRows_of {πd : S.domGroup →* alternatingGroup (Fin L.q)}
   refine ⟨fun v => if hv : v ∈ S.dom then f.map ⟨v, hv⟩ else ⟨0, hq⟩, ?_, ?_, ?_⟩
   · intro g v hv
     have hv' : (g : Perm Ω) v ∈ S.dom := (S.dom_inv g.1 g.2 v).2 hv
-    simp only [dif_pos hv, dif_pos hv']
+    simp only [dite_eq_left hv, dite_eq_left hv']
     exact kq_map_apply hπ f g hv
   · intro i
     obtain ⟨x, hx⟩ := f.onto i
-    exact ⟨x.1, x.2, by simp only [dif_pos x.2]; exact hx⟩
+    exact ⟨x.1, x.2, by simp only [dite_eq_left x.2]; exact hx⟩
   · intro v hv w hw
-    simp only [dif_pos hv, dif_pos hw]
+    simp only [dite_eq_left hv, dite_eq_left hw]
     rw [f.kernel_fibers]
     constructor
     · rintro ⟨k, hk1, hkv⟩

@@ -168,12 +168,12 @@ theorem keyOf_eq_iff_numOf (hl : LabOK lab dm) (i j : Fin k) :
   · have h1 := numOf_lt hl hj
     have h2 := hl j hj
     rw [numOf_off hi]
-    simp only [keyOf, hi, hj, if_true, if_false]
+    simp only [keyOf, hi, hj, ite_true, ite_false]
     omega
   · have h1 := numOf_lt hl hi
     have h2 := hl i hi
     rw [numOf_off hj]
-    simp only [keyOf, hi, hj, if_true, if_false]
+    simp only [keyOf, hi, hj, ite_true, ite_false]
     omega
   · rw [numOf_eq_iff hl hi hj]
     simp [keyOf, hi, hj]
@@ -202,8 +202,8 @@ theorem labFin_eq_numOf (Q : PrimitiveQuotient S) {lab : Fin k → ℕ}
   classical
   unfold PrimitiveQuotient.labFin
   by_cases hi : e.symm i ∈ S.dom
-  · rw [if_pos hi, hblk _ hi, Equiv.apply_symm_apply]
-  · rw [if_neg hi, Cls.numOf_off, hd]
+  · rw [ite_eq_left hi, hblk _ hi, Equiv.apply_symm_apply]
+  · rw [ite_eq_right hi, Cls.numOf_off, hd]
     have := (Cls.indF_ne_zero e S.dom (e.symm i)).not.2 hi
     rw [Equiv.apply_symm_apply] at this
     omega
@@ -242,7 +242,7 @@ theorem actVal_groupVal_of {d : ℕ} (ρ : S.G →* Perm (Fin d)) (b : Ω → Fi
     have hgr : (toFin e).symm g (e.symm r) = e.symm (g r) := by
       simp [toFin, Equiv.permCongrHom, Equiv.permCongr_apply]
     unfold homFin
-    rw [dif_pos hg, h1, hρb ⟨_, hg⟩ _ hr]
+    rw [dite_eq_left hg, h1, hρb ⟨_, hg⟩ _ hr]
     show (b ((toFin e).symm g (e.symm r)) : ℕ) = _
     rw [hgr, hb _ (by rw [← hgr]; exact (S.dom_inv _ hg _).2 hr), Equiv.apply_symm_apply]
   have hmem : ∀ g ∈ 1 :: gs, (toFin e).symm g ∈ S.G := by

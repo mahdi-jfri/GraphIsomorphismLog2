@@ -86,14 +86,14 @@ theorem itcq_mapPosV_spec {mb fp : ℕ} (hm : P.HasAt mb (mapFuns mb fp)) {c : V
       have ht' := List.mem_range.1 ht
       refine FunAll.mono (hf ⟨t, ht'⟩) fun w cost ⟨hw, hc⟩ => ⟨?_, hc⟩
       subst hw
-      simp only [F, dif_pos ht'])
+      simp only [F, dite_eq_left ht'])
   refine key.mono fun w cost ⟨ws, hw, h2, hc⟩ => ?_
   have hval : w = .list ((List.finRange m).map g) := by
     rw [hw, itcq_f2_map h2, ← List.map_coe_finRange_eq_range]
     simp only [List.map_map]
     congr 1
     refine List.map_congr_left fun t _ => ?_
-    simp only [Function.comp_apply, F, dif_pos t.isLt, Fin.eta]
+    simp only [Function.comp_apply, F, dite_eq_left t.isLt, Fin.eta]
   refine ⟨hval, ?_⟩
   simp only [List.map_const', List.sum_replicate, List.length_map, List.length_range,
     smul_eq_mul] at hc
@@ -144,7 +144,7 @@ theorem itcq_grpF_spec {f fr fm fa fg fm' sw : ℕ} (hf : P.funs[f]? = some (itc
   have hglw : (Val.list gl).wt ≤ 10 * (m + 2) ^ 3 := by
     have h1 := wt_list_le gl
     have h2 : (gl.map Val.wt).sum ≤ gl.length * (4 * (m + 1) ^ 2) := by
-      have := List.sum_le_card_nsmul (gl.map Val.wt) (4 * (m + 1) ^ 2) (by
+      have := List.sum_le_length_nsmul (gl.map Val.wt) (4 * (m + 1) ^ 2) (by
         intro x hx
         obtain ⟨v, hv, rfl⟩ := List.mem_map.1 hx
         obtain ⟨s, -, rfl⟩ := List.mem_map.1 hv

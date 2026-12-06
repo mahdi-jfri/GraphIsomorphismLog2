@@ -32,7 +32,7 @@ noncomputable def vsPRho (hs : VsQStOK s) (g : Perm (Fin I.n)) :
 variable (hs : VsQStOK s)
 
 theorem vsPRho_of {g : Perm (Fin I.n)} (hg : g ∈ gens s.hs) : vsPRho hs g = vsQRho hs ⟨g, hg⟩ := by
-  rw [vsPRho, dif_pos hg]
+  rw [vsPRho, dite_eq_left hg]
 
 theorem vsPRho_mul {g h : Perm (Fin I.n)} (hg : g ∈ gens s.hs) (hh : h ∈ gens s.hs) :
     vsPRho hs (g * h) = vsPRho hs g * vsPRho hs h := by
@@ -141,11 +141,11 @@ theorem vsF_vsPKey {N : Subgroup (Module.End (ZMod I.p) (Fin (vsQD s) → ZMod I
   funext i
   simp only [vsF_apply, vsPKV, vsPKey, List.length_map]
   by_cases hi : i < gs.length
-  · rw [dif_pos hi, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hi,
+  · rw [dite_eq_left hi, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hi,
       Option.map_some, Option.getD_some,
       vsPKeyIdx_rho hs hc0 hP hy (hgs _ (List.getElem_mem hi)) hyN (hgN _ (List.getElem_mem hi)),
       ZMod.natCast_zmod_val, List.getElem_map]
-  · rw [dif_neg hi, List.getD_eq_default _ _ (by simp; omega), Nat.cast_zero]
+  · rw [dite_eq_right hi, List.getD_eq_default _ _ (by simp; omega), Nat.cast_zero]
 
 /-- The program key entries are below `r`, and there are `|gs|` of them. -/
 theorem vsPKey_fit {N : Subgroup (Module.End (ZMod I.p) (Fin (vsQD s) → ZMod I.p))ˣ} {r : ℕ}

@@ -144,7 +144,7 @@ theorem linUnimodular_spec (hH : HermiteFullRank) {P : Program} {b jh d : ℕ}
   have hq' : q = d := Val.nat.inj hq
   subst q
   by_cases hz : d = 0
-  · rw [if_pos hz]
+  · rw [ite_eq_left hz]
     have he : linVecVal (Matrix.vecMul w V⁻¹) = .list [] := by
       simp [linVecVal, hz]
     rw [he]
@@ -154,7 +154,7 @@ theorem linUnimodular_spec (hH : HermiteFullRank) {P : Program} {b jh d : ℕ}
     unfold linUnimodularCost
     dsimp only [a, W] at *
     omega
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     apply EvalAll.call_funAll (Det.var' (P := P) (env := [a]) (i := 0) rfl)
     intro v ca hv
     obtain ⟨rfl, hca⟩ := hv

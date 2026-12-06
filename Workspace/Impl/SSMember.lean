@@ -61,9 +61,9 @@ theorem ssMemF_spec {P : Program} (hw : SsWrapAt P) (hf : P.funs[52]? = some (ss
   refine FunAll.mono (StDC.funDet hf d3 le_rfl) fun v c ⟨hv, hc⟩ => ⟨?_, ss_wrap_cost ?_⟩
   · subst hv
     by_cases h : r.2.2 = 0
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact Or.inl ⟨rfl, (ss_mem_correct gs x).mp (hr ▸ h)⟩
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact Or.inr ⟨rfl, fun hx => h (hr ▸ (ss_mem_correct gs x).mpr hx)⟩
   · show c ≤ 100 * ssCoreCost Y
     omega

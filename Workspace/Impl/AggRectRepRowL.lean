@@ -58,7 +58,7 @@ theorem rcR_findIdx_sorted : ∀ {l : List ℕ}, l.Pairwise (· < ·) → ∀ {t
         intro s hs
         have := hl.1 s hs
         simp only [decide_eq_true_eq]; omega
-      simp only [beq_self_eq_true, cond_true, lt_irrefl, decide_false]
+      simp only [beq_self_eq_true, Bool.cond_true, lt_irrefl, decide_false]
       rw [this]; rfl
     · have hat : a < t := hl.1 t ht'
       have hne : (a == t) = false := by simp; omega
@@ -94,7 +94,7 @@ theorem rcR_key_test (v : Ω) {j : ℕ} (hj : j < k) :
   · rintro ⟨ha, hb⟩
     refine ⟨?_, hb⟩
     by_contra hn
-    simp only [hn, if_false] at ha
+    simp only [hn, ite_false] at ha
     omega
   · rintro ⟨ha, hb⟩
     refine ⟨?_, hb⟩
@@ -125,7 +125,7 @@ theorem rcR_keyN_eq {v : Ω} (hv : v ∈ D) :
   have hmem := (hp hlt).1 hj0
   have hle : t ≤ ⟨j0, hlt⟩ := by
     unfold t rcRKey
-    rw [dif_pos (rcR_keySet_ne hv)]
+    rw [dite_eq_left (rcR_keySet_ne hv)]
     exact Finset.min'_le _ _ hmem
   refine le_antisymm ?_ hle
   by_contra hgt
@@ -167,7 +167,7 @@ theorem rcR_keysN_mem {j : ℕ} :
     rw [Bool.and_eq_true, beq_iff_eq, beq_iff_eq]
     have hd : (rcRL dI).getD (rcRKey e D rows w) 0 = dI (rcRKey e D rows w) :=
       rcR_L_getD dI _
-    refine ⟨by rw [hd, hdI, if_pos hv], ?_⟩
+    refine ⟨by rw [hd, hdI, ite_eq_left hv], ?_⟩
     have hk := rcR_keyN_eq e D rows dI rlab hdI hrl hv
     simp only [Equiv.apply_symm_apply] at hk
     rw [hk, rcR_key_key hw]

@@ -360,7 +360,7 @@ theorem numCont_le (I : AuxItem P S L) (hI : I.Valid B) : I.script.numCont ≤ 3
     obtain ⟨-, hlen, -, -, -⟩ := hI
     simp only [script, Script.numCont_bind, Script.numCont_seqList, List.map_map]
     have : ((Qs.map (Script.numCont ∘ AuxQuery.script)).sum) ≤ Qs.length := by
-      have h := List.sum_le_card_nsmul (Qs.map (Script.numCont ∘ AuxQuery.script)) 1
+      have h := List.sum_le_length_nsmul (Qs.map (Script.numCont ∘ AuxQuery.script)) 1
         (fun x hx => by
           obtain ⟨Q, -, rfl⟩ := List.mem_map.1 hx
           simp only [Function.comp, AuxQuery.script, Script.numCont]
@@ -507,7 +507,7 @@ theorem cover (I : AuxItem P S L) (hI : I.Valid B) :
         exact h1
       have hB : (GI.Algorithm.answer H.ker S.dom S.x (S.y ∘ ρ)).Nonempty := ⟨_, hk⟩
       unfold Halving.piece
-      rw [dif_pos hB]
+      rw [dite_eq_left hB]
       set b := hB.some
       obtain ⟨hbK, hbx⟩ := hB.some_mem
       -- `b⁻¹ k ∈ Aut_K(x)`.

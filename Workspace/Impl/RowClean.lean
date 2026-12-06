@@ -215,7 +215,7 @@ theorem coordsOf_c :
     have e1 : cleanCycle (⟨0, by omega⟩ : Fin q) ⟨1, by omega⟩ ⟨2, by omega⟩ ⟨2, by omega⟩ =
         ⟨0, by omega⟩ := by simp [cleanCycle, swap_apply_def]
     rw [e1, coordsOf_apply, coordsOf_apply]
-    simp only [rho, show ¬ (2 = 0) by omega, show ¬ (2 = 1) by omega, if_true, if_false,
+    simp only [rho, show ¬ (2 = 0) by omega, show ¬ (2 = 1) by omega, ite_true, ite_false,
       Perm.mul_apply, Perm.coe_one, id]
     exact D.hc.returns x
   · have hne : cleanCycle (⟨0, by omega⟩ : Fin q) ⟨1, by omega⟩ ⟨2, by omega⟩ j = j := by
@@ -234,7 +234,7 @@ theorem coordsOf_d (j : Fin q) (hj : 3 ≤ (j : ℕ)) :
   have hj1 : j ≠ ⟨1, by omega⟩ := fun h => by rw [h] at hj; simp at hj
   have hrj : D.rho j = D.d j := by
     simp only [rho, show ¬ ((j : ℕ) = 0) by omega, show ¬ ((j : ℕ) = 1) by omega,
-      show ¬ ((j : ℕ) = 2) by omega, if_false]
+      show ¬ ((j : ℕ) = 2) by omega, ite_false]
   refine D.perm_ext_coords row0 fun b i => ?_
   rw [coordinatePureLift_apply]
   set x := (row0 b).val
@@ -249,14 +249,14 @@ theorem coordsOf_d (j : Fin q) (hj : 3 ≤ (j : ℕ)) :
     have e1 : cleanCycle (⟨0, by omega⟩ : Fin q) j ⟨1, by omega⟩ ⟨1, by omega⟩ = ⟨0, by omega⟩ := by
       simp [cleanCycle, swap_apply_def, hj1, Ne.symm hj1]
     rw [e1, coordsOf_zero, coordsOf_apply]
-    simp only [rho, show ¬ ((1 : ℕ) = 0) by omega, if_false, if_true]
+    simp only [rho, show ¬ ((1 : ℕ) = 0) by omega, ite_false, ite_true]
     exact D.undo j hj x hx
   by_cases hij : i = j
   · subst hij
     have e1 : cleanCycle (⟨0, by omega⟩ : Fin q) i ⟨1, by omega⟩ i = ⟨1, by omega⟩ := by
       simp [cleanCycle, swap_apply_def, hj0, hj1]
     rw [e1, coordsOf_apply, coordsOf_apply, hrj]
-    simp only [rho, show ¬ ((1 : ℕ) = 0) by omega, if_false, if_true]
+    simp only [rho, show ¬ ((1 : ℕ) = 0) by omega, ite_false, ite_true]
     -- `d (d x) = d⁻¹ x = c x`, since `d (c x) = x` and `d³ = 1`
     have h3 := hd.returns (D.c x)
     rw [D.undo i hj x hx] at h3

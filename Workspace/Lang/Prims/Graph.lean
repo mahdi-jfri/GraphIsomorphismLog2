@@ -152,7 +152,7 @@ theorem sum_spec {P : Program} {f hp : ℕ} (hf : P.funs[f]? = some (sumF hp))
     have hb := Det.ite_pos dc (by simp [BinOp.eval, hxn]) dv (e := .arith .add
       (.get (arg 0) (.nat 0)) (.call hp (mk2 (mk2 (.get (arg 0) (.nat 1)) (.get (arg 0) (.nat 2)))
         (.arith .sub (arg 1) (.get (arg 0) (.nat 0))))))
-    rw [dif_pos hxn]
+    rw [dite_eq_left hxn]
     refine FunDet.intro hf (hb.mono ?_)
     have := wt_nat_le (g ⟨x, hxn⟩ : ℕ)
     have := (g ⟨x, hxn⟩).isLt
@@ -163,7 +163,7 @@ theorem sum_spec {P : Program} {f hp : ℕ} (hf : P.funs[f]? = some (sumF hp))
     have dadd := Det.arith' (op := .add) dN dH (z := n + hatFun r g ⟨(x : ℕ) - n, hy⟩) rfl
     have hb := Det.ite_zero (t := .get (.get (arg 0) (.nat 2)) (arg 1))
       (by simpa [BinOp.eval, hxn] using dc) dadd
-    rw [dif_neg hxn, hat_apply hr hg]
+    rw [dite_eq_right hxn, hat_apply hr hg]
     refine FunDet.intro hf (hb.mono ?_)
     have := (hatFun r g ⟨(x : ℕ) - n, hy⟩).isLt
     have := wt_nat_le (n + hatFun r g ⟨(x : ℕ) - n, hy⟩ : ℕ)

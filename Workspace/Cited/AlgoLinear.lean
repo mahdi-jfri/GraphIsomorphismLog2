@@ -136,11 +136,11 @@ def vecStab (I : VecStabInst) : Subgroup (gens I.gs) where
   one_mem' := by simp
   mul_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq, map_mul, Units.val_mul] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq, map_mul, Units.val_mul] at ha hb ⊢
     rw [← Matrix.mulVec_mulVec, hb, ha]
   inv_mem' := by
     intro a ha
-    simp only [Set.mem_setOf_eq] at ha ⊢
+    simp only [Set.mem_ofPred_eq] at ha ⊢
     conv_lhs => rw [← ha]
     rw [Matrix.mulVec_mulVec, ← Units.val_mul, ← map_mul, inv_mul_cancel, map_one,
       Units.val_one, Matrix.one_mulVec]

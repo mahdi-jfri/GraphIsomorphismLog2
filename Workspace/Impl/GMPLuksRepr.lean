@@ -46,7 +46,7 @@ theorem GMPStabList.wt_le {N : Subgroup (Perm (Fin n))} {ws : List Val}
   have hlen := hws.length_eq
   have h1 := wt_list_le ws
   have h2 : (ws.map Val.wt).sum ≤ ws.length * (320 * (n + 1) ^ 6) := by
-    have hcard := List.sum_le_card_nsmul (ws.map Val.wt) (320 * (n + 1) ^ 6) (by
+    have hcard := List.sum_le_length_nsmul (ws.map Val.wt) (320 * (n + 1) ^ 6) (by
       intro x hx
       obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hx
       obtain ⟨_, -, hvw⟩ := hws.mem_info hv

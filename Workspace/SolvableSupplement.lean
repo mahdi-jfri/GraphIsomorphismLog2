@@ -57,7 +57,7 @@ theorem exists_solvable_surjective_subgroup [Finite G] [Group.IsSolvable Q]
     fun T hT hTS => le_antisymm (hmin' hT hTS) hTS
   have hk := minimal_surjection_kernel_le_frattini φ S hS hmin
   haveI : Group.IsNilpotent (frattini S) := frattini_nilpotent
-  have hs : Group.IsSolvable S := solvable_of_ker_le_range (frattini S).subtype
+  have hs : Group.IsSolvable S := Group.isSolvable_of_ker_le_range (frattini S).subtype
     (φ.comp S.subtype) (by simpa only [Subgroup.range_subtype] using hk)
   exact ⟨S, hs, hS⟩
 

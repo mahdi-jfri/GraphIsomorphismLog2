@@ -315,7 +315,7 @@ theorem hnfLift_eq {K x y z : ℤ} (hx : 0 ≤ x ∧ x < K) (hxy : x = y + K * z
   · simp only [mul_one] at hxy
     subst hxy
     simp only [hnfLift]
-    rw [if_neg (by linarith)]
+    rw [ite_eq_right (by linarith)]
     ring
 
 /-! ### The transform -/
@@ -393,7 +393,7 @@ theorem hnfHp_le (h : HnfSq A' d K) (i j : Fin r) :
   have hne : (hnfHp A' d K).det ≠ 0 := by
     rw [hdet]; exact mul_ne_zero (hnfY_unit h).ne_zero h.det_ne
   have htri : (hnfHp A' d K).det = ∏ t, hnfHp A' d K t t :=
-    Matrix.det_of_upperTriangular (fun a b hab => hH.1 a b hab)
+    Matrix.det_of_isUpperTriangular (fun a b hab => hH.1 a b hab)
   have hdiag : ∀ t, hnfHp A' d K t t ≤ |A'.det| := by
     intro t
     have hdvd : hnfHp A' d K t t ∣ (hnfHp A' d K).det :=

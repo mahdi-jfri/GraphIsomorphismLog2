@@ -52,7 +52,7 @@ theorem kref_wt_listMap {α : Type} {l : List α} {f : α → Val} {C : ℕ} (h 
     (Val.list (l.map f)).wt ≤ 2 * (l.length * C) + l.length + 4 := by
   have h1 := wt_list_le (l.map f)
   have h2 : ((l.map f).map Val.wt).sum ≤ l.length * C := by
-    have := List.sum_le_card_nsmul ((l.map f).map Val.wt) C (by
+    have := List.sum_le_length_nsmul ((l.map f).map Val.wt) C (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
         forall_apply_eq_imp_iff₂]
       exact h)

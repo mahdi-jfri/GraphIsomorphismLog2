@@ -128,9 +128,9 @@ theorem vsPGStep_spec {P : Program} {f ins : ℕ} (hf : P.funs[f]? = some (vsPGS
   by_cases hc : vsNzIdx y.1 < y.1.length
   · have ev : vsInsertVal r acc.1 (p.2, []) =
         .list [.nat 1, .list ((acc.1 ++ [vsNewRow r y (vsNzIdx y.1)]).map VsRow.val)] := by
-      unfold vsInsertVal; exact if_pos hc
+      unfold vsInsertVal; exact ite_eq_left hc
     have hsv : vsPGStep r acc p = (acc.1 ++ [vsNewRow r y (vsNzIdx y.1)], acc.2 ++ [p.1]) := by
-      unfold vsPGStep; exact if_pos hc
+      unfold vsPGStep; exact ite_eq_left hc
     rw [ev] at dI
     set V := Val.list [.nat 1, .list ((acc.1 ++ [vsNewRow r y (vsNzIdx y.1)]).map VsRow.val)]
     have b1 : Det P [Val.list vs, V] (arg 1)
@@ -175,8 +175,8 @@ theorem vsPGStep_spec {P : Program} {f ins : ℕ} (hf : P.funs[f]? = some (vsPGS
     have q5 : 1 ≤ (N + 1) ^ 4 := Nat.one_le_pow _ _ (by omega)
     linarith
   · have ev : vsInsertVal r acc.1 (p.2, []) = .list [.nat 0, natList y.2] := by
-      unfold vsInsertVal; exact if_neg hc
-    have hsv : vsPGStep r acc p = acc := by unfold vsPGStep; exact if_neg hc
+      unfold vsInsertVal; exact ite_eq_right hc
+    have hsv : vsPGStep r acc p = acc := by unfold vsPGStep; exact ite_eq_right hc
     rw [ev] at dI
     set V := Val.list [.nat 0, natList y.2]
     have b1 : Det P [Val.list vs, V] (arg 1)

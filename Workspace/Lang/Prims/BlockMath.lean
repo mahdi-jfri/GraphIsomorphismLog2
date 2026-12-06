@@ -50,7 +50,7 @@ theorem hatFun_injective {r : Fin n → Fin n} (hr : IsRepr r) {g : Perm (Fin n)
     (hg : g ∈ presR r) : Function.Injective (hatFun r g) := by
   intro a b hab
   unfold hatFun at hab
-  by_cases ha : r a = a <;> by_cases hb : r b = b <;> simp only [ha, hb, if_true, if_false] at hab
+  by_cases ha : r a = a <;> by_cases hb : r b = b <;> simp only [ha, hb, ite_true, ite_false] at hab
   · rw [← ha, ← hb]; exact (hg a b).mp hab
   · exact absurd (by rw [← hab, hr]) hb
   · exact absurd (by rw [hab, hr]) ha
@@ -66,11 +66,11 @@ noncomputable def hat (r : Fin n → Fin n) (g : Perm (Fin n)) : Perm (Fin n) :=
 
 theorem hat_apply {r : Fin n → Fin n} (hr : IsRepr r) {g : Perm (Fin n)} (hg : g ∈ presR r)
     (y : Fin n) : hat r g y = hatFun r g y := by
-  simp only [hat, dif_pos (And.intro hr hg), Equiv.ofBijective_apply]
+  simp only [hat, dite_eq_left (And.intro hr hg), Equiv.ofBijective_apply]
 
 theorem hat_apply_rep {r : Fin n → Fin n} (hr : IsRepr r) {g : Perm (Fin n)} (hg : g ∈ presR r)
     (a : Fin n) : hat r g (r a) = r (g a) := by
-  rw [hat_apply hr hg, hatFun, if_pos (hr a)]
+  rw [hat_apply hr hg, hatFun, ite_eq_left (hr a)]
   exact (hg (r a) a).mpr (hr a)
 
 theorem hat_one {r : Fin n → Fin n} (hr : IsRepr r) : hat r 1 = 1 := by
@@ -84,9 +84,9 @@ theorem hat_mul {r : Fin n → Fin n} (hr : IsRepr r) {a b : Perm (Fin n)} (ha :
   rw [Perm.mul_apply, hat_apply hr ((presR r).mul_mem ha hb), hat_apply hr hb, hat_apply hr ha]
   unfold hatFun
   by_cases hy : r y = y
-  · rw [if_pos hy, if_pos hy, if_pos (hr _), Perm.mul_apply]
+  · rw [ite_eq_left hy, ite_eq_left hy, ite_eq_left (hr _), Perm.mul_apply]
     exact congrArg Fin.val ((ha (r (b y)) (b y)).mpr (hr _)).symm
-  · rw [if_neg hy, if_neg hy, if_neg hy]
+  · rw [ite_eq_right hy, ite_eq_right hy, ite_eq_right hy]
 
 theorem hat_eq_one_iff {r : Fin n → Fin n} (hr : IsRepr r) {g : Perm (Fin n)}
     (hg : g ∈ presR r) : hat r g = 1 ↔ ∀ i, r (g i) = r i := by
@@ -224,7 +224,7 @@ theorem graphInst_kernel {r : Fin n → Fin n} (hr : IsRepr r) {gs : List (Perm 
     unfold gens; rw [Subgroup.closure_le]; exact fun g hg => hgs g hg
   show (∃ h ∈ Subgroup.closure {m | m ∈ ([] : List (Perm (Fin n)))},
     Equiv.sumCongr g h ∈ Subgroup.closure {d | d ∈ gs.map (psi r)}) ↔ _
-  simp only [List.not_mem_nil, Set.setOf_false, Subgroup.closure_empty, Subgroup.mem_bot,
+  simp only [List.not_mem_nil, Set.ofPred_false, Subgroup.closure_empty, Subgroup.mem_bot,
     exists_eq_left, mem_graph hr hgs]
   constructor
   · rintro ⟨g', hg', he⟩

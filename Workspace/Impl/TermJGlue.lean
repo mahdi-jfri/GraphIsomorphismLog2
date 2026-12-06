@@ -32,7 +32,7 @@ theorem tmJ_gens_map' {α : Type} {n : ℕ} (e : α ≃ Fin n) (l : List (Perm �
   rw [MonoidHom.map_closure]
   congr 1
   ext g
-  simp only [Set.mem_setOf_eq, List.mem_map, Set.mem_image, MulEquiv.coe_toMonoidHom]
+  simp only [Set.mem_ofPred_eq, List.mem_map, Set.mem_image, MulEquiv.coe_toMonoidHom]
 
 theorem tmJ_toFin_refl {k : ℕ} (a : Perm (Fin k)) : toFin (Equiv.refl (Fin k)) a = a := by
   ext i; simp [toFin, Equiv.permCongrHom]
@@ -267,7 +267,7 @@ theorem tmJ_termJSpec (hm : Membership) (hfac : NormalizedFactor)
         rw [eL, tmJ_gens_map']
         congr 2
         ext a
-        simp only [Set.mem_setOf_eq, List.mem_append, List.mem_map, Set.mem_union]
+        simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_map, Set.mem_union]
         constructor
         · rintro (⟨t, ht, rfl⟩ | ha)
           · exact Or.inl ⟨t, ht, rfl⟩

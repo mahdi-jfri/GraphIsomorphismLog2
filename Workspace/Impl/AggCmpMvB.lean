@@ -273,9 +273,9 @@ theorem cm_ans_spec (hm : Membership) {Pg : Program} {b jm : ℕ} (hat : CmMvAt0
       have := length_lt_wt_list (σ.cache.map cmEntV); omega
     by_cases hhit : i < σ.cache.length
     · -- a hit
-      rw [if_pos hhit, if_pos hhit] at hch
+      rw [ite_eq_left hhit, ite_eq_left hhit] at hch
       have hhit' : i < (σ.cache.map cmEntV).length := by simpa using hhit
-      rw [if_pos hhit'] at dLt
+      rw [ite_eq_left hhit'] at dLt
       set a' := (σ.cache.getD i ([], 1)).2 with ha'
       have hw' := hnew (some a') σ.cache le_self_add hlen
       have hgv : (σ.cache.map cmEntV)[i]? = some (cmEntV (σ.cache.getD i ([], 1))) := by
@@ -322,12 +322,12 @@ theorem cm_ans_spec (hm : Membership) {Pg : Program} {b jm : ℕ} (hat : CmMvAt0
         subst hw
         exact Or.inr ⟨_, cm_pend_rep hmeq hmf hM hc hF hlen hdrop hjn hch hw', rfl⟩
       · have := wt_nat_le (if i < (σ.cache.map cmEntV).length then 1 else 0)
-        rw [if_pos hhit'] at this
+        rw [ite_eq_left hhit'] at this
         omega
     · -- a miss
-      rw [if_neg hhit, if_neg hhit] at hch
+      rw [ite_eq_right hhit, ite_eq_right hhit] at hch
       have hhit' : ¬ i < (σ.cache.map cmEntV).length := by simpa using hhit
-      rw [if_neg hhit'] at dLt
+      rw [ite_eq_right hhit'] at dLt
       have hlen' : ∀ p ∈ σ.cache ++ [(gs, a₀ * x)], p.1.length ≤ (k + L.q) ^ 2 := by
         intro p hp
         rcases List.mem_append.1 hp with hp | hp
@@ -386,7 +386,7 @@ theorem cm_ans_spec (hm : Membership) {Pg : Program} {b jm : ℕ} (hat : CmMvAt0
         subst hw
         exact Or.inr ⟨_, cm_pend_rep hmeq hmf hM hc hF hlen hdrop hjn hch hw', rfl⟩
       · have := wt_nat_le (if i < (σ.cache.map cmEntV).length then 1 else 0)
-        rw [if_neg hhit'] at this
+        rw [ite_eq_right hhit'] at this
         omega
 
 end Ans

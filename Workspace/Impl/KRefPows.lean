@@ -238,9 +238,9 @@ theorem kref_rhoE {P : Program} {g : ℕ} (hg : P.funs[g]? = some krefRhoE) {kk 
     (ct := 3 * (Val.list A).wt + 0 + 0 + 9) (ce := 2 * (Val.list A).wt + 1 + 5)
     (fun h1 => ?_) (fun h1 => ?_)).mono ?_)
   · have : r = i := by by_contra hne; simp [hne] at h1
-    rw [if_pos this]; exact d3
+    rw [ite_eq_left this]; exact d3
   · have : r ≠ i := by intro hre; simp [hre] at h1
-    rw [if_neg this]; exact d2
+    rw [ite_eq_right this]; exact d2
   · have : (if r = i then 1 else 0) ≤ 1 := by split_ifs <;> omega
     simp only [pow_one]
     omega

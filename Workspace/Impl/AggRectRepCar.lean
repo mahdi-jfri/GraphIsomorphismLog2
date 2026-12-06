@@ -51,13 +51,13 @@ theorem rcR_natRows : NaturalRows S L (rcRLab hq f) := by
   refine ⟨?_, ?_, ?_⟩
   · intro g v hv
     have hv' : (g : Perm Ω) v ∈ S.dom := (S.dom_inv g.1 g.2 v).2 hv
-    simp only [rcRLab, dif_pos hv, dif_pos hv']
+    simp only [rcRLab, dite_eq_left hv, dite_eq_left hv']
     exact kq_map_apply hπ f g hv
   · intro i
     obtain ⟨x, hx⟩ := f.onto i
-    exact ⟨x.1, x.2, by simp only [rcRLab, dif_pos x.2]; exact hx⟩
+    exact ⟨x.1, x.2, by simp only [rcRLab, dite_eq_left x.2]; exact hx⟩
   · intro v hv w hw
-    simp only [rcRLab, dif_pos hv, dif_pos hw]
+    simp only [rcRLab, dite_eq_left hv, dite_eq_left hw]
     rw [f.kernel_fibers]
     constructor
     · rintro ⟨k, hk1, hkv⟩
@@ -154,7 +154,7 @@ theorem rcR_car_code {v : Ω} (hv : v ∈ S.dom) :
   have hlab : (D.d.label ⟨v, hv⟩).1 = rw := rfl
   unfold rcRCarCode
   by_cases hq : (rw : ℕ) < L.q
-  · rw [dif_pos hq]
+  · rw [dite_eq_left hq]
     have hp : (D.d.label ⟨v, hv⟩).1 ∈ Set.range D.d.rows ∧ (D.d.label ⟨v, hv⟩).2 ∈ D.d.C' :=
       ⟨⟨⟨rw, hq⟩, Fin.ext (by rw [hrows, hlab])⟩, trivial⟩
     -- the diagonal cell of `v` is `(row v, label v)`
@@ -168,11 +168,11 @@ theorem rcR_car_code {v : Ω} (hv : v ∈ S.dom) :
       · change D.d.colPart ⟨⟨v, hv⟩, hp⟩ = rcRLab (rcR_q_pos I) f v
         rfl
     by_cases hin : (⟨rw, hq⟩ : Fin L.q) ∈ W ∧ rcRLab (rcR_q_pos I) f v ∈ R
-    · rw [if_pos hin]
+    · rw [ite_eq_left hin]
       have : D.cell W R v = some (⟨_, hin.1⟩, ⟨_, hin.2⟩) := by
         rw [D.cell_eq_some hv hp, hcell]; rfl
       rw [this]; rfl
-    · rw [if_neg hin]
+    · rw [ite_eq_right hin]
       have : D.cell W R v = none := by
         rw [D.cell_eq_none hv hp, hcell]
         rintro ⟨⟨w, r⟩, hwr⟩
@@ -180,7 +180,7 @@ theorem rcR_car_code {v : Ω} (hv : v ∈ S.dom) :
         have h2 : (r : Fin L.q) = rcRLab (rcR_q_pos I) f v := congrArg Prod.snd hwr
         exact hin ⟨by rw [← h1]; exact w.2, by rw [← h2]; exact r.2⟩
       rw [this]; rfl
-  · rw [dif_neg hq]
+  · rw [dite_eq_right hq]
     have : D.cell W R v = none := by
       refine D.cell_of_not hv fun hp => hq ?_
       obtain ⟨i, hi'⟩ := hp.1
@@ -191,7 +191,7 @@ theorem rcR_car_code {v : Ω} (hv : v ∈ S.dom) :
 
 theorem rcR_car_off {v : Ω} (hv : v ∉ S.dom) : rcCellCode ((rcRCarD e I hlam f).cell W R v) = 0 := by
   have : (rcRCarD e I hlam f).cell W R v = none := by
-    unfold CarrierData.cell; rw [dif_neg hv]
+    unfold CarrierData.cell; rw [dite_eq_right hv]
   rw [this]; rfl
 
 /-! ### The group -/
@@ -203,12 +203,12 @@ theorem rcR_embed_apply (a : alternatingGroup (Fin L.q)) (j : Fin (rcRCarD e I h
       if h : (j : ℕ) < L.q then Fin.castLE (rcR_rec_spec I hlam f).2 ((a : Perm (Fin L.q)) ⟨j, h⟩)
       else j := by
   by_cases h : (j : ℕ) < L.q
-  · refine Eq.trans ?_ (@dif_pos ((j : ℕ) < L.q) _ h (Fin (rcRCarD e I hlam f).m) _ _).symm
+  · refine Eq.trans ?_ (@dite_eq_left ((j : ℕ) < L.q) _ h (Fin (rcRCarD e I hlam f).m) _ _).symm
     have e1 : j = (rcRCarD e I hlam f).d.rows ⟨j, h⟩ := Fin.ext rfl
     conv_lhs => rw [e1]
     rw [(rcRCarD e I hlam f).d.embedAlt_apply]
     rfl
-  · refine Eq.trans ?_ (@dif_neg ((j : ℕ) < L.q) _ h (Fin (rcRCarD e I hlam f).m) _ _).symm
+  · refine Eq.trans ?_ (@dite_eq_right ((j : ℕ) < L.q) _ h (Fin (rcRCarD e I hlam f).m) _ _).symm
     show (Equiv.Perm.viaFintypeEmbedding (a : Perm (Fin L.q)) (rcRCarD e I hlam f).d.rows) j = j
     refine Equiv.Perm.viaFintypeEmbedding_apply_notMem_range _ _ ?_
     rintro ⟨i, hi⟩

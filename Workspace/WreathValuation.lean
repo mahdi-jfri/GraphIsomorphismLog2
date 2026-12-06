@@ -36,10 +36,12 @@ theorem three_valuation_le_of_dvd {a P s Q n : ℕ} (ha : a ∣ P * s.factorial)
   have hprod0 : P * s.factorial ≠ 0 := Nat.mul_ne_zero hP0.ne' (Nat.factorial_ne_zero s)
   -- `v_3(a) ≤ v_3(P) + v_3(s!)`, since `a` divides `P · s!`.
   have hv : padicValNat 3 a ≤ padicValNat 3 P + padicValNat 3 s.factorial := by
-    have := GI.primeValuation_mono (p := 3) hprod0 ha
-    rwa [padicValNat.mul hP0.ne' (Nat.factorial_ne_zero s)] at this
+    have h := GI.primeValuation_mono (p := 3) hprod0 ha
+    simp only [Nat.padicValNat_def] at h ⊢
+    rwa [Nat.multiplicity_mul hP0.ne' (Nat.factorial_ne_zero s)] at h
   -- Legendre: `2 v_3(s!) ≤ s`.
-  have hleg := sub_one_mul_padicValNat_factorial (p := 3) s
+  have hleg := Nat.Prime.sub_one_mul_multiplicity_factorial (n := s) Nat.prime_three
+  rw [← Nat.padicValNat_def] at hleg
   have hfact : 2 * padicValNat 3 s.factorial ≤ s := by
     have := Nat.sub_le s ((3 : ℕ).digits s).sum
     norm_num only at hleg

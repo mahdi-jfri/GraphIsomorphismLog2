@@ -33,7 +33,7 @@ theorem tmJL_wt_list_le {l : List Val} {B : ℕ} (h : ∀ v ∈ l, v.wt ≤ B) :
     (Val.list l).wt ≤ l.length * (2 * B + 1) + 4 := by
   have h1 := wt_list_le l
   have h2 : (l.map Val.wt).sum ≤ l.length * B := by
-    have := List.sum_le_card_nsmul (l.map Val.wt) B (by
+    have := List.sum_le_length_nsmul (l.map Val.wt) B (by
       simp only [List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
       exact h)
     simpa using this

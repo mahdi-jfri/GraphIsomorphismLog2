@@ -111,7 +111,7 @@ theorem hnfRect_spec (A : Matrix (Fin r) (Fin c) ℤ) (hA : Function.Injective A
     rw [Matrix.mul_apply] at this ⊢
     rw [hnfRectH, ← this]
     refine Finset.sum_congr rfl fun t _ => ?_
-    simp only [hnfAp, Fin.coe_castLE, j.isLt, dite_true]
+    simp only [hnfAp, Fin.val_castLE, j.isLt, dite_true]
     rfl
   · refine ⟨fun i j hij => hherm.1 _ _ (by simpa using hij), fun i j hij => hherm.2.1 _ _
       (by simpa using hij), fun i j i' hij hi' => hherm.2.2 _ _ _ (by simpa using hij)

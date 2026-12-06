@@ -545,7 +545,7 @@ theorem calls : I.script.CallsExact (AggCall P S) :=
 theorem itemsScript_numCont_le : I.itemsScript.numCont ≤ 3 * L.q ^ I.ℓ := by
   simp only [itemsScript, Script.numCont_bind, Script.numCont_seqList, List.map_map]
   simp only [Script.numCont, add_zero]
-  have h := List.sum_le_card_nsmul (I.tuples.map (Script.numCont ∘ fun b => (I.items b).script)) 3
+  have h := List.sum_le_length_nsmul (I.tuples.map (Script.numCont ∘ fun b => (I.items b).script)) 3
     (fun x hx => by
       obtain ⟨b, -, rfl⟩ := List.mem_map.1 hx
       exact (I.items b).numCont_le (I.items_valid b))
@@ -585,7 +585,7 @@ theorem numCont_le :
 theorem overs_length_le : I.script.evalExact.overs.length ≤ 2 * L.q ^ I.ℓ := by
   rw [script_evalExact]
   simp only [Branches.concat, List.length_flatMap, List.map_map]
-  have h := List.sum_le_card_nsmul
+  have h := List.sum_le_length_nsmul
     (I.tuples.map ((fun b : Branches Ω => b.overs.length) ∘ fun b => (I.items b).script.evalExact)) 2
     (fun x hx => by
       obtain ⟨b, -, rfl⟩ := List.mem_map.1 hx

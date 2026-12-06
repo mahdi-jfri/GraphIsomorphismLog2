@@ -313,7 +313,7 @@ theorem tmGLPRel1_spec (hm : Membership) (hfac : NormalizedFactor) {P : Program}
   rcases hout with ⟨he, hXm⟩ | ⟨he, hXn⟩
   · -- the test succeeds: factor and return the transporter
     cases he
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have hX := (hgens.1 hXm)
     have r1 := Det.arg' (P := P) (vs := [encGroup σN, gv, encPerm w])
       (rest := [encPerm (g⁻¹ * w), GV]) (j := 1) rfl
@@ -349,7 +349,7 @@ theorem tmGLPRel1_spec (hm : Membership) (hfac : NormalizedFactor) {P : Program}
       omega
   · -- the test fails: no transporter
     cases he
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     refine (Det.nil (P := P)).post fun c hc => ⟨Or.inl ⟨rfl, ?_⟩, ?_⟩
     · intro x hx hxZ
       exact hXn (hgens.2 (hiff.1 ⟨x, hx, hxZ⟩))
@@ -395,7 +395,7 @@ theorem tmGLPRel_spec (hm : Membership) (hfac : NormalizedFactor) {P : Program} 
     refine EvalAll.ite dl (fun _ _ h => ⟨2, h.1⟩) fun y cc hy => ?_
     obtain ⟨h1, h2⟩ := hy
     cases h1
-    rw [if_neg (by simp)]
+    rw [ite_eq_right (by simp)]
     refine EvalAll.call_funAll (Det.var' (P := P) (env := [_]) (i := 0) rfl) fun v ca hv => ?_
     obtain ⟨rfl, hca⟩ := hv
     refine FunAll.mono (FunAll.wt_lt (tmGLPRel1_spec hm hfac h hjm hjf hNH hn hI' hw hZ))

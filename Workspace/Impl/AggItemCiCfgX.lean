@@ -163,7 +163,7 @@ theorem itcq_stF_spec {f fl fr ff fb fa : ℕ} (hf : P.funs[f]? = some (itcqStF 
     by_cases hc : X.fiber.card = Y.fiber.card
     · have hv : itcqStV X x₀ Y y₀ w =
           .list [.nat 1, .nat 0, itcqArg X Y hc, itcqKs X x₀ Y y₀ w] := by
-        rw [itcqStV, dif_pos hc]
+        rw [itcqStV, dite_eq_left hc]
       have hAw := itcq_arg_wt X Y hc hz2w
       have hout := wt_list4_le (.nat 1) (.nat 0) (itcqArg X Y hc) (itcqKs X x₀ Y y₀ w)
       have h01 := wt_nat_le 1
@@ -171,7 +171,7 @@ theorem itcq_stF_spec {f fl fr ff fb fa : ℕ} (hf : P.funs[f]? = some (itcqStF 
       have houtw : (itcqStV X x₀ Y y₀ w).wt ≤ Wd := by rw [hv]; omega
       rw [hv] at houtw ⊢
       refine (StDC.ite (ne := 0) (Ee := 0) (nt := 150) (Et := itcqArgC Wa) tst (fun _ => ?_) (fun h0 => absurd h0 (by
-        simp only [Machine.BinOp.eval_eq, if_pos hc.symm]; omega)) houtw).mono
+        simp only [Machine.BinOp.eval_eq, ite_eq_left hc.symm]; omega)) houtw).mono
         (by omega) (by omega)
       have gX := StDC.get v1 (StDC.nat 0 (by omega)) (v := rcColVal X) rfl (by omega)
       have gY := StDC.get v2 (StDC.nat 0 (by omega)) (v := rcColVal Y) rfl (by omega)
@@ -191,11 +191,11 @@ theorem itcq_stF_spec {f fl fr ff fb fa : ℕ} (hf : P.funs[f]? = some (itcqStF 
         (show (Val.list [.nat 1, .nat 0, itcqArg X Y hc, itcqKs X x₀ Y y₀ w]).wt ≤ Wd by omega)
         (by omega)
       exact this.mono (by simp only [List.length_cons, List.length_nil]; omega) (by omega)
-    · have hv : itcqStV X x₀ Y y₀ w = itcqEmp w := by rw [itcqStV, dif_neg hc]
+    · have hv : itcqStV X x₀ Y y₀ w = itcqEmp w := by rw [itcqStV, dite_eq_right hc]
       have houtw : (itcqEmp w).wt ≤ Wd := by omega
       rw [hv]
       refine (StDC.ite (nt := 0) (Et := 0) (ne := 20) (Ee := 0) tst (fun h1 => absurd h1 (by
-        simp only [Machine.BinOp.eval_eq, if_neg (Ne.symm hc)]; omega)) (fun _ => ?_)
+        simp only [Machine.BinOp.eval_eq, ite_eq_right (Ne.symm hc)]; omega)) (fun _ => ?_)
         houtw).mono (by omega) (by omega)
       have h3 := StDC.mk3 (StDC.nil (P := P) (env := env) (W := Wd) (by omega))
         (StDC.nil (by omega)) v3 (show (Val.list [.list [], .list [], w]).wt ≤ Wd by
@@ -204,13 +204,13 @@ theorem itcq_stF_spec {f fl fr ff fb fa : ℕ} (hf : P.funs[f]? = some (itcqStF 
       exact (StDC.mk2 (StDC.nat 0 (by omega)) h3 houtw (by omega)).mono (by omega) le_rfl
   have hinw : (itcqStV X x₀ Y y₀ w).wt ≤ Wd := by
     by_cases hc : X.fiber.card = Y.fiber.card
-    · rw [itcqStV, dif_pos hc]
+    · rw [itcqStV, dite_eq_left hc]
       have hAw := itcq_arg_wt X Y hc hz2w
       have hout := wt_list4_le (.nat 1) (.nat 0) (itcqArg X Y hc) (itcqKs X x₀ Y y₀ w)
       have h01 := wt_nat_le 1
       have h00 := wt_nat_le 0
       omega
-    · rw [itcqStV, dif_neg hc]; omega
+    · rw [itcqStV, dite_eq_right hc]; omega
   -- the six `let`s, from the inside out
   have ln4 := StDC.length (P := P) (env := [.list vs, cX, cY, w, itcqFV X, itcqFV Y])
     (StDC.var' (i := 4) (v := itcqFV X) (W := Wd) rfl (by omega))

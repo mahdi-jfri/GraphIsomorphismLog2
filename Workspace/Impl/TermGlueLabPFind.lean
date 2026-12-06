@@ -248,7 +248,7 @@ theorem tmGLPFind_spec (hm : Membership) (hfac : NormalizedFactor) {P : Program}
       refine EvalAll.ite dl (fun _ _ h => ⟨0, h.1⟩) fun y cc hy => ?_
       obtain ⟨h1, h2⟩ := hy
       cases h1
-      rw [show ([] : List Val).length = 0 from rfl, if_pos rfl]
+      rw [show ([] : List Val).length = 0 from rfl, ite_eq_left rfl]
       have dargs := Det.mk2 (Det.arg' (P := P) (vs := [a, .nat i, .list []]) (rest := []) (j := 0) rfl)
         (Det.arg' (P := P) (vs := [a, .nat i, .list []]) (rest := []) (j := 1) rfl)
       refine EvalAll.call_funAll dargs fun v ca hv => ?_

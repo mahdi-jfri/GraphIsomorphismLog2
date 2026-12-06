@@ -25,7 +25,7 @@ theorem tmGLQ_hermite_unimod {t : ℕ} {H : Matrix (Fin t) (Fin t) ℤ} (hH : Is
     (hdet : IsUnit H.det) : H = 1 := by
   obtain ⟨hlow, hdiag, hup⟩ := hH
   have htri : H.BlockTriangular id := fun i j hji => hlow i j hji
-  have hd : H.det = ∏ i, H i i := Matrix.det_of_upperTriangular htri
+  have hd : H.det = ∏ i, H i i := Matrix.det_of_isUpperTriangular htri
   have hpos : ∀ i, 0 < H i i := fun i => hdiag i i rfl
   -- the product of the positive diagonal entries is a unit, hence `1`
   have hprod : ∏ i, H i i = 1 := by

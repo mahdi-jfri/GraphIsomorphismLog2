@@ -208,7 +208,7 @@ theorem tmGLSOut_spec (h : PointwiseStab) {P : Program} {f red app mg jp inv cp 
     refine EvalAll.ite dl (fun _ _ h => ⟨2, h.1⟩) fun y cc hy => ?_
     obtain ⟨h1, h2⟩ := hy
     cases h1
-    rw [if_neg (by simp)]
+    rw [ite_eq_right (by simp)]
     refine (tmGLSOutB_spec h hred happ hmg hj hinv hcp hcj hmc σN τ t L).wt_lt.mono ?_
     intro w cb hw
     obtain ⟨⟨⟨hs, hw, hl, hg⟩, hcb⟩, hwt⟩ := hw

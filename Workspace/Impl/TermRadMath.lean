@@ -77,7 +77,7 @@ theorem rad_solvable_centralizes {R : Subgroup Q} [R.Normal] [Group.IsSolvable R
   set V := t (i + 1)
   have hVU : V ≤ U := ht.le i hi
   haveI : Group.IsSolvable (R ⊓ U : Subgroup Q) :=
-    solvable_of_solvable_injective (Subgroup.inclusion_injective (inf_le_left : R ⊓ U ≤ R))
+    Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective (inf_le_left : R ⊓ U ≤ R))
   rcases ht.chief i hi ((R ⊓ U) ⊔ V) (Subgroup.sup_normal _ _) le_sup_right
       (sup_le inf_le_right hVU) with hM | hM
   · intro x hx u hu
@@ -85,21 +85,21 @@ theorem rad_solvable_centralizes {R : Subgroup Q} [R.Normal] [Group.IsSolvable R
     exact Subgroup.commutator_le_inf (H₁ := R) (H₂ := U) |> fun h =>
       h (Subgroup.commutator_mem_commutator hx hu)
   · exfalso
-    let D : ℕ → Subgroup Q := fun k => (derivedSeries (R ⊓ U : Subgroup Q) k).map
+    let D : ℕ → Subgroup Q := fun k => (Subgroup.derivedSeries (R ⊓ U : Subgroup Q) k).map
       (R ⊓ U).subtype
     have hD : ∀ k, U ≤ D k ⊔ V := by
       intro k
       induction k with
       | zero =>
-        simp only [D, derivedSeries_zero, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
+        simp only [D, Subgroup.derivedSeries_zero, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
         exact hM.symm.le
       | succ k ih =>
-        haveI : (⁅U, U⁆ ⊔ V).Normal := Subgroup.sup_normal _ _
+        have : (⁅U, U⁆ ⊔ V).Normal := Subgroup.sup_normal _ _
         rcases ht.chief i hi (⁅U, U⁆ ⊔ V) inferInstance le_sup_right
             (sup_le (Subgroup.commutator_le_left U U) hVU) with hW | hW
         · exact absurd (le_sup_left.trans hW.le) hna
         · have hDk : D (k + 1) = ⁅D k, D k⁆ := by
-            simp only [D, derivedSeries_succ, Subgroup.map_commutator]
+            simp only [D, Subgroup.derivedSeries_succ, Subgroup.map_commutator]
           calc U = ⁅U, U⁆ ⊔ V := hW.symm
             _ ≤ ⁅D k ⊔ V, D k ⊔ V⁆ ⊔ V := sup_le_sup_right (Subgroup.commutator_mono ih ih) _
             _ ≤ (⁅D k, D k ⊔ V⁆ ⊔ V) ⊔ V :=
@@ -145,15 +145,15 @@ include ht in
 /-- The intersection is solvable: its derived series goes down the chain. -/
 theorem rad_centInter_solvable : Group.IsSolvable (radCentInter ht) := by
   set C := radCentInter ht
-  have key : ∀ k, k ≤ L → (derivedSeries C k).map C.subtype ≤ t k := by
+  have key : ∀ k, k ≤ L → (Subgroup.derivedSeries C k).map C.subtype ≤ t k := by
     intro k
     induction k with
     | zero => intro _; rw [ht.top]; exact le_top
     | succ k ih =>
       intro hk
       have h1 := ih (by omega)
-      have hsub : (derivedSeries C k).map C.subtype ≤ C := Subgroup.map_subtype_le _
-      rw [derivedSeries_succ, Subgroup.map_commutator]
+      have hsub : (Subgroup.derivedSeries C k).map C.subtype ≤ C := Subgroup.map_subtype_le _
+      rw [Subgroup.derivedSeries_succ, Subgroup.map_commutator]
       exact (Subgroup.commutator_mono (le_inf hsub h1) (le_inf hsub h1)).trans
         (rad_centInter_factor ht (by omega))
   refine ⟨⟨L, ?_⟩⟩

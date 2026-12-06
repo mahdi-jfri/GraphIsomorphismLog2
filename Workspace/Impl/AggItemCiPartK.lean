@@ -289,7 +289,7 @@ theorem itci_eqT_spec {P : Program} {t : ℕ} (ht : P.funs[t]? = some itciEqT)
     have := wt_nat_le (GI.Machine.BinOp.eval .eq (f y) (f x))
     simp only [GI.Machine.BinOp.eval] at this ⊢; split_ifs at this ⊢ <;> omega)
   have e : (GI.Machine.BinOp.eval .eq (f y) (f x)) = (itciEQ f x (.nat y)).toNat := by
-    simp only [GI.Machine.BinOp.eval, itciEQ, y.isLt, dif_pos]
+    simp only [GI.Machine.BinOp.eval, itciEQ, y.isLt, dite_eq_left]
     by_cases h : f y = f x <;> simp [h]
   rw [boolVal, ← e]
   refine StDC.funDet (P := P) ht a1 ?_
@@ -305,7 +305,7 @@ theorem itci_findIdx (f : Fin q → ℕ) (x : Fin q) :
   · simp [itciEQ, itciC_f]
   · intro j hj
     have hjq : j < q := lt_trans hj (itciC f x).isLt
-    simp only [List.getElem_map, List.getElem_range, itciEQ, hjq, dif_pos, decide_eq_false_iff_not]
+    simp only [List.getElem_map, List.getElem_range, itciEQ, hjq, dite_eq_left, decide_eq_false_iff_not]
     intro he
     have := itciC_le (f := f) (a := x) (y := ⟨j, hjq⟩) he.symm
     rw [Fin.le_def] at this
@@ -454,7 +454,7 @@ theorem itci_chkT_spec {P : Program} {t : ℕ} (ht : P.funs[t]? = some itciChkT)
     have := wt_nat_le (GI.Machine.BinOp.eval .eq (fY (σ a)) (fX a))
     simp only [GI.Machine.BinOp.eval] at this ⊢; split_ifs at this ⊢ <;> omega)
   have e : (GI.Machine.BinOp.eval .eq (fY (σ a)) (fX a)) = (itciChQ fX fY σ (.nat a)).toNat := by
-    simp only [GI.Machine.BinOp.eval, itciChQ, a.isLt, dif_pos]
+    simp only [GI.Machine.BinOp.eval, itciChQ, a.isLt, dite_eq_left]
     by_cases h : fY (σ a) = fX a <;> simp [h]
   rw [boolVal, ← e]
   refine StDC.funDet (P := P) ht a1 ?_

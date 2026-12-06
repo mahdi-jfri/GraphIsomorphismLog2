@@ -401,7 +401,7 @@ theorem tmCs_res_spec (hst : PointwiseStab) (hm_mem : Membership)
   have k7 := Det.var' (P := P) (env := env7 ++ [v7]) (i := 7) (v := v7) rfl
   refine EvalAll.ite (Det.length k7) (fun _ _ h => ⟨_, h.1⟩) fun z cz ⟨hz, hcz⟩ => ?_
   cases hz
-  rw [if_neg (by simp [hv7])]
+  rw [ite_eq_right (by simp [hv7])]
   unfold tmCsResRec
   -- the multisets of the objects
   have hmsX : tmGlMs OX = (types N x).map (tmCsF R N y') :=
@@ -489,7 +489,7 @@ theorem tmCs_res_spec (hst : PointwiseStab) (hm_mem : Membership)
     have hle : gens (o.2.1.map fun x => o.2.2⁻¹ * x * o.2.2⁻¹⁻¹) ≤ R := by
       rw [GI.Cited.gens, Subgroup.closure_le]
       intro z hz
-      rw [Set.mem_setOf_eq, List.mem_map] at hz
+      rw [Set.mem_ofPred_eq, List.mem_map] at hz
       obtain ⟨x, hx, rfl⟩ := hz
       have hxR : x ∈ R := by
         have : x ∈ gens o.2.1 := Subgroup.subset_closure hx
@@ -640,7 +640,7 @@ theorem tmCs_res_spec (hst : PointwiseStab) (hm_mem : Membership)
   have hI := tmCs_ansC_cons hans' rfl
   refine EvalAll.ite (Det.length s11) (fun _ _ h => ⟨_, h.1⟩) fun z' cz' ⟨hz', hcz'⟩ => ?_
   cases hz'
-  rw [if_neg (by simp)]
+  rw [ite_eq_right (by simp)]
   unfold tmCsResTail
   -- 12. the representative `x0 * r`
   have t0 := Det.var' (P := P) (env := env12) (i := 0) (v := a) rfl

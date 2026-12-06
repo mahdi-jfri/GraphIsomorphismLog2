@@ -89,7 +89,7 @@ theorem numCont_checkNewWindowLift {Ω C C₀ : Type} [DecidableEq Ω] (S : Stat
       intro s hs
       obtain ⟨τ, -, rfl⟩ := List.mem_map.1 hs
       simp [Script.call, Script.bind, Script.numCont]
-    have h := List.sum_le_card_nsmul _ 1 this
+    have h := List.sum_le_length_nsmul _ 1 this
     simpa using h
   · simp [Script.numCont]
 
@@ -216,7 +216,7 @@ theorem certPhase_numCont_le (x y : S.dom → C) :
       (Fintype.card S.dom)
     have h3 := Nat.mul_le_mul_left (Fintype.card S.dom) hQ
     nlinarith
-  have h := List.sum_le_card_nsmul _ (2 * Fintype.card S.dom * κ.factorial) (by
+  have h := List.sum_le_length_nsmul _ (2 * Fintype.card S.dom * κ.factorial) (by
     intro s hs
     obtain ⟨T, hT, rfl⟩ := List.mem_map.1 hs
     exact hone T ((O.mem T).1 hT))

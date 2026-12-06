@@ -276,13 +276,13 @@ theorem tmRi_base_spec {P : Program} {b jsci jder jmem gObj : ℕ}
         simp only [hq, decide_eq_true_eq]; exact hcn x hx
       have hl' : BinOp.eval .eq Xv.length Yv.length ≠ 0 := by simp [BinOp.eval, hl]
       have hb : (boolVal (Xv.all q)).isNatNum = 1 := by rw [hall1]; rfl
-      rw [if_neg hl']
+      rw [ite_eq_right hl']
       have : (if (Xv.all q).toNat = 0 then Val.list [] else u1) = u1 := by rw [hall1]; rfl
       rw [this]
       refine Or.inr ⟨1, σH, rfl, hHl, ?_⟩
-      rw [hHN', if_pos he]
+      rw [hHN', ite_eq_left he]
       ext g; simp
-    · rw [hHN', if_neg he]
+    · rw [hHN', ite_eq_right he]
       refine Or.inl ⟨?_, rfl⟩
       by_cases hl : Xv.length = Yv.length
       · have hall0 : Xv.all q = false := by
@@ -293,10 +293,10 @@ theorem tmRi_base_spec {P : Program} {b jsci jder jmem gObj : ℕ}
           have := List.all_eq_true.1 hall1 x hx
           simpa [hq] using this
         have hl' : BinOp.eval .eq Xv.length Yv.length ≠ 0 := by simp [BinOp.eval, hl]
-        rw [if_neg hl', hall0]
+        rw [ite_eq_right hl', hall0]
         rfl
       · have hl' : BinOp.eval .eq Xv.length Yv.length = 0 := by simp [BinOp.eval, hl]
-        rw [if_pos hl']
+        rw [ite_eq_left hl']
   · -- the cost
     have hu1w : u1.wt ≤ 2 * ((encPerm (1 : Perm (Fin n))).wt + (encGroup σH).wt) + 6 :=
       wt_list2_le _ _
@@ -344,7 +344,7 @@ theorem tmRi_base_spec {P : Program} {b jsci jder jmem gObj : ℕ}
     have hu1e : (Val.list [encPerm (1 : Perm (Fin n)), encGroup σH]).wt = u1.wt := rfl
     have hnil5 : (Val.list []).wt = 4 := wt_list_nil
     by_cases hA : (Xv.all q).toNat = 0 <;> by_cases hB : BinOp.eval .eq Xv.length Yv.length = 0 <;>
-      simp only [hA, hB, if_true, if_false] at hcw' <;>
+      simp only [hA, hB, ite_true, ite_false] at hcw' <;>
     omega
 
 end GI.Impl

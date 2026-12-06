@@ -26,7 +26,7 @@ noncomputable def linWreathVecInst (I : VecStabInst) [Nonempty (Fin I.n)]
   solvable := by
     have : Group.IsSolvable (linWreathMatrixRep I.φ).range :=
       linWreathMatrixRep_range_solvable I.φ I.solvable
-    exact solvable_of_solvable_injective
+    exact Group.isSolvable_of_isSolvable_injective
       (Subgroup.inclusion_injective
         (show ((linWreathMatrixRep I.φ).comp (linWreathCoverEquiv I.gs).symm.toMonoidHom).range ≤
             (linWreathMatrixRep I.φ).range by
@@ -65,11 +65,11 @@ theorem linWreathCover_first_swap_test {n : ℕ} [NeZero n] (gs : List (Perm (Fi
     rfl
   rw [hz, linWreathFinCover_apply, linWreathCover_apply]
   rcases linTwo_cases a.right with ha | ha
-  · simp only [ha, one_mul, linWreathNumber_one, Fin.coe_castAdd]
+  · simp only [ha, one_mul, linWreathNumber_one, Fin.val_castAdd]
     have hh := (a.left 1 • (0 : Fin n)).isLt
     simp only [linTwoSwap_ne_one.symm, iff_false]
     omega
-  · simp only [ha, mul_one, linWreathNumber_swap, Fin.coe_natAdd, Nat.le_add_right,
+  · simp only [ha, mul_one, linWreathNumber_swap, Fin.val_natAdd, Nat.le_add_right,
       iff_self]
 
 end GI.Impl

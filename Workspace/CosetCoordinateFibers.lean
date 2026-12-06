@@ -41,7 +41,7 @@ theorem physical_product_coordinate_fiber (i : I) (v w : V) :
     by_cases hj : j = i
     · subst j
       simpa [z] using h
-    · simp only [z, if_neg hj, Pi.mul_apply, inv_mul_cancel_right]
+    · simp only [z, ite_eq_right hj, Pi.mul_apply, inv_mul_cancel_right]
   · rintro ⟨z, hz, rfl⟩
     rw [physical_product_coordinate_action a F Q c representatives coordinates, hz, one_smul]
 

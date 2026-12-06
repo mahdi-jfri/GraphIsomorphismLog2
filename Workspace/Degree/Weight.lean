@@ -428,11 +428,11 @@ theorem norm_closes {c₀ : ℝ} (hK : 0 ≤ K) (hL : 2 ≤ L) (hA : 4 ≤ A) (h
     intro p hp
     obtain ⟨h1, h2, h3, h4⟩ := hc p hp
     by_cases hg : p.2 = true
-    · rw [if_pos hg] at h4 ⊢
+    · rw [ite_eq_left hg] at h4 ⊢
       have := W_mono hA0 hL0 (show p.1.Le r from ⟨h1, h4, h2, h3⟩)
       have := mul_le_mul_of_nonneg_left this hK
       linarith
-    · rw [if_neg hg] at h4 ⊢
+    · rw [ite_eq_right hg] at h4 ⊢
       have hd : p.1.pot A L + A * ((c₀ + 0) * L + 0) ≤ r.pot A L :=
         pot_add_le hA0 hL0 h4 (by linarith) (by linarith)
       have h5 := W_le_exp_mul h1 hd

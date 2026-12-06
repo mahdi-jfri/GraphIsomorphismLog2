@@ -193,7 +193,7 @@ noncomputable def stSrc2b (Φ : Finset (Fin q)) (hΦ : 8 ≤ Φ.card) {ℓ : ℕ
 
 theorem stSrc2b_inj (Φ : Finset (Fin q)) (hΦ : 8 ≤ Φ.card) {ℓ : ℕ} (i j : Fin ℓ)
     (hi : i.val < 8) (hj : j.val < 8) (e : stSrc2b Φ hΦ i = stSrc2b Φ hΦ j) : i = j := by
-  simp only [stSrc2b, dif_pos hi, dif_pos hj] at e
+  simp only [stSrc2b, dite_eq_left hi, dite_eq_left hj] at e
   exact Fin.ext (Fin.mk.inj_iff.1 ((Φ.orderEmbOfFin rfl).injective e))
 
 theorem stSrc2b_mem (Φ : Finset (Fin q)) (hΦ : 8 ≤ Φ.card) {ℓ : ℕ} (i : Fin ℓ) :
@@ -238,11 +238,11 @@ theorem stSrcGood_twoB (hq : 24 ≤ L.q) {ℓ : ℕ} (hℓ : 8 ≤ ℓ)
   have hne : (domSet H).Nonempty := by
     unfold aggCase at hc
     by_contra h
-    rw [if_neg h] at hc
+    rw [ite_eq_right h] at hc
     split_ifs at hc
   have hng : ¬ GiantOn H (domSet H) := by
     unfold aggCase at hc
-    rw [if_pos hne] at hc
+    rw [ite_eq_left hne] at hc
     split_ifs at hc with h
     exact h
   rw [outPair_twoB J Y hc]
@@ -269,7 +269,7 @@ theorem st_domSet_eight {H : Subgroup (Perm (Fin q))} (hq : 24 ≤ q) (hc : aggC
   have hne : (domSet H).Nonempty := by
     unfold aggCase at hc
     by_contra h
-    rw [if_neg h] at hc
+    rw [ite_eq_right h] at hc
     split_ifs at hc
   have := domSet_card_lt hne
   omega

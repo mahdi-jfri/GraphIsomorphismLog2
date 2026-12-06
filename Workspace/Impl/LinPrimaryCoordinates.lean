@@ -51,7 +51,7 @@ theorem linPrimaryCoord_affine {d : ℕ} (p : ℕ) (hp : 0 < p) (ν : Fin d → 
       apply Finset.sum_congr rfl
       intro k _
       by_cases hk : j < ν k
-      · simp only [linPrimaryFieldMatrix, linActiveMatrix, hi, hk, if_pos]
+      · simp only [linPrimaryFieldMatrix, linActiveMatrix, hi, hk, ite_eq_left]
       · rw [linPrimaryCoord_inactive p hp ν j x k hk]
         simp
     change (((f x i + u i).val / p ^ j : ℕ) : ZMod p) = _

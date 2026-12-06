@@ -68,7 +68,7 @@ theorem vsH_W_inj {S : Subgroup G} {r : ℕ} (hr : r.Prime) :
     have hT := vsH_closure_comm (T := {a | a ∈ gs ++ [x]}) hcomm
     set K := Subgroup.closure {a | a ∈ gs}
     have hKT : K ≤ Subgroup.closure {a | a ∈ gs ++ [x]} :=
-      Subgroup.closure_mono fun a ha => by simp [Set.mem_setOf_eq] at ha ⊢; exact Or.inl ha
+      Subgroup.closure_mono fun a ha => by simp [Set.mem_ofPred_eq] at ha ⊢; exact Or.inl ha
     have hxT : x ∈ Subgroup.closure {a | a ∈ gs ++ [x]} := Subgroup.subset_closure (by simp)
     have hW : vsPW gs c' ∈ K := vsPW_mem (fun g hg => Subgroup.subset_closure hg) c'
     have hV : vsPW gs d' ∈ K := vsPW_mem (fun g hg => Subgroup.subset_closure hg) d'

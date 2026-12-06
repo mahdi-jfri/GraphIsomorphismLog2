@@ -19,7 +19,7 @@ theorem linDetIte {P : Program} {env : List Val} {c t e : Expr} {n cc ct ce : �
   · subst n
     simp only [↓reduceIte]
     exact (Det.ite_zero hc he).mono (by omega)
-  · rw [if_neg hn]
+  · rw [ite_eq_right hn]
     exact (Det.ite_pos hc hn ht).mono (by omega)
 
 /-- Quotient magnitude for a negative dividend with magnitude n and positive divisor b. -/

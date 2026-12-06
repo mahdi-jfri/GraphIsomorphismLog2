@@ -37,7 +37,7 @@ theorem itcs_edge_mem {X : PairCfg q} {v : ℕ} {a b : Fin q} (hab : X.edge v a 
   classical
   apply List.mem_flatMap.2
   refine ⟨a, List.mem_finRange _, List.mem_map.2 ⟨b, List.mem_finRange _, ?_⟩⟩
-  simp only [itcsEdge, if_pos hab]
+  simp only [itcsEdge, ite_eq_left hab]
 
 /-- One generator moves each point within its component. -/
 theorem itcs_edge_reach (X : PairCfg q) (v : ℕ) (a b z : Fin q) :

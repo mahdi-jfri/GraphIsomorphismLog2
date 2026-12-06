@@ -158,7 +158,7 @@ theorem tmGLPSetD_spec (hm : GI.Cited.ConstructiveMembership) {P : Program}
     refine EvalAll.ite dt (fun _ _ h => ⟨σN.length, h.1⟩) fun y cc h => ?_
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     refine EvalAll.call_funAll dv fun v ca hv => ?_
     obtain ⟨rfl, hca⟩ := hv
     refine FunAll.mono (FunAll.wt_lt hs) fun w c ⟨⟨hw, hc⟩, hww⟩ => ⟨hw, ?_⟩

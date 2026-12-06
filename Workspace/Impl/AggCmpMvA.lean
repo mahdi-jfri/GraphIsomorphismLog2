@@ -193,7 +193,7 @@ theorem cm_stage_spec {Pg : Program} {b jm : ℕ} (hat : CmMvAt0 Pg b jm)
       have hjn' : j = Fintype.card S.dom := by omega
       subst hjn'
       exact cm_stage_end_rep hm hmf hM hc hF hlen hacc hdrop ho hw'
-  · have dc := Det.arith' (op := .eq) dj dn (z := 0) (by simp only [GI.Machine.BinOp.eval, hjE, if_false])
+  · have dc := Det.arith' (op := .eq) dj dn (z := 0) (by simp only [GI.Machine.BinOp.eval, hjE, ite_false])
     have hjlt : j < Fintype.card S.dom := by omega
     obtain ⟨l, hl, -⟩ := cm_oV_length σ.o
     have doV := cp_rdK (P := Pg) (h0 []) hwW (j := 2) (v := cmOV σ.o) rfl (by omega)

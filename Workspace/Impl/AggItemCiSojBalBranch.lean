@@ -38,6 +38,6 @@ theorem itcs_soj_bal_item {Pg : Program} {Ii : ItciIdx} {f item rng mp fb fe B :
   have hp := itcs_bal_part_prog hi hitem hr hm he hb X Y x₀ y₀ hcolX hcolY
     (evenStab (q:=L.q) (X.balPart x₀))
   refine ⟨ovs,_,?_,ho,hg,itcs_res_prog hf hp⟩
-  simpa only [sojItem,dif_pos hx,if_pos hprim,if_pos hbal] using hs
+  simpa only [sojItem,dite_eq_left hx,ite_eq_left hprim,ite_eq_left hbal] using hs
 
 end GI.Impl

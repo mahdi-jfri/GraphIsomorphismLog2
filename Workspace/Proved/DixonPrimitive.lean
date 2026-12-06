@@ -35,8 +35,8 @@ open MulAction GI.RadicalSocle GI.PrimitiveStructure
 theorem dixon_primitive_aux {G α : Type} [Group G] [Finite G] [MulAction G α] [FaithfulSMul G α]
     [Finite α] [Group.IsSolvable G] [Nontrivial G] [IsPreprimitive G α]
     (ih : SolvDLIH.{0} (Nat.card α)) : derivedSeries G (solvL (Nat.card α)) = ⊥ := by
-  haveI : Group.IsSolvable (⊤ : Subgroup G) :=
-    solvable_of_solvable_injective (Subgroup.subtype_injective ⊤)
+  have : Group.IsSolvable (⊤ : Subgroup G) :=
+    Group.isSolvable_of_isSolvable_injective (Subgroup.subtype_injective ⊤)
   obtain ⟨N, hN, -, hc⟩ := exists_abelian_normal_of_solvable_normal (⊤ : Subgroup G) top_ne_bot
   haveI := hN.1
   haveI := normal_pretransitive (V := α) N hN.2.1
@@ -50,7 +50,7 @@ theorem dixon_primitive_aux {G α : Type} [Group G] [Finite G] [MulAction G α] 
   haveI : Nontrivial N := (Subgroup.nontrivial_iff_ne_bot N).mpr hN.2.1
   letI : CommGroup N := { (inferInstance : Group N) with mul_comm := hc }
   let ρ : G →* MulAut N := MulAut.conjNormal
-  haveI : Group.IsSolvable ρ.range := solvable_of_surjective ρ.rangeRestrict_surjective
+  have : Group.IsSolvable ρ.range := Group.isSolvable_of_surjective ρ.rangeRestrict_surjective
   have hirr : ∀ W : Subgroup N, (∀ h : ρ.range, ∀ w ∈ W, h • w ∈ W) → W = ⊥ ∨ W = ⊤ := by
     intro W hW
     have hnorm : (W.map N.subtype).Normal := by
@@ -71,7 +71,7 @@ theorem dixon_primitive_aux {G α : Type} [Group G] [Finite G] [MulAction G α] 
   have hcore := dixon_core (H := ρ.range) (V := N) ih' hirr
   rw [hcard] at hcore
   set k := solvL (Nat.card α) - 1
-  have hker : derivedSeries G k ≤ N := by
+  have hker : Subgroup.derivedSeries G k ≤ N := by
     intro g hg
     have hg1 : ρ g = 1 := solv_map_derived_eq_one ρ k hcore hg
     obtain ⟨y, hy⟩ := MulAction.exists_smul_eq N a (g • a)
@@ -98,7 +98,8 @@ theorem dixon_primitive_aux {G α : Type} [Group G] [Finite G] [MulAction G α] 
     exact Finite.one_lt_card
   have hL := dixon_solvL_add_three (le_refl 1) hn2
   have hk : solvL (Nat.card α) = k + 1 := by omega
-  rw [hk, eq_bot_iff, derivedSeries_succ]
+  dsimp only [derivedSeries]
+  rw [hk, eq_bot_iff, Subgroup.derivedSeries_succ]
   refine (Subgroup.commutator_mono hker hker).trans ?_
   rw [Subgroup.commutator_le]
   intro x hx y hy

@@ -55,11 +55,11 @@ theorem normBlockAtList_spec {Pg : Program} {b f bits bit mem n m k : ℕ}
     classical
     unfold normBlockAt
     by_cases hi : en.symm i ∈ S.dom
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       simpa only [Nat.mul_comm] using wt_encFun_le
         (fun j : Fin m => (decide (j ∈ (if flip then (Q.kset e (en.symm i))ᶜ else
           Q.kset e (en.symm i)))).toNat) (B := 1) (fun j => Bool.toNat_le _)
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       have hnil : (Val.list []).wt = 4 := rfl
       omega
   have wo := wt_list_map_le (List.finRange n) (normBlockAt en Q e flip) (fun i _ => hout i)

@@ -79,7 +79,7 @@ theorem dixon_orbit_injective
 theorem dixon_orbit_derived [Finite V] [Group.IsSolvable H] (ih : SolvDLIH.{0} (Nat.card V))
     (hirr : ∀ W : Subgroup V, (∀ h : H, ∀ w ∈ W, h • w ∈ W) → W = ⊥ ∨ W = ⊤)
     {v : V} (hv : v ≠ 1) (hlt : Nat.card (orbit H v) < Nat.card V) :
-    derivedSeries H (solvL (Nat.card (orbit H v))) = ⊥ := by
+    Subgroup.derivedSeries H (solvL (Nat.card (orbit H v))) = ⊥ := by
   have hs : ∀ (h : H) (x : V), h • x ∈ orbit H v ↔ x ∈ orbit H v := by
     intro g x
     rw [← orbit_eq_iff, orbit_smul, orbit_eq_iff]
@@ -93,7 +93,7 @@ theorem dixon_orbit_derived [Finite V] [Group.IsSolvable H] (ih : SolvDLIH.{0} (
 theorem dixon_intransitive [Finite V] [Group.IsSolvable H] (ih : SolvDLIH.{0} (Nat.card V))
     (hirr : ∀ W : Subgroup V, (∀ h : H, ∀ w ∈ W, h • w ∈ W) → W = ⊥ ∨ W = ⊤)
     {v w : V} (hv : v ≠ 1) (hw : w ≠ 1) (hvw : w ∉ orbit H v) :
-    ∃ m, 1 ≤ m ∧ 2 * m ≤ Nat.card V ∧ derivedSeries H (solvL m) = ⊥ := by
+    ∃ m, 1 ≤ m ∧ 2 * m ≤ Nat.card V ∧ Subgroup.derivedSeries H (solvL m) = ⊥ := by
   have hdisj : Disjoint (orbit H v) (orbit H w) := by
     rw [Set.disjoint_left]
     intro x hxv hxw
@@ -113,7 +113,7 @@ theorem dixon_intransitive [Finite V] [Group.IsSolvable H] (ih : SolvDLIH.{0} (N
   have hpos : ∀ u : V, 1 ≤ (orbit H u).ncard := fun u =>
     (Set.ncard_pos (Set.toFinite _)).mpr ⟨u, mem_orbit_self u⟩
   have key : ∀ u : V, u ≠ 1 → 2 * (orbit H u).ncard < Nat.card V →
-      ∃ m, 1 ≤ m ∧ 2 * m ≤ Nat.card V ∧ derivedSeries H (solvL m) = ⊥ := by
+      ∃ m, 1 ≤ m ∧ 2 * m ≤ Nat.card V ∧ Subgroup.derivedSeries H (solvL m) = ⊥ := by
     intro u hu h2
     refine ⟨(orbit H u).ncard, hpos u, h2.le, ?_⟩
     rw [← Nat.card_coe_set_eq]
@@ -129,19 +129,19 @@ theorem dixon_intransitive [Finite V] [Group.IsSolvable H] (ih : SolvDLIH.{0} (N
 theorem dixon_exists_abelian_normal {G : Type*} [Group G] [Group.IsSolvable G] [Nontrivial G] :
     ∃ A : Subgroup G, A.Normal ∧ A ≠ ⊥ ∧ ∀ x ∈ A, ∀ y ∈ A, x * y = y * x := by
   classical
-  have hex : ∃ n, derivedSeries G n = ⊥ := Group.IsSolvable.solvable
+  have hex : ∃ n, Subgroup.derivedSeries G n = ⊥ := Group.IsSolvable.solvable
   set n₀ := Nat.find hex with hn₀
-  have hspec : derivedSeries G n₀ = ⊥ := Nat.find_spec hex
+  have hspec : Subgroup.derivedSeries G n₀ = ⊥ := Nat.find_spec hex
   have hn0 : n₀ ≠ 0 := by
     intro h
-    rw [h, derivedSeries_zero] at hspec
+    rw [h, Subgroup.derivedSeries_zero] at hspec
     exact top_ne_bot hspec
-  have hmin : derivedSeries G (n₀ - 1) ≠ ⊥ := Nat.find_min hex (by omega)
-  refine ⟨derivedSeries G (n₀ - 1), derivedSeries_normal G _, hmin, ?_⟩
+  have hmin : Subgroup.derivedSeries G (n₀ - 1) ≠ ⊥ := Nat.find_min hex (by omega)
+  refine ⟨Subgroup.derivedSeries G (n₀ - 1), Subgroup.derivedSeries_normal G _, hmin, ?_⟩
   intro x hx y hy
-  have hc : ⁅x, y⁆ ∈ ⁅derivedSeries G (n₀ - 1), derivedSeries G (n₀ - 1)⁆ :=
+  have hc : ⁅x, y⁆ ∈ ⁅Subgroup.derivedSeries G (n₀ - 1), Subgroup.derivedSeries G (n₀ - 1)⁆ :=
     commutator_mem_commutator hx hy
-  rw [← derivedSeries_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hn0), hspec,
+  rw [← Subgroup.derivedSeries_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hn0), hspec,
     mem_bot, commutatorElement_eq_one_iff_mul_comm] at hc
   exact hc
 
@@ -149,7 +149,7 @@ theorem dixon_exists_abelian_normal {G : Type*} [Group G] [Group.IsSolvable G] [
 theorem dixon_transitive [Finite V] [Finite H] [Group.IsSolvable H] [Nontrivial H] [Nontrivial V]
     (ih : SolvDLIH.{0} (Nat.card V))
     (htr : ∀ v w : V, v ≠ 1 → w ≠ 1 → ∃ h : H, h • v = w) :
-    ∃ m, 1 ≤ m ∧ 2 * m ≤ Nat.card V ∧ derivedSeries H (solvL m + 2) = ⊥ := by
+    ∃ m, 1 ≤ m ∧ 2 * m ≤ Nat.card V ∧ Subgroup.derivedSeries H (solvL m + 2) = ⊥ := by
   classical
   obtain ⟨A, hAn, hA1, hA⟩ := dixon_exists_abelian_normal (G := H)
   haveI := hAn
@@ -272,16 +272,16 @@ theorem dixon_transitive [Finite V] [Finite H] [Group.IsSolvable H] [Nontrivial 
   have hβlt : Nat.card β < Nat.card V := by omega
   have hrange := ih.range hβ1 hβlt ρ
   set s := solvL (Nat.card β)
-  have hDs : derivedSeries H s ≤ ρ.ker := fun x hx =>
+  have hDs : Subgroup.derivedSeries H s ≤ ρ.ker := fun x hx =>
     MonoidHom.mem_ker.mpr (solv_map_derived_eq_one ρ s hrange hx)
-  have hD1 : derivedSeries H 1 ≤ centralizer {a} := by
-    rw [derivedSeries_one]
+  have hD1 : Subgroup.derivedSeries H 1 ≤ centralizer {a} := by
+    rw [Subgroup.derivedSeries_one]
     exact dixon_commutator_le_centralizer hn
-  have hDs1 : derivedSeries H (s + 1) ≤ ρ.ker ⊓ centralizer {a} :=
-    le_inf ((derivedSeries_antitone H (by omega)).trans hDs)
-      ((derivedSeries_antitone H (by omega)).trans hD1)
+  have hDs1 : Subgroup.derivedSeries H (s + 1) ≤ ρ.ker ⊓ centralizer {a} :=
+    le_inf ((Subgroup.derivedSeries_antitone H (by omega)).trans hDs)
+      ((Subgroup.derivedSeries_antitone H (by omega)).trans hD1)
   refine ⟨Nat.card β, hβ1, by omega, ?_⟩
-  rw [eq_bot_iff, derivedSeries_succ]
+  rw [eq_bot_iff, Subgroup.derivedSeries_succ]
   refine (commutator_mono hDs1 hDs1).trans ?_
   rw [commutator_le]
   intro x hx y hy
@@ -292,7 +292,7 @@ theorem dixon_transitive [Finite V] [Finite H] [Group.IsSolvable H] [Nontrivial 
 theorem dixon_core [Finite V] [Finite H] [Group.IsSolvable H] [Nontrivial V]
     (ih : SolvDLIH.{0} (Nat.card V))
     (hirr : ∀ W : Subgroup V, (∀ h : H, ∀ w ∈ W, h • w ∈ W) → W = ⊥ ∨ W = ⊤) :
-    derivedSeries H (solvL (Nat.card V) - 1) = ⊥ := by
+    Subgroup.derivedSeries H (solvL (Nat.card V) - 1) = ⊥ := by
   by_cases htr : ∀ v w : V, v ≠ 1 → w ≠ 1 → ∃ h : H, h • v = w
   · rcases subsingleton_or_nontrivial H with hH | hH
     · exact Subgroup.eq_bot_of_subsingleton _

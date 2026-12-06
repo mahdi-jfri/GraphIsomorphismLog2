@@ -136,19 +136,22 @@ theorem relDerived_le_preimage {H N : Subgroup G} (hNH : N ≤ H) [(N.subgroupOf
     ∀ i, relDerived H N i ≤
       ((derivedSeries (H ⧸ N.subgroupOf H) i).comap (QuotientGroup.mk' _)).map H.subtype
   | 0 => by
-    rw [derivedSeries_zero, Subgroup.comap_top, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
+    dsimp only [derivedSeries]
+    rw [Subgroup.derivedSeries_zero, Subgroup.comap_top, ← MonoidHom.range_eq_map,
+      Subgroup.range_subtype]
     exact le_rfl
   | i + 1 => by
     have ih := relDerived_le_preimage hNH i
     rw [relDerived_succ]
     refine sup_le ?_ ?_
     · refine (Subgroup.commutator_mono ih ih).trans ?_
-      rw [← Subgroup.map_commutator, derivedSeries_succ]
+      dsimp only [derivedSeries]
+      rw [← Subgroup.map_commutator, Subgroup.derivedSeries_succ]
       exact Subgroup.map_mono (comap_commutator_le _ _)
     · intro n hn
       refine ⟨⟨n, hNH hn⟩, ?_, rfl⟩
       change (QuotientGroup.mk' (N.subgroupOf H)) ⟨n, hNH hn⟩ ∈
-        derivedSeries (H ⧸ N.subgroupOf H) (i + 1)
+        Subgroup.derivedSeries (H ⧸ N.subgroupOf H) (i + 1)
       have : (QuotientGroup.mk' (N.subgroupOf H)) ⟨n, hNH hn⟩ = 1 :=
         (QuotientGroup.eq_one_iff _).mpr hn
       rw [this]

@@ -72,10 +72,10 @@ theorem itcs_edge_gen {Pg : Program} {f fe swt : ℕ}
       (by omega) (by omega)
     · intro h
       have hh : X.edge v a b := by simpa [boolVal] using h
-      simpa only [z, if_pos hh] using gB
+      simpa only [z, ite_eq_left hh] using gB
     · intro h
       have hh : ¬ X.edge v a b := by simpa [boolVal] using h
-      simpa only [z, if_neg hh] using gA
+      simpa only [z, ite_eq_right hh] using gA
   have ga := StDC.mk2 (StDC.mk2 gA gz hp (by omega)) gR (hswap z) (by omega)
   have call1 := StDC.call ga (hs a z) (hout z)
   have body := StDC.letE call0 call1 (hout z)

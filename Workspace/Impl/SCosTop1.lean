@@ -36,7 +36,7 @@ theorem scosTop_closure_pairs (gs hs : List (Perm (Fin n))) :
   apply le_antisymm
   · rw [Subgroup.closure_le]
     intro u hu
-    simp only [scosTopPairs, Set.mem_setOf_eq, List.mem_append, List.mem_map,
+    simp only [scosTopPairs, Set.mem_ofPred_eq, List.mem_append, List.mem_map,
       List.mem_cons] at hu
     rcases hu with ⟨g, hg, rfl⟩ | ⟨h, hh, rfl⟩
     · exact Subgroup.mem_prod.mpr ⟨Subgroup.subset_closure hg, one_mem _⟩
@@ -55,7 +55,7 @@ theorem scosTop_closure_pairs (gs hs : List (Perm (Fin n))) :
         rw [MonoidHom.map_closure, Subgroup.closure_le]
         rintro _ ⟨g, hg, rfl⟩
         apply Subgroup.subset_closure
-        simp only [scosTopPairs, Set.mem_setOf_eq, List.mem_append, List.mem_map]
+        simp only [scosTopPairs, Set.mem_ofPred_eq, List.mem_append, List.mem_map]
         exact Or.inl ⟨g, hg, by simp⟩
       exact hle ⟨a, ha, rfl⟩
     · have hle : (gens hs).map (MonoidHom.inr (Perm (Fin n)) (Perm (Fin n))) ≤
@@ -64,7 +64,7 @@ theorem scosTop_closure_pairs (gs hs : List (Perm (Fin n))) :
         rw [MonoidHom.map_closure, Subgroup.closure_le]
         rintro _ ⟨h, hh, rfl⟩
         apply Subgroup.subset_closure
-        simp only [scosTopPairs, Set.mem_setOf_eq, List.mem_append, List.mem_map,
+        simp only [scosTopPairs, Set.mem_ofPred_eq, List.mem_append, List.mem_map,
           List.mem_cons]
         exact Or.inr ⟨h, Or.inr hh, by simp⟩
       exact hle ⟨b, hb, rfl⟩
@@ -110,8 +110,8 @@ theorem scosInd_univ (n : ℕ) : scosInd (Finset.univ : Finset (Fin n)) =
     Set.image_univ, Set.mem_range]
   congr 1
   by_cases hi : (i : ℕ) < n
-  · rw [if_pos hi, if_pos ⟨⟨i, hi⟩, Fin.ext rfl⟩]
-  · rw [if_neg hi, if_neg]
+  · rw [ite_eq_left hi, ite_eq_left ⟨⟨i, hi⟩, Fin.ext rfl⟩]
+  · rw [ite_eq_right hi, ite_eq_right]
     rintro ⟨a, rfl⟩
     exact hi a.isLt
 

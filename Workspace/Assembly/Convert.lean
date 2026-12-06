@@ -39,7 +39,7 @@ theorem wt_natList_le (l : List ℕ) {B : ℕ} (h : ∀ x ∈ l, x ≤ B) :
     (Val.list (l.map .nat)).wt ≤ l.length * (2 * B + 5) + 4 := by
   have h1 := wt_list_le (l.map Val.nat)
   have h2 : ((l.map Val.nat).map Val.wt).sum ≤ l.length * (B + 2) := by
-    have := List.sum_le_card_nsmul ((l.map Val.nat).map Val.wt) (B + 2) (by
+    have := List.sum_le_length_nsmul ((l.map Val.nat).map Val.wt) (B + 2) (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp]
       rintro _ x hx rfl; have := wt_nat_le x; have := h x hx; omega)
     simpa using this
@@ -199,7 +199,7 @@ theorem yes_spec {P : Program} {c : ℕ} (h : P.HasAt c (convFuns c)) (G H : Sim
     have h1 := wt_list_le ((1 :: gs).map fun g => encFun (proj g))
     have h2 : (((1 :: gs).map fun g => encFun (proj g)).map Val.wt).sum ≤
         (gs.length + 1) * (4 * (n + 1) ^ 2) := by
-      have := List.sum_le_card_nsmul (((1 :: gs).map fun g => encFun (proj g)).map Val.wt)
+      have := List.sum_le_length_nsmul (((1 :: gs).map fun g => encFun (proj g)).map Val.wt)
         (4 * (n + 1) ^ 2) (by
           simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index,
             and_imp]

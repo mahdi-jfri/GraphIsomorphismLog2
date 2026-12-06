@@ -141,7 +141,7 @@ theorem VsMSplitHyp.r_ne (h : VsMSplitHyp A r ζ t) : (r : ZMod p) ≠ 0 := by
     | zero => intro w hw; simpa using hw
     | succ n ih =>
       intro w hw
-      rw [pow_succ, Module.End.mul_apply] at hw
+      rw [pow_succ, mul_apply_eq_comp] at hw
       exact hinj _ (ih _ hw)
   exact hv (this p v (by rw [hp0, LinearMap.zero_apply]))
 
@@ -171,7 +171,7 @@ theorem VsMSplitHyp.geo (h : VsMSplitHyp A r ζ t) (m : ZMod r) (hm : m ≠ 0) :
   rw [hcomm] at hgs
   ext v
   exact h.inj (sub_mem hη (one_mem _)) hη1 _ (by
-    rw [← Module.End.mul_apply, hgs, LinearMap.zero_apply])
+    rw [← mul_apply_eq_comp, hgs, LinearMap.zero_apply])
 
 /-- Powers of an injective map are injective. -/
 theorem vsM_pow_inj' {l : 𝔼} (hl : ∀ v, l v = 0 → v = 0) :
@@ -181,7 +181,7 @@ theorem vsM_pow_inj' {l : 𝔼} (hl : ∀ v, l v = 0 → v = 0) :
   | zero => intro w hw; simpa using hw
   | succ n ih =>
     intro w hw
-    rw [pow_succ, Module.End.mul_apply] at hw
+    rw [pow_succ, mul_apply_eq_comp] at hw
     exact hl _ (ih _ hw)
 
 /-- The idempotents `π_c`, as endomorphisms. -/
@@ -208,14 +208,14 @@ theorem VsMSplitHyp.idem [NeZero r] (h : VsMSplitHyp A r ζ t) :
   have hgeo : ∀ m : ZMod r, m ≠ 0 → ∑ l : ZMod r, ζR ^ (m * l).val = 0 := by
     intro m hm
     apply Subtype.ext
-    rw [AddSubmonoidClass.coe_finset_sum, ZeroMemClass.coe_zero]
+    rw [AddSubmonoidClass.coe_finsetSum, ZeroMemClass.coe_zero]
     simp only [SubmonoidClass.coe_pow]
     exact h.geo m hm
   refine ⟨fun c => ((vsMIdemP (ZMod p) ζR tR c : vsMAlgE A t) : 𝔼),
     fun c => (vsMIdemP (ZMod p) ζR tR c : vsMAlgE A t).2,
     ?_, ?_, ?_⟩
   · have := congrArg Subtype.val (vsM_idemP_sum hζR hgeo h.r_ne htR)
-    rw [AddSubmonoidClass.coe_finset_sum, OneMemClass.coe_one] at this
+    rw [AddSubmonoidClass.coe_finsetSum, OneMemClass.coe_one] at this
     exact this
   · intro c c'
     have := congrArg Subtype.val (vsM_idemP_mul hζR hgeo h.r_ne htR c c')
@@ -240,11 +240,11 @@ theorem VsMSplitHyp.mem_P (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t �
       obtain ⟨i, hi⟩ := Function.ne_iff.1 hc'
       set w := π c' v
       have h1 : (t i : 𝔼) w = ((ζ : 𝔼) ^ (c' i).val) w := by
-        simp only [w]; rw [← Module.End.mul_apply, hπ.2.2.2, Module.End.mul_apply]
+        simp only [w]; rw [← mul_apply_eq_comp, hπ.2.2.2, mul_apply_eq_comp]
       have h2 : (t i : 𝔼) w = ((ζ : 𝔼) ^ (c i).val) w := by
         simp only [w]
-        rw [← Module.End.mul_apply, ((h.comm _ (h.t_mem i) _ (hπ.1 c'))).eq,
-          Module.End.mul_apply, hv i, ← Module.End.mul_apply, ← Module.End.mul_apply,
+        rw [← mul_apply_eq_comp, ((h.comm _ (h.t_mem i) _ (hπ.1 c'))).eq,
+          mul_apply_eq_comp, hv i, ← mul_apply_eq_comp, ← mul_apply_eq_comp,
           ((h.comm _ (hπ.1 c') _ (pow_mem h.ζ_mem _))).eq]
       have hd : (ζ : 𝔼) ^ (c i).val - (ζ : 𝔼) ^ (c' i).val ≠ 0 := by
         intro h0
@@ -252,24 +252,24 @@ theorem VsMSplitHyp.mem_P (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t �
       exact h.inj (sub_mem (pow_mem h.hζ.1 _) (pow_mem h.hζ.1 _)) hd w (by
         rw [LinearMap.sub_apply, ← h1, ← h2, sub_self])
     have := congrArg (fun f : 𝔼 => f v) hπ.2.1
-    simp only [LinearMap.sum_apply, Module.End.one_apply] at this
+    simp only [LinearMap.sum_apply, one_apply_eq_self] at this
     rw [Finset.sum_eq_single c (fun c' _ hc' => h0 c' hc') (fun h' => absurd (Finset.mem_univ c) h')]
       at this
     exact this
   · intro hv
     rw [mem_vsMP]
     intro i
-    rw [← hv, ← Module.End.mul_apply, hπ.2.2.2, Module.End.mul_apply]
+    rw [← hv, ← mul_apply_eq_comp, hπ.2.2.2, mul_apply_eq_comp]
 
 theorem VsMSplitHyp.π_mem_P (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t π)
     (c : Fin k → ZMod r) (v : V) : π c v ∈ vsMP ζ t c := by
-  rw [h.mem_P hπ, ← Module.End.mul_apply, hπ.2.2.1 c c, if_pos rfl]
+  rw [h.mem_P hπ, ← mul_apply_eq_comp, hπ.2.2.1 c c, ite_eq_left rfl]
 
 theorem VsMSplitHyp.P_disj (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t π)
     {c c' : Fin k → ZMod r} (hc : c ≠ c') {v : V} (hv : v ∈ vsMP ζ t c) (hv' : v ∈ vsMP ζ t c') :
     v = 0 := by
   rw [h.mem_P hπ] at hv hv'
-  rw [← hv, ← hv', ← Module.End.mul_apply, hπ.2.2.1 c' c, if_neg hc, LinearMap.zero_apply]
+  rw [← hv, ← hv', ← mul_apply_eq_comp, hπ.2.2.1 c' c, ite_eq_right hc, LinearMap.zero_apply]
 
 theorem VsMSplitHyp.exists_P (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t π) :
     ∃ c : Fin k → ZMod r, vsMP ζ t c ≠ ⊥ := by
@@ -278,7 +278,7 @@ theorem VsMSplitHyp.exists_P (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ 
   push Not at hall
   apply hv
   have := congrArg (fun f : 𝔼 => f v) hπ.2.1
-  simp only [LinearMap.sum_apply, Module.End.one_apply] at this
+  simp only [LinearMap.sum_apply, one_apply_eq_self] at this
   rw [← this]
   refine Finset.sum_eq_zero fun c _ => ?_
   have := h.π_mem_P hπ c v
@@ -318,7 +318,7 @@ theorem VsMSplitHyp.act_pow (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t
 theorem VsMSplitHyp.fix_scalar (h : VsMSplitHyp A r ζ t) {l : 𝔼} (hl : l ∈ vsTAlg A)
     (hlp : l ^ p = l) : ∃ a : ZMod p, l = algebraMap (ZMod p) 𝔼 a := by
   classical
-  have hq : (X ^ p - X : (ZMod p)[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero (ZMod p) hp.out.one_lt
+  have hq : (X ^ p - X : (ZMod p)[X]) ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hp.out.one_lt
   have hcard := vsT_card_roots (vsTSet_comm h.hA) h.hdom hq
   rw [natDegree_sub_eq_left_of_natDegree_lt (by
     rw [natDegree_X, natDegree_X_pow]; exact hp.out.one_lt), natDegree_X_pow] at hcard
@@ -355,11 +355,11 @@ theorem VsMSplitHyp.fix_act (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t
     apply hv00
     refine h.inj (sub_mem (pow_mem hl p) hl) (sub_ne_zero.2 hne) v0 ?_
     have hv0' := (h.mem_P hπ c v0).1 hv0
-    rw [← hv0', LinearMap.sub_apply, ← Module.End.mul_apply, ← Module.End.mul_apply, ← e',
+    rw [← hv0', LinearMap.sub_apply, ← mul_apply_eq_comp, ← mul_apply_eq_comp, ← e',
       sub_self]
   obtain ⟨a, rfl⟩ := h.fix_scalar hl hlp
   refine ⟨a, fun v hv => ?_⟩
-  rw [← (h.mem_P hπ c v).1 hv, ← Module.End.mul_apply, e, Module.End.mul_apply,
+  rw [← (h.mem_P hπ c v).1 hv, ← mul_apply_eq_comp, e, mul_apply_eq_comp,
     Module.algebraMap_end_apply]
 
 /-- `B` has no nonzero `y` with `y ^ p = 0`. -/
@@ -383,7 +383,7 @@ theorem VsMSplitHyp.reduced (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ t
       by_contra hne
       apply hv00
       refine vsM_pow_inj' (h.inj hl hne) p v0 ?_
-      rw [← (h.mem_P hπ c v0).1 hv0, ← Module.End.mul_apply, ← e', LinearMap.zero_apply]
+      rw [← (h.mem_P hπ c v0).1 hv0, ← mul_apply_eq_comp, ← e', LinearMap.zero_apply]
     rw [e, hl0, zero_mul]
   calc y = y * ∑ c, π c := by rw [hπ.2.1, mul_one]
     _ = 0 := by rw [Finset.mul_sum]; exact Finset.sum_eq_zero fun c _ => hc c
@@ -407,21 +407,21 @@ theorem VsMSplitHyp.shift (h : VsMSplitHyp A r ζ t) {i : Fin k} {s : 𝔼ˣ}
     rw [Pi.add_apply, Pi.single_eq_same]
     have hL : (ζ : 𝔼) * (ζ : 𝔼) ^ (c j).val ∈ vsTAlg A := mul_mem h.hζ.1 (pow_mem h.hζ.1 _)
     calc (t j : 𝔼) (((s⁻¹ : 𝔼ˣ) : 𝔼) v) = (((s⁻¹ : 𝔼ˣ) : 𝔼) * ((ζ : 𝔼) * t j)) v := by
-          rw [← Module.End.mul_apply, e1, hst j, if_pos rfl, Units.val_mul]
+          rw [← mul_apply_eq_comp, e1, hst j, ite_eq_left rfl, Units.val_mul]
       _ = (((s⁻¹ : 𝔼ˣ) : 𝔼) * ((ζ : 𝔼) * (ζ : 𝔼) ^ (c j).val)) v := by
-          simp only [Module.End.mul_apply]; rw [hv j]
+          simp only [mul_apply_eq_comp]; rw [hv j]
       _ = (((ζ : 𝔼) * (ζ : 𝔼) ^ (c j).val) * ((s⁻¹ : 𝔼ˣ) : 𝔼)) v := by rw [hcomm _ hL]
       _ = ((ζ : 𝔼) ^ (c j + 1).val) (((s⁻¹ : 𝔼ˣ) : 𝔼) v) := by
           rw [vsM_zp_add hζr, vsM_zp_one hζr, pow_mul_comm']
-          simp only [Module.End.mul_apply]
+          simp only [mul_apply_eq_comp]
   · rw [Pi.add_apply, Pi.single_eq_of_ne hji, add_zero]
     calc (t j : 𝔼) (((s⁻¹ : 𝔼ˣ) : 𝔼) v) = (((s⁻¹ : 𝔼ˣ) : 𝔼) * (t j : 𝔼)) v := by
-          rw [← Module.End.mul_apply, e1, hst j, if_neg hji]
+          rw [← mul_apply_eq_comp, e1, hst j, ite_eq_right hji]
       _ = (((s⁻¹ : 𝔼ˣ) : 𝔼) * (ζ : 𝔼) ^ (c j).val) v := by
-          simp only [Module.End.mul_apply]; rw [hv j]
+          simp only [mul_apply_eq_comp]; rw [hv j]
       _ = ((ζ : 𝔼) ^ (c j).val) (((s⁻¹ : 𝔼ˣ) : 𝔼) v) := by
           rw [hcomm _ (pow_mem h.hζ.1 _)]
-          simp only [Module.End.mul_apply]
+          simp only [mul_apply_eq_comp]
 
 theorem VsMSplitHyp.finrank_le (h : VsMSplitHyp A r ζ t) (s : Fin k → 𝔼ˣ)
     (hsA : ∀ i, s i ∈ Subgroup.centralizer (A : Set 𝔼ˣ))
@@ -493,7 +493,7 @@ theorem VsMSplitHyp.piece_eq (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ 
     (hspan : ∀ s ∈ vsMAlgE A t, s ^ p = s → s ∈ Submodule.span (ZMod p) (Set.range f))
     {a : ι → ZMod p} (ha : vsFEig f a ≠ ⊥) : ∃ c : Fin k → ZMod r, vsFEig f a = vsMP ζ t c := by
   obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot ha
-  have hidem : ∀ c, π c * π c = π c := fun c => by rw [hπ.2.2.1 c c, if_pos rfl]
+  have hidem : ∀ c, π c * π c = π c := fun c => by rw [hπ.2.2.1 c c, ite_eq_left rfl]
   have hpow : ∀ c (n : ℕ), π c ^ (n + 1) = π c := by
     intro c n
     induction n with
@@ -507,7 +507,7 @@ theorem VsMSplitHyp.piece_eq (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ 
   choose μ hμ using hμ
   have hsum : w = ∑ c, μ c • w := by
     have := congrArg (fun F : 𝔼 => F w) hπ.2.1
-    simp only [LinearMap.sum_apply, Module.End.one_apply] at this
+    simp only [LinearMap.sum_apply, one_apply_eq_self] at this
     calc w = ∑ c, π c w := this.symm
       _ = ∑ c, μ c • w := Finset.sum_congr rfl fun c _ => hμ c w hw
   obtain ⟨c, hc⟩ : ∃ c, μ c ≠ 0 := by
@@ -517,7 +517,7 @@ theorem VsMSplitHyp.piece_eq (h : VsMSplitHyp A r ζ t) (hπ : VsMIdemProp A ζ 
     rw [hsum]
     exact Finset.sum_eq_zero fun c _ => by rw [hall c, zero_smul]
   have hc1 : μ c = 1 := by
-    have e1 : π c (π c w) = π c w := by rw [← Module.End.mul_apply, hidem]
+    have e1 : π c (π c w) = π c w := by rw [← mul_apply_eq_comp, hidem]
     rw [hμ c w hw, map_smul, hμ c w hw, smul_smul] at e1
     have e2 : (μ c * μ c - μ c) • w = 0 := by rw [sub_smul, e1, sub_self]
     rcases smul_eq_zero.1 e2 with h0 | h0
@@ -616,7 +616,7 @@ theorem VsMSplitHyp.pieces (h : VsMSplitHyp A r ζ t) (s : Fin k → 𝔼ˣ)
     have hdl' : ∀ u : 𝔼ˣ, u ∈ vsMScal A → u ^ r = 1 → u = ζ ^ (dl u : ℕ) := by
       intro u hu hur
       have hex := hdl u hu hur
-      simp only [dl, dif_pos hex]
+      simp only [dl, dite_eq_left hex]
       exact (Classical.choose_spec hex).2
     have hfix : ∀ g : 𝔼ˣ, (∀ i, g * t i = t i * g) → g * ζ = ζ * g →
         g ∈ vsMStab (fun a : {a // vsFEig f a ≠ ⊥} => vsFEig f a.1) := by
@@ -635,7 +635,7 @@ theorem VsMSplitHyp.pieces (h : VsMSplitHyp A r ζ t) (s : Fin k → 𝔼ˣ)
           rw [← Units.val_pow_eq_pow_val, ← Units.val_mul, ← Units.val_mul, hc.eq]
         calc (t i : 𝔼) ((g : 𝔼) v) = ((t i : 𝔼) * g) v := rfl
           _ = (g * (t i : 𝔼)) v := by rw [e1]
-          _ = (g : 𝔼) (((ζ : 𝔼) ^ (c i).val) v) := by rw [Module.End.mul_apply, hv i]
+          _ = (g : 𝔼) (((ζ : 𝔼) ^ (c i).val) v) := by rw [mul_apply_eq_comp, hv i]
           _ = (((ζ : 𝔼) ^ (c i).val) * g) v := by rw [e2]; rfl
           _ = ((ζ : 𝔼) ^ (c i).val) ((g : 𝔼) v) := rfl
       exact Submodule.eq_of_le_of_finrank_eq hle

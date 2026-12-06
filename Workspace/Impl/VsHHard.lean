@@ -143,7 +143,7 @@ theorem vsHHard_spec [Fact I.p.Prime] {P : Program} {x : VsHHX} {hps : Pointwise
   subst hxk'
   by_cases hK0 : K.length = 0
   · -- the `Q₈` branch
-    rw [if_pos hK0]
+    rw [ite_eq_left hK0]
     have hB : ∀ b ∈ B, b ∈ gens s.hs := fun b hb => h.hys b (h.bas.1 b hb)
     have hBl : B.length ≤ N := by
       have := (vsHGreedy_sublist (vsHBT I s.ws' (vsQCs s) (vsPRows I.p Lb) r) ys).length_le
@@ -181,7 +181,7 @@ theorem vsHHard_spec [Fact I.p.Prime] {P : Program} {x : VsHHX} {hps : Pointwise
       unfold vsHHardCost
       clear_value A lc B K C2 FV Ps Bv
       linarith only [hc1, hck, hca, hc, hwc, hK0, l1, hBw, hKw, l2, eF, n1, n2, wF, wF', hv, hu]
-  · rw [if_neg hK0]
+  · rw [ite_eq_right hK0]
     have hk : 1 ≤ K.length := Nat.one_le_iff_ne_zero.2 hK0
     obtain ⟨hPf, -, h2le, hind, hdim, htop, horb⟩ := h.pieces hk
     have hKs : ∀ g ∈ K, g ∈ gens s.hs := (h.split).1

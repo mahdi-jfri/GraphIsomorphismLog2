@@ -69,7 +69,7 @@ theorem colCount {m : ℕ} (A : Fin m → ℕ) (dm : Fin m → ℕ) :
         rw [hKoff _ h0, hKon c hc] at hKj
         omega
       refine ⟨j, (Cls.mem_repsOf dm K).2 ⟨hjlt, hdj, Cls.repOf_idem K c⟩, ?_⟩
-      simp only [hA', dif_pos hjlt]
+      simp only [hA', dite_eq_left hjlt]
       rw [hKon _ hdj, hKon c hc] at hKj
       omega
     · rintro ⟨j, hj, rfl⟩
@@ -79,7 +79,7 @@ theorem colCount {m : ℕ} (A : Fin m → ℕ) (dm : Fin m → ℕ) :
     intro j hj j' hj' h
     obtain ⟨hjlt, hdj, hrj⟩ := (Cls.mem_repsOf dm K).1 hj
     obtain ⟨hjlt', hdj', hrj'⟩ := (Cls.mem_repsOf dm K).1 hj'
-    simp only [hA', dif_pos hjlt, dif_pos hjlt'] at h
+    simp only [hA', dite_eq_left hjlt, dite_eq_left hjlt'] at h
     have hk : K ⟨j, hjlt⟩ = K ⟨j', hjlt'⟩ := by rw [hKon _ hdj, hKon _ hdj', h]
     rw [← hrj, ← hrj', (Cls.repOf_eq_iff K _ _).2 hk]
   rw [himg, hinj.ncard_image]

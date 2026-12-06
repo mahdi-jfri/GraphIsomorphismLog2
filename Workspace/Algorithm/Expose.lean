@@ -246,7 +246,7 @@ noncomputable def blockMap (hd : 0 < blockNum S M) (v : Ω) : Fin (blockNum S M)
 theorem blockMap_of_mem (hd : 0 < blockNum S M) {v : Ω} (hv : v ∈ S.dom) :
     blockMap S M hd v = blockEquiv S M (Quotient.mk _ ⟨v, hv⟩) := by
   unfold blockMap
-  exact dif_pos hv
+  exact dite_eq_left hv
 
 theorem blockMap_eq_iff (hd : 0 < blockNum S M) {v w : Ω} (hv : v ∈ S.dom) (hw : w ∈ S.dom) :
     blockMap S M hd v = blockMap S M hd w ↔ M.r v w := by
@@ -396,7 +396,7 @@ theorem towerRank_split_le {c d e : ℕ} (hc : 1 ≤ c) (hd : 2 ≤ d) (hcde : c
   rcases Nat.lt_or_ge c 2 with h | h
   · have : c = 1 := by omega
     subst this
-    simp only [GI.towerRank, le_refl, if_true, zero_add]
+    simp only [GI.towerRank, le_refl, ite_true, zero_add]
     exact GI.tower_rank_mono (by omega)
   · have h1 := GI.tower_rank_split h hd
     have h2 := GI.tower_rank_mono hcde
@@ -540,7 +540,7 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
   have hfM : ∀ v ∈ S.dom, ∀ w ∈ S.dom, (fineEnd ⊥ pre').r v w ↔ M.r v w := by
     intro v hv w hw
     by_cases h1 : c₁ = 1
-    · rw [hpre', if_pos h1]
+    · rw [hpre', ite_eq_left h1]
       refine ⟨hMc.le v hv w hw, fun hvw => ?_⟩
       have hcnt : classCount f (classIn S.G S.dom M v) = 1 := (hind v hv).trans h1
       have hvX : v ∈ classIn S.G S.dom M v := classIn_mem_self M hv
@@ -551,7 +551,7 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
         (Quotient.mk (Setoid.comap (Subtype.val : classIn S.G S.dom M v → Ω) f) ⟨v, hvX⟩)
         (Quotient.mk _ ⟨w, hwX⟩)
       exact Quotient.exact (s := Setoid.comap (Subtype.val : classIn S.G S.dom M v → Ω) f) this
-    · rw [hpre', if_neg h1]
+    · rw [hpre', ite_eq_right h1]
       rw [fineEnd_append]
       exact Iff.rfl
   have hfinv' : ∀ g ∈ S.G, ∀ v ∈ S.dom, ∀ w ∈ S.dom,
@@ -593,9 +593,9 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
     simp only [List.mem_append, List.mem_cons] at hI
     rcases hI with hI | rfl | hI
     · by_cases h1 : c₁ = 1
-      · rw [hpre', if_pos h1] at hI
+      · rw [hpre', ite_eq_left h1] at hI
         exact Or.inl (by rw [hl]; simp [hI])
-      · rw [hpre', if_neg h1] at hI
+      · rw [hpre', ite_eq_right h1] at hI
         simp only [List.mem_append, List.mem_singleton] at hI
         rcases hI with hI | rfl
         · exact Or.inl (by rw [hl]; simp [hI])
@@ -625,7 +625,7 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
             c₁, show c₁ * blockNum S M = _ by rw [hmul, ← hdM, mul_comm], hpre', rfl, rfl⟩
   · rw [hl]
     by_cases h1 : c₁ = 1
-    · rw [hpre', if_pos h1]
+    · rw [hpre', ite_eq_left h1]
       rw [hlist1, hlist', CitedInstances.hierRho_append, CitedInstances.hierRho_append,
         CitedInstances.hierRho_append, CitedInstances.hierRho_append]
       have h' : State.hierRho [top] ≤ State.hierRho [J] := by
@@ -633,7 +633,7 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
           add_zero]
         exact_mod_cast hrank1
       linarith
-    · rw [hpre', if_neg h1]
+    · rw [hpre', ite_eq_right h1]
       rw [hlist, hlist', CitedInstances.hierRho_append, CitedInstances.hierRho_append,
         CitedInstances.hierRho_append, CitedInstances.hierRho_append]
       have h := towerRank_split_le hc₁1 hd2 hcd
@@ -645,7 +645,7 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
   · rw [hl]
     have hsplit := log_split_le (cap := J.cap) hc₁1 (show 1 ≤ blockNum S M by omega) hcd
     by_cases h1 : c₁ = 1
-    · rw [hpre', if_pos h1]
+    · rw [hpre', ite_eq_left h1]
       rw [hlist1, hlist', CitedInstances.hierQ_append, CitedInstances.hierQ_append,
         CitedInstances.hierQ_append, CitedInstances.hierQ_append]
       have h' : State.hierQ [top] ≤ State.hierQ [J] := by
@@ -654,7 +654,7 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
         rw [h1] at hsplit
         simpa [top] using hsplit
       linarith
-    · rw [hpre', if_neg h1]
+    · rw [hpre', ite_eq_right h1]
       rw [hlist, hlist', CitedInstances.hierQ_append, CitedInstances.hierQ_append,
         CitedInstances.hierQ_append, CitedInstances.hierQ_append]
       have h' : State.hierQ [mid, top] ≤ State.hierQ [J] := by
@@ -666,14 +666,14 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
     by_cases h1 : c₁ = 1
     · -- No new level: the sum of the bounds does not increase.
       right
-      rw [hpre', if_pos h1]
+      rw [hpre', ite_eq_left h1]
       simp only [List.map_append, List.map_cons, List.sum_append,
         List.sum_cons]
       have : top.cap ≤ J.cap := min_le_left _ _
       omega
     · -- A nontrivial split: `ρ` drops.
       left
-      rw [hpre', if_neg h1]
+      rw [hpre', ite_eq_right h1]
       rw [hlist, hlist', CitedInstances.hierRho_append, CitedInstances.hierRho_append,
         CitedInstances.hierRho_append, CitedInstances.hierRho_append]
       have h := GI.tower_rank_split (show 2 ≤ c₁ by omega) hd2
@@ -689,8 +689,8 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
       refine ⟨?_, (chain_congr hfM).2 ⟨hJinv, fun v hv w hw _ => hJ v hv w hw, fun a _ => ?_,
         min_le_right _ _, hpost⟩⟩
       · by_cases h1 : c₁ = 1
-        · rw [hpre', if_pos h1]; exact hchpre
-        · rw [hpre', if_neg h1]
+        · rw [hpre', ite_eq_left h1]; exact hchpre
+        · rw [hpre', ite_eq_right h1]
           exact chain_append.2 ⟨hchpre, hMc.inv, hMc.le, fun a ha => (hind a ha).le,
             min_le_right _ _, trivial⟩
       · exact (classCount_mono M (fun w (hw : w ∈ classIn _ _ _ _) => hw.1)).trans hdM.symm.le
@@ -699,8 +699,8 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
       exact htop
     · refine caps_append.2 ⟨?_, hctop, hcpost⟩
       by_cases h1 : c₁ = 1
-      · rw [hpre', if_pos h1]; exact hcpre
-      · rw [hpre', if_neg h1]
+      · rw [hpre', ite_eq_left h1]; exact hcpre
+      · rw [hpre', ite_eq_right h1]
         exact caps_append.2 ⟨hcpre, hcmid, trivial⟩
   · -- The blocks are above a comparable retained column partition.
     intro c hc hcc v hv w hw hvw
@@ -715,8 +715,8 @@ theorem exists_primitiveQuotient_of_cand [Finite Ω] {C : Type} (S : State Ω C)
     -- the coarse end of `J`.
     obtain ⟨e, he⟩ : ∃ e, pre' = pre ++ e := by
       by_cases h1 : c₁ = 1
-      · exact ⟨[], by rw [hpre', if_pos h1, List.append_nil]⟩
-      · exact ⟨[mid], by rw [hpre', if_neg h1]⟩
+      · exact ⟨[], by rw [hpre', ite_eq_left h1, List.append_nil]⟩
+      · exact ⟨[mid], by rw [hpre', ite_eq_right h1]⟩
     intro c ⟨p0, p1, h0, hc⟩
     change ColsLevel S.dom (pre' ++ top :: post) c
     -- A prefix of `pre` stays a prefix.

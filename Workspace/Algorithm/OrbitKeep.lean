@@ -149,8 +149,8 @@ theorem inherit_book (S : State Ω C) {D : Set Ω} (hD : Invariant S.G D) (hsub 
   have hiff := S.inherit_cond_iff hD hsub hne
   unfold inherit orbitBook
   by_cases h : S.ColsSplit D
-  · rw [dif_pos (hiff.2 h), if_pos h]; rfl
-  · rw [dif_neg (fun h' => h (hiff.1 h')), if_neg h]; rfl
+  · rw [dite_eq_left (hiff.2 h), ite_eq_left h]; rfl
+  · rw [dite_eq_right (fun h' => h (hiff.1 h')), ite_eq_right h]; rfl
 
 end State
 

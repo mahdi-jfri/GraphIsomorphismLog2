@@ -16,7 +16,7 @@ theorem subdirect_card_square_le_fin (nonabelian : ∃ x y : S, x * y ≠ y * x)
       Nat.card H ^ 2 ≤ Nat.card S ^ n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro H hsub hno
     rcases n with _ | n
     · have hc : Nat.card H = 1 := Nat.card_unique

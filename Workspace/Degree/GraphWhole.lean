@@ -58,10 +58,10 @@ theorem swMap_left (hτ : IsRooted X v X w τ) (u : Fin n) :
     have h4 : ¬X.Reachable w (τ⁻¹ u) := fun h => h1 (h3.trans (h.symm.trans h2))
     have e1 : swMap X v w τ u = τ⁻¹ u := by
       unfold swMap
-      rw [if_neg h1, if_pos h2]
+      rw [ite_eq_right h1, ite_eq_left h2]
     rw [e1]
     unfold swMap
-    rw [if_neg h4, if_pos h3, inv_inv]
+    rw [ite_eq_right h4, ite_eq_left h3, inv_inv]
     simp
   · simp [swMap, h1, h2]
 
@@ -81,15 +81,15 @@ theorem swMap_adj (hτ : IsRooted X v X w τ) {a b : Fin n} (h : X.Adj a b) :
     X.Adj (swMap X v w τ a) (swMap X v w τ b) := by
   by_cases h1 : X.Reachable v a
   · have h2 : X.Reachable v b := h1.trans h.reachable
-    simp only [swMap, h1, h2, if_true]
+    simp only [swMap, h1, h2, ite_true]
     exact (hτ.adj a b h1).1 h
   have h2 : ¬X.Reachable v b := fun h3 => h1 (h3.trans h.symm.reachable)
   by_cases h3 : X.Reachable w a
   · have h4 : X.Reachable w b := h3.trans h.reachable
-    simp only [swMap, h1, h2, h3, h4, if_true, if_false]
+    simp only [swMap, h1, h2, h3, h4, ite_true, ite_false]
     exact (hτ.inv.adj a b h3).1 h
   · have h4 : ¬X.Reachable w b := fun h5 => h3 (h5.trans h.symm.reachable)
-    simp only [swMap, h1, h2, h3, h4, if_false]
+    simp only [swMap, h1, h2, h3, h4, ite_false]
     exact h
 
 theorem swPerm_mem (hτ : IsRooted X v X w τ) : swPerm hτ ∈ autGroup X := fun a b => by

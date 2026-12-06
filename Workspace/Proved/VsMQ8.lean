@@ -44,11 +44,11 @@ theorem vsM_cover {G : Type*} [Group G] (W P : Subgroup G) (g : ℕ → G) (n : 
     intro i j hij hf
     have hj1 := j.isLt
     have hi : (i : ℕ) < n := by omega
-    simp only [f, dif_pos hi] at hf
+    simp only [f, dite_eq_left hi] at hf
     by_cases hj : (j : ℕ) < n
-    · rw [dif_pos hj, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hf
+    · rw [dite_eq_left hj, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hf
       exact hd i j hij hj (by simpa using hf)
-    · rw [dif_neg hj, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hf
+    · rw [dite_eq_right hj, QuotientGroup.eq, Subgroup.mem_subgroupOf] at hf
       exact hne i hi (by simpa using hf)
   have hinj : Function.Injective f := by
     intro i j hf
@@ -209,7 +209,7 @@ theorem vsM_q8Cent : VsMQ8CentStmt p V := by
       simpa [g] using hiu
     have hex : ∃ w ∈ Y, (g i)⁻¹ * w ∈ vsMScal A ∧ w ^ 2 = u ^ 2 := ⟨u, hu, hiu, rfl⟩
     obtain ⟨hwY, hwS, hw2⟩ := hex.choose_spec
-    have hρ : ρ i (u ^ 2) = hex.choose := dif_pos hex
+    have hρ : ρ i (u ^ 2) = hex.choose := dite_eq_left hex
     have hww : (hex.choose)⁻¹ * u ∈ vsMScal A := by
       have := (vsMScal A).mul_mem ((vsMScal A).inv_mem hwS) hiu
       rwa [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left] at this
@@ -251,7 +251,7 @@ theorem vsM_q8Cent : VsMQ8CentStmt p V := by
       rw [mul_inv_cancel_left] at hc
       exact hc.eq
     refine ⟨((i, j), (ε, δ)), ?_, ?_⟩
-    · simp only [I, Finset.coe_filter, Set.mem_setOf_eq, Finset.mem_product, Finset.mem_range]
+    · simp only [I, Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_product, Finset.mem_range]
       exact ⟨⟨⟨hi, hj⟩, hε, hδ⟩, hi0, hj0, hij⟩
     · simp only [F]
       rw [← hsq x hx, ← hsq y hy, ← hue, ← hve]
@@ -344,7 +344,7 @@ theorem vsM_q8Two : VsMQ8TwoStmt p V := by
       ((fun _ : Fin 1 => z) i)⁻¹ = if j = i then ζ * (fun _ : Fin 1 => t) j
         else (fun _ : Fin 1 => t) j := by
     intro i j
-    rw [if_pos (Subsingleton.elim j i)]
+    rw [ite_eq_left (Subsingleton.elim j i)]
     have e1 : z * y' * z⁻¹ = y' := by
       rw [Subgroup.mem_centralizer_iff.1 (hY'Y hy') z hz, mul_inv_cancel_right]
     have e2 : z * μ⁻¹ * z⁻¹ = μ⁻¹ := by
@@ -386,8 +386,8 @@ theorem vsM_q8Two : VsMQ8TwoStmt p V := by
       Set.univ Set.finite_univ (fun _ _ => Set.mem_univ _) (by
         intro g hg g' hg' e0
         obtain ⟨e2, e3⟩ := Prod.mk.inj e0
-        simp only [fy, dif_pos (h.norm g hg y hy), dif_pos (h.norm g' hg' y hy)] at e2
-        simp only [fy', dif_pos (h'.norm g hg y' hy'), dif_pos (h'.norm g' hg' y' hy')] at e3
+        simp only [fy, dite_eq_left (h.norm g hg y hy), dite_eq_left (h.norm g' hg' y hy)] at e2
+        simp only [fy', dite_eq_left (h'.norm g hg y' hy'), dite_eq_left (h'.norm g' hg' y' hy')] at e3
         rw [QuotientGroup.eq, Subgroup.mem_subgroupOf] at e2 e3
         refine ⟨fun s hs => ⟨?_, ?_⟩, fun w hw => ?_⟩
         · exact hS _ (H.mul_mem (H.inv_mem hg) hg') s hs

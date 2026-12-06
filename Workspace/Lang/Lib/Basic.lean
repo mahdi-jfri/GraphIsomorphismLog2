@@ -112,8 +112,8 @@ theorem EvalAll.relink {P P' : Program} {rf rp : ℕ → ℕ} (hr : P.Relinks P'
     refine .ite ihc hn fun x cc h => ?_
     have := ih x cc h
     by_cases hx : x = 0
-    · simp only [hx, if_pos] at this ⊢; exact this
-    · simp only [hx, if_false] at this ⊢; exact this
+    · simp only [hx, ite_eq_left] at this ⊢; exact this
+    · simp only [hx, ite_false] at this ⊢; exact this
   | letE _ _ iha ih => exact .letE iha ih
   | call hf _ _ iha ih => exact .call (hr.1 _ _ hf) iha ih
   | prim hj _ hb iha => exact .prim (hr.2 _ _ hj) iha hb
@@ -350,7 +350,7 @@ theorem ite_pos {c t e : Expr} {x : ℕ} {v : Val} {cc ct : ℕ} (hc : Det P env
   EvalAll.ite hc (fun _ _ h => ⟨x, h.1⟩) fun y cc' h => by
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     exact post_add ht h2
 
 theorem ite_zero {c t e : Expr} {v : Val} {cc ce : ℕ} (hc : Det P env c (.nat 0) cc)
@@ -358,7 +358,7 @@ theorem ite_zero {c t e : Expr} {v : Val} {cc ce : ℕ} (hc : Det P env c (.nat 
   EvalAll.ite hc (fun _ _ h => ⟨0, h.1⟩) fun y cc' h => by
     obtain ⟨h1, h2⟩ := h
     cases h1
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact post_add he h2
 
 /-- `if` on a test whose value is known. -/
@@ -535,8 +535,8 @@ theorem Det.ite' {P : Program} {env : List Val} {c t e : Expr} {x : ℕ} {v1 v0 
     (he : Det P env e v0 ce) :
     Det P env (.ite c t e) (if x = 0 then v0 else v1) (cc + max ct ce + max v1.wt v0.wt + 1) := by
   by_cases hx : x = 0
-  · subst hx; rw [if_pos rfl]; exact (Det.ite_zero hc he).mono (by omega)
-  · rw [if_neg hx]; exact (Det.ite_pos hc hx ht).mono (by omega)
+  · subst hx; rw [ite_eq_left rfl]; exact (Det.ite_zero hc he).mono (by omega)
+  · rw [ite_eq_right hx]; exact (Det.ite_pos hc hx ht).mono (by omega)
 
 /-- A Boolean as a number: 1 or 0. -/
 abbrev boolVal (b : Bool) : Val := .nat b.toNat

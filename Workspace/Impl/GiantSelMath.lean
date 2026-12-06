@@ -124,7 +124,7 @@ theorem blocks_eq_label {L : GiantLabels S} (J : JohnsonBlocks S L) (hq : 5 ≤ 
     rw [Finset.mem_map]
     exact ⟨b, hb, by simp [hg]⟩
   rw [← h2] at hbm
-  simpa [Equiv.Perm.one_symm] using hbm
+  simpa [← Equiv.Perm.inv_def, inv_one] using hbm
 
 /-- **A natural kernel-orbit map exists exactly when the blocks have size one and the kernel is
 transitive on each block fiber.** -/
@@ -202,7 +202,7 @@ theorem graphMap_of_mem (e : Ω ≃ Fin k) (L : GiantLabels S) {g : Perm (Fin k)
     graphMap e L g = Perm.sumCongr g ((L.π ⟨_, h⟩ : alternatingGroup (Fin L.q)) : Perm (Fin L.q)) := by
   classical
   unfold graphMap
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem graphMap_mul (e : Ω ≃ Fin k) (L : GiantLabels S) :
     ∀ a ∈ groupFin e S.G, ∀ b ∈ groupFin e S.G,
@@ -264,7 +264,7 @@ theorem mem_kerInst (e : Ω ≃ Fin k) (L : GiantLabels S)
       exact ⟨p, hp, by rw [graphMap_of_mem e L (hmem1 _ hp), hπ _ hp]; rfl⟩
   show (∃ h ∈ Subgroup.closure {m | m ∈ ([] : List (Perm (Fin L.q)))},
     Perm.sumCongr g h ∈ Subgroup.closure {d | d ∈ (kerInst ps).ds}) ↔ _
-  simp only [List.not_mem_nil, Set.setOf_false, Subgroup.closure_empty, Subgroup.mem_bot,
+  simp only [List.not_mem_nil, Set.ofPred_false, Subgroup.closure_empty, Subgroup.mem_bot,
     exists_eq_left]
   have key := mem_closure_image_of_mul (groupFin e S.G) (graphMap e L) (graphMap_mul e L)
     (gs := ps.map Prod.fst) (fun g hg => by

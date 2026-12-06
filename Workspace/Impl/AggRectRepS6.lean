@@ -150,12 +150,12 @@ theorem rcR_cell_spec (hgD : P.funs[I.gD]? = some rcRGetDF) (hf : P.funs[I.cellF
       (fun hx => by
         have h := (rcR_bit3 _ _ _ _).1 hx
         rw [show rcRCarCodeN wl rl q r c = 1 + r * q + c by
-          unfold rcRCarCodeN; rw [if_pos h]]
+          unfold rcRCarCodeN; rw [ite_eq_left h]]
         exact a3)
       (fun hx => by
         have h : ¬ (r < q ∧ wl.getD r 0 = 1 ∧ rl.getD c 0 = 1) := fun h =>
           ((rcR_bit3 _ _ _ _).2 h) hx
-        rw [show rcRCarCodeN wl rl q r c = 0 by unfold rcRCarCodeN; rw [if_neg h]]
+        rw [show rcRCarCodeN wl rl q r c = 0 by unfold rcRCarCodeN; rw [ite_eq_right h]]
         exact nn _ 0 (by omega))
     have := rcRDW.letE dr dite
     rw [hr] at this
@@ -220,7 +220,7 @@ theorem rcR_cell_spec (hgD : P.funs[I.gD]? = some rcRGetDF) (hf : P.funs[I.cellF
     have dite := rcRDW.ite (v := .nat (rcRCodeN wl rl q uno c d)) t4
       (fun hx => by
         have h := (rcR_bit2 _ _).1 hx
-        rw [show rcRCodeN wl rl q uno c d = 1 + c * q + d by unfold rcRCodeN; rw [if_pos h]]
+        rw [show rcRCodeN wl rl q uno c d = 1 + c * q + d by unfold rcRCodeN; rw [ite_eq_left h]]
         exact b1)
       (fun hx => by
         have h : ¬ (wl.getD c 0 = 1 ∧ rl.getD d 0 = 1) := fun h => ((rcR_bit2 _ _).2 h) hx
@@ -228,33 +228,33 @@ theorem rcR_cell_spec (hgD : P.funs[I.gD]? = some rcRGetDF) (hf : P.funs[I.cellF
           (fun hx' => by
             have h' := (rcR_bitU _ _ _).1 hx'
             rw [show rcRCodeN wl rl q uno c d = 1 + d * q + c by
-              unfold rcRCodeN; rw [if_neg h, if_pos h']]
+              unfold rcRCodeN; rw [ite_eq_right h, ite_eq_left h']]
             exact b2)
           (fun hx' => by
             have h' : ¬ (uno = true ∧ wl.getD d 0 = 1 ∧ rl.getD c 0 = 1) := fun h' =>
               ((rcR_bitU _ _ _).2 h') hx'
-            rw [show rcRCodeN wl rl q uno c d = 0 by unfold rcRCodeN; rw [if_neg h, if_neg h']]
+            rw [show rcRCodeN wl rl q uno c d = 0 by unfold rcRCodeN; rw [ite_eq_right h, ite_eq_right h']]
             exact nn _ 0 (by omega)))
     exact (rcRDW.letE dd dite).mono (by omega)
   -- the whole body
   have dmain := rcRDW.ite (v := .nat R) d0
     (fun hx => by
-      have h0 : dl.getD i 0 = 0 := by by_contra h; exact hx (by simp only [BinOp.eval, if_neg h])
-      rw [show R = 0 by rw [hRv, if_pos h0]]
+      have h0 : dl.getD i 0 = 0 := by by_contra h; exact hx (by simp only [BinOp.eval, ite_eq_right h])
+      rw [show R = 0 by rw [hRv, ite_eq_left h0]]
       exact nn _ 0 (by omega))
     (fun hx => by
       have h0 : dl.getD i 0 ≠ 0 := by
-        intro h; simp only [BinOp.eval, if_pos h] at hx; exact one_ne_zero hx
+        intro h; simp only [BinOp.eval, ite_eq_left h] at hx; exact one_ne_zero hx
       exact rcRDW.letE dlk (rcRDW.letE dc (rcRDW.ite (v := .nat R) dcar
         (fun hc' => by
           have hct : car = true := by cases car <;> simp_all
           rw [show R = rcRCarCodeN wl rl q (rowT.getD i 0) c by
-            rw [hRv, if_neg h0, if_pos hct]]
+            rw [hRv, ite_eq_right h0, ite_eq_left hct]]
           exact carB hct)
         (fun hc' => by
           have hcf : car = false := by cases car <;> simp_all
           rw [show R = rcRCodeN wl rl q uno c d by
-            rw [hRv, if_neg h0, if_neg (by simp [hcf]), hd, hy]]
+            rw [hRv, ite_eq_right h0, ite_eq_right (by simp [hcf]), hd, hy]]
           exact parB hcf))))
   rw [hR] at dmain
   subst hCs

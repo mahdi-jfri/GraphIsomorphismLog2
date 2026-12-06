@@ -87,7 +87,7 @@ theorem itCfR_readT_spec {P : Program} {tb ce : ℕ} (dl tl : List ℕ) (q d : �
   have gbody := StDC.letE gu (StDC.letE gt gout houtw) houtw
   have he : itCfROut dl tl q d = .list [.nat 2,
       .list [itCfRTable dl q, .nat (itCfRColor dl q u u), .nat u]] := by
-    simp only [itCfROut, if_pos hd]; rfl
+    simp only [itCfROut, ite_eq_left hd]; rfl
   rw [he]
   exact gbody.det.mono (by dsimp [W]; omega)
 

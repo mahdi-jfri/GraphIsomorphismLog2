@@ -43,7 +43,7 @@ of stage `0` are empty, so the masks transport under every permutation. -/
 theorem cm_lockstep_zero (x y : V → C₀) (t t' : Fin κ → Γ) (g : Perm V) :
     g ∈ lockstep G π 0 x t y t' ↔ g ∈ G ∧ ∀ i, lab G π g (t i) = t' i := by
   unfold lockstep
-  simp only [Set.mem_setOf_eq, win_zero]
+  simp only [Set.mem_ofPred_eq, win_zero]
   constructor
   · exact fun h => ⟨h.1, h.2.1⟩
   · intro h

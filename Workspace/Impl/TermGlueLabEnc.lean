@@ -197,9 +197,9 @@ theorem tmGL_contract_trans' (hT : ¬ (types N x).Nodup) {d : ℕ} {m : Fin d �
     (fun g _ p hp => ?_) (fun p => E (Additive.ofMul p.1)) (fun a ha b hb hab => ?_) _ _
     (fun g p hp => ?_) (show ((s, 1) : tmGLV N φ x × ℤˣ).2 = 1 from rfl)
     (show ((s', 1) : tmGLV N φ x × ℤˣ).2 = 1 from rfl)
-  · simp only [Set.mem_setOf_eq] at hp ⊢
+  · simp only [Set.mem_ofPred_eq] at hp ⊢
     simp only [tmGLF, hp, tmGLε_of_not_nodup hT, mul_one]
-  · simp only [Set.mem_setOf_eq] at ha hb
+  · simp only [Set.mem_ofPred_eq] at ha hb
     exact Prod.ext (Additive.ofMul.injective (E.injective hab)) (ha.trans hb.symm)
   · simp only [tmGLρE_aff]
     rfl

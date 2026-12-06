@@ -43,7 +43,7 @@ theorem itCf_orbitalOut_congr {q ℓ : ℕ} {R R' : Refiner2 q} {H : Subgroup (P
   unfold orbitalOut orbitalAt orbitalCfg
   unfold orbColOut orbColAt at h
   split_ifs with hd
-  · rw [dif_pos hd] at h
+  · rw [dite_eq_left hd] at h
     rw [h]
   · rfl
 
@@ -110,7 +110,7 @@ theorem itCfJ_mem (J : JointFn) (q : ℕ) (cX : (Fin 2 → Fin q) → ℕ) (l : 
     have hb := hok b (by simp)
     simp only [List.map_cons, List.nodup_cons, List.mem_map] at hnd
     unfold itCfJ
-    rw [dif_pos hb]
+    rw [dite_eq_left hb]
     rcases List.mem_cons.1 ha with rfl | ha'
     · exact stSetJ_same _ _ _ _ _ _ _ hb
     · have hne : ¬ (cX = cX ∧ a.1 = b.1) := fun ⟨_, h⟩ => hnd.1 ⟨a, ha', h⟩

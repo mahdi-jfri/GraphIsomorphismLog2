@@ -76,21 +76,21 @@ open Classical in
 theorem slotColor_some {s s' : V × Fin D} {w w' : V} (h : ℓ s.1 = r) (h' : ℓ s'.1 = r)
     (ht : tgt fX s = some w) (ht' : tgt fX s' = some w') :
     slotColor ℓ r X fX s s' = 2 + (if w = w' then 1 else 0) + 2 * (if X.Adj w w' then 1 else 0) := by
-  simp only [slotColor, h, h', and_self, if_true, ht, ht']
+  simp only [slotColor, h, h', and_self, ite_true, ht, ht']
 
 theorem slotColor_none {s : V × Fin D} (h : ℓ s.1 = r) (ht : tgt fX s = none) :
     slotColor ℓ r X fX s s = 1 := by
-  simp only [slotColor, h, and_self, if_true, ht]
+  simp only [slotColor, h, and_self, ite_true, ht]
 
 theorem slotColor_none' {s s' : V × Fin D} (h : ℓ s.1 = r) (h' : ℓ s'.1 = r)
     (ht : tgt fX s = none ∨ tgt fX s' = none) : slotColor ℓ r X fX s s' = 1 := by
-  simp only [slotColor, h, h', and_self, if_true]
+  simp only [slotColor, h, h', and_self, ite_true]
   rcases ht with ht | ht <;> rw [ht]
   cases tgt fX s <;> rfl
 
 theorem slotColor_off {s s' : V × Fin D} (h : ¬(ℓ s.1 = r ∧ ℓ s'.1 = r)) :
     slotColor ℓ r X fX s s' = 0 := by
-  simp only [slotColor, h, if_false]
+  simp only [slotColor, h, ite_false]
 
 theorem slotColor_le (s s' : V × Fin D) : slotColor ℓ r X fX s s' ≤ 5 := by
   unfold slotColor
@@ -175,17 +175,17 @@ theorem query_dec (hX : HasLevels X ℓ R) (hY : HasLevels Y ℓ R) (hr : r + 1 
   obtain ⟨a1, a2, a3⟩ := ha
   set F := decMap ℓ r fY par z g with hF
   have hlow : ∀ u, ℓ u ≤ r → F u = a u := fun u hu => by
-    simp only [hF, decMap, hu, if_true]
+    simp only [hF, decMap, hu, ite_true]
     exact hfst _
   have hmid : ∀ u, ℓ u = r + 1 → tgt fY (g (par u)) = some (F u) := fun u hu => by
     obtain ⟨p1, p2⟩ := hpar u hu
     obtain ⟨y, hy⟩ := Query.tgt_some hg p1 p2
     simp only [hF, decMap]
-    rw [if_neg (by omega), if_pos hu, hy]
+    rw [ite_eq_right (by omega), ite_eq_left hu, hy]
     rfl
   have hhi : ∀ u, r + 1 < ℓ u → F u = u := fun u hu => by
     simp only [hF, decMap]
-    rw [if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   have hmidl : ∀ u, ℓ u = r + 1 → ℓ (F u) = r + 1 := fun u hu => by
     have h3 := mem_of_tgt (hmid u hu)
     have h4 := ((fYok.mem _ _).1 h3).2
@@ -376,7 +376,7 @@ theorem query_lift (fXok : FwdOK ℓ X fX) (fYok : FwdOK ℓ Y fY) (hDX : ∀ u,
           have q1 : h w = h w' ↔ w = w' := h.injective.eq_iff
           have q2 : Y.Adj (h w) (h w') ↔ X.Adj w w' := (h3' w w' (by omega) (by omega)).symm
           split_ifs <;> first | rfl | (exfalso; tauto)
-    · simp only [slotColor, hglev, if_neg hc]
+    · simp only [slotColor, hglev, ite_eq_right hc]
   · simp only [decMap]
     split_ifs with c1 c2
     · exact ha_eq u c1
@@ -395,16 +395,16 @@ theorem query_dec_mul (hpar : ParOK ℓ r fX par) (fXok : FwdOK ℓ X fX)
   have hl' : ∀ u, ℓ (a' u) = ℓ u := ha'.1
   rcases lt_trichotomy (ℓ u) (r + 1) with h | h | h
   · have e1 : decMap ℓ r fX par z f' u = a' u := by
-      simp only [decMap, show ℓ u ≤ r by omega, if_true]
+      simp only [decMap, show ℓ u ≤ r by omega, ite_true]
       exact hfst' _
     rw [e1]
-    simp only [decMap, hl', show ℓ u ≤ r by omega, if_true, Perm.mul_apply]
+    simp only [decMap, hl', show ℓ u ≤ r by omega, ite_true, Perm.mul_apply]
     rw [hfst, hfst', hfst]
   · obtain ⟨p1, p2⟩ := hpar u h
     obtain ⟨y, hy⟩ := Query.tgt_some hf' p1 p2
     have e1 : decMap ℓ r fX par z f' u = y := by
       simp only [decMap]
-      rw [if_neg (by omega), if_pos h, hy]
+      rw [ite_eq_right (by omega), ite_eq_left h, hy]
       rfl
     have hyl : ℓ y = r + 1 := by
       have := ((fXok.mem _ _).1 (mem_of_tgt hy)).2
@@ -416,13 +416,13 @@ theorem query_dec_mul (hpar : ParOK ℓ r fX par) (fXok : FwdOK ℓ X fX)
     have hzz := (Query.pair hf hs q1 hy q2 hz1 hz2).1.1 rfl
     rw [e1]
     simp only [decMap]
-    rw [if_neg (by omega), if_pos h, if_neg (by omega), if_pos hyl, Perm.mul_apply, hz1, hz2, hzz]
+    rw [ite_eq_right (by omega), ite_eq_left h, ite_eq_right (by omega), ite_eq_left hyl, Perm.mul_apply, hz1, hz2, hzz]
     rfl
   · have e1 : decMap ℓ r fX par z f' u = u := by
       simp only [decMap]
-      rw [if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
     rw [e1]
-    simp only [decMap, if_neg (show ¬ ℓ u ≤ r by omega), if_neg (show ¬ ℓ u = r + 1 by omega)]
+    simp only [decMap, ite_eq_right (show ¬ ℓ u ≤ r by omega), ite_eq_right (show ¬ ℓ u = r + 1 by omega)]
 
 end Dec
 

@@ -81,7 +81,7 @@ theorem tmGLP_phi_coord {σN : List (Perm (Fin n))} (hN : gens σN = N) {b : Per
   let π : gens σN →* A := φ.comp (Subgroup.inclusion hN.le)
   have hπ : ∀ w (hw : w ∈ gens σN), π ⟨w, hw⟩ = phiT N φ w := by
     intro w hw
-    simp only [π, phiT, dif_pos (hN ▸ hw)]
+    simp only [π, phiT, dite_eq_left (hN ▸ hw)]
     rfl
   have hm := linElementCoordinates_map σN π b hb prog z hp he
   have hv : (fun i : Fin σN.length => π (linIntoSubgroup (gens σN) σN[i.val])) =
@@ -89,7 +89,7 @@ theorem tmGLP_phi_coord {σN : List (Perm (Fin n))} (hN : gens σN = N) {b : Per
     funext i
     have hi : σN[i.val] ∈ gens σN := Subgroup.subset_closure (List.getElem_mem _)
     rw [show linIntoSubgroup (gens σN) σN[i.val] = ⟨σN[i.val], hi⟩ from by
-      simp [linIntoSubgroup, dif_pos hi]]
+      simp [linIntoSubgroup, dite_eq_left hi]]
     exact hπ _ hi
   rw [hv, hπ b hb] at hm
   exact hm.symm

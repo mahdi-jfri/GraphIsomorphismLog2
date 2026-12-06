@@ -154,7 +154,7 @@ theorem cm_mem_tups (hq : 0 < q) (a : TestTuple q κ) : a ∈ cmTups hq := by
     · simp [hj, Bool.toNat]; omega
     · simp [hj, Bool.toNat]
   refine List.mem_filterMap.2 ⟨j, List.mem_range.2 hjl, ?_⟩
-  rw [cmTupOf, dif_pos ⟨hok, hjl⟩]
+  rw [cmTupOf, dite_eq_left ⟨hok, hjl⟩]
   congr 1
   refine Prod.ext hb ?_
   exact DFunLike.coe_injective hfun
@@ -165,12 +165,12 @@ theorem cm_tups_nodup (hq : 0 < q) : (cmTups (κ := κ) hq).Nodup := by
   unfold cmTupOf at ha ha'
   by_cases h : cmTupOk q κ j = true ∧ j < 2 * q ^ κ
   swap
-  · rw [dif_neg h] at ha; simp at ha
+  · rw [dite_eq_right h] at ha; simp at ha
   by_cases h' : cmTupOk q κ j' = true ∧ j' < 2 * q ^ κ
   swap
-  · rw [dif_neg h'] at ha'; simp at ha'
-  rw [dif_pos h] at ha
-  rw [dif_pos h'] at ha'
+  · rw [dite_eq_right h'] at ha'; simp at ha'
+  rw [dite_eq_left h] at ha
+  rw [dite_eq_left h'] at ha'
   simp only [Option.mem_def, Option.some.injEq] at ha ha'
   rw [← ha'] at ha
   have hb := congrArg Prod.fst ha

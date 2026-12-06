@@ -44,7 +44,7 @@ theorem vsBKs_nil (α : ℕ → Perm (Fin n) → Y → Y) (y₀ : Y) (G : Set (P
 theorem vsBKs_snoc (α : ℕ → Perm (Fin n) → Y → Y) (y₀ : Y) (G : Set (Perm (Fin n))) (ps : List ℕ)
     (q : ℕ) : vsBKs α y₀ G (ps ++ [q]) = {h | h ∈ vsBKs α y₀ G ps ∧ α q h y₀ = y₀} := by
   ext h
-  simp only [vsBKs, List.mem_append, List.mem_singleton, Set.mem_setOf_eq]
+  simp only [vsBKs, List.mem_append, List.mem_singleton, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hG, hq⟩
     exact ⟨⟨hG, fun q' hq' => hq q' (Or.inl hq')⟩, hq q (Or.inr rfl)⟩

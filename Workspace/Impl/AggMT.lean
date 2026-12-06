@@ -98,10 +98,10 @@ theorem closure_cycGens (T : Finset (Fin q)) :
     rintro _ (⟨u, v, w, huv, huw, hvw, hu, hv, hw, rfl⟩ | ⟨u, v, w, huv, huw, hvw, hu, hv, hw, rfl⟩)
     · apply Subgroup.subset_closure
       refine ⟨u, v, w, ?_⟩
-      rw [cycGen, if_pos ⟨huv, huw, hvw, iff_of_true hu hv, iff_of_true hv hw⟩]
+      rw [cycGen, ite_eq_left ⟨huv, huw, hvw, iff_of_true hu hv, iff_of_true hv hw⟩]
     · apply Subgroup.subset_closure
       refine ⟨u, v, w, ?_⟩
-      rw [cycGen, if_pos ⟨huv, huw, hvw, iff_of_false hu hv, iff_of_false hv hw⟩]
+      rw [cycGen, ite_eq_left ⟨huv, huw, hvw, iff_of_false hu hv, iff_of_false hv hw⟩]
 
 /-- The permutations that map `T` to itself and are even on `T` and even. -/
 def KT (T : Finset (Fin q)) : Subgroup (Perm (Fin q)) where

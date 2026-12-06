@@ -193,8 +193,8 @@ theorem ri_spec {P : Program} {b fd j S : ℕ} (h : Membership) (hP : P.HasAt b 
   obtain rfl : x = ok := by injection hx
   by_cases hex : ∃ u, rhoN ℓ lY u = n
   · -- no map keeps the levels
-    have e1 : ok = 1 := if_pos hex
-    rw [if_neg (show ok ≠ 0 by omega)]
+    have e1 : ok = 1 := ite_eq_left hex
+    rw [ite_eq_right (show ok ≠ 0 by omega)]
     refine Det.post (Lv.mono (Lv.nil (P := P) (env := E) (T := T) (by omega))
       (show 1 ≤ 1 by norm_num)) fun c' hc' => ⟨Or.inl ⟨rfl, fun g hg => ?_⟩, ?_⟩
     · obtain ⟨u, hu⟩ := hex
@@ -204,8 +204,8 @@ theorem ri_spec {P : Program} {b fd j S : ℕ} (h : Membership) (hP : P.HasAt b 
       simp only [List.length_nil] at this
       simp only [riC]
       omega
-  · have e1 : ok = 0 := if_neg hex
-    rw [if_pos e1]
+  · have e1 : ok = 0 := ite_eq_right hex
+    rw [ite_eq_left e1]
     have hlt : ∀ u, rhoN ℓ lY u < n := fun u =>
       lt_of_le_of_ne (rhoN_le ℓ lY u) fun h' => hex ⟨u, h'⟩
     obtain ⟨ρ, hρ⟩ := exists_rhoPerm hlt

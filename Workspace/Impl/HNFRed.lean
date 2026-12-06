@@ -266,12 +266,12 @@ theorem hnfPot_step {n : ℕ} (k : Fin n) {a g a' : Fin n → ℤ} (ha : 0 < a k
   rcases lt_trichotomy (g k) (a k) with hlt | heq | hgt
   · have h2 := hnf_two_mod_lt hg hlt
     have h3 := hnf_size_lt (a := (a k).toNat) (r := (a k % g k).toNat) (by omega) (by omega)
-    rw [if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
     omega
-  · rw [heq, Int.emod_self, if_pos le_rfl, if_neg (by omega)]
+  · rw [heq, Int.emod_self, ite_eq_left le_rfl, ite_eq_right (by omega)]
     have : 0 < Nat.size (a k).toNat := Nat.size_pos.mpr (by omega)
     simp
-  · rw [Int.emod_eq_of_lt ha.le hgt, if_pos hgt.le, if_neg (by omega)]
+  · rw [Int.emod_eq_of_lt ha.le hgt, ite_eq_left hgt.le, ite_eq_right (by omega)]
     omega
 
 /-- One step keeps the shape of the pair. -/
@@ -287,7 +287,7 @@ theorem hnfPair_step {n : ℕ} (k : Fin n) {m : ℤ} (hm : 0 < m) {a g : Fin n �
   · simp [hnfRed, show ¬ (k : ℕ) < j by omega, (hp.low j hj).1, (hp.low j hj).2]
   · rw [hkey]
     exact ⟨Int.emod_nonneg _ hg, (Int.emod_lt_of_pos _ hgpos).trans hp.gkey.2⟩
-  · simp only [hnfRed, if_pos hj]
+  · simp only [hnfRed, ite_eq_left hj]
     exact ⟨Int.emod_nonneg _ hm.ne', Int.emod_lt_of_pos _ hm⟩
 
 /-- The entries of a pair lie in `[0, m]`. -/
@@ -365,12 +365,12 @@ def hnfEucStepCost (X : ℕ) : ℕ :=
 theorem hnfEuclid_zero {n : ℕ} (k : Fin n) (m : ℤ) (a g : Fin n → ℤ) (hg : g k = 0) :
     GI.Proved.hnfEuclid k m a g = (a, g) := by
   conv_lhs => unfold GI.Proved.hnfEuclid
-  rw [dif_pos hg]
+  rw [dite_eq_left hg]
 
 theorem hnfEuclid_ne {n : ℕ} (k : Fin n) (m : ℤ) (a g : Fin n → ℤ) (hg : g k ≠ 0) :
     GI.Proved.hnfEuclid k m a g = GI.Proved.hnfEuclid k m g (hnfRed k m a g (a k / g k)) := by
   conv_lhs => unfold GI.Proved.hnfEuclid
-  rw [dif_neg hg]
+  rw [dite_eq_right hg]
 
 set_option maxHeartbeats 4000000 in
 theorem hnfEuc_spec_aux {P : Program} {e red ints : ℕ} (h : hnfEucAt P e red ints) {n : ℕ}

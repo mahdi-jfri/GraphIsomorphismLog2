@@ -75,7 +75,7 @@ theorem vsSift_psub_mem (hp : 0 < p) (rows : List VsRow) {xt : List ℕ × List 
     rw [vsSiftStep_vsP hb hr0.1 hr0.2] at h1
     have hmono : vsRowSpan p rs ≤ vsRowSpan p (r :: rs) :=
       Submodule.span_mono fun v hv => by
-        simp only [Set.mem_setOf_eq, List.mem_map, List.mem_cons] at hv ⊢
+        simp only [Set.mem_ofPred_eq, List.mem_map, List.mem_cons] at hv ⊢
         obtain ⟨r', hr', rfl⟩ := hv
         exact ⟨r', Or.inr hr', rfl⟩
     have h2 : vsF p xt.1 r.j • vsR p r ∈ vsRowSpan p (r :: rs) :=
@@ -90,7 +90,7 @@ theorem vsRowSpan_fst {rows : List VsRow} {v : (ℕ → ZMod p) × (ℕ → ZMod
     (hv : v ∈ vsRowSpan p rows) : v.1 ∈ vsSpan p rows := by
   induction hv using Submodule.span_induction with
   | mem x hx =>
-    simp only [Set.mem_setOf_eq, List.mem_map] at hx
+    simp only [Set.mem_ofPred_eq, List.mem_map] at hx
     obtain ⟨r, hr, rfl⟩ := hx
     exact vsF_mem_vsSpan p hr
   | zero => exact Submodule.zero_mem _
@@ -131,9 +131,9 @@ theorem vsRelSpan_mem {rels : List (List ℕ)} {v : (ℕ → ZMod p) × (ℕ →
     v.1 = 0 ∧ v.2 ∈ Submodule.span (ZMod p) {w | w ∈ rels.map (vsF p)} := by
   induction hv using Submodule.span_induction with
   | mem x hx =>
-    simp only [Set.mem_setOf_eq, List.mem_map] at hx
+    simp only [Set.mem_ofPred_eq, List.mem_map] at hx
     obtain ⟨t, ht, rfl⟩ := hx
-    exact ⟨rfl, Submodule.subset_span (by simp only [Set.mem_setOf_eq, List.mem_map]; exact ⟨t, ht, rfl⟩)⟩
+    exact ⟨rfl, Submodule.subset_span (by simp only [Set.mem_ofPred_eq, List.mem_map]; exact ⟨t, ht, rfl⟩)⟩
   | zero => exact ⟨rfl, Submodule.zero_mem _⟩
   | add x y _ _ hx hy =>
     exact ⟨by rw [Prod.fst_add, hx.1, hy.1, add_zero], Submodule.add_mem _ hx.2 hy.2⟩
@@ -145,9 +145,9 @@ theorem vsRelSpan_of_mem {rels : List (List ℕ)} {s : ℕ → ZMod p}
     ((0 : ℕ → ZMod p), s) ∈ vsRelSpan p rels := by
   induction hs using Submodule.span_induction with
   | mem x hx =>
-    simp only [Set.mem_setOf_eq, List.mem_map] at hx
+    simp only [Set.mem_ofPred_eq, List.mem_map] at hx
     obtain ⟨t, ht, rfl⟩ := hx
-    exact Submodule.subset_span (by simp only [Set.mem_setOf_eq, List.mem_map]; exact ⟨t, ht, rfl⟩)
+    exact Submodule.subset_span (by simp only [Set.mem_ofPred_eq, List.mem_map]; exact ⟨t, ht, rfl⟩)
   | zero => exact Submodule.zero_mem _
   | add x y _ _ hx hy =>
     have := Submodule.add_mem _ hx hy
@@ -292,7 +292,7 @@ theorem vsInsertAll_span (hp : p.Prime) {lx lt : ℕ} {L : List (List ℕ × Lis
   have e2 : (LinearMap.fst (ZMod p) (ℕ → ZMod p) (ℕ → ZMod p)) '' {v | v ∈ (vsInsertAll p L).2.map
       (vsRelP p)} ⊆ {0} := by
     rintro v ⟨w, hw, rfl⟩
-    simp only [Set.mem_setOf_eq, List.mem_map] at hw
+    simp only [Set.mem_ofPred_eq, List.mem_map] at hw
     obtain ⟨t, -, rfl⟩ := hw
     rfl
   have e3 : (LinearMap.fst (ZMod p) (ℕ → ZMod p) (ℕ → ZMod p)) '' {v | v ∈ L.map (vsP p)} =

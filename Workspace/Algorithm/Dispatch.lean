@@ -89,7 +89,7 @@ theorem block_kernel_orbit [Finite Ω] (S : State Ω C) (htr : S.Transitive) {d 
     obtain ⟨vj, hvj, rfl⟩ := honto j
     obtain ⟨g, hg, hgv⟩ := htr vi hvi vj hvj
     refine Finset.card_le_card_of_injOn g (fun w hw => ?_) (fun a _ b _ h => g.injective h)
-    simp only [fib, D, Finset.coe_filter, Set.mem_toFinset, Set.mem_setOf_eq] at hw ⊢
+    simp only [fib, D, Finset.coe_filter, Set.mem_toFinset, Set.mem_ofPred_eq] at hw ⊢
     refine ⟨(S.dom_inv g hg w).2 hw.1, ?_⟩
     have h1 := heq ⟨g, hg⟩ w hw.1
     have h2 := heq ⟨g, hg⟩ vi hvi
@@ -106,7 +106,7 @@ theorem block_kernel_orbit [Finite Ω] (S : State Ω C) (htr : S.Transitive) {d 
     rw [Nat.card_coe_set_eq, ← Set.ncard_coe_finset]
     refine Set.ncard_le_ncard ?_ (Finset.finite_toSet _)
     rintro _ ⟨k, hk, rfl⟩
-    simp only [fib, D, Finset.coe_filter, Set.mem_toFinset, Set.mem_setOf_eq]
+    simp only [fib, D, Finset.coe_filter, Set.mem_toFinset, Set.mem_ofPred_eq]
     exact ⟨(S.dom_inv k (hKG hk) v).2 hv, hK k hk v hv⟩
   calc d * Nat.card (orb K v) ≤ d * (fib (blk v)).card := Nat.mul_le_mul_left _ horb
     _ = ∑ _i : Fin d, (fib (blk v)).card := by simp
@@ -654,7 +654,7 @@ theorem exists_not_mem_coordinateGroup {m k r : ℕ} (e : Fin Q.d ≃ (Fin r →
       simp
     change e (((y⁻¹ : Q.ρ.range) : Perm (Fin Q.d)) x) i₀ = A₀ ↔ _
     rw [hyx] at hx
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [hx]
     simp only [Perm.one_apply]
     exact ⟨fun h1 => by rw [h1], fun h1 => (GI.Cited.kSetPerm (h i₀)).injective h1⟩
@@ -666,7 +666,7 @@ theorem exists_not_mem_coordinateGroup {m k r : ℕ} (e : Fin Q.d ≃ (Fin r →
     rw [Set.disjoint_left]
     intro x hx₁ hx₂
     exact hne (by
-      simp only [Set.mem_setOf_eq] at hx₁ hx₂
+      simp only [Set.mem_ofPred_eq] at hx₁ hx₂
       rw [← hx₁, hx₂])
   rcases Q.primitive.isTrivialBlock_of_isBlock hblock with hsub | huniv
   · have h0 : e.symm (fun _ => A₀) ∈ B := by simp [B]

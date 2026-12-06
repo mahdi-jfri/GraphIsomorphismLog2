@@ -102,7 +102,7 @@ theorem ssSiftStepF_spec {P : Program} {f comp inv : ℕ}
   swap
   · -- stopped: the accumulator is returned
     have hres : ssSiftStep B T (g, used, stop) i = (g, used, stop) := by
-      unfold ssSiftStep; exact if_neg hstop
+      unfold ssSiftStep; exact ite_eq_right hstop
     rw [hres] at hW2 ⊢
     refine StDC.funDet hf (StDC.ite (ne := 0) (Ee := 0) (dStop []) (fun _ => dAcc [])
       (fun h => absurd h hstop) (by omega)) (ss_cost_fin (by norm_num) (by omega))

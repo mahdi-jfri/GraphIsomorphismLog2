@@ -38,7 +38,7 @@ theorem wt_encFun_le (f : Fin n → ℕ) {B : ℕ} (hf : ∀ i, f i ≤ B) :
     (encFun f).wt ≤ n * (2 * B + 5) + 4 := by
   have h1 := wt_list_le ((List.finRange n).map fun i => Val.nat (f i))
   have h2 : (((List.finRange n).map fun i => Val.nat (f i)).map Val.wt).sum ≤ n * (B + 2) := by
-    have := List.sum_le_card_nsmul (((List.finRange n).map fun i => Val.nat (f i)).map Val.wt)
+    have := List.sum_le_length_nsmul (((List.finRange n).map fun i => Val.nat (f i)).map Val.wt)
       (B + 2) (by
         simp only [List.map_map, List.mem_map, List.mem_finRange, true_and, Function.comp_apply,
           forall_exists_index, forall_apply_eq_imp_iff]

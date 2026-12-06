@@ -65,7 +65,7 @@ theorem tmRpWhile_spec {P : Program} {self st : ℕ}
       refine EvalAll.ite hc (fun _ _ h => ⟨1, h.1⟩) fun x cc hx => ?_
       obtain ⟨hx1, hcc⟩ := hx
       cases hx1
-      simp only [one_ne_zero, if_false]
+      simp only [one_ne_zero, ite_false]
       have d0 := Det.arg' (P := P) (vs := A) (rest := []) (j := 0) (v := c) rfl
       have hB := Det.mk3 d0 d1 d2
       have hg := EvalAll.call_spec hB (hstep i l hinv hlt)

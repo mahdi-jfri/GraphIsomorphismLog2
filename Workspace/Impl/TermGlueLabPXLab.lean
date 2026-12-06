@@ -265,9 +265,9 @@ theorem tmGLP_testOK_of {Ω C : Type} (S : State Ω C) {m q : ℕ} (E : Fin m ×
   have e2 : (i.1 + 2 * q * j.1) % (2 * q) = i.1 := by
     rw [Nat.mul_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (by omega)]
   have r1 : tmRowAt q ((i.1 + 2 * q * j.1) / (2 * q)) h1 = .inl j := by
-    unfold tmRowAt; simp only [e1, dif_pos j.2]
+    unfold tmRowAt; simp only [e1, dite_eq_left j.2]
   have r2 : tmRowAt q ((i.1 + 2 * q * j.1) % (2 * q)) h2 = .inl i := by
-    unfold tmRowAt; simp only [e2, dif_pos i.2]
+    unfold tmRowAt; simp only [e2, dite_eq_left i.2]
   rw [r1, r2] at hc
   have hlt : i.1 + 2 * q * j.1 < us.length := by rw [hlen]; exact hidx
   refine ⟨us[i.1 + 2 * q * j.1], List.getElem?_eq_getElem hlt, ?_⟩

@@ -305,7 +305,7 @@ theorem wt_list_map_le {α : Type*} (l : List α) (f : α → Val) {W : ℕ} (hf
     (Val.list (l.map f)).wt ≤ l.length * (2 * W + 1) + 4 := by
   have h1 := wt_list_le (l.map f)
   have h2 : ((l.map f).map Val.wt).sum ≤ l.length * W := by
-    have := List.sum_le_card_nsmul ((l.map f).map Val.wt) W (by
+    have := List.sum_le_length_nsmul ((l.map f).map Val.wt) W (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
         forall_apply_eq_imp_iff₂]
       exact hf)

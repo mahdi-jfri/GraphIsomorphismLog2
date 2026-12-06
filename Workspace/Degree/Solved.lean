@@ -66,7 +66,7 @@ theorem Solved.generalSolver {Pg : Program} (h : Solved Pg) : GeneralSolver Pg a
   have hAe : A = S.answer := r.exact
   subst hAe
   refine ⟨hA, ?_⟩
-  simp only [Iface.excess, if_true] at hcost
+  simp only [Iface.excess, ite_true] at hcost
   refine hcost.trans (add_le_add ((ha S r).trans (Real.exp_le_exp.2 ?_)) le_rfl)
   exact mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)
 

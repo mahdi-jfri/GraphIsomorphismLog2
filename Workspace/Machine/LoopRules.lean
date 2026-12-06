@@ -75,7 +75,7 @@ theorem WP.forUp_store {p : Program} {st : State} {Q : Outcome → State → ℕ
           · exact absurd (congrArg addr h) hjk)
     · intro x hx
       simp only [ha, he, Function.update_apply]
-      rw [if_neg (hx k (by omega))]
+      rw [ite_eq_right (hx k (by omega))]
       exact h3 x (fun j hj => hx j (by omega))
     · exact hc
   · rintro st' c ⟨h1, h2, h3⟩ hi _ hc
@@ -125,7 +125,7 @@ theorem WP.checkAll {p : Program} {st : State} {Q : Outcome → State → ℕ �
     obtain ⟨hP, hT⟩ := heval k st' hk h1 h2 hik
     apply WP.cond
     by_cases hPk : P k
-    · rw [if_neg (hP.mpr hPk)]
+    · rw [ite_eq_right (hP.mpr hPk)]
       apply WP.nop
       refine ⟨rfl, ⟨h1, h2, ?_⟩, by omega⟩
       rw [h3]
@@ -139,11 +139,11 @@ theorem WP.checkAll {p : Program} {st : State} {Q : Outcome → State → ℕ �
       · intro h j hj; exact h j (by omega)
     · have h0 : (evalExpr st' e).1 = 0 := by
         by_contra h; exact hPk (hP.mp h)
-      rw [if_pos h0]
+      rw [ite_eq_left h0]
       apply WP.assign
       refine ⟨rfl, ⟨h1, fun r hr hrf => by simp [Function.update_of_ne hrf, h2 r hr hrf], ?_⟩, ?_⟩
       · simp only [evalExpr_const, Function.update_self]
-        rw [if_neg]
+        rw [ite_eq_right]
         intro h; exact hPk (h k (by omega))
       · simp [len_zero]; omega
   · rintro st' c ⟨h1, h2, h3⟩ hi _ hc

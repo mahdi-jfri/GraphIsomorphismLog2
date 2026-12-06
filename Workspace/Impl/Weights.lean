@@ -67,7 +67,7 @@ theorem hierW_le {k M N : ℕ} (hk : k + 1 ≤ M) (hN : N + 2 ≤ M) {l : List (
     hierW k l ≤ 50 * M ^ 3 := by
   unfold hierW
   have hs : (l.map (intervalW k)).sum ≤ l.length * (20 * M ^ 2) := by
-    have := List.sum_le_card_nsmul (l.map (intervalW k)) (20 * M ^ 2) (by
+    have := List.sum_le_length_nsmul (l.map (intervalW k)) (20 * M ^ 2) (by
       simp only [List.mem_map, forall_exists_index, and_imp]
       rintro _ I hIl rfl
       obtain ⟨h1, h2, h3⟩ := hI I hIl
@@ -275,7 +275,7 @@ theorem LabValStd.unique {e : Ω ≃ Fin k} {S : State Ω C} {lv : Val} {L L' : 
     funext v
     have hl := List.map_inj_left.1 hblk (e v.1) (List.mem_finRange _)
     have hv : e.symm (e v.1) ∈ S.dom := by simpa using v.2
-    simp only [dif_pos hv] at hl
+    simp only [dite_eq_left hv] at hl
     have hfun := encFun_injective hl
     have hvv : (⟨e.symm (e v.1), hv⟩ : S.dom) = v := Subtype.ext (by simp)
     rw [hvv] at hfun
@@ -338,7 +338,7 @@ theorem blkMapVal_wt_le {S : State Ω C} {L : GiantLabels S} (e : Ω ≃ Fin k)
   have hsum : (((List.finRange k).map (fun i =>
       if h : e.symm i ∈ S.dom then encFun (fun j : Fin L.q => if j ∈ B.p ⟨e.symm i, h⟩ then 1 else 0)
       else Val.list [])).map Val.wt).sum ≤ k * (7 * (k + 3)) := by
-    have := List.sum_le_card_nsmul _ (7 * (k + 3)) (fun x hx => by
+    have := List.sum_le_length_nsmul _ (7 * (k + 3)) (fun x hx => by
       obtain ⟨v, hv, rfl⟩ := List.mem_map.1 hx
       exact hent v hv)
     simpa using this
@@ -368,7 +368,7 @@ theorem LabValStd.wt_le {e : Ω ≃ Fin k} {S : State Ω C} {lv : Val} {L : Supp
     omega
   set ws := ps.map fun p => Val.list [encPerm p.1, encPerm p.2] with hws
   have hsum : (ws.map Val.wt).sum ≤ ws.length * (100 * (k + 1) ^ 2) := by
-    have := List.sum_le_card_nsmul (ws.map Val.wt) (100 * (k + 1) ^ 2) (by
+    have := List.sum_le_length_nsmul (ws.map Val.wt) (100 * (k + 1) ^ 2) (by
       simp only [hws, List.map_map, List.mem_map, Function.comp_apply, forall_exists_index,
         and_imp]
       rintro _ p - rfl
@@ -489,7 +489,7 @@ besides its children meets the bound of `StepSpec`. -/
 theorem solve_own {Ω C : Type} {S : State Ω C} {L : Option (SuppliedLabels S)}
     {A : Set (Perm Ω)} (r : Run P₀ .solve S L A) (v : Val) :
     (R.solveK : ℝ) * ((v.wt : ℝ) + 1) ^ R.solveD ≤ R.iface.own .solve r v := by
-  simp only [Iface.own, if_true, iface]
+  simp only [Iface.own, ite_true, iface]
   have hx : (1 : ℝ) ≤ (v.wt : ℝ) + 1 := by have := (Nat.cast_nonneg v.wt : (0 : ℝ) ≤ _); linarith
   have h1 : ((v.wt : ℝ) + 1) ^ R.solveD ≤ ((v.wt : ℝ) + 1) ^ max 2 R.solveD :=
     pow_le_pow_right₀ hx (le_max_right _ _)
@@ -640,7 +640,7 @@ theorem work_le (R : Rest) (nd : Node P₀) (hm : nd.m ≠ .solve) (hk : Nat.car
     R.iface.work nd ≤ a1 + a2 + ((10 ^ 6 * (nd.S.N + 2) ^ 6 : ℕ) : ℝ) + a3 := by
   have hf : Iface.Fits nd := Or.inr ⟨hk, hs⟩
   have ho := ovh_le R hm hk hs
-  simp only [Iface.work, if_pos hf, Iface.base, if_neg hm]
+  simp only [Iface.work, ite_eq_left hf, Iface.base, ite_eq_right hm]
   change max 0 (R.W nd) + max 0 (R.selW nd.m nd.S) + R.iface.ovh nd.m nd.S +
     (nd.run.children.map R.iface.charge).sum ≤ _
   linarith
@@ -715,7 +715,7 @@ theorem charges_rest_le (R : Rest) (nd : Node P₀) {A D : ℕ}
       exact mul_le_mul_of_nonneg_left h2 (Nat.cast_nonneg _)
     · positivity
   have hsum : (nd.run.children.map I.charge).sum ≤ nd.run.children.length * (B : ℝ) := by
-    have := List.sum_le_card_nsmul (nd.run.children.map I.charge) (B : ℝ) (by
+    have := List.sum_le_length_nsmul (nd.run.children.map I.charge) (B : ℝ) (by
       simp only [List.mem_map, forall_exists_index, and_imp]
       rintro _ c hc' rfl
       exact hone c hc')

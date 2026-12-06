@@ -166,7 +166,7 @@ theorem orbitChain_sizes {Ω C : Type} [Finite Ω] {S S₁ S₂ : State Ω C} {D
   -- The rest is nonempty: otherwise `D₁` is the whole domain and `G` is transitive.
   have hrest : (S.dom \ D₁).Nonempty := by
     by_contra hne
-    rw [Set.not_nonempty_iff_eq_empty, Set.diff_eq_empty] at hne
+    rw [Set.not_nonempty_iff_eq_empty, Set.sdiff_eq_empty] at hne
     apply hint
     intro v hv w hw
     have hv' := hne hv
@@ -175,7 +175,7 @@ theorem orbitChain_sizes {Ω C : Type} [Finite Ω] {S S₁ S₂ : State Ω C} {D
     obtain ⟨g, hg, rfl⟩ := hv'
     obtain ⟨k, hk, rfl⟩ := hw'
     exact ⟨k * g⁻¹, S.G.mul_mem hk (S.G.inv_mem hg), by simp⟩
-  refine ⟨by rw [add_comm, Set.ncard_diff_add_ncard_of_subset hD₁.subset (hfin _)], ?_, ?_⟩
+  refine ⟨by rw [add_comm, Set.ncard_sdiff_add_ncard_of_subset hD₁.subset (hfin _)], ?_, ?_⟩
   · exact Nat.one_le_iff_ne_zero.2 ((Set.ncard_pos (hfin _)).2 ⟨a, haD⟩).ne'
   · exact Nat.one_le_iff_ne_zero.2 ((Set.ncard_pos (hfin _)).2 hrest).ne'
 

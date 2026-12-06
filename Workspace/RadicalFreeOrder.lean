@@ -174,9 +174,9 @@ theorem pi_isSolvable {I : Type*} [Finite I] {D : I → Type*} [∀ i, Group (D 
   have hle : n i ≤ ∑ j : I, n j :=
     Finset.single_le_sum (fun j _ => Nat.zero_le (n j)) (Finset.mem_univ i)
   have h1 : Pi.evalMonoidHom D i x ∈
-      (derivedSeries (∀ j, D j) (∑ j : I, n j)).map (Pi.evalMonoidHom D i) := ⟨x, hx, rfl⟩
-  have h2 := (map_derivedSeries_le_derivedSeries (Pi.evalMonoidHom D i) (∑ j : I, n j)).trans
-    (derivedSeries_antitone (D i) hle)
+      (Subgroup.derivedSeries (∀ j, D j) (∑ j : I, n j)).map (Pi.evalMonoidHom D i) := ⟨x, hx, rfl⟩
+  have h2 := (Subgroup.map_derivedSeries_le_derivedSeries (Pi.evalMonoidHom D i) (∑ j : I, n j)).trans
+    (Subgroup.derivedSeries_antitone (D i) hle)
   rw [hn i] at h2
   exact h2 h1
 
@@ -196,13 +196,13 @@ theorem factorAction_ker_quotient_solvable :
   set K := (factorAction (G := G)).ker
   obtain ⟨n, hn⟩ := (outer_product_solvable rf).solvable
   refine ⟨⟨n, eq_bot_iff.mpr ?_⟩⟩
-  rw [← map_derivedSeries_eq (q.subgroupMap_surjective K) n]
+  rw [← Subgroup.map_derivedSeries_eq (q.subgroupMap_surjective K) n]
   rintro _ ⟨x, hx, rfl⟩
   apply Subtype.ext
   exact (QuotientGroup.eq_one_iff (x : G)).mpr (by
     have h1 : kernelToOuter (G := G) x ∈
-        (derivedSeries K n).map (kernelToOuter (G := G)) := ⟨x, hx, rfl⟩
-    have h2 := map_derivedSeries_le_derivedSeries (kernelToOuter (G := G)) n
+        (Subgroup.derivedSeries K n).map (kernelToOuter (G := G)) := ⟨x, hx, rfl⟩
+    have h2 := Subgroup.map_derivedSeries_le_derivedSeries (kernelToOuter (G := G)) n
     rw [hn, le_bot_iff] at h2
     have hker : x ∈ (kernelToOuter (G := G)).ker := by
       rw [MonoidHom.mem_ker, ← Subgroup.mem_bot, ← h2]
@@ -551,7 +551,7 @@ theorem radical_free_order_of_supplement [Finite G] {H N : Subgroup G} (hNH : N 
 theorem radicalSubgroup_index_le [Finite G] {H N : Subgroup G} (hNH : N ≤ H)
     [hN : (N.subgroupOf H).Normal] :
     ((radicalSubgroup H N).subgroupOf H).index ≤ bFac (H ⧸ N.subgroupOf H) ^ 2 := by
-  rw [radicalSubgroup, dif_pos hN]
+  rw [radicalSubgroup, dite_eq_left hN]
   obtain ⟨hS₁, hsolv, hsup⟩ :=
     Classical.choose_spec (exists_solvable_supplement_radicalOuter (H := H) (N := N))
   exact (radical_free_order_of_supplement hNH hS₁ hsup).2.2.2.2.2

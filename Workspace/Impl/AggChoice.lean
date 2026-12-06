@@ -65,7 +65,7 @@ theorem exists_extend {K V : Type} (Q : K → V → Prop) (d : ∀ k, {v // Q k 
       ⟨h.choose.2, by have := hQ _ h.choose_spec.1; rwa [h.choose_spec.2] at this⟩
     else d k, fun p hp => ?_⟩
   have h : ∃ p' ∈ rec, p'.1 = p.1 := ⟨p, hp, rfl⟩
-  simp only [dif_pos h]
+  simp only [dite_eq_left h]
   exact hok _ h.choose_spec.1 _ hp h.choose_spec.2
 
 /-! ### Coset representatives -/

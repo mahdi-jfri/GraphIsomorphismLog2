@@ -97,7 +97,7 @@ theorem tmGLP_pairs (i0 : Fin L.q) {qs : List (Perm (Fin n) × Perm (Fin L.q))}
       rw [← hqs]
       congr 1
       ext p
-      simp only [Set.mem_image, Set.mem_setOf_eq, hT]
+      simp only [Set.mem_image, Set.mem_ofPred_eq, hT]
       constructor
       · rintro ⟨x, hx, rfl⟩; exact hx
       · intro hp
@@ -110,7 +110,7 @@ theorem tmGLP_pairs (i0 : Fin L.q) {qs : List (Perm (Fin n) × Perm (Fin L.q))}
     rw [MonoidHom.range_eq_map, ← htop, MonoidHom.map_closure]
     congr 1
     ext σ
-    simp only [List.mem_map, List.mem_attach, true_and, Set.mem_setOf_eq, Set.mem_image,
+    simp only [List.mem_map, List.mem_attach, true_and, Set.mem_ofPred_eq, Set.mem_image,
       Set.mem_preimage, Subgroup.coe_subtype]
     constructor
     · rintro ⟨p, rfl⟩

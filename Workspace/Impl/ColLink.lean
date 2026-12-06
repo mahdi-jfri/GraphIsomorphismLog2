@@ -142,7 +142,7 @@ theorem colLower_labels (k : ℕ) (A bl ol : I.B → ℕ)
   rw [colLower_eq I, colNcard_image _ A hA]
   congr 2
   ext c
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   rw [hbl, ← hol, eq_comm (a := bl c), eq_comm (a := ol c), and_comm]
 
 end Col

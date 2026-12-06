@@ -179,7 +179,7 @@ theorem lift_spec (hpre : Preimage) (hfac : NormalizedFactor) {P : Program} {b d
     rintro x cc ⟨hx2, hcc⟩
     simp only [Val.nat.injEq, List.length_cons, List.length_nil] at hx2
     subst hx2
-    rw [if_neg (by decide)]
+    rw [ite_eq_right (by decide)]
     refine EvalAll.letE d1 ?_
     rintro _ ca1 ⟨rfl, hca1⟩
     refine EvalAll.letE d2 ?_

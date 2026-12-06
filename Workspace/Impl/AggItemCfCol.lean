@@ -434,7 +434,7 @@ theorem it_cfCol_spec (hps : PointwiseStab) {P : Program}
   have wd := wt_nat_le d
   have hRwt : R.wt ≤ itCfFrC hps W := hRw
   by_cases hd : d < ℓ
-  · rw [if_neg (by simp only [GI.Machine.BinOp.eval]; omega)]
+  · rw [ite_eq_right (by simp only [GI.Machine.BinOp.eval]; omega)]
     refine (itCf_colMain_spec hps htk hpsF hj hto hrng hmp hfc han1 hpe han2 hpp hfnd hs t hd
       hRwt).wt_lt.mono fun w c hw => ?_
     obtain ⟨⟨rfl, hcw⟩, hwc⟩ := hw
@@ -446,14 +446,14 @@ theorem it_cfCol_spec (hps : PointwiseStab) {P : Program}
     simp only [GI.Machine.BinOp.eval] at hcc
     have := hltv
     omega
-  · rw [if_pos (by simp only [GI.Machine.BinOp.eval]; omega)]
+  · rw [ite_eq_left (by simp only [GI.Machine.BinOp.eval]; omega)]
     have dq0 := Det.arg' (P := P) (vs := vs) (rest := [R]) (j := 0) (v := .nat q) rfl
     have dm := Det.mk2 (Det.arith' (op := .mul) dq0 dq0 rfl) (Det.nat (P := P)
       (env := [Val.list vs, R]) 0)
     have hRp := replicate_spec hrep (q * q) (.nat 0)
     have hz : orbColOut (gens hs) t = fun _ => 0 := by
       unfold orbColOut orbColAt
-      rw [dif_neg hd]
+      rw [dite_eq_right hd]
     refine EvalAll.call_funAll dm fun v ca hv => ?_
     obtain ⟨rfl, hca⟩ := hv
     refine hRp.mono fun w c hw => ?_

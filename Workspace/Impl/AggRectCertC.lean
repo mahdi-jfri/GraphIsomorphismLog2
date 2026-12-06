@@ -64,8 +64,8 @@ theorem rc_lt_toNat' (a b : ℕ) : BinOp.eval .lt a b = (decide (a < b)).toNat :
 theorem rc_lt_le (a b : ℕ) : BinOp.eval .lt a (b + 1) = (decide (a ≤ b)).toNat := by
   simp only [BinOp.eval]
   by_cases h : a ≤ b
-  · rw [if_pos (by omega), decide_eq_true h]; rfl
-  · rw [if_neg (by omega), decide_eq_false h]; rfl
+  · rw [ite_eq_left (by omega), decide_eq_true h]; rfl
+  · rw [ite_eq_right (by omega), decide_eq_false h]; rfl
 
 theorem rc_toNat_le (b : Bool) : b.toNat + 2 ≤ 3 := by cases b <;> decide
 

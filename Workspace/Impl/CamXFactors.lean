@@ -79,7 +79,7 @@ theorem camX_normal_pi (hm : 5 ≤ m) {S : Finset (Fin r)} {K : Subgroup (Fin r 
   · -- In a coordinate where `K` is nontrivial, `K` contains all of `Alt(m)`.
     refine Subgroup.pi_le_iff.mpr fun i => ?_
     by_cases hi : i ∈ S.filter fun i => ∃ y ∈ K, y i ≠ 1
-    · simp only [hi, if_true]
+    · simp only [hi, ite_true]
       obtain ⟨hiS, y, hy, hyi⟩ := Finset.mem_filter.mp hi
       have hsingle : ∀ b ∈ alternatingGroup (Fin m), Pi.mulSingle i b ∈ camX_pi m S :=
         fun b hb => camX_mulSingle_mem_pi hiS hb
@@ -122,7 +122,7 @@ theorem camX_normal_pi (hm : 5 ≤ m) {S : Finset (Fin r)} {K : Subgroup (Fin r 
       rw [Subgroup.map_le_iff_le_comap]
       intro a ha
       exact (hmemL ⟨a, ha⟩).mp (hLtop ▸ Subgroup.mem_top _)
-    · simp only [hi, if_false, Subgroup.map_bot]
+    · simp only [hi, ite_false, Subgroup.map_bot]
       exact bot_le
 
 /-- **The `N`-normal subgroups of `N = camProd e S` are the `camProd e T`, `T ⊆ S`.** -/
@@ -194,7 +194,7 @@ theorem camX_centralizer (hm : 5 ≤ m) (hk1 : 1 ≤ k) (hkm : k < m)
       = (camProd e (S.erase i) : Set (Perm (Fin n))) := by
   have hinj := camX_camHom_injective (e := e) hk1 hkm
   ext g
-  simp only [Set.mem_setOf_eq, SetLike.mem_coe, Subgroup.mem_bot]
+  simp only [Set.mem_ofPred_eq, SetLike.mem_coe, Subgroup.mem_bot]
   constructor
   · rintro ⟨hg, hc⟩
     obtain ⟨h, hh, rfl⟩ := camX_mem_prod.mp hg

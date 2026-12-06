@@ -87,7 +87,7 @@ and [TauCeti](https://github.com/TauCetiProject/TauCeti), at the revisions that 
 
 ## Building
 
-The project uses Lean `v4.35.0`. CFSG publishes its build files for Linux x86_64. To download
+The project uses Lean `v4.36.0`. CFSG publishes its build files for Linux x86_64. To download
 them, along with those of Mathlib and TauCeti, and build, run from the repository root:
 
 ```sh
@@ -107,7 +107,7 @@ import it see only the three statements it proves, so they load much less.
 
 ## Checking with comparator
 
-[Comparator](https://github.com/leanprover/comparator), which Lean `v4.35.0` includes as
+[Comparator](https://github.com/leanprover/comparator), which Lean `v4.36.0` includes as
 `lake comparator`, checks that a solution file proves exactly the statement of a challenge file.
 [`comparator.json`](comparator.json) sets this up for `Challenge.lean` and `Solution.lean`. Since
 `Challenge.lean` imports only Mathlib, comparator checks that the definitions that

@@ -49,7 +49,7 @@ theorem snfM2_inj {a b : ℤ} (ha : a ≠ 0) : Function.Injective (snfM2 a b).mu
   intro u v h
   have h0 := congrFun h 0
   simp only [mulVec, dotProduct, snfM2, Fin.sum_univ_one, Fin.isValue, Fin.coe_ofNat_eq_mod,
-    Nat.zero_mod, if_pos] at h0
+    Nat.zero_mod, ite_eq_left] at h0
   have : u 0 = v 0 := mul_left_cancel₀ ha h0
   funext j
   rw [Subsingleton.elim j 0]
@@ -65,7 +65,7 @@ theorem snf_bezout {a b : ℤ} (ha : 0 < a) (hb : 0 < b) :
     (by norm_num) hT1 (hnf_abs_le_Tn _)
   have e00 := congrFun (congrFun hUA 0) 0
   have e10 := congrFun (congrFun hUA 1) 0
-  rw [mul_apply, Fin.sum_univ_two] at e00 e10
+  rw [Matrix.mul_apply, Fin.sum_univ_two] at e00 e10
   have hm0 : snfM2 a b 0 0 = a := rfl
   have hm1 : snfM2 a b 1 0 = b := rfl
   rw [hm0, hm1] at e00 e10
@@ -80,8 +80,8 @@ theorem snf_bezout {a b : ℤ} (ha : 0 < a) (hb : 0 < b) :
     rw [show V * snfBU a b = 1 from hV, Matrix.one_mul]
   have f0 := congrFun (congrFun hMVH 0) 0
   have f1 := congrFun (congrFun hMVH 1) 0
-  rw [mul_apply, Fin.sum_univ_two, h10, mul_zero, add_zero, hm0] at f0
-  rw [mul_apply, Fin.sum_univ_two, h10, mul_zero, add_zero, hm1] at f1
+  rw [Matrix.mul_apply, Fin.sum_univ_two, h10, mul_zero, add_zero, hm0] at f0
+  rw [Matrix.mul_apply, Fin.sum_univ_two, h10, mul_zero, add_zero, hm1] at f1
   refine ⟨e00, hg, ⟨V 0 0, by rw [mul_comm]; exact f0⟩, ⟨V 1 0, by rw [mul_comm]; exact f1⟩, hUb 0 0, hUb 0 1⟩
 
 /-! ### The pair step -/
@@ -145,30 +145,30 @@ theorem snfPair_H {H : _root_.Matrix (Fin n) (Fin n) ℤ} (hD : SnfDiag H) (hpos
   by_cases hip : i = p
   · subst hip
     by_cases hjp : j = i
-    · subst hjp; simp only [↓reduceIte, hpq0, hqp0, if_pos rfl, hpq0, mul_zero, add_zero, zero_add]
+    · subst hjp; simp only [↓reduceIte, hpq0, hqp0, ite_eq_left rfl, hpq0, mul_zero, add_zero, zero_add]
       rw [hb, ha]; linear_combination g * e1
     by_cases hjq : j = q
-    · subst hjq; simp only [↓reduceIte, hpq0, hqp0, if_pos rfl, if_neg hjp, if_neg hpq, hpq0, mul_zero, add_zero,
+    · subst hjq; simp only [↓reduceIte, hpq0, hqp0, ite_eq_left rfl, ite_eq_right hjp, ite_eq_right hpq, hpq0, mul_zero, add_zero,
         zero_add]
       rw [ha, hb]; ring
-    simp only [↓reduceIte, hpq0, hqp0, if_pos rfl, if_neg hjp, if_neg hjq, if_neg (Ne.symm hjp), hD i j (Ne.symm hjp),
+    simp only [↓reduceIte, hpq0, hqp0, ite_eq_left rfl, ite_eq_right hjp, ite_eq_right hjq, ite_eq_right (Ne.symm hjp), hD i j (Ne.symm hjp),
       hD q j (Ne.symm hjq), mul_zero, add_zero]
   by_cases hiq : i = q
   · subst hiq
     by_cases hjp : j = p
-    · subst hjp; simp only [↓reduceIte, hpq0, hqp0, if_neg hip, if_pos rfl, if_neg hqp, hqp0, mul_zero, add_zero, zero_add]
+    · subst hjp; simp only [↓reduceIte, hpq0, hqp0, ite_eq_right hip, ite_eq_left rfl, ite_eq_right hqp, hqp0, mul_zero, add_zero, zero_add]
       rw [ha, hb]; ring
     by_cases hjq : j = i
-    · subst hjq; simp only [↓reduceIte, hpq0, hqp0, if_neg hip, if_pos rfl, if_neg hjp, hqp0, mul_zero, add_zero, zero_add]
+    · subst hjq; simp only [↓reduceIte, hpq0, hqp0, ite_eq_right hip, ite_eq_left rfl, ite_eq_right hjp, hqp0, mul_zero, add_zero, zero_add]
       rw [ha, hb]; linear_combination (g * a' * b') * e1
-    simp only [↓reduceIte, hpq0, hqp0, if_neg hip, if_pos rfl, if_neg hjp, if_neg hjq, if_neg (Ne.symm hjq),
+    simp only [↓reduceIte, hpq0, hqp0, ite_eq_right hip, ite_eq_left rfl, ite_eq_right hjp, ite_eq_right hjq, ite_eq_right (Ne.symm hjq),
       hD p j (Ne.symm hjp), hD i j (Ne.symm hjq), mul_zero, add_zero]
-  simp only [↓reduceIte, hpq0, hqp0, if_neg hip, if_neg hiq, hD i p hip, hD i q hiq, zero_mul, add_zero]
+  simp only [↓reduceIte, hpq0, hqp0, ite_eq_right hip, ite_eq_right hiq, hD i p hip, hD i q hiq, zero_mul, add_zero]
   by_cases hjp : j = p
-  · subst hjp; simp only [↓reduceIte, hpq0, hqp0, if_pos rfl, if_neg hip]
+  · subst hjp; simp only [↓reduceIte, hpq0, hqp0, ite_eq_left rfl, ite_eq_right hip]
   by_cases hjq : j = q
-  · subst hjq; simp only [↓reduceIte, hpq0, hqp0, if_pos rfl, if_neg hjp, if_neg hiq]
-  simp only [↓reduceIte, if_neg hjp, if_neg hjq]
+  · subst hjq; simp only [↓reduceIte, hpq0, hqp0, ite_eq_left rfl, ite_eq_right hjp, ite_eq_right hiq]
+  simp only [↓reduceIte, ite_eq_right hjp, ite_eq_right hjq]
   by_cases hij : i = j
   · subst hij; simp
   · simp [hij, hD i j hij]
@@ -213,7 +213,7 @@ def SnfFixInv (k : ℕ) (D : _root_.Matrix (Fin n) (Fin n) ℤ) : Prop :=
       D ⟨k / n, hp⟩ ⟨k / n, hp⟩ ∣ D j j)
 
 theorem snfPairD_diag (H : _root_.Matrix (Fin n) (Fin n) ℤ) (p q : Fin n) : SnfDiag (snfPairD H p q) :=
-  fun i j h => by simp only [snfPairD, if_neg h]
+  fun i j h => by simp only [snfPairD, ite_eq_right h]
 
 theorem snf_divmod_succ {k : ℕ} (hn : 0 < n) :
     ((k % n + 1 < n) → (k + 1) / n = k / n ∧ (k + 1) % n = k % n + 1) ∧
@@ -239,12 +239,12 @@ theorem snfFixK_inv {k : ℕ} (hk : k < n * n) {s : SnfSt n} (h : SnfFixInv k s.
   set q : Fin n := ⟨k % n, Nat.mod_lt _ hn⟩ with hqdef
   have hpv : (p : ℕ) = k / n := rfl
   have hqv : (q : ℕ) = k % n := rfl
-  have hstep : snfFixK s k = snfPair s p q := by unfold snfFixK; rw [dif_pos hk]
+  have hstep : snfFixK s k = snfPair s p q := by unfold snfFixK; rw [dite_eq_left hk]
   rw [hstep]
   by_cases hpq : p < q
   · have hne : p ≠ q := ne_of_lt hpq
     unfold snfPair
-    rw [if_pos hpq]
+    rw [ite_eq_left hpq]
     show SnfFixInv (k + 1) (snfL s.H p q * s.H * snfR s.H p q)
     rw [snfPair_H hD hpos hne]
     obtain ⟨a', b', ha, hb, hg, hap, hbp, -, ea, -⟩ := snfPair_facts hpos p q
@@ -252,7 +252,7 @@ theorem snfFixK_inv {k : ℕ} (hk : k < n * n) {s : SnfSt n} (h : SnfFixInv k s.
     -- the new diagonal entries
     have dp : snfPairD s.H p q p p = g := by simp only [snfPairD, ↓reduceIte] <;> rfl
     have dq : snfPairD s.H p q q q = s.H p p / g * s.H q q := by
-      simp only [snfPairD, ↓reduceIte, if_neg (Ne.symm hne)]; rfl
+      simp only [snfPairD, ↓reduceIte, ite_eq_right (Ne.symm hne)]; rfl
     have dj : ∀ j : Fin n, j ≠ p → j ≠ q → snfPairD s.H p q j j = s.H j j := by
       intro j h1 h2; simp [snfPairD, h1, h2]
     have hgq : g ∣ s.H p p / g * s.H q q := by rw [ea, hb]; exact ⟨a' * b', by ring⟩
@@ -322,7 +322,7 @@ theorem snfFixK_inv {k : ℕ} (hk : k < n * n) {s : SnfSt n} (h : SnfFixInv k s.
         rw [(hs2 hq1').2] at hjq
         omega
   · unfold snfPair
-    rw [if_neg hpq]
+    rw [ite_eq_right hpq]
     have hqp : (q : ℕ) ≤ p := by have := not_lt.mp hpq; exact this
     refine ⟨hD, hpos, ?_, ?_⟩
     · intro i j hij hi
@@ -383,7 +383,7 @@ theorem snfFix_rel {A : _root_.Matrix (Fin n) (Fin n) ℤ} {s : SnfSt n} (hrel :
       IsUnit (snfFixK (snfFix s k) k).P.det ∧ IsUnit (snfFixK (snfFix s k) k).Q.det
     set t := snfFix s k
     unfold snfFixK
-    rw [dif_pos (show k < n * n by omega)]
+    rw [dite_eq_left (show k < n * n by omega)]
     unfold snfPair
     split_ifs with hpq
     · refine ⟨?_, ?_, ?_⟩

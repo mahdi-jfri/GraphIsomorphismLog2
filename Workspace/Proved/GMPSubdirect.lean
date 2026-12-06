@@ -42,10 +42,11 @@ theorem gmp_derivedSeries_le_map_inf {G Q : Type*} [Group G] [Group Q]
   induction s using Finset.induction_on with
   | empty => simp [Subgroup.map_top, q.range_eq_top_of_surjective hq]
   | @insert i s hi ih =>
-    rw [Finset.card_insert_of_notMem hi, derivedSeries_succ, Finset.inf_insert]
+    dsimp only [derivedSeries] at ih ⊢
+    rw [Finset.card_insert_of_notMem hi, Subgroup.derivedSeries_succ, Finset.inf_insert]
     have := hK i
     have := gmp_finset_inf_normal K hK s
-    have htop : derivedSeries Q s.card ≤ (K i).map q := by rw [hmap i]; exact le_top
+    have htop : Subgroup.derivedSeries Q s.card ≤ (K i).map q := by rw [hmap i]; exact le_top
     exact (Subgroup.commutator_le_map_commutator htop ih).trans
       (Subgroup.map_mono (Subgroup.commutator_le_inf _ _))
 
@@ -58,6 +59,7 @@ theorem gmp_solvable_of_normal_cover {G Q : Type*} [Group G] [Group Q]
     Group.IsSolvable Q := by
   refine ⟨⟨Fintype.card ι, le_bot_iff.mp ?_⟩⟩
   have h := gmp_derivedSeries_le_map_inf q hq K hK hmap Finset.univ
+  dsimp only [derivedSeries] at h
   simpa only [Finset.card_univ, hinf, Subgroup.map_bot] using h
 
 /-- GMP, Lemma 2.2, also for any subgroup of the normalizer containing `J`.

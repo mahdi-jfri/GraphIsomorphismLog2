@@ -69,7 +69,7 @@ theorem linWreathReturned_transport (I : VecStabInst) [Nonempty (Fin I.n)]
         calc f '' {a | a ∈ linWreathReturned I hs} =
             {x | x ∈ (linWreathReturned I hs).map f} := by
               ext x
-              simp only [Set.mem_image, Set.mem_setOf_eq, List.mem_map]
+              simp only [Set.mem_image, Set.mem_ofPred_eq, List.mem_map]
           _ = {x | x ∈ hs} := by rw [linWreathReturned_map I w hs hh]
       rw [he]
       rfl

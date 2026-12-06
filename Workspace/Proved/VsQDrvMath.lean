@@ -107,7 +107,7 @@ theorem vsQ_paste {H C : Subgroup (Perm (Fin I.n))} {W W' : Submodule (ZMod I.p)
     apply le_antisymm
     · apply (Subgroup.closure_le _).mpr
       intro k hk
-      simp only [Set.mem_setOf_eq, List.mem_append, List.mem_map] at hk
+      simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_map] at hk
       rcases hk with hk | ⟨r', hr'', rfl⟩
       · apply hCH
         rw [← hks₀]
@@ -153,11 +153,11 @@ theorem vsQ_paste {H C : Subgroup (Perm (Fin I.n))} {W W' : Submodule (ZMod I.p)
             _ = (h₀⁻¹ * g) * k := by rw [this]; group
         rw [es]
         refine Subgroup.mul_mem _ (Subgroup.subset_closure ?_) ?_
-        · simp only [Set.mem_setOf_eq, List.mem_append, List.mem_map]
+        · simp only [Set.mem_ofPred_eq, List.mem_append, List.mem_map]
           exact Or.inr ⟨some (g, ks), by rw [← hrj]; exact List.getElem_mem _, rfl⟩
         · have : k ∈ gens ks₀ := by rw [hks₀]; exact hk'
           exact (Subgroup.closure_mono (fun z hz => by
-            simp only [Set.mem_setOf_eq, List.mem_append]; exact Or.inl hz)) this
+            simp only [Set.mem_ofPred_eq, List.mem_append]; exact Or.inl hz)) this
 
 /-! ### Chains -/
 
@@ -306,8 +306,8 @@ theorem vsQBd_mono {c K D : ℕ} {ab ab' : Prop} (h : ab' → ab) (hK : 2 ≤ K)
     vsQBd c K D ab ≤ vsQBd c K D ab' := by
   unfold vsQBd
   by_cases h1 : ab'
-  · rw [if_pos (h h1), if_pos h1]
-  · rw [if_neg h1]
+  · rw [ite_eq_left (h h1), ite_eq_left h1]
+  · rw [ite_eq_right h1]
     split_ifs
     · exact vsQFa_le_Fn (le_max_right _ _) hK
     · exact le_rfl
@@ -335,12 +335,12 @@ theorem vsQ_node_cost {c Cn K E D T : ℕ} (hc : 20 * Cn ≤ c) (hK : 2 * E + 2 
         congr 1
         apply List.map_congr_left
         intro e he
-        rw [vsQBd_of_pos abC (hds e he), if_pos (habC hab)]
+        rw [vsQBd_of_pos abC (hds e he), ite_eq_left (habC hab)]
       have := vsQ_cost_chainA hc' hb hds
-      rw [vsQBd_of_pos ab hD, if_pos hab, ← hsum, hA]
+      rw [vsQBd_of_pos ab hD, ite_eq_left hab, ← hsum, hA]
       simpa using this
     · have := vsQ_cost_chainN hc' hK2 hb hds
-      rw [vsQBd_of_pos ab hD, if_neg hab, ← hsum]
+      rw [vsQBd_of_pos ab hD, ite_eq_right hab, ← hsum]
       simp only [one_mul] at this ⊢
       omega
   · have he1 : 1 ≤ e := by
@@ -351,7 +351,7 @@ theorem vsQ_node_cost {c Cn K E D T : ℕ} (hc : 20 * Cn ≤ c) (hK : 2 * E + 2 
     have hFn' : (ds.map (vsQFn c K)).sum = ds.length * vsQFn c K e := by
       rw [hds']; simp
     have := vsQ_cost_equal hc' hK hb he1 hT
-    rw [vsQBd_of_pos ab (by rw [hsum']; nlinarith), if_neg hab, hsum']
+    rw [vsQBd_of_pos ab (by rw [hsum']; nlinarith), ite_eq_right hab, hsum']
     have h2 := Nat.mul_le_mul_left T hFn
     rw [hFn'] at h2
     omega
@@ -360,7 +360,7 @@ theorem vsQ_node_cost {c Cn K E D T : ℕ} (hc : 20 * Cn ≤ c) (hK : 2 * E + 2 
     subst hsum
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
       List.length_cons, List.length_nil]
-    rw [vsQBd_of_pos abC (by omega), if_pos hC, vsQBd_of_pos ab (by omega), if_neg hab]
+    rw [vsQBd_of_pos abC (by omega), ite_eq_left hC, vsQBd_of_pos ab (by omega), ite_eq_right hab]
     exact vsQ_cost_abel hc' hK8 hD hT
 
 /-- An answer for one subspace `W'` is an answer for any equal subspace. -/

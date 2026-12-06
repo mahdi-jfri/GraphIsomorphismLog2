@@ -152,7 +152,7 @@ theorem vsWEigInv_snoc (hp : p.Prime) {D : ℕ} {T : List (List (List ℕ))} {s 
     refine ⟨vsWBas_fit hp.pos hcut, fun h0 => hne ((vsWBas_nil_iff hp hcut).mpr ?_), ?_⟩
     · rwa [vsWBas_span hp hcut] at h0
     · refine ⟨fun i => if i = T.length then (c : ZMod p) else a i, ?_⟩
-      rw [vsWSubC_cut hp hc.le hs hPf, vsWJE_snoc, if_pos rfl, ha]
+      rw [vsWSubC_cut hp hc.le hs hPf, vsWJE_snoc, ite_eq_left rfl, ha]
       congr 1
       exact vsWJE_congr T fun i hi => by simp [show i ≠ T.length by omega]
   · have hT : vsWJE p D T a ≠ ⊥ := by

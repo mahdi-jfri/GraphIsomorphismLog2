@@ -22,7 +22,7 @@ theorem contracting_recurrence_bound
     ∀ n, F n ≤ Real.exp (D * score n) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn : n < base
     · exact hbase n hn
     · obtain ⟨hchild, hs, hc, hrec⟩ := hstep n (Nat.le_of_not_gt hn)

@@ -65,7 +65,7 @@ theorem linIntDecode_spec {P : Program} {f bits : ℕ}
   have w0m := wt_list2_le (.nat 0) (.nat z.natAbs)
   rw [hzv, linIntParts_sign]
   by_cases hneg : z < 0
-  · rw [if_pos hneg]
+  · rw [ite_eq_left hneg]
     have ds : s ≠ 0 := by simp [s, hneg]
     apply FunDet.intro hf
     refine (Det.letE dC (Det.ite_pos dS ds (Det.mk2 (Det.nat 0) dM))).mono ?_
@@ -75,9 +75,9 @@ theorem linIntDecode_spec {P : Program} {f bits : ℕ}
     nlinarith [Nat.pow_le_pow_left (show z.natAbs.bits.length + 1 ≤
       (Val.list [.nat s, linBitsVal z.natAbs.bits]).wt + 1 by omega) 3,
       Nat.le_self_pow (by decide : 3 ≠ 0) ((Val.list [.nat s, linBitsVal z.natAbs.bits]).wt + 1)]
-  · rw [if_neg hneg]
+  · rw [ite_eq_right hneg]
     have hs : s = 0 := by simp [s, hneg]
-    simp only [s, if_neg hneg] at *
+    simp only [s, ite_eq_right hneg] at *
     apply FunDet.intro hf
     refine (Det.letE dC (Det.ite_zero dS (Det.mk2 dM (Det.nat 0)))).mono ?_
     unfold linIntCodecCost linBitsDecodeCost
@@ -102,8 +102,8 @@ theorem linIntEncode_spec {P : Program} {f bits : ℕ}
   simp only [List.nil_append] at dC
   have hflag : (if 0 < (-z).toNat then 1 else 0) = (if z < 0 then 1 else 0) := by
     by_cases hn : z < 0
-    · rw [if_pos hn, if_pos (by omega)]
-    · rw [if_neg hn, if_neg (by omega)]
+    · rw [ite_eq_left hn, ite_eq_left (by omega)]
+    · rw [ite_eq_right hn, ite_eq_right (by omega)]
   have he : encInt z = .list [.nat (if z < 0 then 1 else 0), linBitsVal z.natAbs.bits] := rfl
   apply FunDet.intro hf
   rw [he]

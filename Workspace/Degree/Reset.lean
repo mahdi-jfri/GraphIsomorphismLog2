@@ -223,9 +223,9 @@ theorem towerRank_mono {a b : ℕ} (h : a ≤ b) :
     (GI.towerRank a).toNat ≤ (GI.towerRank b).toNat := by
   unfold GI.towerRank
   by_cases ha : a ≤ 1
-  · rw [if_pos ha]; simp
+  · rw [ite_eq_left ha]; simp
   · have hb : ¬ b ≤ 1 := by omega
-    rw [if_neg ha, if_neg hb]
+    rw [ite_eq_right ha, ite_eq_right hb]
     have := Nat.log_mono_right (b := 2) h
     omega
 

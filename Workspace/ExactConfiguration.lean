@@ -3,7 +3,7 @@ module
 public import Workspace.PrimitiveWidth
 public import Workspace.CoherentCliqueBound
 public import Workspace.PairActions
-public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Nat.Cast.Order.Field
 
 @[expose] public section
@@ -190,7 +190,7 @@ theorem config_cap (c : Coloring n) (hc : Coherent c) (side : Bool)
           have e : MulAction.orbit K (g.val • x) = O := MulAction.orbit_eq_iff.mpr hm
           rw [e] at hx'
           exact hx'
-        simp only [label, MonoidHom.comp_apply, Subgroup.coe_subtype, hx, hgx, if_false]
+        simp only [label, MonoidHom.comp_apply, Subgroup.coe_subtype, hx, hgx, ite_false]
     · intro b
       rcases b with _ | y
       · have e : Nat.card {x // label x = none} = Fintype.card {x : Γ // x ∉ O} := by

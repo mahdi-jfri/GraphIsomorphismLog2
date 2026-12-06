@@ -128,9 +128,9 @@ theorem rcR_genLs_eq (W R : Finset (Fin q)) (w₀ w₁ : Fin q) :
   rw [rcR_condN_eq]
   unfold rcRGen
   by_cases h : a ≠ b ∧ rcRSame W R a b
-  · rw [if_pos h, if_pos h, if_neg (by norm_num), rcR_swN_eq a b j, rcR_swN_eq w₀ w₁ (swap a b j)]
+  · rw [ite_eq_left h, ite_eq_left h, ite_eq_right (by norm_num), rcR_swN_eq a b j, rcR_swN_eq w₀ w₁ (swap a b j)]
     rfl
-  · rw [if_neg h, if_neg h, if_pos rfl]
+  · rw [ite_eq_right h, ite_eq_right h, ite_eq_left rfl]
     rfl
 
 end GI.Impl

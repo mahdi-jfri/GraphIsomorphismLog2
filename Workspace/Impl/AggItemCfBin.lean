@@ -197,8 +197,8 @@ theorem it_cfO2_spec {P : Program} {f fcol forb fdes fd kt eqn ref brep j Co Do 
     subst hz
     rcases hidx with ⟨hlt, hkey⟩ | ⟨heq, hnone⟩
     · -- the key is in the cache
-      rw [if_pos hlt]
-      simp only [one_ne_zero, if_false]
+      rw [ite_eq_left hlt]
+      simp only [one_ne_zero, ite_false]
       obtain ⟨a, ha⟩ : ∃ a, a = cache[itCfIdx cache (orbColOut (gens hy) b)]'hlt := ⟨_, rfl⟩
       have hmem : a ∈ cache := ha ▸ List.getElem_mem hlt
       have hget : (cache.map itCfEntV)[itCfIdx cache (orbColOut (gens hy) b)]? = some (itCfEntV a) := by
@@ -225,8 +225,8 @@ theorem it_cfO2_spec {P : Program} {f fcol forb fdes fd kt eqn ref brep j Co Do 
         omega
     · -- a new key: the refinement call
       have hnlt : ¬ itCfIdx cache (orbColOut (gens hy) b) < cache.length := by omega
-      rw [if_neg hnlt]
-      simp only [if_true]
+      rw [ite_eq_right hnlt]
+      simp only [ite_true]
       have wsr : (Val.list [.nat q, .list [encKColoring cX, encKColoring (orbColOut (gens hy) b)]]).wt ≤ 6 * V + 20 := by
         have := wt_list2_le (encKColoring cX) (encKColoring (orbColOut (gens hy) b))
         have := wt_list2_le (.nat q) (.list [encKColoring cX, encKColoring (orbColOut (gens hy) b)])

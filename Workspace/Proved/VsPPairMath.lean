@@ -203,7 +203,7 @@ theorem vsP_radical [Fact r.Prime] (hQ : VsPQuotHyp N S r) (hP : VsPPairHyp N r 
   let mk : G → N ⧸ S.subgroupOf N := fun x =>
     if hx : x ∈ N then ((⟨x, hx⟩ : N) : N ⧸ S.subgroupOf N) else 1
   have hmk : ∀ x (hx : x ∈ N), mk x = ((⟨x, hx⟩ : N) : N ⧸ S.subgroupOf N) := fun x hx => by
-    simp only [mk, dif_pos hx]
+    simp only [mk, dite_eq_left hx]
   have hmk_mul : ∀ x ∈ N, ∀ y ∈ N, mk (x * y) = mk x * mk y := by
     intro x hx y hy
     rw [hmk _ (mul_mem hx hy), hmk x hx, hmk y hy]; rfl

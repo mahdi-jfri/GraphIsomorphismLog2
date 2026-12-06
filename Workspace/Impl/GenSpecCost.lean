@@ -83,11 +83,11 @@ theorem gs_brCost_le (hp : Preimage) (hm : Membership) {Cn : ℕ → ℕ → ℕ
     brCost hp hm Cn k W B r ≤ gsBr hp hm Cn k Wb := by
   unfold brCost gsBr
   by_cases h0 : r = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     have h1 := enumCost_mono hp hm k B (show 2 * W + 10 ≤ 2 * Wb + 10 by omega)
     have h2 := enumCost_mono_B hp hm k (2 * Wb + 10) (hB h0)
     omega
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     have h1 := prodCost_mono hp hm k r.factorial hW
     have h2 := prodCost_mono_B hp hm k Wb (hr h0)
     have h3 : Cn k W ≤ Cn k Wb := hCn hW

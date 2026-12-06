@@ -61,7 +61,7 @@ theorem vsB_log_pow_le {n q : ℕ} (hn : 1 ≤ n) : q ^ Nat.log q n ≤ n :=
 /-- A prime divides `F_q` only if it is not `q`. -/
 theorem vsB_not_dvd_F {n q : ℕ} (hq : q.Prime) : ¬ q ∣ vsBF n q := by
   intro h
-  obtain ⟨j, hj, hqj⟩ := (Prime.dvd_finset_prod_iff hq.prime id).mp h
+  obtain ⟨j, hj, hqj⟩ := hq.prime.exists_mem_finset_dvd h
   exact (Finset.mem_filter.mp hj).2 hqj
 
 theorem vsB_prime_le {n q : ℕ} (hq : q.Prime) (h : q ∣ vsBE n) : q ≤ n := by
@@ -87,7 +87,7 @@ theorem vsB_eq_one {M : Type*} [Monoid M] {n : ℕ} {x : M}
   have hq := Nat.minFac_prime hne
   set r := (orderOf x).minFac
   have hro : r ∣ orderOf x := Nat.minFac_dvd _
-  obtain ⟨j, hj, hrj⟩ := (Prime.dvd_finset_prod_iff hq.prime id).mp (hro.trans ho)
+  obtain ⟨j, hj, hrj⟩ := hq.prime.exists_mem_finset_dvd (hro.trans ho)
   obtain ⟨hjI, -⟩ := Finset.mem_filter.mp hj
   obtain ⟨h1, hjn⟩ := Finset.mem_Icc.mp hjI
   have hrj' : r ∣ j := hrj

@@ -106,11 +106,11 @@ theorem stDCol_eq {q κ ℓ : ℕ} (c : (Fin κ → Fin q) → ℕ) (t : Fin ℓ
   refine stDHor_tuple _ _ fun i => ?_
   simp only [stDE, padTuple₂, preT]
   by_cases h1 : (i : ℕ) < m
-  · rw [if_pos h1, dif_pos h1, dif_pos (by omega : (i : ℕ) < ℓ)]
+  · rw [ite_eq_left h1, dite_eq_left h1, dite_eq_left (by omega : (i : ℕ) < ℓ)]
     have hlt : (i : ℕ) < (stL fun i => (t i : ℕ)).length := by simp [stL]; omega
     rw [List.getD_eq_getElem _ _ hlt]
     simp [stL]
-  · rw [if_neg h1, dif_neg h1]
+  · rw [ite_eq_right h1, dite_eq_right h1]
     split_ifs <;> rfl
 
 /-! ### Vertex classes -/

@@ -29,7 +29,7 @@ def snfEmb (p q : ℕ) (α β γ δ : ℤ) : _root_.Matrix (Fin n) (Fin n) ℤ :
 theorem snfEmb_out (α β γ δ : ℤ) : (snfEmb n n α β γ δ : _root_.Matrix (Fin n) (Fin n) ℤ) = 1 := by
   ext i j
   have hi : (i : ℕ) ≠ n := by omega
-  simp [snfEmb, if_neg hi, one_apply]
+  simp [snfEmb, ite_eq_right hi, Matrix.one_apply]
 
 theorem snf_val_ne {p c : Fin n} (h : c ≠ p) : (c : ℕ) ≠ p := fun e => h (Fin.ext e)
 
@@ -40,28 +40,28 @@ theorem snfEmb_left {p q : Fin n} (hpq : p ≠ q) (α β γ δ : ℤ) (M : _root
       if i = p then α * M p j + β * M q j
       else if i = q then γ * M p j + δ * M q j else M i j := by
   have hpq' : (p : ℕ) ≠ q := snf_val_ne hpq
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   by_cases hip : i = p
   · subst hip
-    rw [if_pos rfl, Finset.sum_eq_add i q hpq]
-    · simp [snfEmb, if_neg (Ne.symm hpq')]
+    rw [ite_eq_left rfl, Finset.sum_eq_add i q hpq]
+    · simp [snfEmb, ite_eq_right (Ne.symm hpq')]
     · intro c _ hc
-      simp [snfEmb, if_neg (snf_val_ne hc.1), if_neg (snf_val_ne hc.2), zero_mul]
+      simp [snfEmb, ite_eq_right (snf_val_ne hc.1), ite_eq_right (snf_val_ne hc.2), zero_mul]
     · simp
     · simp
   by_cases hiq : i = q
   · subst hiq
-    rw [if_neg hip, Finset.sum_eq_add p i hpq]
-    · simp [snfEmb, if_neg (snf_val_ne hip), if_neg hpq']
+    rw [ite_eq_right hip, Finset.sum_eq_add p i hpq]
+    · simp [snfEmb, ite_eq_right (snf_val_ne hip), ite_eq_right hpq']
     · intro c _ hc
-      simp [snfEmb, if_neg (snf_val_ne hip), if_neg (snf_val_ne hc.1),
-        if_neg (snf_val_ne hc.2), zero_mul]
+      simp [snfEmb, ite_eq_right (snf_val_ne hip), ite_eq_right (snf_val_ne hc.1),
+        ite_eq_right (snf_val_ne hc.2), zero_mul]
     · simp
     · simp
-  rw [if_neg hip, if_neg hiq, Finset.sum_eq_single i]
-  · simp [snfEmb, if_neg (snf_val_ne hip), if_neg (snf_val_ne hiq), one_mul]
+  rw [ite_eq_right hip, ite_eq_right hiq, Finset.sum_eq_single i]
+  · simp [snfEmb, ite_eq_right (snf_val_ne hip), ite_eq_right (snf_val_ne hiq), one_mul]
   · intro c _ hc
-    simp [snfEmb, if_neg (snf_val_ne hip), if_neg (snf_val_ne hiq), if_neg (Ne.symm hc),
+    simp [snfEmb, ite_eq_right (snf_val_ne hip), ite_eq_right (snf_val_ne hiq), ite_eq_right (Ne.symm hc),
       zero_mul]
   · simp
 
@@ -72,35 +72,35 @@ theorem snfEmb_right {p q : Fin n} (hpq : p ≠ q) (α β γ δ : ℤ) (M : _roo
       if j = p then M i p * α + M i q * γ
       else if j = q then M i p * β + M i q * δ else M i j := by
   have hpq' : (p : ℕ) ≠ q := snf_val_ne hpq
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   by_cases hjp : j = p
   · subst hjp
-    rw [if_pos rfl, Finset.sum_eq_add j q hpq]
-    · simp [snfEmb, if_neg (Ne.symm hpq')]
+    rw [ite_eq_left rfl, Finset.sum_eq_add j q hpq]
+    · simp [snfEmb, ite_eq_right (Ne.symm hpq')]
     · intro c _ hc
-      simp [snfEmb, if_neg (snf_val_ne hc.1), if_neg (snf_val_ne hc.2), if_neg (Ne.symm hc.1),
+      simp [snfEmb, ite_eq_right (snf_val_ne hc.1), ite_eq_right (snf_val_ne hc.2), ite_eq_right (Ne.symm hc.1),
         mul_zero, hc.1, hc.2]
     · simp
     · simp
   by_cases hjq : j = q
   · subst hjq
-    rw [if_neg hjp, Finset.sum_eq_add p j hpq]
-    · simp [snfEmb, if_neg hpq', if_neg (snf_val_ne hjp)]
+    rw [ite_eq_right hjp, Finset.sum_eq_add p j hpq]
+    · simp [snfEmb, ite_eq_right hpq', ite_eq_right (snf_val_ne hjp)]
     · intro c _ hc
-      simp [snfEmb, if_neg (snf_val_ne hc.1), if_neg (snf_val_ne hc.2), if_neg (Ne.symm hc.2),
+      simp [snfEmb, ite_eq_right (snf_val_ne hc.1), ite_eq_right (snf_val_ne hc.2), ite_eq_right (Ne.symm hc.2),
         mul_zero, hc.1, hc.2]
     · simp
     · simp
-  rw [if_neg hjp, if_neg hjq, Finset.sum_eq_single j]
-  · simp [snfEmb, if_neg (snf_val_ne hjp), if_neg (snf_val_ne hjq), mul_one]
+  rw [ite_eq_right hjp, ite_eq_right hjq, Finset.sum_eq_single j]
+  · simp [snfEmb, ite_eq_right (snf_val_ne hjp), ite_eq_right (snf_val_ne hjq), mul_one]
   · intro c _ hc
     by_cases hcp : c = p
-    · subst hcp; simp [snfEmb, if_neg (snf_val_ne hjp), if_neg (snf_val_ne hjq),
+    · subst hcp; simp [snfEmb, ite_eq_right (snf_val_ne hjp), ite_eq_right (snf_val_ne hjq),
         mul_zero]
     by_cases hcq : c = q
-    · subst hcq; simp [snfEmb, if_neg (snf_val_ne hcp), if_neg (snf_val_ne hjp),
-        if_neg (snf_val_ne hjq), mul_zero]
-    simp [snfEmb, if_neg (snf_val_ne hcp), if_neg (snf_val_ne hcq), if_neg hc, mul_zero]
+    · subst hcq; simp [snfEmb, ite_eq_right (snf_val_ne hcp), ite_eq_right (snf_val_ne hjp),
+        ite_eq_right (snf_val_ne hjq), mul_zero]
+    simp [snfEmb, ite_eq_right (snf_val_ne hcp), ite_eq_right (snf_val_ne hcq), ite_eq_right hc, mul_zero]
   · simp
 
 /-- **Products of blocks.** -/
@@ -112,13 +112,13 @@ theorem snfEmb_mul {p q : Fin n} (hpq : p ≠ q) (α β γ δ α' β' γ' δ' : 
   rw [snfEmb_left hpq]
   by_cases hip : i = p
   · subst hip
-    simp [snfEmb, if_neg (Ne.symm hpq')]
+    simp [snfEmb, ite_eq_right (Ne.symm hpq')]
     split_ifs <;> ring
   by_cases hiq : i = q
   · subst hiq
-    simp [if_neg hip, snfEmb, if_neg (Ne.symm hpq'), if_neg (snf_val_ne hip)]
+    simp [ite_eq_right hip, snfEmb, ite_eq_right (Ne.symm hpq')]
     split_ifs <;> ring
-  simp [if_neg hip, if_neg hiq, snfEmb, if_neg (snf_val_ne hip), if_neg (snf_val_ne hiq)]
+  simp [ite_eq_right hip, ite_eq_right hiq, snfEmb, ite_eq_right (snf_val_ne hip), ite_eq_right (snf_val_ne hiq)]
 
 /-- **A block of determinant one gives a unimodular matrix.** -/
 theorem snfEmb_isUnit {p q : Fin n} (hpq : p ≠ q) {α β γ δ : ℤ} (h : α * δ - β * γ = 1) :

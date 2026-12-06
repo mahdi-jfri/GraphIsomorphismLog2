@@ -79,10 +79,10 @@ theorem linIntSign_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some linIntSi
         have hp : (n + 1).bits.length ≠ 0 := by
           rw [← linLenBits]
           exact (GI.Machine.len_pos.mpr (by omega)).ne'
-        have hs : s = 0 := by dsimp [s]; rw [if_neg (by omega)]
+        have hs : s = 0 := by dsimp [s]; rw [ite_eq_right (by omega)]
         rw [hs]
         rw [Int.ofNat_eq_natCast, Int.sign_natCast_of_ne_zero (by omega)]
-        simp only [Int.natAbs_natCast, List.length_map, if_pos rfl, if_neg hp, ite_true]
+        simp only [Int.natAbs_natCast, List.length_map, ite_eq_left rfl, ite_eq_right hp, ite_true]
     | negSucc n => simp [s, Int.sign]
   change Det P _ linIntSignF (if s = 0 then
     if (z.natAbs.bits.map fun b => Val.nat (linBit b)).length = 0 then encInt 0 else encInt 1

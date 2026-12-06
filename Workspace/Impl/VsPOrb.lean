@@ -313,14 +313,14 @@ theorem vsPOIns_spec {P : Program} {f conj comp inv key mp it comm loc fd fd' pk
       omega
     · -- key present: keep
       have hv : vsPOIns kf cap O c = O := by
-        unfold vsPOIns; rw [if_neg]; rintro ⟨-, h2'⟩; exact h2 h2'
+        unfold vsPOIns; rw [ite_eq_right]; rintro ⟨-, h2'⟩; exact h2 h2'
       have hlt : (O.map Prod.snd).findIdx (fun κ' => decide (κ' = κ)) < O.length := by
         have := List.findIdx_le_length (p := fun κ' => decide (κ' = κ)) (xs := O.map Prod.snd)
         rw [List.length_map] at this; omega
       have dc2 := dfc
       rw [show GI.Machine.BinOp.eval .lt ((O.map Prod.snd).findIdx
           (fun κ' => decide (κ' = κ))) (O.map vsPPV).length = 1 by
-          simp only [GI.Machine.BinOp.eval, hOm, if_pos hlt]] at dc2
+          simp only [GI.Machine.BinOp.eval, hOm, ite_eq_left hlt]] at dc2
       rw [hv]
       refine (Det.letE dc (Det.letE dk (Det.ite_pos dc1 one_ne_zero
         (Det.ite_pos dc2 one_ne_zero e1)))).mono ?_

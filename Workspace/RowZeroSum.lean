@@ -59,7 +59,7 @@ theorem row_concentrate_identity (j : I) (x : I → H) :
     (Finset.nodup_toList _) j (by simp) x r
   by_cases hr : r = j
   · subst r
-    simp only [Pi.mul_apply, Pi.inv_apply, heval, if_pos rfl, rowSingle]
+    simp only [Pi.mul_apply, Pi.inv_apply, heval, ite_eq_left rfl, rowSingle]
     simp only [ite_true]
     rw [row_ordered_product]
   · simp [Pi.mul_apply, Pi.inv_apply, heval, hr, rowSingle]

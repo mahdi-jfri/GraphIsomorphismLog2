@@ -38,7 +38,7 @@ theorem linColorCode_injective {α : Type*} (ps : List α) : Function.Injective 
   classical
   intro p q he
   by_cases hp : p ∈ ps <;> by_cases hq : q ∈ ps
-  · simp only [linColorCode, if_pos hp, if_pos hq, Sum.inl.injEq] at he
+  · simp only [linColorCode, ite_eq_left hp, ite_eq_left hq, Sum.inl.injEq] at he
     exact linColorIndex_inj hp hq he
   · simp [linColorCode, hp, hq] at he
   · simp [linColorCode, hp, hq] at he
@@ -94,7 +94,7 @@ theorem linObjectCoded_norm {n : ℕ} (Z : List (TmRiO n)) {o : TmRiO n} (ho : o
     rw [linLeftGroup_coset]
     change linColorCode (Z.map linObjectPair) (linObjectPair o) = Sum.inl (linObjectColor Z o)
     rw [linObjectColor_index]
-    simp only [linColorCode, if_pos hm]
+    simp only [linColorCode, ite_eq_left hm]
   · change (fun l => l * o.2.2) '' (gens o.2.1 : Set _) =
       (fun l => l * o.2.2) '' (gens (GI.Lang.keepList o.2.1) : Set _)
     rw [GI.Lang.gens_keepList]

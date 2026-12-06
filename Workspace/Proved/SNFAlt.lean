@@ -68,9 +68,9 @@ theorem snfX_succ (A : Matrix (Fin n) (Fin n) ℤ) (t : ℕ) : snfX A (t + 1) = 
   unfold snfX
   by_cases h : t % 2 = 0
   · have h' : ¬ (t + 1) % 2 = 0 := by omega
-    rw [if_neg h', if_pos h]
+    rw [ite_eq_right h', ite_eq_left h]
   · have h' : (t + 1) % 2 = 0 := by omega
-    rw [if_pos h', if_neg h, transpose_transpose]
+    rw [ite_eq_left h', ite_eq_right h, transpose_transpose]
 
 theorem snfIt_succ (A : Matrix (Fin n) (Fin n) ℤ) (t : ℕ) :
     snfIt A (t + 1) = snfStep (snfIt A t) := by
@@ -195,11 +195,11 @@ theorem snf_step_diag {H : Matrix (Fin n) (Fin n) ℤ} (hn : 0 < n) (hHf : IsHer
   ext i j
   rw [diagonal_apply]
   by_cases h : i = j
-  · rw [if_pos h, h]; rfl
-  · rw [if_neg h, hD i j h]
+  · rw [ite_eq_left h, h]; rfl
+  · rw [ite_eq_right h, hD i j h]
 
 theorem snfDiag_diagonal (d : Fin n → ℤ) : SnfDiag (_root_.Matrix.diagonal d) := fun i j h => by
-  rw [diagonal_apply, if_neg h]
+  rw [diagonal_apply, ite_eq_right h]
 
 /-- The potential of a Hermite form is at most `|det|^(n+1)`. -/
 theorem snfPhi_le {H : Matrix (Fin n) (Fin n) ℤ} (hHf : IsHermiteForm H) :

@@ -99,7 +99,7 @@ theorem len_ite_le_one (c : Prop) [Decidable c] : len (if c then 1 else 0) ≤ 1
 /-- `len` in terms of `Nat.log`. -/
 theorem len_eq_log_add_one {a : ℕ} (ha : a ≠ 0) : len a = Nat.log 2 a + 1 := by
   unfold len
-  rw [if_neg ha, Nat.log2_eq_log_two]
+  rw [ite_eq_right ha, Nat.log2_eq_log_two]
 
 theorem len_le_log_add_one (a : ℕ) : len a ≤ Nat.log 2 a + 1 := by
   by_cases ha : a = 0

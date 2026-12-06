@@ -93,7 +93,7 @@ theorem tmJTab_tl_iff (a a' : Fin q) (b : Perm (Fin m)) :
       rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt a'.2])
     refine ⟨tmJTlOf O t, ⟨t, rfl⟩, ?_⟩
     unfold tmJTlOf
-    rw [h1, h2, if_neg hne, ho]
+    rw [h1, h2, ite_eq_right hne, ho]
     exact List.mem_singleton_self _
 
 variable {N x O}
@@ -114,7 +114,7 @@ theorem tmJTab_aut
     apply le_antisymm
     · rw [Subgroup.closure_le]
       intro s hs
-      simp only [hls, List.mem_cons, Set.mem_setOf_eq] at hs
+      simp only [hls, List.mem_cons, Set.mem_ofPred_eq] at hs
       rcases hs with rfl | hs
       · exact Subgroup.one_mem _
       · exact Subgroup.subset_closure hs
@@ -173,13 +173,13 @@ theorem tmJTab_lg_row
   rw [← hgs]
   have : {g | (a, g) ∈ tmJLgList O} = {g | g ∈ 1 :: gs} := by
     ext g
-    simp only [Set.mem_setOf_eq, tmJTab_lg_iff O hO a g, ne_eq, not_true_eq_false, false_and,
+    simp only [Set.mem_ofPred_eq, tmJTab_lg_iff O hO a g, ne_eq, not_true_eq_false, false_and,
       or_false, true_and]
   rw [this]
   apply le_antisymm
   · rw [Subgroup.closure_le]
     intro s hs
-    simp only [List.mem_cons, Set.mem_setOf_eq] at hs
+    simp only [List.mem_cons, Set.mem_ofPred_eq] at hs
     rcases hs with rfl | hs
     · exact Subgroup.one_mem _
     · exact Subgroup.subset_closure hs

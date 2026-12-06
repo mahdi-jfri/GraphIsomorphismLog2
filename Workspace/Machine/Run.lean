@@ -93,21 +93,21 @@ theorem cond {e : Expr}
 
 theorem cond_true {e : Expr} (he : (evalExpr st e).1 ≠ 0) (h : Runs p s st o st' c) :
     Runs p (.cond e s t) st o st' ((evalExpr st e).2 + c + 1) :=
-  cond (by rw [if_neg he]; exact h)
+  cond (by rw [ite_eq_right he]; exact h)
 
 theorem cond_false {e : Expr} (he : (evalExpr st e).1 = 0) (h : Runs p t st o st' c) :
     Runs p (.cond e s t) st o st' ((evalExpr st e).2 + c + 1) :=
-  cond (by rw [if_pos he]; exact h)
+  cond (by rw [ite_eq_left he]; exact h)
 
 theorem loop_exit {e : Expr} (he : (evalExpr st e).1 = 0) :
     Runs p (.loop e body) st .normal st ((evalExpr st e).2 + 1) :=
-  ⟨1, by simp only [exec, he, if_true]⟩
+  ⟨1, by simp only [exec, he, ite_true]⟩
 
 theorem loop_returned {e : Expr} {w : ℕ} (he : (evalExpr st e).1 ≠ 0)
     (h : Runs p body st (.returned w) st' c) :
     Runs p (.loop e body) st (.returned w) st' ((evalExpr st e).2 + c + 1) := by
   obtain ⟨f, h⟩ := h
-  exact ⟨f + 1, by simp only [exec, he, if_false, h]⟩
+  exact ⟨f + 1, by simp only [exec, he, ite_false, h]⟩
 
 theorem loop_step {e : Expr} (he : (evalExpr st e).1 ≠ 0)
     (h₁ : Runs p body st .normal st' c) (h₂ : Runs p (.loop e body) st' o st'' c') :
@@ -115,7 +115,7 @@ theorem loop_step {e : Expr} (he : (evalExpr st e).1 ≠ 0)
   obtain ⟨f₁, h₁⟩ := h₁
   obtain ⟨f₂, h₂⟩ := h₂
   refine ⟨max f₁ f₂ + 1, ?_⟩
-  simp only [exec, he, if_false, mono_fuel h₁ (le_max_left f₁ f₂),
+  simp only [exec, he, ite_false, mono_fuel h₁ (le_max_left f₁ f₂),
     mono_fuel h₂ (le_max_right f₁ f₂)]
 
 theorem call {r f : ℕ} {args : List Expr} (hf : p.procs[f]? = some body)

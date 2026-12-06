@@ -132,17 +132,17 @@ theorem john_card_points (ι : Fin n ≃ {A : Finset (Fin m) // A.card = k}) (x 
   refine card_nbij' (fun z => (ι z).1) (fun Z => if hZ : #Z = k then ι.symm ⟨Z, hZ⟩ else x)
     ?_ ?_ ?_ ?_
   · intro z hz
-    simp only [coe_filter, mem_univ, true_and, Set.mem_setOf_eq] at hz
-    simp only [coe_filter, mem_powersetCard, subset_univ, true_and, Set.mem_setOf_eq]
+    simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hz
+    simp only [coe_filter, mem_powersetCard, subset_univ, true_and, Set.mem_ofPred_eq]
     exact ⟨(ι z).2, hz⟩
   · intro Z hZ
-    simp only [coe_filter, mem_powersetCard, subset_univ, true_and, Set.mem_setOf_eq] at hZ
-    simp only [coe_filter, mem_univ, true_and, Set.mem_setOf_eq, hZ.1, dif_pos]
+    simp only [coe_filter, mem_powersetCard, subset_univ, true_and, Set.mem_ofPred_eq] at hZ
+    simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq, hZ.1, dite_eq_left]
     simp [johnInter, hZ.2]
   · intro z _
     simp [(ι z).2]
   · intro Z hZ
-    simp only [coe_filter, mem_powersetCard, subset_univ, true_and, Set.mem_setOf_eq] at hZ
+    simp only [coe_filter, mem_powersetCard, subset_univ, true_and, Set.mem_ofPred_eq] at hZ
     simp [hZ.1]
 
 /-- **The count of a label in row `0`.** -/

@@ -130,12 +130,12 @@ theorem labAct_labFin {k : ℕ} (e : Ω ≃ Fin k) {h : Perm Ω} (hh : h ∈ S.G
   have hdom : h⁻¹ (e.symm i) ∈ S.dom ↔ e.symm i ∈ S.dom :=
     S.dom_inv h⁻¹ (S.G.inv_mem hh) _
   by_cases hi : e.symm i ∈ S.dom
-  · rw [if_pos (hdom.2 hi), if_pos hi]
+  · rw [ite_eq_left (hdom.2 hi), ite_eq_left hi]
     have := Q.equivariant ⟨h, hh⟩ (h⁻¹ (e.symm i)) (hdom.2 hi)
     simp only [Perm.apply_inv_self] at this
     rw [this]
     simp
-  · rw [if_neg (fun h' => hi (hdom.1 h')), if_neg hi]
+  · rw [ite_eq_right (fun h' => hi (hdom.1 h')), ite_eq_right hi]
 
 open GI.Lang GI.Assembly in
 /-- **An element of `G` fixes the block labeling exactly when it lies in the kernel.** -/
@@ -149,7 +149,7 @@ theorem labAct_labFin_eq_iff {k : ℕ} (e : Ω ≃ Fin k) {h : Perm Ω} (hh : h 
     rw [Q.labAct_labFin e hh] at this
     simp only [Equiv.symm_apply_apply, labFin] at this
     have hv' : e.symm (e v) ∈ S.dom := by simpa using hv
-    rw [if_pos hv', if_pos hv'] at this
+    rw [ite_eq_left hv', ite_eq_left hv'] at this
     have h2 : (Q.ρ ⟨h, hh⟩)⁻¹ (Q.blk v) = Q.blk v := Fin.ext this
     have h3 := Q.equivariant ⟨h, hh⟩ v hv
     rw [h3]
@@ -208,7 +208,7 @@ theorem ncard_orbit_le' {k : ℕ} (e : Ω ≃ Fin k) {gs : List (Perm (Fin k))}
   let ψ : ℕ → ℕ := fun m => if h : ∃ i, Q.labFin e i = m then lab h.choose else 0
   have hψ : ∀ i, ψ (Q.labFin e i) = lab i := fun i => by
     have h : ∃ j, Q.labFin e j = Q.labFin e i := ⟨i, rfl⟩
-    simp only [ψ, dif_pos h]
+    simp only [ψ, dite_eq_left h]
     exact (hfib _ _).2 h.choose_spec
   have hsub : actOrbit labAct gs lab ⊆ (fun f => ψ ∘ f) '' actOrbit labAct gs (Q.labFin e) := by
     rintro _ ⟨g, hg, rfl⟩
@@ -276,8 +276,8 @@ theorem labFin_toFin {k : ℕ} (e : Ω ≃ Fin k) {h : Perm Ω} (hh : h ∈ S.G)
   unfold labFin
   rw [h1]
   by_cases hi : e.symm i ∈ S.dom
-  · rw [if_pos (hdom.2 hi), if_pos hi, Q.equivariant ⟨h, hh⟩ _ hi]
-  · rw [if_neg (fun h' => hi (hdom.1 h')), if_neg hi]
+  · rw [ite_eq_left (hdom.2 hi), ite_eq_left hi, Q.equivariant ⟨h, hh⟩ _ hi]
+  · rw [ite_eq_right (fun h' => hi (hdom.1 h')), ite_eq_right hi]
 
 open GI.Lang GI.Assembly in
 /-- `G` preserves the block relation on `Fin k`. -/

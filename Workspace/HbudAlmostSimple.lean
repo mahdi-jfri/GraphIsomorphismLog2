@@ -48,7 +48,7 @@ theorem radicalFree_of_simple_socle {G : Type*} [Group G] [Finite G]
   · have hSR : socle G ≤ R := (Subgroup.subgroupOf_eq_top.mp ht).trans hMR
     have : Group.IsSolvable R := hsol
     have hsolS : Group.IsSolvable (socle G) :=
-      solvable_of_solvable_injective (f := Subgroup.inclusion hSR)
+      Group.isSolvable_of_isSolvable_injective (f := Subgroup.inclusion hSR)
         (Subgroup.inclusion_injective hSR)
     have := hs
     obtain ⟨x, y, hxy⟩ := hna

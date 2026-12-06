@@ -56,7 +56,7 @@ theorem snf_all_bits (hn : 0 < n) {A : _root_.Matrix (Fin n) (Fin n) ℤ} (hA : 
     have k2 : 1 + t * (snfBeta E + E) ≤ B := by omega
     exact ⟨snfBits_mono k1 h1, snfBits_mono k2 h2, snfBits_mono k2 h3⟩
   · obtain ⟨e, hP, hQ, hHf⟩ := snfIt_inv hn hA t₀
-    have hX : snfX A t₀ = A := by unfold snfX; rw [if_pos (by rw [ht₀]; unfold snfCount; omega)]
+    have hX : snfX A t₀ = A := by unfold snfX; rw [ite_eq_left (by rw [ht₀]; unfold snfCount; omega)]
     rw [hX] at e
     have hD := snfIt_diag hn hA (by omega) (snf_det_big hn A)
     have hpos : ∀ l, 0 < (snfIt A t₀).H l l := fun l => (hHf (by omega)).2.1 l l rfl

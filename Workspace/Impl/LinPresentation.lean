@@ -53,7 +53,7 @@ theorem linTriangularPresentation_card {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ
     (he : ∀ i, M i i = (e i : ℤ)) (hpos : ∀ i, 0 < e i) :
     Nat.card ((Fin n → ℤ) ⧸ linRelations M) = ∏ i, e i := by
   have hd : M.det = ∏ i, (e i : ℤ) := by
-    rw [Matrix.det_of_lowerTriangular M htri]
+    rw [Matrix.det_of_isLowerTriangular M htri]
     simp_rw [he]
   have hn : M.det ≠ 0 := by
     rw [hd]

@@ -154,7 +154,7 @@ theorem closure_map_list {M N : Type*} [Group M] [Group N] {H : Subgroup M} {gs 
     MonoidHom.map_closure]
   congr 1
   ext x
-  simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image, Set.mem_preimage]
+  simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image, Set.mem_preimage]
   constructor
   · rintro ⟨g, hg, rfl⟩
     exact ⟨⟨g, Subgroup.subset_closure hg⟩, hg, (hψ g _).symm⟩
@@ -399,7 +399,7 @@ theorem image_liftAnswer {C : Type} (S : State Ω C) (A : Set (Perm S.dom)) :
     toFin e '' S.liftAnswer A = {b | ∃ hb : b ∈ groupFin e S.G,
       restrK e S.G S.dom S.dom_inv ⟨b, hb⟩ ∈ toFin (domEquiv e S.dom) '' A} := by
   ext b
-  simp only [Set.mem_image, State.liftAnswer, Set.mem_setOf_eq]
+  simp only [Set.mem_image, State.liftAnswer, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨g, ⟨hg, hA⟩, rfl⟩
     refine ⟨mem_groupFin.2 ⟨g, hg, rfl⟩, _, hA, ?_⟩
@@ -423,7 +423,7 @@ theorem image_liftAnswer_coset {C : Type} (S : State Ω C) (A : Set (Perm S.dom)
       {b | ∃ hb : b ∈ groupFin e S.G, restrK e S.G S.dom S.dom_inv ⟨b, hb⟩ ∈ K'} := by
   rw [image_liftAnswer, hA]
   ext b
-  simp only [Set.mem_setOf_eq, Set.mem_smul_set, smul_eq_mul, SetLike.mem_coe]
+  simp only [Set.mem_ofPred_eq, Set.mem_smul_set, smul_eq_mul, SetLike.mem_coe]
   constructor
   · rintro ⟨hb, c, hc, hcb⟩
     refine ⟨(a : Perm (Fin k))⁻¹ * b, ⟨(groupFin e S.G).mul_mem ((groupFin e S.G).inv_mem a.2) hb,

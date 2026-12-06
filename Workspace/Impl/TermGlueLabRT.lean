@@ -41,7 +41,7 @@ theorem tmGL_kerI : TmGLKer I.Nb I.Hb I.φ := by
   have hk : ∀ x (hx : x ∈ I.Nb), phiT I.Nb I.φ x = 1 ↔
       x ∈ I.Nstar.map (cleanLocalGroup S.domGroup I.e I.i0).subtype := by
     intro x hx
-    simp only [phiT, dif_pos hx]
+    simp only [phiT, dite_eq_left hx]
     exact I.φ_ker ⟨x, hx⟩
   rw [hk _ hn] at h1
   rw [hk _ (I.normalizes.inv hh hn)]
@@ -101,15 +101,15 @@ theorem tmGL_lab_J {r h : Perm I.B} :
   have hcos : ∀ i j (g : Perm I.B), g ∈ (I.cosetCall (i, j)).answer ↔
       g ∈ I.Hb ∧ rowTuple I.e S.x i ∘ g = rowTuple I.e S.y j := by
     intro i j g
-    simp only [RowTerminal.cosetCall, rowState_answer, Set.mem_setOf_eq]
+    simp only [RowTerminal.cosetCall, rowState_answer, Set.mem_ofPred_eq]
     rfl
-  simp only [tmGlLab, Set.mem_setOf_eq]
+  simp only [tmGlLab, Set.mem_ofPred_eq]
   refine and_congr_right fun hres => ?_
   refine exists_congr fun μ => exists_congr fun π => and_congr_right fun hJ => ?_
   rw [rowAct_eq_iff]
   refine forall_congr' fun i => ?_
   rw [hcos]
-  simp only [rowAct, Perm.one_symm, Perm.one_apply, act_act]
+  simp only [rowAct, ← Equiv.Perm.inv_def, inv_one, Perm.one_apply, act_act]
   exact and_iff_right (I.Hb.mul_mem (I.lift_mem_H hres.1.1 i) (I.Nb_le (hJ.1 i)))
 
 /-- **The label coset through the affine action.** For `τ` in the residual set, `h` lies in the
@@ -253,7 +253,7 @@ theorem tmGL_lab_out {rep : Set (I.B → C) → (I.B → C)}
         tmGLPt I.Nb I.φ (rowTuple I.e S.x) rep (tmGLAlign I τ) ∧ ∃ n ∈ I.Nb, g = s * n} := by
     rw [← htr]; rfl
   rw [hstep]
-  simp only [Set.mem_setOf_eq, Set.mem_smul_set, SetLike.mem_coe, smul_eq_mul,
+  simp only [Set.mem_ofPred_eq, Set.mem_smul_set, SetLike.mem_coe, smul_eq_mul,
     Subgroup.mem_map, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv]
   constructor
   · rintro ⟨s, hs, hsF, n, hnN, hsn⟩

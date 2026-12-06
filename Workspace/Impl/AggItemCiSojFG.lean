@@ -27,9 +27,9 @@ theorem itcs_self_os (lab : Fin q → ℕ) (E : Subgroup (alternatingGroup (Fin 
   classical
   have hal : itciAl lab lab = 1 := by simp only [itciAl, inv_mul_cancel]
   cases ht : itciOt lab with
-  | none => simp only [itciOs, hal, Perm.one_apply, implies_true, if_true, ht, map_one, dif_pos, itciMs]
+  | none => simp only [itciOs, hal, Perm.one_apply, implies_true, ite_true, ht, map_one, dite_eq_left, itciMs]
             rfl
-  | some a => simp only [itciOs, hal, Perm.one_apply, implies_true, if_true, ht, map_one, dif_pos]
+  | some a => simp only [itciOs, hal, Perm.one_apply, implies_true, ite_true, ht, map_one, dite_eq_left]
               rfl
 
 /-- On a coloring table, return its even stabilizer's raw generator list. -/

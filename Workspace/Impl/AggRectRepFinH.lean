@@ -100,7 +100,7 @@ theorem rcR_pre_spec {ps : List (Perm (Fin k) × Perm (Fin L.q))} (hps : PairGen
   obtain ⟨g, hg, -, h1, h2⟩ := (mem_graphOf e L).1 hmem
   have hex : ∃ g' : S.G, gpair e L g' = p := ⟨⟨g, hg⟩, Prod.ext h1 h2⟩
   unfold rcRPre
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact hex.choose_spec
 
 /-- The generators of `P` as elements of `Alt(q)`. -/
@@ -182,7 +182,7 @@ theorem rcR_piT_pos {A : Subgroup (Perm Ω)} (g : S.G) (hg : g.1 ∈ A) :
   classical
   have hex : ∃ g' : S.G, g'.1 ∈ A ∧ rcRPos e g' = rcRPos e g := ⟨g, hg, rfl⟩
   unfold rcRPiT
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have := hex.choose_spec.2
   have heq : hex.choose = g := Subtype.ext ((toFin e).injective this)
   rw [heq]

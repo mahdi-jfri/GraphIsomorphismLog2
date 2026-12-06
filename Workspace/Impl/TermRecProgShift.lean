@@ -52,14 +52,14 @@ theorem tmRi_piece_eq {H : Subgroup G} {S T : Multiset Ω} {x y : Ω} {τ : G} (
 theorem tmRi_piece_empty {H : Subgroup G} {S T : Multiset Ω} {x y : Ω}
     (hno : ∀ g ∈ H, x ↼ g ≠ y) : tmRiPart H S T x y = ∅ := by
   ext h
-  simp only [tmRiPart, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+  simp only [tmRiPart, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
   intro hh
   exact hno _ (H.inv_mem hh.1)
 
 theorem tmRi_union_eq {H : Subgroup G} {S T : Multiset Ω} {x : Ω} (hx : x ∈ T) :
     {h | ∃ y ∈ S, h ∈ tmRiPart H S T x y} = Iso H S T := by
   ext h
-  simp only [tmRiPart, Set.mem_setOf_eq]
+  simp only [tmRiPart, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨y, -, hh, -⟩
     exact hh

@@ -51,7 +51,7 @@ theorem chain_split {cutoff w : ℕ} (hcutoff : 5 ≤ cutoff) {v : I → D}
         · subst j
           change MarkedChain cutoff (v i) (c.component i).range
             (weights i + if i = i then k else 0)
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           exact .mark hk si (hs i)
         · have hwj : weights' j = weights j := by simp [weights', hj]
           rw [hwj]

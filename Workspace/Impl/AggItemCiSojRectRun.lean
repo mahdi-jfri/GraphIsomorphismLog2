@@ -73,11 +73,11 @@ theorem itcs_rect_run (I : Iface) {Pg : Program} {Funs₀ : Funs} {A : itcsRectI
   have hd : Disjoint W R := Finset.disjoint_map _ |>.2 cert.disjoint
   have goodg (hg : g≠0) : guard := by
     by_contra hn
-    simp only [g,if_neg hn] at hg
+    simp only [g,ite_eq_right hn] at hg
     exact hg rfl
   have badg (hg : g=0) : ¬guard := by
     intro hh
-    simp only [g,if_pos hh] at hg
+    simp only [g,ite_eq_left hh] at hg
     exact Nat.one_ne_zero hg
   have cols := ho
   obtain ⟨_,_,_,colX,colY⟩ := cols
@@ -88,7 +88,7 @@ theorem itcs_rect_run (I : Iface) {Pg : Program} {Funs₀ : Funs} {A : itcsRectI
   have targetCall := itcs_side_table hA.sides hA.sideB Y y₀ _ _ colY palette.1 palette.2.1 hq2
   have guardCall := itcs_cert_guard_prog hA X Y x₀ y₀ hx cert hX hq16
   have alignCall (hg : g≠0) : FunDet Pg A.align (.list [side,target]) av (itcsAlignC (100*(2*W₀+4)^2)) := by
-    simpa only [av,dif_pos (goodg hg)] using itcs_cert_align_prog hA X Y x₀ y₀ hx cert (goodg hg) hq
+    simpa only [av,dite_eq_left (goodg hg)] using itcs_cert_align_prog hA X Y x₀ y₀ hx cert (goodg hg) hq
   have fixCall := itcs_side_fix_prog hA.part hA.fix hA.query.rng hA.fixMap hA.fixB hA.fixGen W R
   have markWCall := itcs_side_marker_left hA.markW hA.markWB W R hq1
   have markRCall := itcs_side_marker_right hA.markR hA.markRB W R hd hq1
@@ -115,7 +115,7 @@ theorem itcs_rect_run (I : Iface) {Pg : Program} {Funs₀ : Funs} {A : itcsRectI
     have hask' : FunDet Pg A.query.ask (.list [K.sv,.nat L.q,rcCertIn X x₀,rcCertIn Y y₀,
         .nat (certVals X (X.idx hx) cert).2.2,av,fv,rcRepVal e (rf W R hc) hs,
         natList (List.range L.q),side]) (itcsAskV (QF.query 1) QF.payload (.list QF.pending)) ((itcsGrow pf Bc Br hBc hBr)^[65] (W₀+100)) := by
-      simpa only [av,fv,QF,W₀,side,itcsFrameOf,dif_pos hg',it_range_one] using hask
+      simpa only [av,fv,QF,W₀,side,itcsFrameOf,dite_eq_left hg',it_range_one] using hask
     exact FunAll.mono hask' fun w cost ⟨he,hcost⟩ => by rw [he]; exact ⟨post,hcost⟩
   have skip (hg : g=0) : P (itcsResV (.list [])) :=
     itcs_cert_skip_post I pf hBc hBr e c K b X Y x₀ y₀ E rf hKeep hE hx hp hb hcert cert hcf (badg hg)

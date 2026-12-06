@@ -89,7 +89,7 @@ theorem decTot_one {ℓ : Fin n → ℕ} {r R : ℕ} {X : SimpleGraph (Fin n)}
     {fX : Fin n → List (Fin n)} {par : Fin n → Fin n × Fin D} (hX : HasLevels X ℓ R)
     (hr : r + 1 ≤ R) (fXok : FwdOK ℓ X fX) (hDX : ∀ u, (fX u).length ≤ D)
     (hpar : ParOK ℓ r fX par) (z : Fin D) : decTot hX hr fXok hDX hpar z 1 = 1 := by
-  rw [decTot, dif_pos (one_mem _)]
+  rw [decTot, dite_eq_left (one_mem _)]
   exact map_one (decHom hX hr fXok hDX hpar z)
 
 theorem decTot_apply {ℓ : Fin n → ℕ} {r R : ℕ} {X : SimpleGraph (Fin n)}
@@ -98,7 +98,7 @@ theorem decTot_apply {ℓ : Fin n → ℕ} {r R : ℕ} {X : SimpleGraph (Fin n)}
     (hpar : ParOK ℓ r fX par) (z : Fin D) {f : Perm (Fin n × Fin D)}
     (hf : f ∈ querySub D ℓ r X fX) (u : Fin n) :
     decTot hX hr fXok hDX hpar z f u = decMap ℓ r fX par z f u := by
-  rw [decTot, dif_pos hf]
+  rw [decTot, dite_eq_left hf]
   exact (query_dec (z := z) hX hX hr fXok fXok hDX hDX hpar one_mem_ball_self hf).choose_spec.2 u
 
 theorem image_refl_eq {k : ℕ} {A S : Set (Perm (Fin k))}
@@ -300,7 +300,7 @@ theorem step_spec {P : Program} {a fd j S : ℕ} (h : Membership) (hP : P.HasAt 
   refine FunAll.intro hfS (EvalAll.ite c0' (fun vc cc h => ⟨2, h.1⟩) fun x cc hx => ?_)
   obtain ⟨hx2, hcc⟩ := hx
   obtain rfl : x = 2 := by injection hx2
-  rw [if_neg (by norm_num : (2 : ℕ) ≠ 0)]
+  rw [ite_eq_right (by norm_num : (2 : ℕ) ≠ 0)]
   refine EvalAll.letE cP' fun v ca hv => ?_
   obtain ⟨rfl, hca⟩ := hv
   have v1 : ∀ tl, Lv P (A :: PV :: tl) T (.var 1) PV 1 := fun tl => Lv.var rfl (by omega)

@@ -217,13 +217,13 @@ theorem tmStep_det {P : Program} {stp ak : ℕ} (hstp : P.funs[stp]? = some (tmS
       by_cases h1 : j < T4 + 1
       · have : aN' = aN ++ [u] := by simp [aN', tmAbsN, h0, h1]
         rw [this]
-        rw [if_pos h1] at dlt5
+        rw [ite_eq_left h1] at dlt5
         have := wt_list_snoc_le aN u
         exact (Det.ite_zero deq (Det.ite_pos dlt5 one_ne_zero (Det.snoc dget2 du5))).mono
           (by omega)
       · have : aN' = aN := by simp [aN', tmAbsN, h0, h1]
         rw [this]
-        rw [if_neg h1] at dlt5
+        rw [ite_eq_right h1] at dlt5
         exact (Det.ite_zero deq (Det.ite_zero dlt5 dget2)).mono (by omega)
   set E6 := E5 ++ [Val.list aN']
   -- the coset answers
@@ -300,7 +300,7 @@ theorem tmStep_det {P : Program} {stp ak : ℕ} (hstp : P.funs[stp]? = some (tmS
       have dout := Det.mk4 (Det.nat 1) (Det.nat 0) dcall dk8
       have hv : tmStepOut askVal ctx q j aN aH u = .list [.nat 1, .nat 0,
           askVal 3 (j / (2 * q)) (j % (2 * q)), kst'] := by
-        simp only [tmStepOut, ← hT4, if_pos h1]; rfl
+        simp only [tmStepOut, ← hT4, ite_eq_left h1]; rfl
       rw [hv]
       refine (Det.ite_pos dlt one_ne_zero dout).mono ?_
       have hw := haskw 3 _ _ (by omega) ha hb
@@ -326,7 +326,7 @@ theorem tmStep_det {P : Program} {stp ak : ℕ} (hstp : P.funs[stp]? = some (tmS
         have dout := Det.mk4 (Det.nat 1) (Det.nat 0) dcall dk8
         have hv : tmStepOut askVal ctx q j aN aH u = .list [.nat 1, .nat 0,
             askVal 4 ((j - T4) / q) (q + (j - T4) % q), kst'] := by
-          simp only [tmStepOut, ← hT4, if_neg h1, if_pos h2']; rfl
+          simp only [tmStepOut, ← hT4, ite_eq_right h1, ite_eq_left h2']; rfl
         rw [hv]
         refine (Det.ite_zero dlt (Det.ite_pos dlt2 one_ne_zero dout)).mono ?_
         have hw := haskw 4 _ _ (by omega) ha hb
@@ -347,7 +347,7 @@ theorem tmStep_det {P : Program} {stp ak : ℕ} (hstp : P.funs[stp]? = some (tmS
           (Det.var' (P := P) (env := E8) (i := 7) (v := .list aH') rfl))
         have hv : tmStepOut askVal ctx q j aN aH u =
             .list [.nat 0, .list [.list aN', .list aH']] := by
-          simp only [tmStepOut, ← hT4, if_neg h1, if_neg h3]; rfl
+          simp only [tmStepOut, ← hT4, ite_eq_right h1, ite_eq_right h3]; rfl
         rw [hv]
         refine (Det.ite_zero dlt (Det.ite_zero dlt2 dout)).mono ?_
         have := wt_list2_le (.list aN') (.list aH')

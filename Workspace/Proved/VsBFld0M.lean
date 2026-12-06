@@ -167,9 +167,9 @@ theorem vsB0_tau {Lb : List (List (List ℕ))}
       *ᵥ vsWV I.p (vsQD s) a) Lb.length]
     have hl : (Lb.map fun M => vsFRowMul I.p a M (vsWZ (vsQD s))).length = Lb.length := List.length_map _
     refine Fintype.sum_equiv (finCongr hl.symm) _ _ fun k => ?_
-    simp only [finCongr_apply, Fin.coe_cast, smul_mulVec, vsF_apply]
+    simp only [finCongr_apply, Fin.val_cast, smul_mulVec, vsF_apply]
     congr 1
-    simp only [Fin.getElem_fin, Fin.coe_cast, List.getElem_map]
+    simp only [Fin.getElem_fin, Fin.val_cast, List.getElem_map]
     rw [List.getD_eq_getElem _ _ k.2,
       vsWV_img (hsq _ (List.getElem_mem k.2)).2 (fun r hr => ((hsq _ (List.getElem_mem k.2)).1 r hr).2.le),
       vsWLin, Matrix.toLin'_apply]

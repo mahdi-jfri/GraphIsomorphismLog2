@@ -224,7 +224,7 @@ theorem gs_general_spec (I : Iface) (hmb : MinimalBlocks) (hO : GroupOrder)
   simp only [Run.node] at hWn
   rw [hk] at hWn
   have hown' : ((gsOwn hmb hO hC hp hm Cn k v.wt : ℕ) : ℝ) ≤ I.own .cont rn v := by
-    simp only [Iface.own, reduceCtorEq, if_false]
+    simp only [Iface.own, reduceCtorEq, ite_false]
     exact (Nat.cast_le.mpr hown).trans (hWn.trans (le_max_right _ _))
   have key : c1 + (c2 + (c3 + (ca + brCost hp hm Cn k Wa B (caseR w) + u.wt + 1) + u.wt + 1) +
       u.wt + 1) + u.wt + 1 ≤ gsOwn hmb hO hC hp hm Cn k v.wt := by

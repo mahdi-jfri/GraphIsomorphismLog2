@@ -34,13 +34,13 @@ theorem spliceAt_succ (L M : List Val) {t i : ℕ} (hi : i < L.length) :
     spliceAt L M t (i + 1) =
       if i = t then spliceAt L M t i ++ M else spliceAt L M t i ++ [L[i]] := by
   rcases lt_trichotomy i t with h | rfl | h
-  · simp only [spliceAt, if_pos (show i + 1 ≤ t by omega), if_pos (show i ≤ t by omega),
-      if_neg (show i ≠ t by omega)]
+  · simp only [spliceAt, ite_eq_left (show i + 1 ≤ t by omega), ite_eq_left (show i ≤ t by omega),
+      ite_eq_right (show i ≠ t by omega)]
     rw [List.take_add_one, List.getElem?_eq_getElem hi]
     rfl
   · simp [spliceAt]
-  · simp only [spliceAt, if_neg (show ¬ i + 1 ≤ t by omega), if_neg (show ¬ i ≤ t by omega),
-      if_neg (show i ≠ t by omega)]
+  · simp only [spliceAt, ite_eq_right (show ¬ i + 1 ≤ t by omega), ite_eq_right (show ¬ i ≤ t by omega),
+      ite_eq_right (show i ≠ t by omega)]
     rw [show i + 1 - t - 1 = (i - t - 1) + 1 by omega, List.take_add_one, List.append_assoc]
     rw [List.getElem?_drop, show t + 1 + (i - t - 1) = i by omega, List.getElem?_eq_getElem hi]
     simp
@@ -48,7 +48,7 @@ theorem spliceAt_succ (L M : List Val) {t i : ℕ} (hi : i < L.length) :
 theorem spliceAt_length (L M : List Val) {t : ℕ} (ht : t < L.length) :
     spliceAt L M t L.length = L.take t ++ M ++ L.drop (t + 1) := by
   unfold spliceAt
-  rw [if_neg (by omega), List.take_of_length_le (l := L.drop (t + 1)) (by simp; omega)]
+  rw [ite_eq_right (by omega), List.take_of_length_le (l := L.drop (t + 1)) (by simp; omega)]
 
 theorem sum_wt_spliceAt_le (L M : List Val) (t i : ℕ) :
     ((spliceAt L M t i).map Val.wt).sum ≤ (L.map Val.wt).sum + (M.map Val.wt).sum := by
@@ -131,13 +131,13 @@ theorem splice_spec {P : Program} {b bapp : ℕ} (hb : P.HasAt b (spliceFuns b b
     have h2 := hacc (i + 1)
     rw [spliceAt_succ L M hi] at h2
     by_cases hit : i = t
-    · rw [if_pos hit] at h2
+    · rw [ite_eq_left hit] at h2
       have dM := Det.get' dA (Det.nat 2) (v := .list M) rfl
       have dapp := Det.call (Det.mk2 dC dM) ((append_spec happ (spliceAt L M t i) M).mono
         fun w c h => by obtain ⟨rfl, h2⟩ := h; exact ⟨rfl, h2⟩)
       have d := Det.ite_pos (e := .snoc (arg 2) (.get (.get (arg 0) (.nat 0)) (arg 1))) dc
         (by simp [hit]) dapp
-      refine d.post fun c hc => ⟨by beta_reduce; rw [spliceAt_succ L M hi, if_pos hit], ?_⟩
+      refine d.post fun c hc => ⟨by beta_reduce; rw [spliceAt_succ L M hi, ite_eq_left hit], ?_⟩
       beta_reduce
       have w2 := wt_list2_le (Val.list (spliceAt L M t i)) (Val.list M)
       have m1 : loopModK * (M.length + 1) * ((Val.list [Val.list (spliceAt L M t i),
@@ -147,14 +147,14 @@ theorem splice_spec {P : Program} {b bapp : ℕ} (hb : P.HasAt b (spliceFuns b b
       have hif : (if i = t then 1 else 0) ≤ 1 := by split_ifs <;> omega
       have := wt_nat_le (if i = t then 1 else 0)
       omega
-    · rw [if_neg hit] at h2
+    · rw [ite_eq_right hit] at h2
       have dL := Det.get' dA (Det.nat 0) (v := .list L) rfl
       have dE := Det.get' dL dI (v := L[i]) (by simp [List.getElem?_eq_getElem hi])
       have ds := Det.snoc dC dE
       have hc0 : (if i = t then 1 else 0) = 0 := by simp [hit]
       rw [hc0] at dc
       have d := Det.ite_zero (t := .call bapp (mk2 (arg 2) (.get (arg 0) (.nat 2)))) dc ds
-      refine d.post fun c hc => ⟨by beta_reduce; rw [spliceAt_succ L M hi, if_neg hit], ?_⟩
+      refine d.post fun c hc => ⟨by beta_reduce; rw [spliceAt_succ L M hi, ite_eq_right hit], ?_⟩
       beta_reduce
       have wE : L[i].wt < (Val.list L).wt := wt_getElem_lt L i hi
       have := wt_nat_le 0

@@ -78,7 +78,7 @@ theorem sec_local_groups_phiT (G : Subgroup (Perm Ω)) (π : G →* alternatingG
     (phiT G π T).ker.map (Pgrp G π T).subtype = Jgrp G π T ∧
     (Pgrp G π T).relIndex (Qgrp G π T) = 2 :=
   ⟨phiT_surjective hπ, phiT_ker,
-    index_P_in_Q hπ (by omega) (by rw [Finset.card_univ_diff]; exact hmk)⟩
+    index_P_in_Q hπ (by omega) (by rw [Finset.card_univ_sdiff]; exact hmk)⟩
 
 omit [Fintype Ω] [DecidableEq Ω] in
 /-- **Proposition A.1**, mathematical content. The proof computes `ker π`, lifts

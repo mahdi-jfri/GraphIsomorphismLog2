@@ -431,22 +431,22 @@ variable {C' : Type} (S : State Ω C) (G' : Subgroup (Perm Ω)) (hG' : G' ≤ S.
 
 theorem restrict_rows_of (hc : CarrierOK G' S.dom S.rows hier') :
     (S.restrict G' hG' x' y' hier').rows = S.rows := by
-  simp only [restrict, hc, if_true]
+  simp only [restrict, hc, ite_true]
 
 theorem restrict_floor_of (hc : CarrierOK G' S.dom S.rows hier') :
     (S.restrict G' hG' x' y' hier').floor = S.floor := by
-  simp only [restrict, hc, if_true]
+  simp only [restrict, hc, ite_true]
 
 theorem restrict_h_of (hc : CarrierOK G' S.dom S.rows hier') :
     (S.restrict G' hG' x' y' hier').h = S.h := by
-  simp only [restrict, hc, if_true]
+  simp only [restrict, hc, ite_true]
 
 /-- A row record of the child is the parent's. -/
 theorem restrict_rows_eq {R : RowRecord Ω} (h : (S.restrict G' hG' x' y' hier').rows = some R) :
     S.rows = some R := by
   by_cases hc : CarrierOK G' S.dom S.rows hier'
   · rwa [restrict_rows_of S G' hG' x' y' hier' hc] at h
-  · simp only [restrict, hc, if_false] at h
+  · simp only [restrict, hc, ite_false] at h
     exact absurd h (by simp)
 
 end Restrict

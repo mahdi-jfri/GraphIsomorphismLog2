@@ -73,11 +73,11 @@ theorem palfy_perfect_bot {G : Type*} [Group G] (M : Subgroup G) [Group.IsSolvab
   have htop : ⁅(⊤ : Subgroup M), (⊤ : Subgroup M)⁆ = ⊤ := by
     apply Subgroup.map_injective M.subtype_injective
     rw [Subgroup.map_commutator, ← MonoidHom.range_eq_map, Subgroup.range_subtype, h]
-  have hall : ∀ n, derivedSeries M n = ⊤ := by
+  have hall : ∀ n, Subgroup.derivedSeries M n = ⊤ := by
     intro n
     induction n with
     | zero => rfl
-    | succ n ih => rw [derivedSeries_succ, ih, htop]
+    | succ n ih => rw [Subgroup.derivedSeries_succ, ih, htop]
   obtain ⟨n, hn⟩ := Group.IsSolvable.solvable (G := M)
   rw [hall n] at hn
   rw [eq_bot_iff]
@@ -113,7 +113,7 @@ theorem palfy_cent_scalar [Finite V] {H N : Subgroup (Module.End K V)ˣ} [Group.
   have hMcomN : ∀ m ∈ M, ∀ n ∈ N, m * n = n * m := by
     intro m hm n hn
     exact (Subgroup.mem_centralizer_iff.mp (Subgroup.mem_inf.mp (hMC hm)).2 n hn).symm
-  haveI : Group.IsSolvable M := solvable_of_solvable_injective (Subgroup.inclusion_injective hMH.1)
+  have : Group.IsSolvable M := Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective hMH.1)
   -- (a) commutators of `M` are scalar
   have hMcomm : ∀ x ∈ M, ∀ y ∈ M,
       palfySc ((y * x * y⁻¹ * x⁻¹ : (Module.End K V)ˣ) : Module.End K V) := by

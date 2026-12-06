@@ -61,7 +61,7 @@ def orbitN (N : Subgroup G) (z : Ω) : Set Ω := {w | ∃ n ∈ N, z ↼ n = w}
 theorem orbitN_kernel {N : Subgroup G} {z : Ω} {n : G} (hn : n ∈ N) :
     orbitN N (z ↼ n) = orbitN N z := by
   ext w
-  simp only [orbitN, Set.mem_setOf_eq]
+  simp only [orbitN, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨n', hn', rfl⟩
     exact ⟨n * n', N.mul_mem hn hn', by rw [act_act]⟩
@@ -72,7 +72,7 @@ theorem orbitN_kernel {N : Subgroup G} {z : Ω} {n : G} (hn : n ∈ N) :
 theorem orbitN_act {H N : Subgroup G} (hn : Normalizes H N) {h : G} (hh : h ∈ H) (z : Ω) :
     orbitN N z ↼ h = orbitN N (z ↼ h) := by
   ext w
-  simp only [set_act_def, Set.mem_image, orbitN, Set.mem_setOf_eq]
+  simp only [set_act_def, Set.mem_image, orbitN, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨_, ⟨n, hnN, rfl⟩, rfl⟩
     refine ⟨h⁻¹ * n * h, hn.inv hh hnN, ?_⟩
@@ -126,7 +126,7 @@ theorem rowAct_eq_iff {d : Fin m → P} {π : Equiv.Perm (Fin m)} {x y : Fin m �
 theorem rowAct_mul (d μ : Fin m → P) (π : Equiv.Perm (Fin m)) (x : Fin m → Ω) :
     rowAct (d * μ) π x = rowAct μ π (rowAct d 1 x) := by
   funext j
-  simp [rowAct, act_act, Equiv.Perm.one_symm]
+  simp [rowAct, act_act, ← Equiv.Perm.inv_def, inv_one]
 
 variable (N : Subgroup P) {A : Type*} [CommGroup A] (φ : N →* A)
 
@@ -136,17 +136,17 @@ noncomputable def phiT (g : P) : A := if hg : g ∈ N then φ ⟨g, hg⟩ else 1
 variable {N φ}
 
 theorem phiT_one : phiT N φ 1 = 1 := by
-  simp only [phiT, dif_pos N.one_mem]
+  simp only [phiT, dite_eq_left N.one_mem]
   exact map_one φ
 
 theorem phiT_mul {g h : P} (hg : g ∈ N) (hh : h ∈ N) :
     phiT N φ (g * h) = phiT N φ g * phiT N φ h := by
-  simp only [phiT, dif_pos hg, dif_pos hh, dif_pos (N.mul_mem hg hh)]
+  simp only [phiT, dite_eq_left hg, dite_eq_left hh, dite_eq_left (N.mul_mem hg hh)]
   rw [← map_mul]
   rfl
 
 theorem phiT_inv {g : P} (hg : g ∈ N) : phiT N φ g⁻¹ = (phiT N φ g)⁻¹ := by
-  simp only [phiT, dif_pos hg, dif_pos (N.inv_mem hg)]
+  simp only [phiT, dite_eq_left hg, dite_eq_left (N.inv_mem hg)]
   rw [← map_inv]
   rfl
 
@@ -296,17 +296,17 @@ theorem labelOK_swap {x y : Fin m → Ω} {π : Equiv.Perm (Fin m)} {i j : Fin m
     simp only [e]
     by_cases hki : k = i
     · subst hki
-      rw [if_pos rfl, hcij, Equiv.swap_apply_left]
+      rw [ite_eq_left rfl, hcij, Equiv.swap_apply_left]
     · by_cases hkj : k = j
       · subst hkj
-        rw [if_neg hki, if_pos rfl, hji, Equiv.swap_apply_right]
-      · rw [if_neg hki, if_neg hkj, act_one, Equiv.swap_apply_of_ne_of_ne hki hkj]
+        rw [ite_eq_right hki, ite_eq_left rfl, hji, Equiv.swap_apply_right]
+      · rw [ite_eq_right hki, ite_eq_right hkj, act_one, Equiv.swap_apply_of_ne_of_ne hki hkj]
   · have he1 : ∏ k, phiT N φ (e k) = 1 := by
       rw [Finset.prod_eq_mul i j hij]
-      · simp only [e, if_neg hij.symm, ↓reduceIte]
+      · simp only [e, ite_eq_right hij.symm, ↓reduceIte]
         rw [phiT_inv hc, mul_inv_cancel]
       · intro k _ hk
-        simp only [e, if_neg hk.1, if_neg hk.2, phiT_one]
+        simp only [e, ite_eq_right hk.1, ite_eq_right hk.2, phiT_one]
       · intro h; exact absurd (Finset.mem_univ i) h
       · intro h; exact absurd (Finset.mem_univ j) h
     have hprod : ∏ k, phiT N φ (e k * n (Equiv.swap i j k)) = ∏ k, phiT N φ (n k) := by
@@ -376,7 +376,7 @@ theorem types_lift (hn : Normalizes H N) (hk : ∀ h ∈ H, ∀ i, h⁻¹ * k h 
     (hh : h ∈ H) (x : Fin m → Ω) : types N (rowAct (k h) 1 x) = types N x ↼ h := by
   rw [types, types, multiset_act_def, Multiset.map_map]
   refine Multiset.map_congr rfl fun i _ => ?_
-  simp only [rowAct, Function.comp, Equiv.Perm.one_symm, Equiv.Perm.one_apply]
+  simp only [rowAct, Function.comp, ← Equiv.Perm.inv_def, inv_one, Equiv.Perm.one_apply]
   rw [show k h i = h * (h⁻¹ * k h i) by group, ← act_act, orbitN_kernel (hk h hh i),
     orbitN_act hn hh]
 
@@ -387,7 +387,7 @@ theorem terminalTransport_eq [Finite P] (hNH : N ≤ H) (hn : Normalizes H N)
     (hk : ∀ h ∈ H, ∀ i, h⁻¹ * k h i ∈ N) (x y : Fin m → Ω) :
     terminalTransport H N φ k x y = isoG H N φ k x y := by
   ext ⟨d, π⟩
-  simp only [terminalTransport, isoG, InG, Set.mem_setOf_eq]
+  simp only [terminalTransport, isoG, InG, Set.mem_ofPred_eq]
   rw [radicalTransport_set hNH hn (fixes_types N x) (fixes_types N y)]
   constructor
   · rintro ⟨h, ⟨hh, -⟩, μ, hJ, rfl, hxy⟩

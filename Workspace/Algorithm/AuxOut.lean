@@ -284,11 +284,11 @@ theorem exists_src_good (hK : JointFn)
     have hne : (domSet H).Nonempty := by
       unfold aggCase at hcase
       by_contra h
-      rw [if_neg h] at hcase
+      rw [ite_eq_right h] at hcase
       split_ifs at hcase
     have hng : ¬ GiantOn H (domSet H) := by
       unfold aggCase at hcase
-      rw [if_pos hne] at hcase
+      rw [ite_eq_left hne] at hcase
       split_ifs at hcase with h
       exact h
     obtain ⟨t, ht⟩ := exists_orbitalOut_good (β := β) hq hℓ8 hne hng
@@ -300,7 +300,7 @@ theorem exists_src_good (hK : JointFn)
     have hdom : domSet H = ∅ := by
       unfold aggCase at hcase
       by_contra hne
-      rw [if_pos (Finset.nonempty_iff_ne_empty.2 hne)] at hcase
+      rw [ite_eq_left (Finset.nonempty_iff_ne_empty.2 hne)] at hcase
       split_ifs at hcase
     obtain ⟨hconf, hcoh⟩ := rcol_coherent S πd κ hK nm (dstr S S.x) (dstr S S.y)
     -- the class numbering separates the classes (`hnm`), as the twin bound needs

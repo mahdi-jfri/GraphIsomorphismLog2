@@ -288,7 +288,7 @@ theorem giantSel_spec (I : Iface) (Pg : Program) (hpre : GI.Cited.Preimage) {b j
   rw [hk, ← hWdef] at hW'
   have hsel : ∀ x : ℕ, (x : ℝ) ≤ giantSelCost hpre W k S.N → (x : ℝ) ≤ I.selB .giant S A := by
     intro x hx
-    simp only [Iface.selB, reduceCtorEq, if_false]
+    simp only [Iface.selB, reduceCtorEq, ite_false]
     exact hx.trans (hW'.trans (le_max_right _ _))
   have hT : A.wt + k + S.N + 2 ≤ W + 2 * k + S.N + 4 := by omega
   have hT16 : (A.wt + k + S.N + 2) ^ 5 ≤ (W + 2 * k + S.N + 4) ^ 16 :=
@@ -306,7 +306,7 @@ theorem giantSel_spec (I : Iface) (Pg : Program) (hpre : GI.Cited.Preimage) {b j
   by_cases hb0 : bad = 0
   · -- run the natural-map test
     subst hb0
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     obtain ⟨hh, hlt, hrows⟩ := hbad.mp rfl
     have hq := hqk hh
     have hcall := EvalAll.call_funAll (P := Pg) (env := [A, .nat 0]) (f := b + 1)
@@ -332,7 +332,7 @@ theorem giantSel_spec (I : Iface) (Pg : Program) (hpre : GI.Cited.Preimage) {b j
     have htw := wt_nat_le t
     by_cases ht0 : t = 0
     · subst ht0
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       refine (Det.nat (P := Pg) (env := [A, .nat 0]) 0).post fun c0 hc0 => ?_
       refine ⟨0, by simp [Iface.giantCases], rfl, ?_, hsel _ ?_⟩
       · exact ⟨sv, lv, L, rfl, hlab, hrow.mpr ⟨⟨hh, hlt, hrows⟩, ht.mp rfl⟩⟩
@@ -342,7 +342,7 @@ theorem giantSel_spec (I : Iface) (Pg : Program) (hpre : GI.Cited.Preimage) {b j
           simp only [natCostK, badK] at hT0' hbadc hcy hca ⊢
           omega
         exact_mod_cast hnat
-    · rw [if_neg ht0]
+    · rw [ite_eq_right ht0]
       refine (Det.nat (P := Pg) (env := [A, .nat 0]) 1).post fun c0 hc0 => ?_
       refine ⟨1, by simp [Iface.giantCases], rfl, ?_, hsel _ ?_⟩
       · exact ⟨sv, lv, L, rfl, hlab, fun hR => ht0 (ht.mpr (hrow.mp hR).2)⟩
@@ -353,7 +353,7 @@ theorem giantSel_spec (I : Iface) (Pg : Program) (hpre : GI.Cited.Preimage) {b j
           omega
         exact_mod_cast hnat
   · -- one of the three tests fails: aggregation
-    rw [if_neg hb0]
+    rw [ite_eq_right hb0]
     refine (Det.nat (P := Pg) (env := [A, .nat bad]) 1).post fun c0 hc0 => ?_
     refine ⟨1, by simp [Iface.giantCases], rfl, ?_, hsel _ ?_⟩
     · exact ⟨sv, lv, L, rfl, hlab, fun hR => hb0 (hbad.mpr (hrow.mp hR).1)⟩

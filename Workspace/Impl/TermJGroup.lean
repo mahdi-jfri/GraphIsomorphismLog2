@@ -111,7 +111,7 @@ theorem tmJ_blockwise {y : Fin L.q → Perm I.B} (hy : cleanRowPerm I.e y ∈ S.
   rw [QuotientGroup.eq_one_iff] at htot
   let μN : Fin L.q → I.Nb := fun i => ⟨y i, hμN i⟩
   have hphi : ∀ i, phiT I.Nb I.φ (y i) = I.φ (μN i) := fun i => by
-    simp only [phiT, dif_pos (hμN i)]; rfl
+    simp only [phiT, dite_eq_left (hμN i)]; rfl
   simp_rw [hphi]
   rw [← Finset.prod_map_toList, show (fun x => I.φ (μN x)) = ⇑I.φ ∘ μN from rfl, ← List.map_map,
     ← map_list_prod, I.φ_ker]

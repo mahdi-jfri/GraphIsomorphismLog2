@@ -113,8 +113,8 @@ theorem vsBWalk_spec [NeZero p] {P : Program} {b g : ℕ} (h : P.HasAt b (vsBWal
         else vsQE p d E (vsBWalk i q X ^ i * vsBWalk i q X)) = vsQE p d E (vsBWalk (i + 1) q X) := by
       rw [vsBWalk_succ, ← pow_succ]
       by_cases hd : q ∣ i + 1
-      · rw [if_pos (Nat.mod_eq_zero_of_dvd hd), if_pos hd]
-      · rw [if_neg (fun h0 => hd (Nat.dvd_of_mod_eq_zero h0)), if_neg hd]
+      · rw [ite_eq_left (Nat.mod_eq_zero_of_dvd hd), ite_eq_left hd]
+      · rw [ite_eq_right (fun h0 => hd (Nat.dvd_of_mod_eq_zero h0)), ite_eq_right hd]
     rw [hv] at dall
     refine dall.post fun c hc => ⟨rfl, ?_⟩
     have wsa := wt_stepArg_le a i (vsQE p d E (vsBWalk i q X))

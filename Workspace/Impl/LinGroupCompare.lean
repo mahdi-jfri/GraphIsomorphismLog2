@@ -17,7 +17,7 @@ noncomputable def linPermRead (n : ℕ) (v : Val) : Equiv.Perm (Fin n) := by
 private theorem linPermRead_enc {n : ℕ} (x : Equiv.Perm (Fin n)) : linPermRead n (encPerm x) = x := by
   classical
   have hx : ∃ y : Equiv.Perm (Fin n), encPerm y = encPerm x := ⟨x, rfl⟩
-  simp only [linPermRead, dif_pos hx]
+  simp only [linPermRead, dite_eq_left hx]
   exact encPerm_injective hx.choose_spec
 
 def linGroupMemberF (j : ℕ) : Expr := .prim j (mk2 (arg 0) (arg 1))

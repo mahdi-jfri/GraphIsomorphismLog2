@@ -41,7 +41,7 @@ noncomputable def tmScr (j : ℕ) : Script (Set (Perm Ω)) :=
 theorem tmScr_zero (hq : 0 < L.q) : (tmWithOrder I).script = tmScr I 0 := by
   rw [tm_script_unrolled]
   have h : 0 < 4 * L.q ^ 2 := by positivity
-  simp only [tmScr, if_pos h, List.drop_zero, List.take_zero, List.map_nil]
+  simp only [tmScr, ite_eq_left h, List.drop_zero, List.take_zero, List.map_nil]
 
 theorem tm_take_succ {α : Type} (l : List α) (j : ℕ) (h : j < l.length) :
     l.take (j + 1) = l.take j ++ [l[j]] := by
@@ -58,12 +58,12 @@ theorem tmScr_test (j : ℕ) (hj : j < 4 * L.q ^ 2) :
         tmScr I (j + 1) := by
   have hl : j < (tmTests L.q).length := by rw [length_tmTests]; exact hj
   unfold tmScr
-  rw [if_pos hj, tm_drop_eq _ j hl, tmTabFrom_cons]
+  rw [ite_eq_left hj, tm_drop_eq _ j hl, tmTabFrom_cons]
   refine ⟨_, rfl, ?_⟩
   by_cases hj1 : j + 1 < 4 * L.q ^ 2
-  · rw [if_pos hj1, tm_take_succ _ j hl, List.map_append]
+  · rw [ite_eq_left hj1, tm_take_succ _ j hl, List.map_append]
     rfl
-  · rw [if_neg hj1]
+  · rw [ite_eq_right hj1]
     have he : j + 1 = (tmTests L.q).length := by rw [length_tmTests]; omega
     have hd : (tmTests L.q).drop (j + 1) = [] := by rw [he]; exact List.drop_length
     have ht : (tmTests L.q).take j ++ [(tmTests L.q)[j]] = tmTests L.q := by
@@ -86,16 +86,16 @@ theorem tmScr_coset (j : ℕ) (hj1 : 4 * L.q ^ 2 ≤ j) (hj : j < 5 * L.q ^ 2) :
         tmScr I (j + 1) := by
   have hl : j - 4 * L.q ^ 2 < (tmCosets L.q).length := by rw [length_tmCosets]; omega
   unfold tmScr
-  rw [if_neg (by omega), tm_drop_eq _ _ hl, tmTabFrom_cons]
+  rw [ite_eq_right (by omega), tm_drop_eq _ _ hl, tmTabFrom_cons]
   refine ⟨_, rfl, ?_⟩
-  rw [if_neg (by omega), show j + 1 - 4 * L.q ^ 2 = j - 4 * L.q ^ 2 + 1 by omega,
+  rw [ite_eq_right (by omega), show j + 1 - 4 * L.q ^ 2 = j - 4 * L.q ^ 2 + 1 by omega,
     tm_take_succ _ _ hl, List.map_append]
   rfl
 
 /-- **The end**: the answer of the state. -/
 theorem tmScr_done : tmScr I (5 * L.q ^ 2) = .done S.answer := by
   unfold tmScr
-  rw [if_neg (by omega), show 5 * L.q ^ 2 - 4 * L.q ^ 2 = (tmCosets L.q).length by
+  rw [ite_eq_right (by omega), show 5 * L.q ^ 2 - 4 * L.q ^ 2 = (tmCosets L.q).length by
     rw [length_tmCosets]; omega, List.drop_length, List.take_length, tmTabFrom_nil,
     tmUpd_exact _ _ _ mem_tmCosets, tm_assemble_exact]
 

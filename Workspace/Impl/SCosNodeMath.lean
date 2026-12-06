@@ -65,7 +65,7 @@ theorem scosNode_findIdx {Φ : Finset (Fin n)} (hne : Φ.Nonempty) :
   obtain ⟨b, hb⟩ := hne
   have hex : ∃ x ∈ scosNodeL Φ, decide (x = 1) = true := by
     refine ⟨1, List.mem_map.mpr ⟨Fin.castAdd n b, List.mem_finRange _, ?_⟩, by simp⟩
-    rw [scosNode_indF, if_pos (mem_scosPhiF.mpr ⟨b, hb, rfl⟩)]
+    rw [scosNode_indF, ite_eq_left (mem_scosPhiF.mpr ⟨b, hb, rfl⟩)]
   have hlt := List.findIdx_lt_length_of_exists hex
   have hget := List.findIdx_getElem (w := hlt)
   rw [length_scosNodeL] at hlt
@@ -176,8 +176,8 @@ theorem scosNode_orbitInd {𝒢 : Subgroup (ScosPair n)} {Φ : Finset (Fin n)}
     · rintro ⟨g, hg, rfl⟩
       exact ⟨g.1 a₀, (mem_scosNodeO_of_inv hinv ha).mpr ⟨g, hg, rfl⟩, rfl⟩
   by_cases h : lab i = lab (Fin.castAdd n a₀)
-  · rw [if_pos h, if_pos (this.mpr h)]
-  · rw [if_neg h, if_neg (fun h' => h (this.mp h'))]
+  · rw [ite_eq_left h, ite_eq_left (this.mpr h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (this.mp h'))]
 
 /-- The entrywise difference of two indicators. -/
 theorem scosNode_sub {Φ O : Finset (Fin n)} (hO : O ⊆ Φ) (i : Fin (n + n)) :
@@ -200,16 +200,16 @@ theorem scosNode_sub {Φ O : Finset (Fin n)} (hO : O ⊆ Φ) (i : Fin (n + n)) :
     rintro ⟨b, hb, rfl⟩
     exact ⟨b, hO hb, rfl⟩
   by_cases h2 : i ∈ scosPhiF O
-  · rw [if_pos (hsub h2), if_pos h2, if_neg (fun h => (hiff.mp h).2 h2)]
+  · rw [ite_eq_left (hsub h2), ite_eq_left h2, ite_eq_right (fun h => (hiff.mp h).2 h2)]
   · by_cases h1 : i ∈ scosPhiF Φ
-    · rw [if_pos h1, if_neg h2, if_pos (hiff.mpr ⟨h1, h2⟩)]
-    · rw [if_neg h1, if_neg h2, if_neg (fun h => h1 (hiff.mp h).1)]
+    · rw [ite_eq_left h1, ite_eq_right h2, ite_eq_left (hiff.mpr ⟨h1, h2⟩)]
+    · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right (fun h => h1 (hiff.mp h).1)]
 
 /-- A subgroup of a solvable group of permutations is solvable. -/
 theorem scosNode_solv {𝒢 K : Subgroup (ScosPair n)} (hK : K ≤ 𝒢)
     (h : IsSolvable (𝒢.map (MonoidHom.fst (Perm (Fin n)) (Perm (Fin n))))) :
     IsSolvable (K.map (MonoidHom.fst (Perm (Fin n)) (Perm (Fin n)))) := by
   haveI : Group.IsSolvable (𝒢.map (MonoidHom.fst (Perm (Fin n)) (Perm (Fin n)))) := h
-  exact solvable_of_solvable_injective (Subgroup.inclusion_injective (Subgroup.map_mono hK))
+  exact Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective (Subgroup.map_mono hK))
 
 end GI.Impl

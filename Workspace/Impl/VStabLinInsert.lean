@@ -426,7 +426,7 @@ theorem vsInsert_spec {P : Program} {b : ℕ} (h : P.HasAt b (vsInsertFuns b)) {
         hrl rfl hAw hk
       have hv : vsInsertVal p rows xt =
           .list [.nat 1, .list ((rows ++ [vsNewRow p y k]).map VsRow.val)] := by
-        simp only [vsInsertVal, hy, ← hkdef, if_pos hk]
+        simp only [vsInsertVal, hy, ← hkdef, ite_eq_left hk]
       have hev : BinOp.eval .lt k (List.map Val.nat y.1).length ≠ 0 := by
         simp [BinOp.eval, hk]
       rw [hv] at hout ⊢
@@ -437,7 +437,7 @@ theorem vsInsert_spec {P : Program} {b : ℕ} (h : P.HasAt b (vsInsertFuns b)) {
       simp only [List.length_map] at *
       omega
     · have hv : vsInsertVal p rows xt = .list [.nat 0, natList y.2] := by
-        simp only [vsInsertVal, hy, ← hkdef, if_neg hk]
+        simp only [vsInsertVal, hy, ← hkdef, ite_eq_right hk]
       have hev : BinOp.eval .lt k (List.map Val.nat y.1).length = 0 := by
         simp [BinOp.eval, hk]
       rw [hev] at dcnd

@@ -138,7 +138,7 @@ theorem foldl_max_01 (l : List ℕ) (a : ℕ) (ha : a ≤ 1) (hl : ∀ x ∈ l, 
     simp only [List.foldl_nil, List.not_mem_nil, or_false]
     by_cases h : a = 1
     · simp [h]
-    · rw [if_neg h]; omega
+    · rw [ite_eq_right h]; omega
   | cons x l ih =>
     have hx := hl x (by simp)
     rw [List.foldl_cons, ih (max a x) (by omega) fun y hy => hl y (by simp [hy])]
@@ -375,7 +375,7 @@ theorem split_spec {P : Program} {b : ℕ} (h : P.HasAt b (splitFuns b)) (e : Ω
     change rv = .list [] at hrv
     subst hrv
     have hc : S.ColsSplit D := fun R hR => by rw [hS] at hR; cases hR
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     have hl := Det.length harg0
     refine FunDet.intro hentry ((Det.ite_zero hl (Det.nat 1)).mono ?_)
     have := wt_nat_le 1
@@ -398,7 +398,7 @@ theorem split_spec {P : Program} {b : ℕ} (h : P.HasAt b (splitFuns b)) (e : Ω
       have hns : ¬ S.ColsSplit D := fun h' => by
         obtain ⟨c, hc', -⟩ := h' R hS
         rw [hc] at hc'; cases hc'
-      rw [if_neg hns]
+      rw [ite_eq_right hns]
       have hl := Det.length hcv
       refine FunDet.intro hentry ((Det.ite_pos hl0 (by simp)
         (Det.ite_zero hl (Det.nat 0))).mono ?_)
@@ -424,8 +424,8 @@ theorem split_spec {P : Program} {b : ℕ} (h : P.HasAt b (splitFuns b)) (e : Ω
       have hval : (if (∃ v ∈ D, ∃ w ∈ D, ¬ c.r v w) then 1 else 0) =
           (if S.ColsSplit D then 1 else 0 : ℕ) := by
         by_cases h' : S.ColsSplit D
-        · rw [if_pos h', if_pos (hiff.1 h')]
-        · rw [if_neg h', if_neg (fun h'' => h' (hiff.2 h''))]
+        · rw [ite_eq_left h', ite_eq_left (hiff.1 h')]
+        · rw [ite_eq_right h', ite_eq_right (fun h'' => h' (hiff.2 h''))]
       rw [hval] at hT
       have hl := Det.length hcv
       have hlv := Det.get' hcv (Det.nat 0) (v := encFun lab) rfl

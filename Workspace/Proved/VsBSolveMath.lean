@@ -85,12 +85,12 @@ theorem vsBSolve_found : vsBSolveIdx p vs u < (vsWKer p (vs ++ [u])).length := b
     rw [← Fin.sum_univ_eq_sum_range F m]
     have e2 : ∀ i : Fin m, F i = a i • vsWV p d vs[i] := by
       intro i
-      simp only [F, dif_pos i.2, Fin.eta]
+      simp only [F, dite_eq_left i.2, Fin.eta]
       rw [List.getD_eq_getElem _ _ (by simp; omega), List.getElem_append_left i.2]
       rfl
     simp only [e2, ha]
     have e3 : F m = -vsWV p d u := by
-      simp only [F, lt_irrefl, dif_neg (not_false), neg_one_smul]
+      simp only [F, lt_irrefl, dite_eq_right (not_false), neg_one_smul]
       rw [List.getD_eq_getElem _ _ (by simp [m]), List.getElem_append_right (le_refl _)]
       simp [m]
     rw [e3, add_neg_cancel]
@@ -98,7 +98,7 @@ theorem vsBSolve_found : vsBSolveIdx p vs u < (vsWKer p (vs ++ [u])).length := b
     rw [hker]; exact hx0
   have := hle hxK
   rw [LinearMap.mem_ker] at this
-  simp only [ℓ, LinearMap.proj_apply, x, lt_irrefl, dif_neg (not_false)] at this
+  simp only [ℓ, LinearMap.proj_apply, x, lt_irrefl, dite_eq_right (not_false)] at this
   exact one_ne_zero (neg_eq_zero.mp this)
 
 omit hp hvs hu hsp in

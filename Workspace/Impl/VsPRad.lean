@@ -205,7 +205,7 @@ theorem vsPRad_spec {P : Program} {f gmp ker fnd rp word pow : ℕ} {x : VsPDX}
       have dm := Det.mk2 (Det.nat (P := P) (env := E3) 1) dw
       have hV : vsPRadV I ws' cs rows Zp gs r =
           .list [.nat 1, encPerm (vsPW gs K[j])] := by
-        unfold vsPRadV; rw [dif_pos hlt]
+        unfold vsPRadV; rw [dite_eq_left hlt]
       rw [hV]
       refine dm.mono ?_
       have wKj : (natList K[j]).wt ≤ (Val.list (K.map natList)).wt :=
@@ -222,7 +222,7 @@ theorem vsPRad_spec {P : Program} {f gmp ker fnd rp word pow : ℕ} {x : VsPDX}
       have hge : ¬ j < K.length := by
         simp only [BinOp.eval, List.length_map] at hx; split_ifs at hx with h <;> omega
       have hV : vsPRadV I ws' cs rows Zp gs r = .list [.nat 0, encPerm (1 : Perm (Fin I.n))] := by
-        unfold vsPRadV; rw [dif_neg hge]
+        unfold vsPRadV; rw [dite_eq_right hge]
       rw [hV]
       refine (Det.mk2 (Det.nat (P := P) (env := E3) 0) g2).mono ?_
       have := wenc 1

@@ -189,14 +189,14 @@ theorem it_hvI_spec {P : Program} {f pre m : ℕ} (hf : P.funs[f]? = some (itHvI
   obtain ⟨hx, hcc⟩ := h
   cases hx
   by_cases h0 : tv = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     have hw1 := wt_list1_le (.nat 0)
     have hw0 := wt_nat_le 0
     refine ((Det.mk1 (Det.nat 0)).post fun c' hc' => ?_)
     refine ⟨Or.inl ⟨h0, rfl⟩, ?_⟩
     unfold itHvIC
     omega
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     have da : StDC P [v, D] (mk3 (.get (.var 1) (.nat 0)) (.get (.var 1) (.nat 1))
         (.get (.var 1) (.nat 2))) (.list [st, Px, Py]) 13 0 W := by
       have h3 := wt_list3_le st Px Py

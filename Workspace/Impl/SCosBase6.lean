@@ -61,7 +61,7 @@ theorem scosBase_e7 {𝒢 : Subgroup (ScosPair n)} (gs : List (Perm (Fin (n + n)
   cases hy
   by_cases hf : i < L.length
   · -- found
-    rw [if_pos hf, if_neg one_ne_zero]
+    rw [ite_eq_left hf, ite_eq_right one_ne_zero]
     have dcomp := scosBase_comp (c := c) (hps := hps) (hpre := hpre) (hmb := hmb) gs x a L hf
       hM hN hLw hMS
     have estab := scosBase_stab (c := c) (hps := hps) (hpre := hpre) (hmb := hmb) gs x a L
@@ -86,7 +86,7 @@ theorem scosBase_e7 {𝒢 : Subgroup (ScosPair n)} (gs : List (Perm (Fin (n + n)
       unfold scosBaseT7
       omega
   · -- not found
-    rw [if_neg hf, if_pos rfl]
+    rw [ite_eq_right hf, ite_eq_left rfl]
     refine (Det.nil (P := 𝒫) (env := scosBaseE6 gs x a L i)).post fun cb hcb => ⟨Or.inl ⟨rfl, ?_⟩, ?_⟩
     · refine Set.eq_empty_iff_forall_notMem.mpr fun y hy => hf ?_
       obtain ⟨σ, hσ, hστ⟩ := scosBase_of_mem hinv hy

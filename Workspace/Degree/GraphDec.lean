@@ -150,7 +150,7 @@ theorem decE_lv {P : Program} (hS : Sz n D) (hD : 0 < D) {ℓ : Fin n → ℕ} (
     have e2 := Lv.arith (op := .eq) (z := if ℓ u = r + 1 then 1 else 0) lu r1 rfl (by
       split <;> omega)
     by_cases h2 : ℓ u = r + 1
-    · rw [if_pos h2] at e2
+    · rw [ite_eq_left h2] at e2
       have hp := hpar u h2
       have pu := Lv.tget gp a1
       rw [← hp] at pu
@@ -183,7 +183,7 @@ theorem decE_lv {P : Program} (hS : Sz n D) (hD : 0 < D) {ℓ : Fin n → ℕ} (
         exact Lv.mono (e := decE) (Lv.ite_zero (t := _) t1 i2) (by norm_num)
       · have c1 := Lv.arith (op := .lt) (z := 0) di lf (by
           simp only [BinOp.eval]
-          exact if_neg h3) (by omega)
+          exact ite_eq_right h3) (by omega)
         have ht : tgt F q = none := by
           simp [tgt, show (F q.1).length ≤ (q.2 : ℕ) by omega]
         have e3 : decMap ℓ r F par (z0 hD) g u = u := by
@@ -191,7 +191,7 @@ theorem decE_lv {P : Program} (hS : Sz n D) (hD : 0 < D) {ℓ : Fin n → ℕ} (
         rw [e3]
         exact Lv.mono (e := decE) (Lv.ite_zero (t := _) t1 (Lv.ite_pos (e := arg 1) e2 (by omega)
           (Lv.ite_zero (t := _) c1 a1))) (by norm_num)
-    · rw [if_neg h2] at e2
+    · rw [ite_eq_right h2] at e2
       have e3 : decMap ℓ r F par (z0 hD) g u = u := by
         simp [decMap, h1, h2]
       rw [e3]

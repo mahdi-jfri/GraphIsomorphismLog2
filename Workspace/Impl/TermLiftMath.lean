@@ -88,7 +88,7 @@ theorem tm_zeroSum_mem {μ : Fin L.q → Perm I.B} (hμ : ∀ i, μ i ∈ I.Nb)
   let μN : Fin L.q → I.Nb := fun i => ⟨μ i, hμ i⟩
   -- The total of `μ` lies in `N*`.
   have hphi : ∀ i, phiT I.Nb I.φ (μ i) = I.φ (μN i) := fun i => by
-    simp only [phiT, dif_pos (hμ i)]; rfl
+    simp only [phiT, dite_eq_left (hμ i)]; rfl
   simp_rw [hphi] at hsum
   rw [← Finset.prod_map_toList, show (fun x => I.φ (μN x)) = ⇑I.φ ∘ μN from rfl,
     ← List.map_map, ← map_list_prod, I.φ_ker] at hsum

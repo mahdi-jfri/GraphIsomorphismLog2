@@ -139,13 +139,13 @@ theorem padTuple₂_upd_tail (hk : ℓ + 1 < k) (x : Fin ℓ → Fin q) (a b z :
   funext i
   simp only [Function.comp, tailPos]
   by_cases h1 : i.val ≤ ℓ
-  · rw [if_pos h1, Function.update_of_ne (fun h => by rw [h] at h1; simp at h1)]
+  · rw [ite_eq_left h1, Function.update_of_ne (fun h => by rw [h] at h1; simp at h1)]
     simp only [padTuple₂]
     by_cases h2 : i.val < ℓ
     · simp [h2]
     · have : i.val = ℓ := by omega
       simp [this]
-  · rw [if_neg h1, Function.update_self]
+  · rw [ite_eq_right h1, Function.update_self]
     simp only [padTuple₂]
     have h2 : ¬ i.val < ℓ := by omega
     have h3 : i.val ≠ ℓ := by omega

@@ -153,10 +153,10 @@ theorem contSel_spec {b rest : ℕ} (h : Pg.HasAt b (contSelFuns b rest))
   by_cases habove : S.N ^ 9 < S.size ^ 10
   · -- Above the threshold: call `rest`.
     have hx1 : x = 1 := by
-      have : t = 1 := by simp only [ht, BinOp.eval, if_pos habove]
+      have : t = 1 := by simp only [ht, BinOp.eval, ite_eq_left habove]
       simp only [Val.nat.injEq] at hx; omega
     subst hx1
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     have hlarge : (S.N : ℝ) ^ P₀.γ < S.size := by
       rw [← not_le, le_rpow_iff]; omega
     refine EvalAll.call_funAll (Det.var' (P := Pg) (env := [v, .nat S.size]) (i := 0) rfl)
@@ -166,7 +166,7 @@ theorem contSel_spec {b rest : ℕ} (h : Pg.HasAt b (contSelFuns b rest))
     refine (hrest S k e c hc v hv hg hlarge).mono fun i cr ⟨j, hj, hi, hP, hcr⟩ => ?_
     subst hi
     refine ⟨j, hj, rfl, hP, ?_⟩
-    simp only [selB, reduceCtorEq, if_false]
+    simp only [selB, reduceCtorEq, ite_false]
     have hj4 : j < 4 := by simpa [contCases] using hj
     have hjw : (Val.nat j).wt ≤ 6 := by have := wt_nat_le j; omega
     have hnat : ca + (cc + (cv + cr + (Val.nat j).wt + 1) + (Val.nat j).wt + 1) +
@@ -183,15 +183,15 @@ theorem contSel_spec {b rest : ℕ} (h : Pg.HasAt b (contSelFuns b rest))
     linarith
   · -- At or below the threshold: case `0`.
     have hx0 : x = 0 := by
-      have : t = 0 := by simp only [ht, BinOp.eval, if_neg habove]
+      have : t = 0 := by simp only [ht, BinOp.eval, ite_eq_right habove]
       simp only [Val.nat.injEq] at hx; omega
     subst hx0
-    simp only [if_true]
+    simp only [ite_true]
     refine (Det.nat (P := Pg) (env := [v, .nat S.size]) 0).post fun c0 hc0 => ?_
     refine ⟨0, by simp [contCases], rfl, ?_, ?_⟩
     · show (S.size : ℝ) ≤ (S.N : ℝ) ^ P₀.γ
       rw [le_rpow_iff]; omega
-    simp only [selB, reduceCtorEq, if_false]
+    simp only [selB, reduceCtorEq, ite_false]
     have hw0 : (Val.nat 0).wt ≤ 3 := by simp [wt_nat, GI.Machine.len_zero]
     have hnat : ca + (cc + c0 + (Val.nat 0).wt + 1) + (Val.nat 0).wt + 1 ≤ contSelCost W S.N := by
       unfold contSelCost

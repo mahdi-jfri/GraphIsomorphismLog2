@@ -108,7 +108,7 @@ theorem tmGL_blockwise {y : Fin L.q → Perm I.B} (hy : cleanRowPerm I.e y ∈ S
   rw [QuotientGroup.eq_one_iff] at htot
   let μN : Fin L.q → I.Nb := fun i => ⟨y i, hμN i⟩
   have hphi : ∀ i, phiT I.Nb I.φ (y i) = I.φ (μN i) := fun i => by
-    simp only [phiT, dif_pos (hμN i)]; rfl
+    simp only [phiT, dite_eq_left (hμN i)]; rfl
   simp_rw [hphi]
   rw [← Finset.prod_map_toList, show (fun x => I.φ (μN x)) = ⇑I.φ ∘ μN from rfl, ← List.map_map,
     ← map_list_prod, I.φ_ker]
@@ -235,7 +235,7 @@ theorem tmGL_tot_conj {h : Perm I.B} (hh : h ∈ I.Hb) {μ : Fin L.q → Perm I.
   have hk : ∀ x (hx : x ∈ I.Nb), phiT I.Nb I.φ x = 1 ↔
       x ∈ I.Nstar.map (cleanLocalGroup S.domGroup I.e I.i0).subtype := by
     intro x hx
-    simp only [phiT, dif_pos hx]
+    simp only [phiT, dite_eq_left hx]
     exact I.φ_ker ⟨x, hx⟩
   have hc : h⁻¹ * (List.ofFn μ).prod * h ∈ I.Nb := by rw [← hprod]; exact hl'.1
   rw [hk _ hl.1] at h1
@@ -301,7 +301,7 @@ theorem tmGL_lab_iff (r : Perm I.B) {h : Perm I.B} :
   have hcos : ∀ i j (g : Perm I.B), g ∈ (I.cosetCall (i, j)).answer ↔
       g ∈ I.Hb ∧ rowTuple I.e S.x i ∘ g = rowTuple I.e S.y j := by
     intro i j g
-    simp only [RowTerminal.cosetCall, rowState_answer, Set.mem_setOf_eq]
+    simp only [RowTerminal.cosetCall, rowState_answer, Set.mem_ofPred_eq]
     rfl
   constructor
   · rintro ⟨hres, μ, π, hJ, hT⟩

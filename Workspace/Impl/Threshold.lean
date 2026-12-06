@@ -69,14 +69,14 @@ theorem thresholdSpec {f : ℕ} (hf : Pg.funs[f]? = some (thresholdBody F)) (hW 
   simp only [Run.node] at hWn
   rw [hk] at hWn
   have hown : ((stateW k S + ansW k + 2 : ℕ) : ℝ) ≤ I.own .cont (Run.threshold hP r) v := by
-    simp only [own, reduceCtorEq, if_false]
+    simp only [own, reduceCtorEq, ite_false]
     exact hWn.trans (le_max_right _ _)
   have hch : I.childCost (Run.threshold hP r) =
       r.total I.work + (I.K₀ : ℝ) * ((stateW k S : ℝ) + 1) ^ I.d₀ := by
     simp only [childCost, Run.children, List.map_cons, List.map_nil, List.sum_cons,
-      List.sum_nil, add_zero, charge, if_true, hk]
+      List.sum_nil, add_zero, charge, ite_true, hk]
   rw [hch]
-  simp only [excess, if_true] at hcs
+  simp only [excess, ite_true] at hcs
   have hpow : ((v.wt : ℝ) + 1) ^ I.d₀ ≤ ((stateW k S : ℝ) + 1) ^ I.d₀ := by
     have : (v.wt : ℝ) ≤ stateW k S := by exact_mod_cast hwv
     exact pow_le_pow_left₀ (by positivity) (by linarith) _

@@ -475,7 +475,7 @@ theorem sbStep_spec {P : Program} {b : ℕ} (h : P.HasAt b (sbFuns b)) {k q κ Y
       have hval : Val.list (((List.range i).filter (sbOk q κ)).map
           (fun j => sbEntV k q (stDDec q κ j)) ++ [Val.list [natList (sbInd q (stDDec q κ i)),
             natList ((sbSrt q (stDDec q κ i)).map (k + ·))]]) = sbAcc k q κ (i + 1) := by
-        rw [sb_acc_succ, hok, if_pos rfl, hsd]; rfl
+        rw [sb_acc_succ, hok, ite_eq_left rfl, hsd]; rfl
       have hnew := StDC.snoc (vs := ((List.range i).filter (sbOk q κ)).map
           fun j => sbEntV k q (stDDec q κ j)) g2' (StDC.mk2 gI gH (by omega) (by omega))
         (by rw [hval]; omega)

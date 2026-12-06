@@ -91,7 +91,7 @@ theorem linAffineCallerSmall_spec (hmem : Membership) (hm : ConstructiveMembersh
   · have hzval : boolVal z = .nat 1 := by simp [z, hEq, boolVal]
     rw [hzval] at db dans dz
     have de := Det.ite_pos (e := .nil) db (by decide : 1 ≠ 0) dans
-    simp only [if_pos hEq]
+    simp only [ite_eq_left hEq]
     refine (Det.letE dd (Det.letE dz de)).mono ?_
     have hzwt := hz'.wt_lt.le
     change _ ≤ linAffineCallerSmallCost W
@@ -102,7 +102,7 @@ theorem linAffineCallerSmall_spec (hmem : Membership) (hm : ConstructiveMembersh
   · have hzval : boolVal z = .nat 0 := by simp [z, hEq, boolVal]
     rw [hzval] at db dz
     have de := Det.ite_zero (t := linAffineCallerOneAnswerE) db (Det.nil (P := P) (env := [a, diff, .nat 0]))
-    simp only [if_neg hEq]
+    simp only [ite_eq_right hEq]
     refine (Det.letE dd (Det.letE dz de)).mono ?_
     have hzwt := hz'.wt_lt.le
     have wnil : (Val.list []).wt = 4 := rfl

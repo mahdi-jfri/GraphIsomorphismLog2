@@ -32,7 +32,7 @@ theorem itcs_cert_script (O : RectOracle P₀ S L) (ch : SojChoice)
     (sojItem O ch X Y x₀ y₀).script =
       (rectItem O ch X Y y₀ (X.idx hx) (ch.cert X (X.idx hx) hc)).script := by
   classical
-  simp only [sojItem,dif_pos hx,if_pos hp,if_neg hb,dif_pos hc]
+  simp only [sojItem,dite_eq_left hx,ite_eq_left hp,ite_eq_right hb,dite_eq_left hc]
 
 /-- A failed literal rectangle guard finishes the item with no overcosets. -/
 theorem itcs_rect_skip (O : RectOracle P₀ S L) (ch : SojChoice)
@@ -42,7 +42,7 @@ theorem itcs_rect_skip (O : RectOracle P₀ S L) (ch : SojChoice)
     (rectItem O ch X Y y₀ i₀ cert).script = Script.done ⟨[],[]⟩ := by
   classical
   simp only [itcsRectGuard] at hg
-  simp only [rectItem,dif_neg hg,AuxItem.script]
+  simp only [rectItem,dite_eq_right hg,AuxItem.script]
 
 /-- A successful literal guard selects the fixed even alignment and exactly the
 model's rectangle queries. -/
@@ -62,7 +62,7 @@ theorem itcs_rect_query_script (O : RectOracle P₀ S L) (ch : SojChoice)
   classical
   dsimp only
   simp only [itcsRectGuard] at hg
-  simp only [rectItem,dif_pos hg]
+  simp only [rectItem,dite_eq_left hg]
 
 /-- The cited representation function gives exactly the two-or-fewer ordered
 queries. The proof of `RectConds` is used at the oracle call itself. -/
@@ -73,7 +73,7 @@ theorem itcs_rect_oracle_script [Finite Ω]
     (AuxItem.query ((RectOracle.ofReps rf).queries W R M N a₀) (leftGroup M)).script =
       itcsQuerySeq (rf W R hc) M N a₀ (itcsTwists (rf W R hc)) [] := by
   classical
-  simp only [RectOracle.ofReps,dif_pos hc]
+  simp only [RectOracle.ofReps,dite_eq_left hc]
   exact itcs_query_seq_item _ M N a₀
 
 end GI.Impl

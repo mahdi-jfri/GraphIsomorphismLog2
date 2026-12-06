@@ -90,7 +90,7 @@ theorem tmJH_odd_ne [Nonempty I.B] {r h : Perm I.B} (hr : r ∈ I.Hb) (hL : h �
   obtain ⟨-, htu⟩ := tmJH_lab_u I hu hd he
   obtain ⟨a0, ha0, -, hs0⟩ := tmJ_corr_exists I hr hL hg hw hf hzY hzc hu
   have hodd' : sign (tmJTop I.Nb a0) = -1 := by
-    rw [tmJTop, dif_pos (show a0 ∈ tmJW I.Nb from ha0.1), hs0, htu]
+    rw [tmJTop, dite_eq_left (show a0 ∈ tmJW I.Nb from ha0.1), hs0, htu]
     exact ho
   exact tmJ_odd_ne (tmJH_locs_top hlg) hTl (hAut ha0) hodd'
 

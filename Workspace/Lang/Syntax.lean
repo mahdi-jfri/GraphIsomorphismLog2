@@ -261,8 +261,8 @@ theorem sound {env : List Val} {e : Expr} {Q : Val → ℕ → Prop} (h : EvalAl
     | isNat h1 => exact hq _ _ (iha h1)
   | ite hc hn hb ihc ih =>
     cases he with
-    | ite_true h1 hx h2 => exact ih _ _ (ihc h1) (by rw [if_neg hx]; exact h2)
-    | ite_false h1 h2 => exact ih _ _ (ihc h1) (by rw [if_pos rfl]; exact h2)
+    | ite_true h1 hx h2 => exact ih _ _ (ihc h1) (by rw [ite_eq_right hx]; exact h2)
+    | ite_false h1 h2 => exact ih _ _ (ihc h1) (by rw [ite_eq_left rfl]; exact h2)
   | letE ha hb iha ih =>
     cases he with
     | letE h1 h2 => exact ih _ _ (iha h1) h2
@@ -305,8 +305,8 @@ theorem withEval {env : List Val} {e : Expr} {Q : Val → ℕ → Prop} (h : Eva
     refine .ite ihc (fun vc cc h1 => hn vc cc h1.1) fun x cc ⟨h1, e1⟩ => ?_
     refine (ih x cc h1).mono fun w cb ⟨hw, ew⟩ => ⟨hw, ?_⟩
     by_cases hx : x = 0
-    · subst hx; rw [if_pos rfl] at ew; exact .ite_false e1 ew
-    · rw [if_neg hx] at ew; exact .ite_true e1 hx ew
+    · subst hx; rw [ite_eq_left rfl] at ew; exact .ite_false e1 ew
+    · rw [ite_eq_right hx] at ew; exact .ite_true e1 hx ew
   | letE _ _ iha ih =>
     exact .letE iha fun v ca ⟨h1, e1⟩ =>
       (ih v ca h1).mono fun w cb ⟨hw, ew⟩ => ⟨hw, .letE e1 ew⟩
@@ -367,8 +367,8 @@ theorem EvalAll.exists_eval {P : Program} {env : List Val} {e : Expr} {Q : Val �
     obtain ⟨x, rfl⟩ := hn _ _ r1
     obtain ⟨w, cb, h2, r2⟩ := ih _ _ r1
     by_cases hx : x = 0
-    · subst hx; rw [if_pos rfl] at h2; exact ⟨_, _, .ite_false h1 h2, r2⟩
-    · rw [if_neg hx] at h2; exact ⟨_, _, .ite_true h1 hx h2, r2⟩
+    · subst hx; rw [ite_eq_left rfl] at h2; exact ⟨_, _, .ite_false h1 h2, r2⟩
+    · rw [ite_eq_right hx] at h2; exact ⟨_, _, .ite_true h1 hx h2, r2⟩
   | letE ha hb iha ih =>
     obtain ⟨v, ca, h1, r1⟩ := iha
     obtain ⟨w, cb, h2, r2⟩ := ih _ _ r1

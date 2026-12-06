@@ -121,7 +121,7 @@ theorem VsMHard.ker_index [FiniteDimensional (ZMod p) V] [Nontrivial V]
   let ρ : H →* MulAut (Y ⧸ Yb) := MulDistribMulAction.toMulAut H (Y ⧸ Yb)
   have hρ : ∀ (g : H) (y : Y), ρ g (y : Y ⧸ Yb) = ((φ g y : Y) : Y ⧸ Yb) := fun g y => rfl
   haveI : Group.IsSolvable H := h.solv
-  haveI : Group.IsSolvable ρ.range := solvable_of_surjective ρ.rangeRestrict_surjective
+  haveI : Group.IsSolvable ρ.range := Group.isSolvable_of_surjective ρ.rangeRestrict_surjective
   haveI : Nontrivial (Y ⧸ Yb) := by
     obtain ⟨x, hx, y, hy, hxy⟩ := h.nab
     refine ⟨⟨((⟨x, hx⟩ : Y) : Y ⧸ Yb), 1, fun h1 => hxy ?_⟩⟩
@@ -165,10 +165,10 @@ theorem VsMHard.ker_index [FiniteDimensional (ZMod p) V] [Nontrivial V]
   have hidx : (H ⊓ vsMKer S Y).relIndex H ≤ Nat.card ρ.range := by
     have hb := vsM_relIndex_le (H ⊓ vsMKer S Y) H
       (fun g => if hg : g ∈ H then ρ ⟨g, hg⟩ else 1) (ρ.range : Set (MulAut (Y ⧸ Yb)))
-      (Set.toFinite _) (fun g hg => by simp only [dif_pos hg]; exact ⟨⟨g, hg⟩, rfl⟩) ?_
+      (Set.toFinite _) (fun g hg => by simp only [dite_eq_left hg]; exact ⟨⟨g, hg⟩, rfl⟩) ?_
     · rwa [← Nat.card_coe_set_eq] at hb
     · intro g hg g' hg' hf
-      simp only [dif_pos hg, dif_pos hg'] at hf
+      simp only [dite_eq_left hg, dite_eq_left hg'] at hf
       have hx : g⁻¹ * g' ∈ H := H.mul_mem (H.inv_mem hg) hg'
       have h1 : ρ ⟨g⁻¹ * g', hx⟩ = 1 := by
         rw [show (⟨g⁻¹ * g', hx⟩ : H) = ⟨g, hg⟩⁻¹ * ⟨g', hg'⟩ from rfl, map_mul, map_inv, hf,

@@ -67,7 +67,7 @@ def SmallInv (S : State Ω C) : Prop :=
 theorem one_le_towerRank {d : ℕ} (hd : 2 ≤ d) : 1 ≤ (GI.towerRank d).toNat := by
   have h1 : 1 ≤ Nat.log 2 d := Nat.le_log_of_pow_le (by norm_num) (by simpa using hd)
   unfold GI.towerRank
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   omega
 
 /-- **A hierarchy of nontrivial intervals has at most `ρ` intervals.** -/

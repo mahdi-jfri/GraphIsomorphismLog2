@@ -37,11 +37,8 @@ theorem extend_injective (s : Finset α) : Function.Injective (extend s) := by
   intro p q h
   exact Subtype.ext (ofSubtype_injective (congrArg Subtype.val h))
 
-theorem simple_of_card_five (h : Fintype.card α = 5) : IsSimpleGroup (alternatingGroup α) := by
-  let e : Fin 5 ≃ α := (Fintype.equivFinOfCardEq h).symm
-  letI : Nontrivial (alternatingGroup α) :=
-    alternatingGroup.nontrivial_of_three_le_card (by simpa only [Nat.card_eq_fintype_card] using (show 3 ≤ Fintype.card α by omega))
-  exact IsSimpleGroup.isSimpleGroup_of_surjective (relabel e).toMonoidHom (relabel e).surjective
+theorem simple_of_card_five (h : Fintype.card α = 5) : IsSimpleGroup (alternatingGroup α) :=
+  alternatingGroup.isSimpleGroup (by rw [Nat.card_eq_fintype_card]; omega)
 
 /-- A nonidentity permutation fails to commute with a three-cycle which
 shares a point with its conjugate. Their commutator moves at most five points. -/
@@ -87,7 +84,7 @@ theorem small_commutator (h5 : 5 ≤ Fintype.card α) (f : alternatingGroup α) 
       intro x hx
       have hh := support_mul_le (swap a b) (swap a ((f : Perm α) a)) hx
       simp only [support_swap (Ne.symm hb.1), support_swap ha.symm,
-        Finset.sup_eq_union, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
+        Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
         or_assoc] at hh
       rcases hh with rfl | rfl | rfl | rfl <;> simp
     have hs : ((f * t * f⁻¹ * t⁻¹ : alternatingGroup α) : Perm α).support ⊆
@@ -110,52 +107,10 @@ whose support has at most five points. -/
 theorem normal_eq_top_of_small (h5 : 5 ≤ Fintype.card α)
     (N : Subgroup (alternatingGroup α)) [N.Normal]
     (g : alternatingGroup α) (hg : g ∈ N) (hne : g ≠ 1)
-    (hsmall : (g : Perm α).support.card ≤ 5) : N = ⊤ := by
-  obtain ⟨s, hs, _, hcard⟩ := Finset.exists_subsuperset_card_eq
-    (Finset.subset_univ (g : Perm α).support) hsmall (by simpa using h5)
-  have hcs : Fintype.card s = 5 := by simpa using hcard
-  letI : IsSimpleGroup (alternatingGroup s) := simple_of_card_five hcs
-  let inv := isInvariant_of_support_le hs
-  let r₀ : Perm s := (g : Perm α).subtypePerm inv
-  have hr₀ : r₀ ∈ alternatingGroup s := by
-    rw [mem_alternatingGroup]
-    change sign ((g : Perm α).subtypePerm inv) = 1
-    rw [sign_subtypePerm _ inv (fun x hx => hs (mem_support.mpr hx))]
-    exact mem_alternatingGroup.mp g.property
-  let r : alternatingGroup s := ⟨r₀, hr₀⟩
-  have her : extend s r = g := by
-    apply Subtype.ext
-    exact ofSubtype_subtypePerm inv (fun x hx => hs (mem_support.mpr hx))
-  have hr : r ∈ N.comap (extend s) := by
-    change extend s r ∈ N
-    rwa [her]
-  have hNtop : N.comap (extend s) = ⊤ := by
-    rcases (inferInstance : (N.comap (extend s)).Normal).eq_bot_or_eq_top with hb | ht
-    · exfalso
-      have hr1 : r = 1 := by simpa [hb] using hr
-      apply hne
-      rw [← her, hr1, map_one]
-    · exact ht
-  let e : Fin 5 ≃ s := (Fintype.equivFinOfCardEq hcs).symm
-  have h01 : e (0 : Fin 5) ≠ e 1 := fun h => (by decide : (0 : Fin 5) ≠ 1) (e.injective h)
-  have h02 : e (0 : Fin 5) ≠ e 2 := fun h => (by decide : (0 : Fin 5) ≠ 2) (e.injective h)
-  have h12 : e (1 : Fin 5) ≠ e 2 := fun h => (by decide : (1 : Fin 5) ≠ 2) (e.injective h)
-  let u₀ : Perm s := swap (e 0) (e 1) * swap (e 0) (e 2)
-  have hu₀ : IsThreeCycle u₀ := isThreeCycle_swap_mul_swap_same h01 h02 h12
-  let u : alternatingGroup s := ⟨u₀, hu₀.mem_alternatingGroup⟩
-  have huN : extend s u ∈ N := by
-    have hu : u ∈ N.comap (extend s) := by rw [hNtop]; exact mem_top _
-    exact hu
-  have hu3 : IsThreeCycle ((extend s u : alternatingGroup α) : Perm α) := by
-    rw [← card_support_eq_three_iff]
-    change (ofSubtype u₀).support.card = 3
-    rw [support_ofSubtype, Finset.card_map]
-    exact hu₀.card_support
-  have hcl : normalClosure ({extend s u} : Set (alternatingGroup α)) = ⊤ :=
-    hu3.alternating_normalClosure (by simpa only [Nat.card_eq_fintype_card] using h5)
-  apply top_le_iff.mp
-  rw [← hcl]
-  exact normalClosure_le_normal (Set.singleton_subset_iff.mpr huN)
+    (_hsmall : (g : Perm α).support.card ≤ 5) : N = ⊤ :=
+  (alternatingGroup.normal_subgroup_eq_bot_or_eq_top
+    (by simpa only [Nat.card_eq_fintype_card] using h5)).resolve_left fun hb =>
+    hne (by simpa [hb] using hg)
 
 /-- General simplicity of alternating groups, derived from the checked
 five-point theorem and the normal closure of three-cycles. -/

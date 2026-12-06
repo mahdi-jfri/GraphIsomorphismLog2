@@ -89,14 +89,14 @@ theorem le_leadN_iff (b : ℕ → ℕ) (r : ℕ) {t n : ℕ} (hn : n ≤ t) :
   | succ t ih =>
     rw [leadN]
     by_cases hc : leadN b r t = t ∧ b (r - t) = 1
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       have hall : ∀ u < t + 1, b (r - u) = 1 := by
         intro u hu
         rcases Nat.lt_succ_iff_lt_or_eq.1 hu with hu | rfl
         · exact (ih le_rfl).1 hc.1.ge u hu
         · exact hc.2
       exact ⟨fun _ u hu => hall u (by omega), fun _ => hn⟩
-    · rw [if_neg hc]
+    · rw [ite_eq_right hc]
       rcases Nat.lt_or_ge n (t + 1) with hlt | hge
       · exact ih (by omega)
       · have hnt : n = t + 1 := by omega
@@ -174,7 +174,7 @@ noncomputable def unsq (x : Perm (Fin (k * k))) : Perm (Fin k) :=
 
 theorem unsq_sqPerm (t : Perm (Fin k)) : unsq (sqPerm t) = t := by
   have h : ∃ t', sqPerm t' = sqPerm t := ⟨t, rfl⟩
-  rw [unsq, dif_pos h]
+  rw [unsq, dite_eq_left h]
   have hinj : Function.Injective (sqPerm (k := k)) := by
     intro a b hab
     ext p
@@ -289,7 +289,7 @@ theorem isAct_sq : IsAct (sqAct (k := k)) :=
 theorem actOrbit_sq (gs : List (Perm (Fin k))) (f : Fin (k * k) → ℕ) :
     actOrbit labAct (gs.map sqPerm) f = actOrbit sqAct gs f := by
   ext y
-  simp only [actOrbit, Set.mem_setOf_eq, genGroup_map_sq]
+  simp only [actOrbit, Set.mem_ofPred_eq, genGroup_map_sq]
   constructor
   · rintro ⟨x, hx, rfl⟩
     obtain ⟨t, ht, rfl⟩ := Subgroup.mem_map.1 hx
@@ -407,7 +407,7 @@ theorem pbit_smul {g : Perm Ω} (hg : g ∈ S.G) {σ : Perm (Fin r)} {hh : Fin r
   have hw := S.dom_inv g hg w
   unfold pbit
   by_cases hi : i < r
-  · simp only [dif_pos hi, (σ ⟨i, hi⟩).2]
+  · simp only [dite_eq_left hi, (σ ⟨i, hi⟩).2]
     by_cases hvd : v ∈ S.dom <;> by_cases hwd : w ∈ S.dom
     · have e1 : E (Q.blk (g v)) ⟨i, hi⟩ = GI.Cited.kSetPerm (hh ⟨i, hi⟩) (E (Q.blk v) (σ ⟨i, hi⟩)) := by
         rw [Q.equivariant ⟨g, hg⟩ v hvd]; exact congrFun (hp _) _
@@ -422,11 +422,11 @@ theorem pbit_smul {g : Perm Ω} (hg : g ∈ S.G) {σ : Perm (Fin r)} {hh : Fin r
     · simp [hv, hw, hvd, hwd]
     · simp [hv, hw, hvd, hwd]
     · simp [hv, hw, hvd, hwd]
-  · simp only [dif_neg hi]
+  · simp only [dite_eq_right hi]
     have hc := iff_congr hv hw
     by_cases h1 : (v ∈ S.dom ↔ w ∈ S.dom)
-    · rw [if_pos (hc.2 h1), if_pos h1]
-    · rw [if_neg (fun h => h1 (hc.1 h)), if_neg h1]
+    · rw [ite_eq_left (hc.2 h1), ite_eq_left h1]
+    · rw [ite_eq_right (fun h => h1 (hc.1 h)), ite_eq_right h1]
 
 /-- The bits after `g`, as bits before `g`. -/
 theorem pbits_smul_iff {g : Perm Ω} (hg : g ∈ S.G) {σ : Perm (Fin r)}
@@ -487,16 +487,16 @@ theorem pmask_stab_iff (hS : Q.ProductStructure m l r E) (hb : 2 ≤ m.choose l)
     obtain ⟨v, hv, hbv⟩ := Q.onto (E.symm fun _ => A)
     obtain ⟨w, hw, hbw⟩ := Q.onto (E.symm (Function.update (fun _ => B) (σ i) A))
     have h1 := (pmask_eq_iff Q E _ _ _ _).1 (hall v w) i i.2.le
-    rw [pbit_smul Q E hg hp, dif_pos i.2] at h1
+    rw [pbit_smul Q E hg hp, dite_eq_left i.2] at h1
     have hb1 : pbit Q E (σ i) v w = 1 := by
       unfold pbit
       have hE : E (Q.blk v) ⟨σ i, (σ i).2⟩ = E (Q.blk w) ⟨σ i, (σ i).2⟩ := by
         rw [hbv, hbw, E.apply_symm_apply, E.apply_symm_apply]
         simp
-      rw [dif_pos (σ i).2, if_pos (Or.inl ⟨hv, hw, hE⟩)]
+      rw [dite_eq_left (σ i).2, ite_eq_left (Or.inl ⟨hv, hw, hE⟩)]
     have hb0 : pbit Q E i v w = 0 := by
       unfold pbit
-      rw [dif_pos i.2, if_neg]
+      rw [dite_eq_left i.2, ite_eq_right]
       rintro (⟨-, -, h⟩ | ⟨h, -⟩)
       · rw [hbv, hbw, E.apply_symm_apply, E.apply_symm_apply,
           Function.update_of_ne (fun h => hne' h.symm)] at h
@@ -601,7 +601,7 @@ theorem ncard_orbit_mask_le (hS : Q.ProductStructure m l r E) (hb : 2 ≤ m.choo
     obtain ⟨g, hg, rfl⟩ := Subgroup.mem_map.1 ht
     have h : ∃ x : S.G, ψ x = ψ ⟨g, hg⟩ := ⟨_, rfl⟩
     refine ⟨ψ ⟨g, hg⟩, ?_⟩
-    simp only [F, dif_pos h]
+    simp only [F, dite_eq_left h]
     set x' := h.choose with hx'
     have hx := h.choose_spec
     rw [← hx'] at hx
@@ -624,11 +624,11 @@ theorem ncard_orbit_mask_le (hS : Q.ProductStructure m l r E) (hb : 2 ≤ m.choo
 theorem pbit_eq_one_lt {i : ℕ} (hi : i < r) (v w : Ω) :
     pbit Q E i v w = 1 ↔ (v ∈ S.dom ∧ w ∈ S.dom ∧ E (Q.blk v) ⟨i, hi⟩ = E (Q.blk w) ⟨i, hi⟩) ∨
       (v ∉ S.dom ∧ w ∉ S.dom) := by
-  unfold pbit; rw [dif_pos hi]; split_ifs with h <;> simp [h]
+  unfold pbit; rw [dite_eq_left hi]; split_ifs with h <;> simp [h]
 
 theorem pbit_eq_one_ge {i : ℕ} (hi : r ≤ i) (v w : Ω) :
     pbit Q E i v w = 1 ↔ (v ∈ S.dom ↔ w ∈ S.dom) := by
-  unfold pbit; rw [dif_neg (by omega)]; split_ifs with h <;> simp [h]
+  unfold pbit; rw [dite_eq_right (by omega)]; split_ifs with h <;> simp [h]
 
 /-- **The coordinate partitions from the leading ones.** Two positions agree in all
 coordinates `j ≥ s` exactly when the bits `r, r - 1, …, s` are `1`. -/

@@ -34,7 +34,7 @@ theorem tmJYgList_length_le {m q : ℕ}
     exact (tmJYgLoc_length_lt O a hO hu).le
   have hs : (((List.finRange q).map (tmJYgLoc O)).map List.length).sum ≤
       q * (Val.list us).wt := by
-    have := List.sum_le_card_nsmul (((List.finRange q).map (tmJYgLoc O)).map List.length)
+    have := List.sum_le_length_nsmul (((List.finRange q).map (tmJYgLoc O)).map List.length)
       (Val.list us).wt (by
         intro x hx
         simp only [List.map_map, List.mem_map, List.mem_finRange, true_and,

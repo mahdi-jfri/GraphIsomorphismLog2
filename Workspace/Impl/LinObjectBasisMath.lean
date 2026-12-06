@@ -40,7 +40,7 @@ theorem linObjectBasisWords_mem {n : ℕ} (as : List (Equiv.Perm (Fin n))) (Y : 
     (z : Fin (as.length * (tmRiPcsO (gens as) Y).length) → ℤ) :
     ∀ T ∈ pieces (gens as) (tmGlMs Y), linObjectBasisWords as Y z T ∈ gens as := by
   intro T hT
-  simp only [linObjectBasisWords, dif_pos hT]
+  simp only [linObjectBasisWords, dite_eq_left hT]
   exact linPermWord_mem as _
 
 theorem linObjectWordPieces_ms {n : ℕ} (as : List (Equiv.Perm (Fin n))) (Y : List (TmRiO n))
@@ -56,7 +56,7 @@ theorem linObjectWordPieces_ms {n : ℕ} (as : List (Equiv.Perm (Fin n))) (Y : L
       (linObjectPieceIndex as Y i).val ↼ linObjectBasisWords as Y z (linObjectPieceIndex as Y i).val =
       tmGlMs ((tmRiPcsO (gens as) Y).get i) ↼
         linGroupWord (fun j => as.get j) (linObjectUnflatten _ _ z i) := by
-    simp only [linObjectBasisWords, dif_pos (linObjectPieceIndex as Y i).property]
+    simp only [linObjectBasisWords, dite_eq_left (linObjectPieceIndex as Y i).property]
     change _ ↼ linObjectBasisWord as Y z (linObjectPieceIndex as Y i) = _
     simp only [linObjectBasisWord, Equiv.symm_apply_apply]
     rfl
@@ -91,7 +91,7 @@ theorem linObjectWordPieces_coord {n : ℕ} {Q : Type*} [CommGroup Q]
     linObjectConfigOf_coord _ _ _ hker _ (linObjectBasisWords_mem as Y z)]
   have hw : linObjectBasisWords as Y z (linObjectPieceIndex as Y i).val =
       linGroupWord (fun j => as.get j) (linObjectUnflatten _ _ z i) := by
-    simp only [linObjectBasisWords, dif_pos (linObjectPieceIndex as Y i).property]
+    simp only [linObjectBasisWords, dite_eq_left (linObjectPieceIndex as Y i).property]
     change linObjectBasisWord as Y z (linObjectPieceIndex as Y i) = _
     simp only [linObjectBasisWord, Equiv.symm_apply_apply]
   change _ = (linObjectGroupImage (gens as) π
@@ -111,7 +111,7 @@ theorem linObjectBasisWords_index {n : ℕ} (as : List (Equiv.Perm (Fin n))) (Y 
     linObjectBasisWords as Y z (linObjectPieceIndex as Y i).val =
       linGroupWord (fun j => as.get j) (linObjectUnflatten _ _ z i) := by
   classical
-  simp only [linObjectBasisWords, dif_pos (linObjectPieceIndex as Y i).property]
+  simp only [linObjectBasisWords, dite_eq_left (linObjectPieceIndex as Y i).property]
   change linObjectBasisWord as Y z (linObjectPieceIndex as Y i) = _
   simp only [linObjectBasisWord, Equiv.symm_apply_apply]
 

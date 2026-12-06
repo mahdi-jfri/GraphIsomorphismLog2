@@ -244,7 +244,7 @@ theorem hnfPivot_exists (A : Matrix (Fin r) (Fin c) ℤ) (hA : Function.Injectiv
       refine Finset.sum_congr rfl fun b _ => ?_
       simp [f, z, show (b : ℕ) < c by omega]
     rw [h1, h2, Finset.sum_range_succ, h3]
-    simp only [f, z, dif_pos hk, lt_irrefl, dite_false, if_true, Pi.zero_apply]
+    simp only [f, z, dite_eq_left hk, lt_irrefl, dite_false, ite_true, Pi.zero_apply]
     linarith
   have hz0 : z = 0 := hA (by rw [hz, Matrix.mulVec_zero])
   have := congrFun hz0 ⟨s.length, hk⟩

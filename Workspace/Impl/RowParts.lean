@@ -82,7 +82,7 @@ theorem partStep_spec {P : Program} {f fe : ℕ} (hf : P.funs[f]? = some (partSt
   refine FunDet.intro hf (d.mono ?_)
   -- the cost
   have hpa : permNat a (zs.getD β 0) < n := by
-    unfold permNat; rw [dif_pos hzβ]; exact (a _).2
+    unfold permNat; rw [dite_eq_left hzβ]; exact (a _).2
   have wz := wt_zs_le hz
   have wa := wt_encPerm_le a
   have wc := wt_list2_le (encPerm a) (natList zs)

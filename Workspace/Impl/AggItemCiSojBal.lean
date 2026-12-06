@@ -87,10 +87,10 @@ theorem itcs_balB_spec {Pg : Program} {f fb : ℕ}
       (by omega) (by omega)
     · intro hne
       have hin : a ∈ X.fiber := by simpa [boolVal] using hne
-      simpa only [itcsBal, PairCfg.balPart, if_pos hin] using gs.mono (by omega) le_rfl
+      simpa only [itcsBal, PairCfg.balPart, ite_eq_left hin] using gs.mono (by omega) le_rfl
     · intro hz
       have hout : a ∉ X.fiber := by simpa [boolVal] using hz
-      simpa only [itcsBal, PairCfg.balPart, if_neg hout] using StDC.nat (P := Pg)
+      simpa only [itcsBal, PairCfg.balPart, ite_eq_right hout] using StDC.nat (P := Pg)
         (env := env) 0 (by omega : 0 + 2 ≤ W)
   exact StDC.funDet hf body (by omega)
 
@@ -137,13 +137,13 @@ theorem itcs_bal_table {Pg : Program} {mp f fb : ℕ}
     (B := 100 * (itcsBalW q B + 1)) (fun w hw => by
       obtain ⟨a, -, rfl⟩ := List.mem_map.1 hw
       have hw := itcs_bal_weight X x₀ a hcol
-      simpa only [F, dif_pos a.isLt] using itcs_balB_spec hf hfb X x₀ a hcol hw.1 hw.2.1 hw.2.2)
+      simpa only [F, dite_eq_left a.isLt] using itcs_balB_spec hf hfb X x₀ a hcol hw.1 hw.2.1 hw.2.2)
   have he : ((List.finRange q).map (fun a => Val.nat a.val)).map F =
       (List.finRange q).map (fun a => Val.nat (itcsBal X x₀ a)) := by
     rw [List.map_map]
     apply List.map_congr_left
     intro a _
-    simp only [Function.comp_apply, F, dif_pos a.isLt]
+    simp only [Function.comp_apply, F, dite_eq_left a.isLt]
   rw [he] at hmap
   refine hmap.mono ?_
   have hc : (rcCertIn X x₀).wt ≤ itCfObjB q B :=

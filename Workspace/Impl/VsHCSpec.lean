@@ -150,7 +150,7 @@ theorem vsHC_spec {I : VecStabInst} [Fact I.p.Prime] {P : Program} {x : VsHContX
       have he : Val.nat xb = .nat 1 := by dsimp [b] at hxb; rw [decide_eq_true ht] at hxb; exact hxb
       exact Val.nat.inj he
     subst xb
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have dks := Det.get' (a2 [TV, b]) (Det.nat 2)
       (show [Val.nat 2, Val.list (U.map encPerm), encGroup ks][2]? = some (encGroup ks) from rfl)
     have dws := Det.get' (a1 [TV, b]) (Det.nat 2)
@@ -175,7 +175,7 @@ theorem vsHC_spec {I : VecStabInst} [Fact I.p.Prime] {P : Program} {x : VsHContX
       have he : Val.nat xb = .nat 0 := by dsimp [b] at hxb; rw [decide_eq_false ht] at hxb; exact hxb
       exact Val.nat.inj he
     subst xb
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have hNext := H.q8_next hH hks hksl (vsQ_nab_of_test hs hK ht)
     set In := vsPIn s as Lb ks T
     have wIn : In.wt ≤ 10 ^ 9 * S ^ 8 := vsHC_wt_in hS hs hH.hal
@@ -237,7 +237,7 @@ theorem vsHC_spec {I : VecStabInst} [Fact I.p.Prime] {P : Program} {x : VsHContX
       obtain ⟨hxt, hct⟩ := hxt
       have hx : xt = 1 := by simpa using hxt
       subst xt
-      rw [if_neg one_ne_zero]
+      rw [ite_eq_right one_ne_zero]
       have wHarg := wt_list2_le lc G'
       refine EvalAll.letE (Ra := fun w c => VsQHardOut hs Lb ks ys' r' Tm w ∧
           c ≤ 10000 * R ∧ w.wt ≤ R)
@@ -264,7 +264,7 @@ theorem vsHC_spec {I : VecStabInst} [Fact I.p.Prime] {P : Program} {x : VsHContX
         obtain ⟨hxe, hce⟩ := hxe
         have hx : xe = 1 := by simpa using hxe
         subst xe
-        rw [if_neg one_ne_zero]
+        rw [ite_eq_right one_ne_zero]
         refine EvalAll.call_funAll (Det.mk3 (a0 [TV, b, V3, V4]) (a1 [TV, b, V3, V4]) dG'')
           fun v ca hv => ?_
         obtain ⟨rfl, hca⟩ := hv

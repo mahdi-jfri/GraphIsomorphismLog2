@@ -24,7 +24,7 @@ theorem rcR_eqT (a b : ℕ) : BinOp.eval .eq a b = (a == b).toNat := by
   by_cases h : a = b
   · subst h; simp
   · have : (a == b) = false := by simpa using h
-    rw [if_neg h, this]; rfl
+    rw [ite_eq_right h, this]; rfl
 
 theorem rcR_notT (b : Bool) : BinOp.eval .eq b.toNat 0 = (!b).toNat := by cases b <;> rfl
 
@@ -184,11 +184,11 @@ theorem rcR_embR_spec (hgD : P.funs[I.gD]? = some rcRGetDF) (hf : P.funs[I.embRF
   have e1 := rcRDW.arith (op := .lt) a1 gq rfl (rcR_eval_lt_wt _ _ (by omega))
   have g := rcRDW.gdN I hgD gs a1 n0
   by_cases hj : j < q
-  · rw [if_pos hj]
+  · rw [ite_eq_left hj]
     have e : BinOp.eval .lt j q = 1 := by simp [BinOp.eval, hj]
     rw [e] at e1
     exact (rcRDW.fn hf (rcRDW.ite_pos e1 one_ne_zero g)).mono (by omega)
-  · rw [if_neg hj]
+  · rw [ite_eq_right hj]
     have e : BinOp.eval .lt j q = 0 := by simp [BinOp.eval, hj]
     rw [e] at e1
     exact (rcRDW.fn hf (rcRDW.ite_zero e1 a1)).mono (by omega)

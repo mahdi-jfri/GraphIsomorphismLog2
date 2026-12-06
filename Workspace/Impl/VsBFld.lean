@@ -75,7 +75,7 @@ theorem vsB_orb_TM (htm : ∀ v, ∃ k ∈ vsBH1 hs, vsBAlpha s k 0 = v) : 2 ≤
   have h1 : (1 : ZMod I.p) ∈ L.map Prod.fst := by
     rw [hL.mem]
     refine ⟨k, hk, ?_⟩
-    rw [vsBAj, dif_pos (show 0 < vsQD s by omega), hkv]
+    rw [vsBAj, dite_eq_left (show 0 < vsQD s by omega), hkv]
     simp [vsBe0]
   have hsub : ({0, 1} : Finset (ZMod I.p)) ⊆ (L.map Prod.fst).toFinset := by
     intro y hy
@@ -272,8 +272,8 @@ theorem vsBFld_spec (hps : PointwiseStab) (hm : Membership) {P : Program}
   have hW8 : 10 ^ 10 * S ^ 8 ≤ vsBFldW hps hm I.n S Cφ := by unfold vsBFldW; omega
   have q68' : S ^ 6 ≤ S ^ 8 := Nat.pow_le_pow_right hS1 (by norm_num)
   by_cases hlt : L0.length < 2
-  · have hx0 : x ≠ 0 := by rw [hx2, if_pos hlt]; decide
-    rw [if_neg hx0]
+  · have hx0 : x ≠ 0 := by rw [hx2, ite_eq_left hlt]; decide
+    rw [ite_eq_right hx0]
     have hT : ∀ k ∈ vsBH1 hs, vsBAlpha s k 0 = 0 := by
       rcases vsB_dich hs hdom hD hspan with hT | htm
       · exact hT
@@ -296,8 +296,8 @@ theorem vsBFld_spec (hps : PointwiseStab) (hm : Membership) {P : Program}
     unfold vsBFldCost
     clear_value lc LbV A chB pv
     omega
-  · have hx0 : x = 0 := by rw [hx2, if_neg hlt]
-    rw [if_pos hx0]
+  · have hx0 : x = 0 := by rw [hx2, ite_eq_right hlt]
+    rw [ite_eq_left hx0]
     have htm : ∀ v, ∃ k ∈ vsBH1 hs, vsBAlpha s k 0 = v := by
       rcases vsB_dich hs hdom hD hspan with hT | htm
       · exact absurd (vsB_orb_T0 hs hO0 hT) (by omega)

@@ -279,9 +279,9 @@ theorem rootTop_spec {Pg : Program} {f fs rf N₀ D : ℕ} {dE : Expr}
   injection hy with hy
   subst hy
   by_cases hN : N₀ < k
-  · have e1 : Machine.BinOp.eval .lt N₀ k = 1 := by change (if _ then 1 else 0) = 1; rw [if_pos hN]
+  · have e1 : Machine.BinOp.eval .lt N₀ k = 1 := by change (if _ then 1 else 0) = 1; rw [ite_eq_left hN]
     rw [e1] at hcc h3 ⊢
-    rw [if_neg one_ne_zero]
+    rw [ite_eq_right one_ne_zero]
     have dt2 := Det.arith (op := .lt) (hdE [.list vs]) dk
     have h4 := hwlt D k
     refine EvalAll.ite dt2 (fun _ _ h => ⟨_, h.1⟩) fun y2 cc2 h => ?_
@@ -289,23 +289,23 @@ theorem rootTop_spec {Pg : Program} {f fs rf N₀ D : ℕ} {dE : Expr}
     injection hy2 with hy2
     subst hy2
     by_cases hD : D < k
-    · have e2 : Machine.BinOp.eval .lt D k = 1 := by change (if _ then 1 else 0) = 1; rw [if_pos hD]
+    · have e2 : Machine.BinOp.eval .lt D k = 1 := by change (if _ then 1 else 0) = 1; rw [ite_eq_left hD]
       rw [e2] at hcc2 h4 ⊢
-      rw [if_neg one_ne_zero]
+      rw [ite_eq_right one_ne_zero]
       refine EvalAll.call_funAll dv fun v0 ca h0 => ?_
       obtain ⟨rfl, hca⟩ := h0
       refine (h1 hN hD).mono fun u cost hP => ⟨cost, hP, ?_⟩
       omega
-    · have e2 : Machine.BinOp.eval .lt D k = 0 := by change (if _ then 1 else 0) = 0; rw [if_neg hD]
+    · have e2 : Machine.BinOp.eval .lt D k = 0 := by change (if _ then 1 else 0) = 0; rw [ite_eq_right hD]
       rw [e2] at hcc2 h4 ⊢
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       refine EvalAll.call_funAll dv fun v0 ca h0 => ?_
       obtain ⟨rfl, hca⟩ := h0
       refine (h2 fun h => hD h.2).mono fun u cost hP => ⟨cost, hP, ?_⟩
       omega
-  · have e1 : Machine.BinOp.eval .lt N₀ k = 0 := by change (if _ then 1 else 0) = 0; rw [if_neg hN]
+  · have e1 : Machine.BinOp.eval .lt N₀ k = 0 := by change (if _ then 1 else 0) = 0; rw [ite_eq_right hN]
     rw [e1] at hcc h3 ⊢
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     refine EvalAll.call_funAll dv fun v0 ca h0 => ?_
     obtain ⟨rfl, hca⟩ := h0
     refine (h2 fun h => hN h.1).mono fun u cost hP => ⟨cost, hP, ?_⟩

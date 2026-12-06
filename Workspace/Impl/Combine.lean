@@ -364,7 +364,7 @@ def AccInv (U : Set (Perm (Fin n))) (pre : List (Perm (Fin n) × Acc n)) : Acc n
 theorem unionSet_snoc (pre : List (Perm (Fin n) × Acc n)) (p : Perm (Fin n) × Acc n) :
     unionSet (pre ++ [p]) = unionSet pre ∪ p.1 • accSet p.2 := by
   ext g
-  simp only [unionSet, List.mem_append, List.mem_singleton, Set.mem_setOf_eq, Set.mem_union]
+  simp only [unionSet, List.mem_append, List.mem_singleton, Set.mem_ofPred_eq, Set.mem_union]
   constructor
   · rintro ⟨q, hq | rfl, hg⟩
     · exact Or.inl ⟨q, hq, hg⟩

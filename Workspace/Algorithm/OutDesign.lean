@@ -163,7 +163,7 @@ theorem skel₁_prefix_singleton {c : (Fin k → Fin q) → ℕ} (hc : IsConfigu
     (x : Fin m → Fin q) (hm : m < k) (i : Fin m) {z : Fin q}
     (h : skel₁ c x z = skel₁ c x (x i)) : z = x i := by
   have e := hc.1 _ _ h ⟨i.val, by omega⟩ ⟨m, hm⟩
-  simp only [padTuple, i.isLt, dif_pos, lt_irrefl, dif_neg, not_false_eq_true] at e
+  simp only [padTuple, i.isLt, dite_eq_left, lt_irrefl, dite_eq_right, not_false_eq_true] at e
   exact (e.2 trivial).symm
 
 theorem hit_rel (σ : Perm (Fin q)) (c : (Fin k → Fin q) → ℕ) (t : Fin ℓ → Fin q) (h0 : 0 < ℓ)
@@ -205,19 +205,19 @@ theorem designAt_smul (σ : Perm (Fin q)) (c : (Fin k → Fin q) → ℕ) (t : F
   have h0 : 0 < ℓ := by omega
   rw [preT_rel]
   by_cases hb : Balanced c (preT t h0 m)
-  · rw [if_pos ((balanced_rel σ c _).2 hb), if_pos hb, CfgOut.smul_part, classPart_smul]
+  · rw [ite_eq_left ((balanced_rel σ c _).2 hb), ite_eq_left hb, CfgOut.smul_part, classPart_smul]
     congr 2
     funext a
     rw [skel₁_rel]
-  rw [if_neg (fun h => hb ((balanced_rel σ c _).1 h)), if_neg hb]
+  rw [ite_eq_right (fun h => hb ((balanced_rel σ c _).1 h)), ite_eq_right hb]
   by_cases hd : ∃ j, Dominant c (preT t h0 m) j
   swap
   · have hd' : ¬ ∃ j, Dominant (relCol σ c) (σ ∘ preT t h0 m) j := by
       simpa only [dominant_rel] using hd
-    rw [dif_neg hd, dif_neg hd', CfgOut.smul_none]
+    rw [dite_eq_right hd, dite_eq_right hd', CfgOut.smul_none]
   have hd' : ∃ j, Dominant (relCol σ c) (σ ∘ preT t h0 m) j := by
     simpa only [dominant_rel] using hd
-  rw [dif_pos hd, dif_pos hd', CfgOut.smul_pair, skelCfg_rel]
+  rw [dite_eq_left hd, dite_eq_left hd', CfgOut.smul_pair, skelCfg_rel]
   have hj : Nat.find hd' = Nat.find hd := Nat.find_congr' (dominant_rel σ c _ _)
   rw [hj]
   rfl
@@ -229,16 +229,16 @@ theorem designOut_smul (σ : Perm (Fin q)) (c : (Fin k → Fin q) → ℕ) (t : 
   unfold designOut
   by_cases hkl : k < ℓ
   swap
-  · simp only [dif_neg hkl, CfgOut.smul_none]
-  simp only [dif_pos hkl]
+  · simp only [dite_eq_right hkl, CfgOut.smul_none]
+  simp only [dite_eq_left hkl]
   have h0 : 0 < ℓ := by omega
   by_cases hex : ∃ m, Hit c t h0 m
   swap
   · have hex' : ¬ ∃ m, Hit (relCol σ c) (σ ∘ t) h0 m := by
       simpa only [hit_rel] using hex
-    rw [dif_neg hex, dif_neg hex', CfgOut.smul_none]
+    rw [dite_eq_right hex, dite_eq_right hex', CfgOut.smul_none]
   have hex' : ∃ m, Hit (relCol σ c) (σ ∘ t) h0 m := by simpa only [hit_rel] using hex
-  rw [dif_pos hex, dif_pos hex']
+  rw [dite_eq_left hex, dite_eq_left hex']
   have hm : Nat.find hex' = Nat.find hex := Nat.find_congr' (hit_rel σ c t h0 _)
   rw [hm, designAt_smul]
 
@@ -262,7 +262,7 @@ theorem designAt_good {c : (Fin k → Fin q) → ℕ} (hc : IsConfiguration c) (
   unfold Hit at hhit
   generalize preT t h0 m = x at hhit hx₀ ⊢
   by_cases hb : Balanced c x
-  · rw [if_pos hb]
+  · rw [ite_eq_left hb]
     -- outcome (a): the classes have fewer than `3q/4 ≤ βq` points
     have hqr : (2 : ℝ) ≤ q := by exact_mod_cast hq
     refine classPart_cap _ (Nat.le_floor ?_) fun a => Nat.le_floor ?_
@@ -274,12 +274,12 @@ theorem designAt_good {c : (Fin k → Fin q) → ℕ} (hc : IsConfiguration c) (
         rw [this]
         exact_mod_cast h1
       nlinarith
-  rw [if_neg hb]
+  rw [ite_eq_right hb]
   -- outcome (b)
   have hsplit : DomSplit c x := hhit.2.resolve_left hb
   obtain ⟨hmk, j₀, hj₀, u, v, w, y, hu, hv, hw, hy, huv, hwy, hne⟩ := hsplit
   have hd : ∃ j, Dominant c x j := ⟨j₀, hj₀⟩
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   have hj : Nat.find hd = j₀ := dominant_unique (by omega) (Nat.find_spec hd) hj₀
   refine ⟨?_, ?_⟩
   · rw [hj]
@@ -309,7 +309,7 @@ theorem designOut_good {c : (Fin k → Fin q) → ℕ} (hc : IsConfiguration c) 
     (designOut c t).Good β := by
   classical
   unfold designOut
-  rw [dif_pos hkl, dif_pos hex]
+  rw [dite_eq_left hkl, dite_eq_left hex]
   exact designAt_good hc hco hkl hβ hq (Nat.find_spec hex) hx₀
 
 /-- **A good source tuple exists for Case 3**: if some tuple `x` of length `m < k` has outcome
@@ -327,7 +327,7 @@ theorem exists_designOut_good {c : (Fin k → Fin q) → ℕ} (hc : IsConfigurat
   have hpre : preT t₁ h0 m = x := by
     funext i
     simp only [preT, t₁]
-    rw [dif_pos (by omega : i.val < ℓ), dif_pos i.2]
+    rw [dite_eq_left (by omega : i.val < ℓ), dite_eq_left i.2]
   have hex₁ : ∃ m', Hit c t₁ h0 m' := ⟨m, hm, by rw [hpre]; exact hx⟩
   by_cases hb : Balanced c (preT t₁ h0 (Nat.find hex₁))
   · exact ⟨t₁, designOut_good hc hco hkl hβ hq hex₁ fun h => absurd hb h⟩
@@ -339,7 +339,7 @@ theorem exists_designOut_good {c : (Fin k → Fin q) → ℕ} (hc : IsConfigurat
     intro m' hm'
     funext i
     simp only [preT, t]
-    rw [dif_pos (by omega : i.val < ℓ), dif_pos (by omega : i.val < ℓ)]
+    rw [dite_eq_left (by omega : i.val < ℓ), dite_eq_left (by omega : i.val < ℓ)]
     rw [Function.update_of_ne]
     intro e
     have := congrArg Fin.val e
@@ -355,7 +355,7 @@ theorem exists_designOut_good {c : (Fin k → Fin q) → ℕ} (hc : IsConfigurat
   have hfind : Nat.find hex = Nat.find hex₁ := Nat.find_congr' (hhit _)
   refine ⟨t, ?_⟩
   unfold designOut
-  rw [dif_pos hkl, dif_pos hex, hfind]
+  rw [dite_eq_left hkl, dite_eq_left hex, hfind]
   refine designAt_good hc hco hkl hβ hq ((hhit _).2 (Nat.find_spec hex₁)) fun hb' j hj => ?_
   rw [hpre' _ (Nat.find_spec hex₁).1] at hb' hj ⊢
   have ht : t ⟨k, hkl⟩ = u := Function.update_self _ _ _

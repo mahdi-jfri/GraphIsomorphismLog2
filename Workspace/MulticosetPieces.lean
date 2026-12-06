@@ -198,10 +198,10 @@ theorem sum_partAt_pieces {A : Subgroup G} {Y Z : Multiset Ω}
   · obtain ⟨y, hy, hyz⟩ := hZ z hz
     have hT : partAt A Y {y} ∈ pieces A Y := mem_pieces.mpr ⟨y, hy, rfl⟩
     rw [Finset.sum_eq_single (partAt A Y {y})]
-    · rw [partAt, Multiset.count_filter, if_pos]
+    · rw [partAt, Multiset.count_filter, ite_eq_left]
       exact ⟨y, mem_piece_iff.mpr ⟨hy, sameOrb_refl A y⟩, hyz⟩
     · intro T hT' hne
-      rw [partAt, Multiset.count_filter, if_neg]
+      rw [partAt, Multiset.count_filter, ite_eq_right]
       rintro ⟨t, ht, htz⟩
       apply hne
       exact piece_eq_of_sameOrb hT' hT ht (mem_piece_iff.mpr ⟨hy, sameOrb_refl A y⟩)
@@ -308,9 +308,9 @@ theorem partAt_conf {A : Subgroup G} {Y T : Multiset Ω} (hT : T ∈ pieces A Y)
     {w : Multiset Ω → G} (hw : ∀ T ∈ pieces A Y, w T ∈ A) :
     partAt A (∑ T' ∈ pieces A Y, T' ↼ w T') T = T ↼ w T := by
   rw [partAt_sum, Finset.sum_eq_single T]
-  · rw [partAt_piece_act hT hT (hw T hT), if_pos rfl]
+  · rw [partAt_piece_act hT hT (hw T hT), ite_eq_left rfl]
   · intro T' hT' hne
-    rw [partAt_piece_act hT hT' (hw T' hT'), if_neg hne]
+    rw [partAt_piece_act hT hT' (hw T' hT'), ite_eq_right hne]
   · intro h; exact absurd hT h
 
 theorem coord_spec {A : Subgroup G} {Y Z T : Multiset Ω} (hZ : Conf A Y Z)
@@ -318,7 +318,7 @@ theorem coord_spec {A : Subgroup G} {Y Z T : Multiset Ω} (hZ : Conf A Y Z)
   obtain ⟨w, hw, rfl⟩ := hZ
   have hex : ∃ c ∈ A, partAt A (∑ T' ∈ pieces A Y, T' ↼ w T') T = T ↼ c :=
     ⟨w T, hw T hT, partAt_conf hT hw⟩
-  rw [coord, dif_pos hex]
+  rw [coord, dite_eq_left hex]
   exact hex.choose_spec
 
 theorem conf_coord {A : Subgroup G} {Y Z : Multiset Ω} (hZ : Conf A Y Z) :
@@ -356,7 +356,7 @@ theorem conf_of_parts {A : Subgroup G} {Y Z : Multiset Ω}
     (hpart : ∀ T ∈ pieces A Y, ∃ c ∈ A, partAt A Z T = T ↼ c) : Conf A Y Z := by
   have hspec : ∀ T ∈ pieces A Y, coord A Z T ∈ A ∧ partAt A Z T = T ↼ coord A Z T := by
     intro T hT
-    rw [coord, dif_pos (hpart T hT)]
+    rw [coord, dite_eq_left (hpart T hT)]
     exact (hpart T hT).choose_spec
   refine ⟨coord A Z, fun T hT => (hspec T hT).1, ?_⟩
   conv_lhs => rw [← sum_partAt_pieces horb]
@@ -428,7 +428,7 @@ theorem src_spec {H A : Subgroup G} (hn : Normalizes H A) {Y T : Multiset Ω} {g
       exact ⟨_, hc, rfl⟩
     · exact piece_ne_zero hT
     · simp [multiset_act_def]
-  rw [src, dif_pos hex]
+  rw [src, dite_eq_left hex]
   exact hex.choose_spec
 
 /-- The affine law: for `g ∈ H` with `Y^g` a configuration of `Y` (that is, `g` preserves

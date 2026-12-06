@@ -80,7 +80,7 @@ theorem itCf_orbitalOut_cols (R : Refiner2 q) (H : Subgroup (Perm (Fin q))) {ℓ
         (t ⟨transDeg H (domSet H) - 1, by omega⟩)
         (t ⟨transDeg H (domSet H), hd⟩) := by
       unfold orbColOut orbColAt
-      rw [dif_pos hd]
+      rw [dite_eq_left hd]
     rw [e] at hR
     exact ⟨fun a b => hR _, hR _⟩
   · trivial

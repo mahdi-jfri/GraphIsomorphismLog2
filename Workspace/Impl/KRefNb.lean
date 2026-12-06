@@ -93,10 +93,10 @@ theorem kref_dot_rho (x : Fin k → Fin n) (i : Fin k) (z : Fin n) :
   rw [kref_rho_getD]
   by_cases hr : r = i
   · subst hr
-    rw [if_pos rfl, List.getD_append_right _ _ _ _ (by rw [length_krefDig]),
+    rw [ite_eq_left rfl, List.getD_append_right _ _ _ _ (by rw [length_krefDig]),
       length_krefDig, Nat.sub_self, Function.update_self]
     rfl
-  · rw [if_neg hr, List.getD_append _ _ _ _ (by rw [length_krefDig]; exact r.isLt),
+  · rw [ite_eq_right hr, List.getD_append _ _ _ _ (by rw [length_krefDig]; exact r.isLt),
       kref_dig_getD, Function.update_of_ne hr]
 
 /-! ### The update lists -/

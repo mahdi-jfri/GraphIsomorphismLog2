@@ -53,7 +53,7 @@ theorem camRes_spec (O : List (Fin n)) (hO : O.Nodup) (t : Perm (Fin n))
     (ht : ∀ u ∈ O, t u ∈ O) : ∀ w, O.get (camRes O hO t w) = t (O.get w) := by
   classical
   unfold camRes
-  rw [dif_pos ht]
+  rw [dite_eq_left ht]
   exact (cam_restrict_exists O hO t ht).choose_spec
 
 /-- The value of the restriction: positions of the points `t O[w]`. -/

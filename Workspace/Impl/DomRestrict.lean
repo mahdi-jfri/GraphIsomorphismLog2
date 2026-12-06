@@ -131,7 +131,7 @@ theorem domTest_det {P : Program} {f : ℕ} (hf : P.funs[f]? = some domTestF) (e
   have g1 := Det.arg' (P := P) (vs := [indVal e D, .nat i]) (rest := []) (j := 1) rfl
   have gi := Det.get' g0 g1 (v := .nat (indF e D i)) (by simp)
   have hq : (if indF e D i = 1 then 1 else 0) = (domQ e D (.nat i)).toNat := by
-    simp only [domQ, indN, i.isLt, dif_pos]
+    simp only [domQ, indN, i.isLt, dite_eq_left]
     split_ifs with h1 <;> simp [h1]
   refine FunDet.intro hf ((Det.arith' (op := .eq) gi (Det.nat 1) (z := (domQ e D (.nat i)).toNat)
     (by simp only [BinOp.eval]; exact hq)).mono ?_)
@@ -421,7 +421,7 @@ theorem restrList_spec {P : Program} {b : ℕ} (h : DomAt P b) {hs : List (Perm 
   have w1 : (Val.list (hs.map encPerm)).wt ≤ 13 * T ^ 2 := by
     have h1 := wt_list_le (hs.map encPerm)
     have h2 : ((hs.map encPerm).map Val.wt).sum ≤ hs.length * (4 * (k + 1) ^ 2) := by
-      have := List.sum_le_card_nsmul ((hs.map encPerm).map Val.wt) (4 * (k + 1) ^ 2) (by
+      have := List.sum_le_length_nsmul ((hs.map encPerm).map Val.wt) (4 * (k + 1) ^ 2) (by
         simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
           forall_apply_eq_imp_iff₂]
         intro g _; exact wt_encPerm_le g)
@@ -435,7 +435,7 @@ theorem restrList_spec {P : Program} {b : ℕ} (h : DomAt P b) {hs : List (Perm 
     have h1 := wt_list_le (hs.map fun g => encPerm (restrP e G D hD g))
     have h2 : ((hs.map fun g => encPerm (restrP e G D hD g)).map Val.wt).sum ≤
         hs.length * (4 * (k + 1) ^ 2) := by
-      have := List.sum_le_card_nsmul ((hs.map fun g => encPerm (restrP e G D hD g)).map Val.wt)
+      have := List.sum_le_length_nsmul ((hs.map fun g => encPerm (restrP e G D hD g)).map Val.wt)
         (4 * (k + 1) ^ 2) (by
         simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp,
           forall_apply_eq_imp_iff₂]

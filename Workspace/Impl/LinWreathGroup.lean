@@ -23,7 +23,7 @@ theorem linWreathSubgens_generate {n : ℕ} (gs : List (Perm (Fin n))) :
     change Subgroup.closure (A.subtype '' {g | g ∈ linWreathSubgens gs}) = gens gs
     have he : A.subtype '' {g | g ∈ linWreathSubgens gs} = {g | g ∈ gs} := by
       ext g
-      simp only [Set.mem_image, Set.mem_setOf_eq, ← hmap, List.mem_map]
+      simp only [Set.mem_image, Set.mem_ofPred_eq, ← hmap, List.mem_map]
     rw [he]
     rfl
   rw [hh]
@@ -48,7 +48,7 @@ theorem linWreathCoverGenerators_gens {n : ℕ} (gs : List (Perm (Fin n))) :
   have hm : {g | g ∈ linWreathCoverGenerators gs} =
       linWreathFinCover (gens gs) '' {g | g ∈ linWreathGenerators (linWreathSubgens gs)} := by
     ext g
-    simp only [linWreathCoverGenerators, List.mem_map, Set.mem_image, Set.mem_setOf_eq]
+    simp only [linWreathCoverGenerators, List.mem_map, Set.mem_image, Set.mem_ofPred_eq]
   rw [gens, hm, ← MonoidHom.map_closure, linWreathGenerators_generate _ (linWreathSubgens_generate gs)]
   ext g
   simp [Subgroup.mem_map, MonoidHom.mem_range]

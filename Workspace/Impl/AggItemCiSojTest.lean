@@ -125,12 +125,12 @@ theorem itcs_test_spec {Pg : Program} {f pc sz : ℕ}
         (.ite (.arith .lt (.length itcsTestFiber) (.arith .mul (.nat 2) (.var 2))) (.nat 0) (.nat 1)))
       (boolVal (decide (a ≠ b ∧ 2 * m ≤ X.fiber.card))) 60 0 W := by
     by_cases hd : a = b
-    · simp only [if_pos hd] at diag
+    · simp only [ite_eq_left hd] at diag
       have out : boolVal (decide (a ≠ b ∧ 2 * m ≤ X.fiber.card)) = .nat 0 := by simp [boolVal, hd]
       rw [out]
       exact (StDC.ite (nt := 1) (ne := 1) (Et := 0) (Ee := 0) diag
         (fun _ => StDC.nat 0 (by omega)) (fun h => by omega) ((wt_nat_le 0).trans (by omega))).mono (by omega) (by omega)
-    · simp only [if_neg hd] at diag
+    · simp only [ite_eq_right hd] at diag
       have out : boolVal (decide (a ≠ b ∧ 2 * m ≤ X.fiber.card)) =
           .nat (if X.fiber.card < 2 * m then 0 else 1) := by
         by_cases hh : X.fiber.card < 2 * m
@@ -141,10 +141,10 @@ theorem itcs_test_spec {Pg : Program} {f pc sz : ℕ}
           (.ite (.arith .lt (.length itcsTestFiber) (.arith .mul (.nat 2) (.var 2))) (.nat 0) (.nat 1))
           (.nat (if X.fiber.card < 2 * m then 0 else 1)) 20 0 W := by
         by_cases hh : X.fiber.card < 2 * m
-        · simp only [if_pos hh] at half ⊢
+        · simp only [ite_eq_left hh] at half ⊢
           exact (StDC.ite (nt := 1) (ne := 1) (Et := 0) (Ee := 0) half
             (fun _ => StDC.nat 0 (by omega)) (fun h => by omega) ((wt_nat_le 0).trans (by omega))).mono (by omega) (by omega)
-        · simp only [if_neg hh] at half ⊢
+        · simp only [ite_eq_right hh] at half ⊢
           exact (StDC.ite (nt := 1) (ne := 1) (Et := 0) (Ee := 0) half
             (fun h => by omega) (fun _ => StDC.nat 1 (by omega)) ((wt_nat_le 1).trans (by omega))).mono (by omega) (by omega)
       exact (StDC.ite (nt := 1) (ne := 20) (Et := 0) (Ee := 0) diag

@@ -510,8 +510,8 @@ theorem itCf_cell_spec {P : Program} {fc an1 an2 fnd pe pp : ℕ}
     by_cases h : a = b ∧ a ∈ As
     · have h1 : j % q = j / q := e3.2 h.1
       have hm' : j % q ∈ As.map Fin.val := e2.2 h.2
-      rw [if_pos h, if_neg (by rw [if_pos h1, one_mul]; simp [hm'])]
-    · rw [if_neg h, if_pos]
+      rw [ite_eq_left h, ite_eq_right (by rw [ite_eq_left h1, one_mul]; simp [hm'])]
+    · rw [ite_eq_right h, ite_eq_left]
       by_cases h1 : a = b
       · have : a ∉ As := fun h2 => h ⟨h1, h2⟩
         simp [e2, this]
@@ -584,7 +584,7 @@ theorem itCf_table_eq {ℓ : ℕ} (hs : List (Perm (Fin q))) (t : Fin ℓ → Fi
       encKColoring (orbColOut (gens hs) t) := by
   classical
   unfold encKColoring orbColOut orbColAt
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   congr 1
   refine List.map_congr_left fun j _ => ?_
   have hq : 0 < q := Nat.pos_of_ne_zero (by rintro rfl; exact absurd j.isLt (by simp))
@@ -598,8 +598,8 @@ theorem itCf_table_eq {ℓ : ℕ} (hs : List (Perm (Fin q))) (t : Fin ℓ → Fi
   by_cases hc : (⟨j.val % q, Nat.mod_lt _ hq⟩ : Fin q) = ⟨j.val / q,
       Nat.div_lt_of_lt_mul (itCf_lt_sq j.isLt)⟩ ∧
       (⟨j.val % q, Nat.mod_lt _ hq⟩ : Fin q) ∈ ancList t (transDeg (gens hs) (domSet (gens hs)))
-  · rw [eA, if_pos hc, if_pos hc]
-  rw [eA, if_neg hc, if_neg hc, ← eA]
+  · rw [eA, ite_eq_left hc, ite_eq_left hc]
+  rw [eA, ite_eq_right hc, ite_eq_right hc, ← eA]
   unfold itCfCellON
   have hA := itCf_mem_anc t (transDeg (gens hs) (domSet (gens hs)))
   have hO := fun a b => itCf_orb_iff (gens hs) _ _ hA gs hgs

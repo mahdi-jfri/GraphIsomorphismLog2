@@ -163,7 +163,7 @@ theorem itcq_mg_gens (X : PairCfg q) {A : List (Perm (Fin X.fiber.card))}
   unfold gens
   congr 1
   ext s
-  simp only [Set.mem_setOf_eq, List.mem_append, itcq_cs_mem]
+  simp only [Set.mem_ofPred_eq, List.mem_append, itcq_cs_mem]
 
 theorem itciDec_one {n : ℕ} : itciDec (1 : Perm (Fin (n * n))) = 1 := by
   have := itciDec_D (n := n) 1

@@ -33,7 +33,7 @@ theorem linRelationMatrix_tri {t : ℕ} (e : Fin t → ℕ)
 theorem linRelationMatrix_det {t : ℕ} (e : Fin t → ℕ)
     (C : Matrix (Fin t) (Fin t) ℤ) (hC : linEarlierCoefficients C) :
     (linRelationMatrix e C).det = ∏ i, (e i : ℤ) := by
-  rw [Matrix.det_of_lowerTriangular _ (linRelationMatrix_tri e C hC)]
+  rw [Matrix.det_of_isLowerTriangular _ (linRelationMatrix_tri e C hC)]
   simp_rw [linRelationMatrix_diagonal e C hC]
 
 theorem linRelationMatrix_det_ne {t : ℕ} (e : Fin t → ℕ)

@@ -25,8 +25,8 @@ noncomputable def tmJAutJ : Subgroup (Perm (B × Fin q)) where
     sign (tmJTop N σ) = 1}
   one_mem' := by
     refine ⟨(tmJW N).one_mem, rfl, ?_, ?_⟩
-    · rw [tmJLabOf, dif_pos (tmJW N).one_mem]; exact map_one _
-    · rw [tmJTop, dif_pos (tmJW N).one_mem]; rw [show tmJTopHom (N := N) (q := q) ⟨1, _⟩ = 1 from map_one _]; exact Perm.sign_one
+    · rw [tmJLabOf, dite_eq_left (tmJW N).one_mem]; exact map_one _
+    · rw [tmJTop, dite_eq_left (tmJW N).one_mem]; rw [show tmJTopHom (N := N) (q := q) ⟨1, _⟩ = 1 from map_one _]; exact Perm.sign_one
   mul_mem' := by
     rintro σ τ ⟨h1, h2, h3, h4⟩ ⟨k1, k2, k3, k4⟩
     refine ⟨(tmJW N).mul_mem h1 k1, (tmJStab (tmJStr x)).mul_mem h2 k2, ?_, ?_⟩
@@ -65,7 +65,7 @@ theorem tmJ_autJ_gens (L0 : Set (Perm (B × Fin q)))
   have hlgR : ∀ k : Fin lg.length, (lg.get k).2 ∈ tmJRowAut N (x (lg.get k).1) := by
     intro k
     rw [← hlg]
-    exact Subgroup.subset_closure (by simp only [Set.mem_setOf_eq]; exact List.get_mem lg k)
+    exact Subgroup.subset_closure (by simp only [Set.mem_ofPred_eq]; exact List.get_mem lg k)
   have hlgN : ∀ k : Fin lg.length, (lg.get k).2 ∈ N := fun k => (hlgR k).1
   have hstab : ∀ d : Fin q → Perm B, (∀ a, d a ∈ tmJRowAut N (x a)) →
       tmJStr x ∘ tmJP (d, 1) = tmJStr x := fun d hd =>
@@ -88,7 +88,7 @@ theorem tmJ_autJ_gens (L0 : Set (Perm (B × Fin q)))
     refine ⟨n.2, ?_⟩
     change phiT N φ ↑n = 1
     unfold phiT
-    rw [dif_pos n.2]
+    rw [dite_eq_left n.2]
     exact hn
   have hTW : ∀ σ ∈ {σ | ∃ t ∈ Tl, σ = tmJSw t.1 t.2.1 t.2.2}, σ ∈ tmJW N := by
     rintro σ ⟨t, ht, rfl⟩; exact tmJSw_mem (hTl t ht).2
@@ -104,7 +104,7 @@ theorem tmJ_autJ_gens (L0 : Set (Perm (B × Fin q)))
     | mem σ h =>
       obtain ⟨t, ht, rfl⟩ := h
       exact tmJLabOf_sw (hTl t ht).1 (hTl t ht).2
-    | one => rw [tmJLabOf, dif_pos (tmJW N).one_mem]; exact map_one _
+    | one => rw [tmJLabOf, dite_eq_left (tmJW N).one_mem]; exact map_one _
     | mul σ τ hσ hτ ihσ ihτ => rw [tmJLabOf_mul (hTAut σ hσ).1 (hTAut τ hτ).1, ihσ, ihτ, mul_one]
     | inv σ hσ ih => rw [tmJLabOf_inv (hTAut σ hσ).1, ih, inv_one]
   have hsw1 : ∀ t ∈ Tl, sign (tmJTop N (tmJSw t.1 t.2.1 t.2.2)) = -1 := fun t ht => by
@@ -183,7 +183,7 @@ theorem tmJ_autJ_gens (L0 : Set (Perm (B × Fin q)))
       | mem g h =>
         obtain ⟨k, hk⟩ := List.mem_iff_get.1 h
         refine ⟨Pi.single k 1, ?_⟩
-        rw [tmJSum_single, hk, if_pos rfl]
+        rw [tmJSum_single, hk, ite_eq_left rfl]
       | one => exact ⟨0, by rw [phiT_one, tmJSum_zero]⟩
       | mul g g' hg hg' ih ih' =>
         obtain ⟨e, he⟩ := ih
@@ -247,7 +247,7 @@ theorem tmJ_autJ_gens (L0 : Set (Perm (B × Fin q)))
         have : phiT N φ ((d' a)⁻¹ * d a) = 1 := by
           rw [phiT_mul (N.inv_mem (hd'R a).1) (hdN a), phiT_inv (hd'R a).1, hd'p, he,
             inv_mul_cancel]
-        simpa [phiT, dif_pos hmN] using this)
+        simpa [phiT, dite_eq_left hmN] using this)
       exact Subgroup.closure_mono (fun τ h => Or.inl (Or.inl h)) hmem
     have e1 : σ = tmJP (fun i => (d' i)⁻¹ * d i, 1) * tmJP (d', 1) * w := by
       have e2 : tmJP (fun i => (d' i)⁻¹ * d i, 1) * tmJP (d', 1) = tmJP (d, 1) := by

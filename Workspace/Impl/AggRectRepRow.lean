@@ -57,7 +57,7 @@ theorem rcR_keySet_ne {v : Ω} (hv : v ∈ D) : (rcRKeySet e D rows v).Nonempty 
 
 theorem rcR_key_mem {v : Ω} (hv : v ∈ D) : rcRKey e D rows v ∈ rcRKeySet e D rows v := by
   unfold rcRKey
-  rw [dif_pos (rcR_keySet_ne hv)]
+  rw [dite_eq_left (rcR_keySet_ne hv)]
   exact Finset.min'_mem _ _
 
 theorem rcR_key_rel {v : Ω} (hv : v ∈ D) :
@@ -79,7 +79,7 @@ theorem rcR_key_eq_iff {v w : Ω} (hv : v ∈ D) (hw : w ∈ D) :
       rw [rcR_mem_keySet, rcR_mem_keySet]
       exact and_congr_right fun _ => ⟨fun h' => rows.trans h' h, fun h' => rows.trans h' (rows.symm h)⟩
     unfold rcRKey
-    rw [dif_pos (rcR_keySet_ne hv), dif_pos (rcR_keySet_ne hw)]
+    rw [dite_eq_left (rcR_keySet_ne hv), dite_eq_left (rcR_keySet_ne hw)]
     congr 1
 
 theorem rcR_key_mem_keys {v : Ω} (hv : v ∈ D) : rcRKey e D rows v ∈ rcRKeys e D rows := by
@@ -170,7 +170,7 @@ include hs
 theorem rcR_row_val {v : Ω} (hv : v ∈ D) (hm : 0 < m) :
     (rcRRow e D rows hm v : ℕ) = rcRRank e D rows (rcRKey e D rows v) := by
   unfold rcRRow
-  rw [dif_pos (by rw [← rcR_keys_card hs]; exact rcR_rank_lt (rcR_key_mem_keys hv))]
+  rw [dite_eq_left (by rw [← rcR_keys_card hs]; exact rcR_rank_lt (rcR_key_mem_keys hv))]
 
 theorem rcR_row_iff (hm : 0 < m) {v w : Ω} (hv : v ∈ D) (hw : w ∈ D) :
     rows.r v w ↔ rcRRow e D rows hm v = rcRRow e D rows hm w := by

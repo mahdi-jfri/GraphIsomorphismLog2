@@ -67,11 +67,11 @@ theorem solvCent_step [Finite G] (a : V) (N H : Subgroup G) [N.Normal] (hHN : H 
     exact (Set.subset_union_left).trans Subgroup.subset_closure
   let T : Set G := (N : Set G) \ (H : Set G)
   have hT : Nat.card T = Nat.card N - Nat.card H := by
-    rw [Nat.card_coe_set_eq, Set.ncard_diff hHN]
+    rw [Nat.card_coe_set_eq, Set.ncard_sdiff hHN]
     rfl
   have hmem : ∀ g : solvCent a H, (g : G) * x * (g : G)⁻¹ ∈ T := by
     intro g
-    refine ⟨Subgroup.Normal.conj_mem inferInstance x hxN g, ?_⟩
+    refine ⟨Subgroup.Normal.conj_mem (H := N) x hxN g, ?_⟩
     intro hc
     apply hxH
     have hg : (g : G) ∈ Subgroup.centralizer (H : Set G) := g.property.2
@@ -135,7 +135,7 @@ theorem solvCent_chain [Finite G] (a : V) (N : Subgroup G) [N.Normal]
     by_cases hle : Nat.card N ≤ Nat.card H
     · have hHeq : H = N := Subgroup.eq_of_le_of_card_ge hHN hle
       subst hHeq
-      rw [solvCent_top_eq_bot, Subgroup.card_bot, solvB, if_pos hle]
+      rw [solvCent_top_eq_bot, Subgroup.card_bot, solvB, ite_eq_left hle]
     · have hne : ¬ N ≤ H := fun h => hle (Subgroup.card_le_of_le h)
       obtain ⟨x, hxN, hxH⟩ := Set.not_subset.mp hne
       set H' := Subgroup.closure ((H : Set G) ∪ {x})
@@ -163,8 +163,8 @@ and primitively on a finite set `V`, then `|G| ≤ |V| · solvB |V| |V| 1`. -/
 theorem solvPrim_card_le [Finite G] [Group.IsSolvable G] [Nontrivial G]
     [MulAction.IsPreprimitive G V] :
     Nat.card G ≤ Nat.card V * solvB (Nat.card V) (Nat.card V) 1 := by
-  haveI : Group.IsSolvable (⊤ : Subgroup G) :=
-    solvable_of_solvable_injective (Subgroup.subtype_injective ⊤)
+  have : Group.IsSolvable (⊤ : Subgroup G) :=
+    Group.isSolvable_of_isSolvable_injective (Subgroup.subtype_injective ⊤)
   obtain ⟨N, hN, -, hc⟩ := exists_abelian_normal_of_solvable_normal (⊤ : Subgroup G) top_ne_bot
   haveI := hN.1
   haveI := normal_pretransitive (V := V) N hN.2.1

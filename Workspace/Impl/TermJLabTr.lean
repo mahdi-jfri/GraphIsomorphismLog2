@@ -26,7 +26,7 @@ def TmJSameKer (φ : N →* A) (ψ : N' →* A') : Prop :=
 theorem tmJ_phiT_one_iff (hk : TmJSameKer φ ψ) {g : Perm B} (hg : g ∈ N) :
     phiT N φ g = 1 ↔ phiT N' ψ g = 1 := by
   have hg' := (hk.1 g).1 hg
-  simp only [phiT, dif_pos hg, dif_pos hg']
+  simp only [phiT, dite_eq_left hg, dite_eq_left hg']
   exact hk.2 g hg hg'
 
 theorem tmJ_phiT_eq_iff (hk : TmJSameKer φ ψ) {g g' : Perm B} (hg : g ∈ N) (hg' : g' ∈ N) :

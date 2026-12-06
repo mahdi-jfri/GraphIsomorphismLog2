@@ -191,7 +191,7 @@ theorem rowState_answer {B C' : Type} [Fintype B] (K : Subgroup (Perm B)) (z w :
     (rowState K z w).answer = {g | g ∈ K ∧ z ↼ g = w} := by
   ext g
   simp only [State.answer, GI.Algorithm.answer, rowState, Set.mem_univ, true_implies,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hg, h⟩; exact ⟨hg, funext h⟩
   · rintro ⟨hg, h⟩; exact ⟨hg, fun v => congrFun h v⟩
@@ -332,14 +332,14 @@ theorem tableTransport_exact :
   have hY : I.typesOf (fun ac => (I.typeCall ac).answer) Sum.inr = types I.Nb (rowTuple I.e S.y) :=
     I.typesOf_exact _
   ext ⟨d, π⟩
-  simp only [tableTransport, terminalTransport, Set.mem_setOf_eq, hX, hY]
+  simp only [tableTransport, terminalTransport, Set.mem_ofPred_eq, hX, hY]
   rw [radicalTransport_set I.Nb_le I.normalizes (fixes_types _ _) (fixes_types _ _)]
   refine exists_congr fun h => and_congr_right fun hh => exists_congr fun μ =>
     and_congr_right fun hJ => and_congr_right fun _ => ?_
   have hH : ∀ i, rowLift I.e I.i0 h i * μ i ∈ I.Hb := fun i =>
     I.Hb.mul_mem (I.lift_mem_H hh.1 i) (I.Nb_le (hJ.1 i))
   rw [rowAct_eq_iff]
-  simp only [cosetCall, rowState_answer, Set.mem_setOf_eq, rowAct, Perm.one_symm, Perm.one_apply,
+  simp only [cosetCall, rowState_answer, Set.mem_ofPred_eq, rowAct, ← Equiv.Perm.inv_def, inv_one, Perm.one_apply,
     act_act]
   exact forall_congr' fun i => and_iff_right (hH i)
 

@@ -57,7 +57,7 @@ theorem linZeroIntCell_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some linZ
     refine dd.post fun cost hc => ⟨?_, ?_⟩
     · simp only [GI.Machine.BinOp.eval_eq, he, hh, boolVal]
       rfl
-    · simp only [GI.Machine.BinOp.eval_eq, hh, if_true, if_false] at hc
+    · simp only [GI.Machine.BinOp.eval_eq, hh, ite_true, ite_false] at hc
       change cost ≤ 1000 * (a.wt + 1)
       dsimp only [a, linBitsVal, linBit] at *
       omega
@@ -68,7 +68,7 @@ theorem linZeroIntCell_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some linZ
     refine dd.post fun cost hc => ⟨?_, ?_⟩
     · simp only [GI.Machine.BinOp.eval_eq, he, hh, boolVal]
       rfl
-    · simp only [GI.Machine.BinOp.eval_eq, List.length_map, hh, if_true, if_false] at hc
+    · simp only [GI.Machine.BinOp.eval_eq, List.length_map, hh, ite_true, ite_false] at hc
       change cost ≤ 1000 * (a.wt + 1)
       dsimp only [a, linBitsVal, linBit] at *
       omega

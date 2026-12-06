@@ -76,13 +76,13 @@ theorem mass_le_of_calls {B : ℝ} (hB : 0 ≤ B)
     by_cases hm : m = .cont
     · subst hm
       have h4 := h1 rfl
-      have e : callMass .cont S = (max 1 (S.size : ℝ)) ^ 3 := if_pos rfl
-      simp only [mass, numCont, e, if_true]
+      have e : callMass .cont S = (max 1 (S.size : ℝ)) ^ 3 := ite_eq_left rfl
+      simp only [mass, numCont, e, ite_true]
       push_cast
       linarith
-    · have e : callMass m S = 0 := if_neg hm
+    · have e : callMass m S = 0 := ite_eq_right hm
       simp only [mass, numCont, e]
-      rw [if_neg hm]
+      rw [ite_eq_right hm]
       simpa using h3
 
 end Script
@@ -271,7 +271,7 @@ theorem mass_lockstep (φ : ℕ → Finset S.dom) (j : ℕ) (x y : S.dom → C) 
     rw [hφ]
     exact size_image_val S _ _ rfl
   have e : ∀ {Ω' C' : Type} (T : State Ω' C'), Script.callMass .cont T =
-      (max 1 (T.size : ℝ)) ^ 3 := fun _ => if_pos rfl
+      (max 1 (T.size : ℝ)) ^ 3 := fun _ => ite_eq_left rfl
   rw [e, hs, add_zero]
   exact max_cube_le _
 
@@ -441,7 +441,7 @@ theorem items_plain (hq : (L.q : ℝ) ≤ (S.N : ℝ) ^ P.α) (b : Fin I.ℓ →
     split
     · unfold objItem
       split_ifs <;> trivial
-    · rw [if_pos hq]
+    · rw [ite_eq_left hq]
       rename_i X _ Y _ _ _
       unfold cfgItem
       split_ifs with hc

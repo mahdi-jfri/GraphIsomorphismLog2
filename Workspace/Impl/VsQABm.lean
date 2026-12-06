@@ -40,7 +40,7 @@ theorem vsQABm_span (hs : VsQStOK s) (as : List (Perm (Fin I.n))) :
   have hset : {X | ∃ M ∈ as.map (vsPLocL I s.ws' (vsQCs s)), vsFMatrix I.p (vsQD s) M = X} =
       Matrix.transpose '' {X | ∃ a ∈ as, vsQLam s a = X} := by
     ext X
-    simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩
       exact ⟨vsQLam s a, ⟨a, ha, rfl⟩, (vsFMatrix_loc a).symm⟩
@@ -52,7 +52,7 @@ theorem vsQABm_span (hs : VsQStOK s) (as : List (Perm (Fin I.n))) :
     rw [vsFMatSpan, Submodule.map_span]
     congr 1
     ext X
-    simp only [Set.mem_setOf_eq, Set.mem_image, LinearEquiv.coe_coe, Matrix.transposeLinearEquiv_apply]
+    simp only [Set.mem_ofPred_eq, Set.mem_image, LinearEquiv.coe_coe, Matrix.transposeLinearEquiv_apply]
     constructor
     · rintro ⟨M, hM, rfl⟩; exact ⟨_, ⟨M, hM, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨M, hM, rfl⟩, rfl⟩; exact ⟨M, hM, rfl⟩

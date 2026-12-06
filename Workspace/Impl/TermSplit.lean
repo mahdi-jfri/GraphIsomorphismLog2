@@ -181,7 +181,7 @@ theorem tm_pieces {Ω' : Type} {s : ℕ} (e' : Ω' ≃ Fin s) {ι : Type} (A : �
     refine ⟨(1, a) :: cps, by rw [hw, hcps]; rfl, ?_⟩
     ext g
     have hU' := congrArg (g ∈ ·) hU
-    simp only [unionSet, Set.mem_setOf_eq, List.mem_cons, Set.mem_iUnion, exists_prop] at hU' ⊢
+    simp only [unionSet, Set.mem_ofPred_eq, List.mem_cons, Set.mem_iUnion, exists_prop] at hU' ⊢
     rw [eq_iff_iff] at hU'
     constructor
     · rintro ⟨q, rfl | hq, hg⟩

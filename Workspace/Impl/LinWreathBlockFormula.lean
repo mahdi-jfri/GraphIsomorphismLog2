@@ -68,6 +68,6 @@ theorem linWreathBlock_formula {p d : ℕ} (hp : p.Prime) (hd : 0 < d)
     ite_not, linWreathBlock, Fin.ext_iff,
     ZMod.val_zero, ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt hp.one_lt]
   split_ifs <;> simp_all only [not_true_eq_false, not_false_eq_true, Fin.ext_iff, ZMod.val_zero,
-    ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt hp.one_lt, if_pos, if_neg]
+    ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt hp.one_lt, ite_eq_left, ite_eq_right]
 
 end GI.Impl

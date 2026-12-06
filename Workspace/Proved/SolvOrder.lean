@@ -55,7 +55,7 @@ def SolvOrderIH (n : ℕ) : Prop :=
 theorem SolvOrderIH.range {n : ℕ} (ih : SolvOrderIH.{u} n) {H : Type*} [Group H] [Group.IsSolvable H]
     {β : Type u} [Finite β] (hβ : 1 ≤ Nat.card β) (hβn : Nat.card β < n)
     (ρ : H →* Equiv.Perm β) : Nat.card ρ.range ^ 3 ≤ 24 ^ (Nat.card β - 1) :=
-  ih β hβ hβn ρ.range (solvable_of_surjective ρ.rangeRestrict_surjective)
+  ih β hβ hβn ρ.range (Group.isSolvable_of_surjective ρ.rangeRestrict_surjective)
 
 /-- The intransitive step. -/
 theorem solvOrder_intransitive {α : Type u} [Finite α] (ih : SolvOrderIH.{u} (Nat.card α))
@@ -129,7 +129,7 @@ theorem solvOrder_imprimitive {α : Type u} [Finite α] (ih : SolvOrderIH.{u} (N
   let φ := MulAction.toPermHom G Ω
   have hφ := ih.range hk1 hkn φ
   let K := φ.ker
-  haveI : Group.IsSolvable K := solvable_of_solvable_injective K.subtype_injective
+  haveI : Group.IsSolvable K := Group.isSolvable_of_isSolvable_injective K.subtype_injective
   let ψ : ∀ C : Ω, K →* Equiv.Perm C.1 := fun C => solvRes C.1 (fun x v => solvKer_mem_iff G B x C v)
   have hCcard : ∀ C : Ω, Nat.card C.1 = m := by
     intro C
@@ -157,7 +157,7 @@ theorem solvOrder_imprimitive {α : Type u} [Finite α] (ih : SolvOrderIH.{u} (N
   have hK3 : Nat.card K ^ 3 ≤ (24 ^ (m - 1)) ^ k := by
     calc Nat.card K ^ 3 ≤ (∏ C : Ω, Nat.card (ψ C).range) ^ 3 := Nat.pow_le_pow_left hK 3
       _ = ∏ C : Ω, Nat.card (ψ C).range ^ 3 := (Finset.prod_pow _ _ _).symm
-      _ ≤ ∏ _C : Ω, 24 ^ (m - 1) := Finset.prod_le_prod' (fun C _ => hψ C)
+      _ ≤ ∏ _C : Ω, 24 ^ (m - 1) := Finset.prod_le_prod (fun C _ => hψ C)
       _ = (24 ^ (m - 1)) ^ k := by
         rw [Finset.prod_const, Finset.card_univ, hk, Nat.card_eq_fintype_card]
   have hG : Nat.card G = Nat.card φ.range * Nat.card K := by

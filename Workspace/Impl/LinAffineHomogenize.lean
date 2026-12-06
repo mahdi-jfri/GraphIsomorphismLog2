@@ -59,7 +59,7 @@ theorem linRecenterOffset_cocycle {G : Type*} [Group G] (ρ : G →* (V ≃ₗ[R
     (c : G → V) (hc : ∀ g h, c (g * h) = ρ g (c h) + c g) (v : V) (g h : G) :
     linRecenterOffset ρ c v (g * h) =
       ρ g (linRecenterOffset ρ c v h) + linRecenterOffset ρ c v g := by
-  simp only [linRecenterOffset, hc, map_mul, LinearEquiv.mul_apply, map_sub, map_add]
+  simp only [linRecenterOffset, hc, map_mul, mul_apply_eq_comp, map_sub, map_add]
   abel
 
 /-- In centered coordinates the action agrees with the original affine action. -/

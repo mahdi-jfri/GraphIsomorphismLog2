@@ -78,7 +78,7 @@ theorem vsWPhi_range {D : ℕ} (Bm : List (List (List ℕ))) (x : Matrix (Fin D)
       obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hM
       refine ⟨fun j => if j = i then 1 else 0, ?_⟩
       rw [vsWPhi_apply]
-      simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_range, hi, if_true]
+      simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_range, hi, ite_true]
       rw [List.getD_eq_getElem _ _ hi]
     | zero => exact ⟨0, map_zero _⟩
     | add X Y _ _ hX hY =>
@@ -165,7 +165,7 @@ theorem vsW_relSpan (hp : p.Prime) {D : ℕ} {Bm : List (List (List ℕ))}
   have hset : {X | ∃ y ∈ (vsWKer p (Bm.map g)).map (vsWMC p D Bm), vsWM p D y = X} =
       vsWPhi p D Bm '' {f | ∃ a ∈ vsWKer p (Bm.map g), vsF p a = f} := by
     ext X
-    simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩
       exact ⟨_, ⟨a, ha, rfl⟩, (vsWMC_matrix hB a).symm⟩

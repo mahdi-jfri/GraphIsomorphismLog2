@@ -125,7 +125,7 @@ theorem cpUnion_eq (hP : P' ≤ S.domGroup) (R : CosetRepFn S.dom) (t : ℕ) :
     (show kernelIn phi (grp phi z t) ≤ grp phi z t from inf_le_left)
     (invariant_coe (inc_invariant phi z t)) z
   unfold checkNewWindowLift at h
-  rw [dif_pos (cpInv S phi z t), Script.evalExact_bind, Script.evalExact_seqList,
+  rw [dite_eq_left (cpInv S phi z t), Script.evalExact_bind, Script.evalExact_seqList,
     List.map_map] at h
   simp only [Function.comp_def, Script.evalExact_bind, Script.call, Script.evalExact] at h
   rw [← h]

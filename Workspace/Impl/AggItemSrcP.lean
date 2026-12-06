@@ -223,7 +223,7 @@ theorem it_srcp_spec {P : Program} {f grp dom s2b s3 rep rb mp sf app orb rng fd
     intro h2
     have h8 : 8 ≤ (domSet H).card := st_domSet_eight hq h2
     have e : itSrcOf H d (by omega) = stSrc2b _ h8 := by
-      unfold itSrcOf; rw [h2, dif_pos h8]
+      unfold itSrcOf; rw [h2, dite_eq_left h8]
     rw [e]
     have hgr := it_grp_spec hgrp hrb hmp hsf happ fx (W := W) (by omega) (by omega)
     have hgw := it_grp_wt fx (W := W) (by omega) (by omega)
@@ -254,17 +254,17 @@ theorem it_srcp_spec {P : Program} {f grp dom s2b s3 rep rb mp sf app orb rng fd
   have dif := StDC.ite (dcode 2 (by omega))
     (fun hx => (b2 (it_code_two (by
       by_contra hc
-      exact hx (if_neg hc)))).mono le_rfl le_rfl)
+      exact hx (ite_eq_right hc)))).mono le_rfl le_rfl)
     (fun hx => by
       have hn2 : AggCase.code (aggCase H) ≠ 2 := fun h => by
-        rw [if_pos h] at hx; exact absurd hx (by norm_num)
+        rw [ite_eq_left h] at hx; exact absurd hx (by norm_num)
       exact StDC.ite (dcode 3 (by omega))
         (fun hy => (b3 (it_code_three (by
           by_contra hc
-          exact hy (if_neg hc)))).mono le_rfl le_rfl)
+          exact hy (ite_eq_right hc)))).mono le_rfl le_rfl)
         (fun hy => by
           have hn3 : AggCase.code (aggCase H) ≠ 3 := fun h => by
-            rw [if_pos h] at hy; exact absurd hy (by norm_num)
+            rw [ite_eq_left h] at hy; exact absurd hy (by norm_num)
           exact bzero hn2 hn3)
         (by omega))
     (by omega)

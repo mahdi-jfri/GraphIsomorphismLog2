@@ -32,7 +32,7 @@ theorem linAffineTrivial_trans {n d : ℕ} (gs : List (Equiv.Perm (Fin n)))
   have hc1 := linFiniteCocycle_one ρ c hc
   ext t
   by_cases hvw : v = w
-  · simp only [hvw, if_true, Set.mem_singleton_iff]
+  · simp only [hvw, ite_true, Set.mem_singleton_iff]
     constructor
     · rintro ⟨g, hg, rfl⟩
       rw [hg1 g]
@@ -41,7 +41,7 @@ theorem linAffineTrivial_trans {n d : ℕ} (gs : List (Equiv.Perm (Fin n)))
       refine ⟨1, ?_, rfl⟩
       change ρ 1 w + c 1 = w
       simp [hc1]
-  · simp only [hvw, if_false, Set.mem_empty_iff_false, iff_false]
+  · simp only [hvw, ite_false, Set.mem_empty_iff_false, iff_false]
     rintro ⟨g, hg, ht⟩
     change ρ g v + c g = w at hg
     rw [hg1 g, map_one, hc1] at hg
@@ -55,7 +55,7 @@ theorem linAffineTrivial_out {n d : ℕ} (gs : List (Equiv.Perm (Fin n)))
       (tmGLAffTrans gs ρ c v w) := by
   rw [linAffineTrivial_trans gs m ρ c hc hgs]
   by_cases hvw : v = w
-  · simp only [hvw, if_true]
+  · simp only [hvw, ite_true]
     refine Or.inr ⟨1, [], rfl, ?_⟩
     simp [gens]
   · exact Or.inl ⟨by simp [hvw], by simp [hvw]⟩
@@ -68,7 +68,7 @@ theorem linAffineTrivial_coset {n d : ℕ} (gs : List (Equiv.Perm (Fin n)))
       encGroup ([] : List (Equiv.Perm (Fin n)))] else .list []) (tmGLAffTrans gs ρ c v w) := by
   rw [linAffineTrivial_trans gs m ρ c hc hgs]
   by_cases h : v = w
-  · simp only [if_pos h]
+  · simp only [ite_eq_left h]
     exact Or.inr ⟨1, [], rfl, by simp, by simp [gens]⟩
   · exact Or.inl ⟨by simp [h], by simp [h]⟩
 

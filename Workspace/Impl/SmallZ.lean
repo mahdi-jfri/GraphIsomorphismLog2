@@ -169,7 +169,7 @@ theorem log2Step_det {P : Program} (d i : ℕ) :
       simp only [log2Acc]
       have : min (i + 1) L = c + 1 := by rw [← hci]; exact min_eq_left (by omega)
       rw [this, pow_succ, mul_comm (2 ^ c) 2]
-    rw [if_neg hlt] at dT
+    rw [ite_eq_right hlt] at dT
     rw [hnext]
     refine (Det.ite_zero dT dNew).mono ?_
     rw [hnext] at hwn
@@ -183,7 +183,7 @@ theorem log2Step_det {P : Program} (d i : ℕ) :
       have h1 : min (i + 1) L = L := min_eq_right (by have : min i L = L := hcL.symm ▸ hc.symm; omega)
       have h2 : min i L = L := hc ▸ hcL
       rw [h1, h2]
-    rw [if_pos h2] at dT
+    rw [ite_eq_left h2] at dT
     rw [hnext]
     have dA' := Det.arg' (P := P) (vs := [.nat d, .nat i, log2Acc d i]) (rest := []) (j := 2) rfl
     refine (Det.ite_pos dT one_ne_zero dA').mono ?_
@@ -387,8 +387,8 @@ theorem smallZ_spec {P : Program} {b B : ℕ} (h : P.HasAt b (smallZFuns b B)) (
     change Val.nat (if ord < m + 1 then 1 else 0) =
       Val.nat (decide (ord ≤ d ^ (B * L))).toNat
     by_cases hle : ord ≤ d ^ (B * L)
-    · rw [if_pos ((le_iff_lt_min ord _).1 hle), decide_eq_true hle]; rfl
-    · rw [if_neg (fun h' => hle ((le_iff_lt_min ord _).2 h')), decide_eq_false hle]; rfl
+    · rw [ite_eq_left ((le_iff_lt_min ord _).1 hle), decide_eq_true hle]; rfl
+    · rw [ite_eq_right (fun h' => hle ((le_iff_lt_min ord _).2 h')), decide_eq_false hle]; rfl
   rw [← hval]
   refine FunDet.intro hbody ((Det.letE dLog (Det.letE dPow dT)).mono ?_)
   -- the weights

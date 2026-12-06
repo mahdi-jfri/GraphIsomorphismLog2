@@ -167,9 +167,9 @@ theorem vsAllStep_spec {P : Program} {f ins : ℕ} (hf : P.funs[f]? = some (vsAl
   · set rows' := acc.1 ++ [vsNewRow p (vsSift p acc.1 xt) (vsNzIdx (vsSift p acc.1 xt).1)]
       with hrows'
     have hv : vsInsertVal p acc.1 xt = .list [.nat 1, .list (rows'.map VsRow.val)] := by
-      simp only [vsInsertVal, if_pos hkz, hrows']
+      simp only [vsInsertVal, ite_eq_left hkz, hrows']
     have hs : vsAllStep p acc xt = (rows', acc.2) := by
-      simp only [vsAllStep, if_pos hkz, hrows']
+      simp only [vsAllStep, ite_eq_left hkz, hrows']
     rw [hv] at dins
     rw [hs] at wout hstep ⊢
     have wR2 := wt_vsRows_le (rows := rows') hstep.rows (by have : rows'.length ≤ k + 1 := hstep.nrows; omega)
@@ -207,9 +207,9 @@ theorem vsAllStep_spec {P : Program} {f ins : ℕ} (hf : P.funs[f]? = some (vsAl
     have w0 := wt_nat_le 0
     omega
   · have hv : vsInsertVal p acc.1 xt = .list [.nat 0, natList (vsSift p acc.1 xt).2] := by
-      simp only [vsInsertVal, if_neg hkz]
+      simp only [vsInsertVal, ite_eq_right hkz]
     have hs : vsAllStep p acc xt = (acc.1, acc.2 ++ [(vsSift p acc.1 xt).2]) := by
-      simp only [vsAllStep, if_neg hkz]
+      simp only [vsAllStep, ite_eq_right hkz]
     rw [hv] at dins
     rw [hs] at wout ⊢
     set z := (vsSift p acc.1 xt).2 with hz

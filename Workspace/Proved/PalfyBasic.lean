@@ -76,7 +76,7 @@ noncomputable def palfyRes (H : Subgroup (Module.End K V)ˣ) (W : Submodule K V)
     simp [LinearMap.restrict_apply]
   map_mul' a b := by
     ext v
-    simp [LinearMap.restrict_apply, Module.End.mul_apply]
+    simp [LinearMap.restrict_apply, mul_apply_eq_comp]
 
 theorem palfyRes_apply (H : Subgroup (Module.End K V)ˣ) (W : Submodule K V)
     (hW : palfyInv H W) (h : H) (w : W) :
@@ -90,7 +90,7 @@ noncomputable def palfyResGrp (H : Subgroup (Module.End K V)ˣ) (W : Submodule K
 
 theorem palfyResGrp_solvable (H : Subgroup (Module.End K V)ˣ) [Group.IsSolvable H] (W : Submodule K V)
     (hW : palfyInv H W) : Group.IsSolvable (palfyResGrp H W hW) :=
-  solvable_of_surjective (palfyRes H W hW).rangeRestrict_surjective
+  Group.isSolvable_of_surjective (palfyRes H W hW).rangeRestrict_surjective
 
 /-- A subspace of `W` invariant under the restricted group, viewed in `V`, is `H`-invariant. -/
 theorem palfyInv_map {H : Subgroup (Module.End K V)ˣ} {W : Submodule K V} (hW : palfyInv H W)

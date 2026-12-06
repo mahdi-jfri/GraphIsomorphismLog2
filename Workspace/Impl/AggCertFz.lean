@@ -141,7 +141,7 @@ theorem cp_pairGens_full {T : Finset (Fin L.q)} {z : Ω → C} {pz : GPairs k L.
   have hX : ∀ j, j ∈ oL.map (domPos e L.q) ↔
       ∃ u ∈ outside (finalWin (cpPhi S πd T) (dstr S z)), Fin.castAdd L.q (e (u : Ω)) = j := by
     intro j
-    simp only [List.mem_map, outside, Set.mem_setOf_eq]
+    simp only [List.mem_map, outside, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨u, hu, h⟩; exact ⟨u, (ho u).1 hu, h⟩
     · rintro ⟨u, hu, h⟩; exact ⟨u, (ho u).2 hu, h⟩

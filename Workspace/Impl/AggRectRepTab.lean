@@ -193,7 +193,7 @@ theorem rcR_piN {Lk : List (List ℕ)} (hT : RcRTab e x d₁ d₂ Lk) (hq : 8 �
     subst hd
     have : rcRPi L g₂ d₁ = rcRPi L g₀ j := by
       rcases hlab1 with ⟨h1, -⟩ | ⟨h1, -⟩ <;> rw [h1] <;> rw [hj1]
-    rw [if_pos rfl, this]; omega
+    rw [ite_eq_left rfl, this]; omega
   · -- pairs: the key `(v₂, j, b)` with `b ≠ a`
     set a := rcRPi L g₁ d₂ with ha
     have haj : a ≠ j := fun h' => hd (by
@@ -237,13 +237,13 @@ theorem rcR_piN {Lk : List (List ℕ)} (hT : RcRTab e x d₁ d₂ Lk) (hq : 8 �
     have hjb : rcRPi L g₀ a ≠ rcRPi L g₀ j := fun h' => hja h'.symm
     rcases hlab1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · rw [h1, h2]
-      rw [if_neg (by intro h'; exact hja (Fin.ext (by omega)))]
+      rw [ite_eq_right (by intro h'; exact hja (Fin.ext (by omega)))]
       rcases hlab2 with ⟨h3, -⟩ | ⟨-, h4⟩
-      · rw [if_pos (Or.inl (by rw [h3]))]; omega
-      · rw [if_pos (Or.inr (by rw [h4]))]; omega
+      · rw [ite_eq_left (Or.inl (by rw [h3]))]; omega
+      · rw [ite_eq_left (Or.inr (by rw [h4]))]; omega
     · rw [h1, h2]
-      rw [if_neg (by intro h'; exact hjb (Fin.ext (by omega)))]
-      rw [if_neg (by
+      rw [ite_eq_right (by intro h'; exact hjb (Fin.ext (by omega)))]
+      rw [ite_eq_right (by
         rintro (h' | h') <;> rcases hlab2 with ⟨h3, h4⟩ | ⟨h3, h4⟩
         · exact hjb (Fin.ext (by rw [h3] at h'; omega))
         · exact hab (Fin.ext (by rw [h3] at h'; omega))

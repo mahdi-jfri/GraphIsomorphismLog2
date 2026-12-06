@@ -73,7 +73,7 @@ theorem tmJ_wreath_gens (N : Subgroup (Perm B)) (σN : List (Perm B))
   rw [← hY]
   congr 1
   ext σ
-  simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_flatMap, List.mem_map, List.mem_finRange,
+  simp only [Set.mem_union, Set.mem_ofPred_eq, List.mem_flatMap, List.mem_map, List.mem_finRange,
     true_and]
   refine or_congr Iff.rfl ⟨?_, ?_⟩
   · rintro ⟨a, a', rfl⟩

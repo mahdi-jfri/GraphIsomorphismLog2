@@ -181,13 +181,13 @@ theorem Frame.mono_t {t t' : ℕ} {st st' : State} (h : Frame t st st') (ht : t'
 theorem frame_update {st : State} {t r : ℕ} (v : ℕ) (hr : t ≤ r) :
     Frame t st { st with regs := Function.update st.regs r v } :=
   ⟨fun _ _ => rfl, fun r' _ hr' => by
-    simp only [Function.update_apply]; rw [if_neg (by omega)]⟩
+    simp only [Function.update_apply]; rw [ite_eq_right (by omega)]⟩
 
 /-- Writing register 0 or 1 keeps the frame. -/
 theorem frame_update_low {st : State} {t r : ℕ} (v : ℕ) (hr : r < 2) :
     Frame t st { st with regs := Function.update st.regs r v } :=
   ⟨fun _ _ => rfl, fun r' h2 _ => by
-    simp only [Function.update_apply]; rw [if_neg (by omega)]⟩
+    simp only [Function.update_apply]; rw [ite_eq_right (by omega)]⟩
 
 /-! ### Sequencing -/
 
@@ -272,7 +272,7 @@ theorem wp_skipLoop {q : GI.Machine.Program} {st : State} {i n a s : ℕ} (hia :
     · have l1 : len (st'.regs a + vs[k].size) ≤ len M := len_mono (by rw [h2]; omega)
       have l2 : len (st'.regs a) ≤ len M := len_mono (by rw [h2]; omega)
       have l3 : len vs[k].size ≤ len M := len_mono (by rw [h2] at *; omega)
-      simp only [machine_simps, has, if_false, if_true, Function.update_apply] at hc ⊢
+      simp only [machine_simps, has, ite_false, ite_true, Function.update_apply] at hc ⊢
       omega
   · rintro st' c ⟨h1, h2, h3⟩ hi _ hc
     rw [hn] at h2 hc
@@ -315,8 +315,8 @@ theorem spec_nat (k : ℕ) (hq : Q (.nat k) ((Val.nat k).wt + 1)) :
   · rw [ValAt.nat_iff]; simp [Function.update_apply, hh]
   · simp [machine_simps, hh]
   · refine ⟨fun a ha => ?_, fun r h2 _ => ?_⟩
-    · simp only [Function.update_apply, hh]; rw [if_neg (by omega), if_neg (by omega)]
-    · simp only [Function.update_apply]; rw [if_neg (by omega)]
+    · simp only [Function.update_apply, hh]; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+    · simp only [Function.update_apply]; rw [ite_eq_right (by omega)]
   · rw [wt_nat]
     refine bnd_leaf (A := 20) (by omega) hD ?_
     have h1 := len_add_le' h 1
@@ -362,8 +362,8 @@ theorem spec_var {i : ℕ} (hctx : CtxOK ctx t) (hi : i < env.length)
     · simp [Function.update_apply]
     · rintro o st' c ⟨rfl, a1, a2, a3, a4⟩
       refine ⟨rfl, rfl, a1, a2, a3, ?_⟩
-      simp only [machine_simps, Function.update_apply, hrt, ht0.symm, if_false, ha, hh,
-        if_true] at a4
+      simp only [machine_simps, Function.update_apply, hrt, ht0.symm, ite_false, ha, hh,
+        ite_true] at a4
       omega
   rintro st₂ c₂ ⟨-, hv₂, hm₂, hr₂, hc₂⟩
   apply WP.assign
@@ -375,7 +375,7 @@ theorem spec_var {i : ℕ} (hctx : CtxOK ctx t) (hi : i < env.length)
   · refine ⟨fun x hx => ?_, fun r' h2 hr' => ?_⟩
     · exact hm₂ x (Or.inl (by omega))
     · simp only [Function.update_apply, hr₂]
-      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   · rw [hh]
     refine bnd_leaf (A := 300) (by omega) hD ?_
     have hM := len_add_two_pow h v.wt
@@ -436,14 +436,14 @@ theorem spec_arith {op : BinOp} {a b : Expr} {Ra Rb : Val → ℕ → Prop} (hct
   refine ⟨rfl, .nat z, _, hQ, ⟨by omega, ?_, ?_, ?_, ?_⟩⟩
   · rw [hh, ValAt.nat_iff]
     simp only [Function.update_apply]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact ⟨vx.1, by simp⟩
   · simp [machine_simps, e3t, hh]
   · refine ⟨fun a ha' => ?_, fun r h2 hr => ?_⟩
     · simp only [Function.update_apply, hh] at ha' ⊢
-      rw [if_neg (by omega), m32 a (by omega), m21 a ha']
+      rw [ite_eq_right (by omega), m32 a (by omega), m21 a ha']
     · simp only [Function.update_apply]
-      rw [if_neg (by omega), db.frame.regs r h2 (by omega), da.frame.regs r h2 (by omega)]
+      rw [ite_eq_right (by omega), db.frame.regs r h2 (by omega), da.frame.regs r h2 (by omega)]
       simp [Function.update_apply]; omega
   · rw [hh, show ca + cb + (Val.nat z).wt + 1 = ca + cb + ((Val.nat z).wt + 1) by ring]
     refine bnd_two' (A := 100) (by omega) hD k2 k3 ?_ ?_ ?_
@@ -505,8 +505,8 @@ theorem spec_nil (hq : Q (.list []) ((Val.list []).wt + 1)) :
   · simp [machine_simps, hh, size_list]
   · refine ⟨fun a ha => ?_, fun r h2 _ => ?_⟩
     · simp only [machine_simps, Function.update_apply, hh] at ha ⊢
-      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
-    · simp only [Function.update_apply]; rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
+    · simp only [Function.update_apply]; rw [ite_eq_right (by omega)]
   · rw [hw]
     refine bnd_leaf (A := 30) (by omega) hD ?_
     have h1 := len_add_le' h 1
@@ -537,14 +537,14 @@ theorem spec_length {l : Expr} {Ra : Val → ℕ → Prop} (hctx : CtxOK ctx t) 
   refine ⟨rfl, .nat vs.length, _, hQ, ⟨by omega, ?_, ?_, ?_, ?_⟩⟩
   · rw [hh, ValAt.nat_iff]
     refine ⟨by simp, ?_⟩
-    simp only [Function.update_apply, show h + 1 ≠ h by omega, if_false]
+    simp only [Function.update_apply, show h + 1 ≠ h by omega, ite_false]
     exact vl.2.1
   · simp [machine_simps, e2t, hh]
   · refine ⟨fun a ha' => ?_, fun r h2 hr => ?_⟩
     · simp only [Function.update_apply, hh] at ha' ⊢
-      rw [if_neg (by omega), f₂.mem a (by omega)]
+      rw [ite_eq_right (by omega), f₂.mem a (by omega)]
     · simp only [Function.update_apply]
-      rw [if_neg (by omega), f₂.regs r h2 hr]
+      rw [ite_eq_right (by omega), f₂.regs r h2 hr]
   · rw [hh, show ca + (Val.nat vs.length).wt + 1 = ca + ((Val.nat vs.length).wt + 1) by ring]
     refine bnd_one' (A := 100) (by omega) hD k2 (by omega) ?_
     rw [wt_list] at hwa
@@ -580,14 +580,14 @@ theorem spec_isNat {e : Expr} {Ra : Val → ℕ → Prop} (hctx : CtxOK ctx t) (
   refine ⟨rfl, .nat va.isNatNum, _, hQ, ⟨by omega, ?_, ?_, ?_, ?_⟩⟩
   · rw [hh, ValAt.nat_iff]
     simp only [Function.update_apply]
-    simp only [if_true, if_neg (show h + 1 ≠ h by omega), true_and]
+    simp only [ite_true, ite_eq_right (show h + 1 ≠ h by omega), true_and]
     omega
   · simp [machine_simps, e2t, hh]
   · refine ⟨fun a ha' => ?_, fun r h2 hr => ?_⟩
     · simp only [Function.update_apply, hh] at ha' ⊢
-      rw [if_neg (by omega), if_neg (by omega), f₂.mem a (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), f₂.mem a (by omega)]
     · simp only [Function.update_apply]
-      rw [if_neg (by omega), f₂.regs r h2 hr]
+      rw [ite_eq_right (by omega), f₂.regs r h2 hr]
   · rw [hh, show ca + (Val.nat va.isNatNum).wt + 1 = ca + ((Val.nat va.isNatNum).wt + 1) by ring]
     refine bnd_one' (A := 100) (by omega) hD k2 (by omega) ?_
     rw [wt_nat] at hQ ⊢
@@ -599,7 +599,7 @@ theorem spec_isNat {e : Expr} {Ra : Val → ℕ → Prop} (hctx : CtxOK ctx t) (
     obtain ⟨hW1, -, -⟩ := W_ge (s := len va.isNatNum + 2 + 1) (c := ca + (len va.isNatNum + 2 + 1))
       (Y := len h + (ca + (len va.isNatNum + 2 + 1)) + 1) (by omega) (by omega)
     simp only [machine_simps, e2t, htag.1, show len 2 = 2 from rfl, len_zero, len_one,
-      Function.update_apply, if_true]
+      Function.update_apply, ite_true]
     omega
 
 theorem spec_snoc {l e : Expr} {Ra Rb : Val → ℕ → Prop} (hctx : CtxOK ctx t) (ht : 2 ≤ t)
@@ -639,21 +639,21 @@ theorem spec_snoc {l e : Expr} {Ra Rb : Val → ℕ → Prop} (hctx : CtxOK ctx 
   have hm : ∀ x, x ≠ h + 1 → x ≠ h + 2 → Function.update (Function.update
       st₄.mem (h + 1) (vs.length + 1)) (h + 2) ((Val.cellsList vs).length + vb.size) x =
       st₄.mem x := by
-    intro x h1 h2; simp only [Function.update_apply]; rw [if_neg h2, if_neg h1]
+    intro x h1 h2; simp only [Function.update_apply]; rw [ite_eq_right h2, ite_eq_right h1]
   have e1 : (evalExpr { st₄ with mem := Function.update st₄.mem (h + 1) (vs.length + 1) }
       (.bin .add (.reg t) (.const 2))).1 = h + 2 := by simp [machine_simps, e4t]
   have e2 : (evalExpr { st₄ with mem := Function.update st₄.mem (h + 1) (vs.length + 1) }
       (.bin .add (.load (.bin .add (.reg t) (.const 2))) (.bin .sub (.reg 0) (.reg (t + 1))))).1 =
       (Val.cellsList vs).length + vb.size := by
-    simp only [machine_simps, e4t, e4t1, e40, show h + 2 ≠ h + 1 by omega, if_false, vl.2.2.1,
+    simp only [machine_simps, e4t, e4t1, e40, show h + 2 ≠ h + 1 by omega, ite_false, vl.2.2.1,
       hsub]
   rw [e1, e2]
   refine ⟨rfl, .list (vs ++ [vb]), _, hQ, ⟨by omega, ?_, ?_, ?_, ?_⟩⟩
   · rw [hh, ValAt.list_iff]
     refine ⟨?_, ?_, ?_, ?_⟩
     · exact (hm h (by omega) (by omega)).trans vl.1
-    · simp only [Function.update_apply, show h + 1 ≠ h + 2 by omega, if_false, if_true]; simp
-    · simp only [Function.update_apply, if_true]; simp [size_eq_length]
+    · simp only [Function.update_apply, show h + 1 ≠ h + 2 by omega, ite_false, ite_true]; simp
+    · simp only [Function.update_apply, ite_true]; simp [size_eq_length]
     · rw [ValsAt.append_iff, ValsAt.cons_iff]
       refine ⟨vl.2.2.2.congr fun x hx _ => hm x (by omega) (by omega), ?_, by simp⟩
       rw [show h + 3 + (Val.cellsList vs).length = h + (Val.list vs).size by omega]
@@ -661,10 +661,10 @@ theorem spec_snoc {l e : Expr} {Ra Rb : Val → ℕ → Prop} (hctx : CtxOK ctx 
   · rw [hh, e40, size_list, size_list]; simp [size_eq_length]; omega
   · refine ⟨fun a ha' => ?_, fun r h2 hr => ?_⟩
     · simp only [Function.update_apply, hh] at ha' ⊢
-      rw [if_neg (by omega), if_neg (by omega), m43 a (by omega), f₂.mem a (by rw [hh]; omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), m43 a (by omega), f₂.mem a (by rw [hh]; omega)]
     · rw [db.frame.regs r h2 (by omega)]
       simp only [Function.update_apply]
-      rw [if_neg (by omega), f₂.regs r h2 hr]
+      rw [ite_eq_right (by omega), f₂.regs r h2 hr]
   · rw [hh, show ca + cb + (Val.list (vs ++ [vb])).wt + 1 =
       ca + cb + ((Val.list (vs ++ [vb])).wt + 1) by ring]
     refine bnd_two' (A := 100) (by omega) hD k2 k4 ?_ ?_ ?_
@@ -689,7 +689,7 @@ theorem spec_snoc {l e : Expr} {Ra Rb : Val → ℕ → Prop} (hctx : CtxOK ctx 
       (c := ca + cb + ((Val.list (vs ++ [vb])).wt + 1))
       (Y := len h + (ca + cb + ((Val.list (vs ++ [vb])).wt + 1)) + 1) (by omega) (by omega)
     simp only [machine_simps, Function.update_apply, e4t, e4t1, e40, vl.2.1, vl.2.2.1,
-      show h + 2 ≠ h + 1 by omega, if_false, show len 2 = 2 from rfl, len_one, hsub]
+      show h + 2 ≠ h + 1 by omega, ite_false, show len 2 = 2 from rfl, len_one, hsub]
     omega
 
 theorem spec_ite {c th el : Expr} {Rc : Val → ℕ → Prop} (hctx : CtxOK ctx t) (ht : 2 ≤ t)
@@ -718,7 +718,7 @@ theorem spec_ite {c th el : Expr} {Rc : Val → ℕ → Prop} (hctx : CtxOK ctx 
       (.load (.bin .add (.reg t) (.const 1)))).1 = 0 then compE (primOff P) ctx (t + 1) el
       else compE (primOff P) ctx (t + 1) th) =
       compE (primOff P) ctx (t + 1) (if x = 0 then el else th) := by
-    simp only [machine_simps, Function.update_apply, show t ≠ 0 by omega, if_false, e2t, vx.2]
+    simp only [machine_simps, Function.update_apply, show t ≠ 0 by omega, ite_false, e2t, vx.2]
     split <;> rfl
   rw [hcode]
   refine ((hbs x ca hRa) _ (henv.of_frame hctx f₃ (by rw [h30, hh]))).mono ?_
@@ -736,7 +736,7 @@ theorem spec_ite {c th el : Expr} {Rc : Val → ℕ → Prop} (hctx : CtxOK ctx 
     obtain ⟨hW1, -, -⟩ := W_ge (s := w.wt + 1) (c := ca + cb + (w.wt + 1))
       (Y := len h + (ca + cb + (w.wt + 1)) + 1) (by omega) (by omega)
     have l1 := len_add_le' h 1
-    simp only [machine_simps, Function.update_apply, show t ≠ 0 by omega, if_false, e2t, vx.2,
+    simp only [machine_simps, Function.update_apply, show t ≠ 0 by omega, ite_false, e2t, vx.2,
       len_one]
     omega
 
@@ -763,8 +763,8 @@ theorem spec_letE {e body : Expr} {Ra : Val → ℕ → Prop} (hctx : CtxOK ctx 
   have henv₃ : EnvAt { st₂ with regs := Function.update st₂.regs (t + 1) p₁ } (ctx ++ [t])
       (env ++ [va]) := by
     refine (henv.of_frame hctx f₂₃ (by rw [h30, hh]; omega)).snoc ?_ ?_
-    · simp only [Function.update_apply, show t ≠ t + 1 by omega, if_false, e2t]; exact va2
-    · rw [h30]; simp only [Function.update_apply, show t ≠ t + 1 by omega, if_false, e2t]; omega
+    · simp only [Function.update_apply, show t ≠ t + 1 by omega, ite_false, e2t]; exact va2
+    · rw [h30]; simp only [Function.update_apply, show t ≠ t + 1 by omega, ite_false, e2t]; omega
   have hctx' : CtxOK (ctx ++ [t]) (t + 2) := by
     intro r hr
     rcases List.mem_append.mp hr with hr | hr
@@ -807,9 +807,9 @@ theorem spec_letE {e body : Expr} {Ra : Val → ℕ → Prop} (hctx : CtxOK ctx 
       rw [m54 a (Or.inl ha'), m43 a (by omega)]
       exact f₂₃.mem a (by rw [hh]; exact ha')
     · simp only [Function.update_apply]
-      rw [if_neg (by omega), r54]
+      rw [ite_eq_right (by omega), r54]
       simp only [Function.update_apply]
-      rw [if_neg (by omega), db.frame.regs r h2 (by omega)]
+      rw [ite_eq_right (by omega), db.frame.regs r h2 (by omega)]
       exact f₂₃.regs r h2 hr
   · rw [hh, show ca + cb + w.wt + 1 = ca + cb + (w.wt + 1) by ring]
     refine bnd_two' (A := 200) (by omega) hD k2 k4 (by omega) ?_ ?_
@@ -903,7 +903,7 @@ theorem spec_call {f : ℕ} {a body : Expr} {Ra : Val → ℕ → Prop} (hctx : 
       refine ⟨rfl, a1, a2, a3, ?_⟩
       have n1 : (0 = t + 1) = False := by simp
       have n2 : (t = t + 1) = False := by simp
-      simp only [machine_simps, n1, n2, if_false, e20, e2t, hsub, len_zero] at a4
+      simp only [machine_simps, n1, n2, ite_false, e20, e2t, hsub, len_zero] at a4
       omega
   rintro st₅ c₅ ⟨vw5, m5, r5, k5⟩
   apply WP.assign
@@ -920,9 +920,9 @@ theorem spec_call {f : ℕ} {a body : Expr} {Ra : Val → ℕ → Prop} (hctx : 
       rw [m5 a (Or.inl ha'), mw a (by omega)]
       exact f₂.mem a (by rw [hh]; exact ha')
     · simp only [Function.update_apply]
-      rw [if_neg (by omega), r5]
+      rw [ite_eq_right (by omega), r5]
       simp only [Function.update_apply]
-      rw [if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       exact f₂.regs r h2 hr
   · rw [hh, show ca + cb + w.wt + 1 = ca + cb + (w.wt + 1) by ring]
     refine bnd_two' (A := 200) (by omega) hD k2 k4 (by omega) ?_ ?_
@@ -998,7 +998,7 @@ theorem spec_prim {j : ℕ} {a : Expr} {p : Prim} {Ra : Val → ℕ → Prop} (h
       refine ⟨rfl, a1, a2, a3, ?_⟩
       have n1 : (t + 1 = t + 2) = False := by simp
       have n2 : (t = t + 2) = False := by simp
-      simp only [machine_simps, n1, n2, if_false, hr, e3t, if_true] at a4
+      simp only [machine_simps, n1, n2, ite_false, hr, e3t, ite_true] at a4
       omega
   rintro st₅ c₅ ⟨vw5, m5, r5, k5⟩
   apply WP.assign
@@ -1014,9 +1014,9 @@ theorem spec_prim {j : ℕ} {a : Expr} {p : Prim} {Ra : Val → ℕ → Prop} (h
       rw [m5 x (Or.inl hx), hp.below x hx]
       exact f₂.mem x (by rw [hh]; exact hx)
     · simp only [Function.update_apply]
-      rw [if_neg (by omega), r5]
+      rw [ite_eq_right (by omega), r5]
       simp only [Function.update_apply]
-      rw [if_neg (by omega), if_neg (by omega), hp.regs r' (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), hp.regs r' (by omega)]
       exact f₂.regs r' h2 hr'
   · rw [hh, show ca + p.bound va + w.wt + 1 = ca + (p.bound va + w.wt + 1) by ring]
     refine bnd_one_pow' (A := 300) (e := p.k + 1) (by omega) hkD k2 (by omega) ?_
@@ -1160,7 +1160,7 @@ theorem spec_get {l i : Expr} {Ra Rb : Val → ℕ → Prop} (hctx : CtxOK ctx t
       refine ⟨rfl, a1, a2, a3, ?_⟩
       have n1 : (t + 2 = t + 4) = False := by simp
       have n2 : (t = t + 4) = False := by simp
-      simp only [machine_simps, n1, n2, if_false, if_true, e6a, e6t] at a4
+      simp only [machine_simps, n1, n2, ite_false, ite_true, e6a, e6t] at a4
       omega
   rintro st₈ c₈ ⟨vw8, m8, r8, k8⟩
   apply WP.assign
@@ -1176,11 +1176,11 @@ theorem spec_get {l i : Expr} {Ra Rb : Val → ℕ → Prop} (hctx : CtxOK ctx t
       rw [m8 y (Or.inl hy), m6, m32 y (by omega)]
       exact f₂.mem y (by rw [hh]; exact hy)
     · simp only [Function.update_apply]
-      rw [if_neg (by omega), r8]
+      rw [ite_eq_right (by omega), r8]
       simp only [Function.update_apply]
-      rw [if_neg (by omega), if_neg (by omega), r6 r (by omega) (by omega) (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), r6 r (by omega) (by omega) (by omega)]
       simp only [Function.update_apply]
-      rw [if_neg (by omega), if_neg (by omega), db.frame.regs r h2 (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), db.frame.regs r h2 (by omega)]
       exact f₂.regs r h2 hr
   · rw [hh, show ca + cb + vs[x].wt + 1 = ca + cb + (vs[x].wt + 1) by ring]
     refine bnd_two' (A := 300) (by omega) hD k2 k3 (by omega) ?_ ?_

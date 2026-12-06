@@ -39,7 +39,7 @@ theorem snfBits_transpose {a : ℕ} {M : _root_.Matrix (Fin n) (Fin n) ℤ} (hM 
 theorem snfBits_mul {a b c : ℕ} {X Y : _root_.Matrix (Fin n) (Fin n) ℤ} (hX : SnfBits a X)
     (hY : SnfBits b Y) (hn : n < 2 ^ c) : SnfBits (a + b + c) (X * Y) := by
   intro i j
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   have h1 : (∑ k, X i k * Y k j).natAbs ≤ ∑ k, (X i k).natAbs * (Y k j).natAbs := by
     refine (Int.natAbs_sum_le _ _).trans (le_of_eq ?_)
     simp [Int.natAbs_mul]
@@ -53,13 +53,13 @@ theorem snfBits_mul {a b c : ℕ} {X Y : _root_.Matrix (Fin n) (Fin n) ℤ} (hX 
 
 theorem snfBits_one {n : ℕ} : SnfBits 1 (1 : _root_.Matrix (Fin n) (Fin n) ℤ) := by
   intro i j
-  rw [one_apply]; split_ifs <;> simp
+  rw [Matrix.one_apply]; split_ifs <;> simp
 
 /-- **Entries of a square Hermite form are at most `|det|`.** -/
 theorem snf_hermite_le {H : _root_.Matrix (Fin n) (Fin n) ℤ} (hHf : IsHermiteForm H) (i j : Fin n) :
     0 ≤ H i j ∧ H i j ≤ |H.det| := by
   have hpos : ∀ l, 0 < H l l := fun l => hHf.2.1 l l rfl
-  have hdet : H.det = ∏ l, H l l := det_of_upperTriangular fun i j hij => hHf.1 i j hij
+  have hdet : H.det = ∏ l, H l l := det_of_isUpperTriangular fun i j hij => hHf.1 i j hij
   have hdp : 0 < H.det := by rw [hdet]; exact Finset.prod_pos fun l _ => hpos l
   have hdiag : ∀ l, H l l ≤ |H.det| := by
     intro l
@@ -167,7 +167,7 @@ theorem snfEmb_bits {B : ℕ} {p q : Fin n} (hpq : p ≠ q) {α β γ δ : ℤ} 
   have h0 : 1 < 2 ^ B := Nat.one_lt_two_pow (by omega)
   intro i j
   unfold snfEmb
-  split_ifs <;> first | omega | (simp; omega) | simp
+  split_ifs <;> omega
 
 /-- The diagonal entries of a positive diagonal matrix, through quotients by a divisor. -/
 theorem snf_quot_le {a g : ℤ} (ha : 0 < a) (hg : 0 < g) : (a / g).natAbs ≤ a.natAbs := by
@@ -205,7 +205,7 @@ theorem snfLR_bits {E : ℕ} (hE2 : 2 ≤ E) {H : _root_.Matrix (Fin n) (Fin n) 
 /-- The entries of a positive diagonal matrix with `|det| = d` are at most `d`. -/
 theorem snf_diag_le {D : _root_.Matrix (Fin n) (Fin n) ℤ} (hD : SnfDiag D) (hpos : ∀ l, 0 < D l l)
     (i j : Fin n) : (D i j).natAbs ≤ D.det.natAbs := by
-  have hdet : D.det = ∏ l, D l l := det_of_upperTriangular fun i j hij => hD i j (by
+  have hdet : D.det = ∏ l, D l l := det_of_isUpperTriangular fun i j hij => hD i j (by
     intro e; rw [e] at hij; exact lt_irrefl _ hij)
   by_cases h : i = j
   · subst h
@@ -241,7 +241,7 @@ theorem snfFix_bits {E B : ℕ} (hE2 : 2 ≤ E) (hnE : n ≤ E) {A : _root_.Matr
     refine ⟨hHE _ hk, ?_⟩
     show SnfBits _ (snfFixK (snfFix s k) k).P ∧ SnfBits _ (snfFixK (snfFix s k) k).Q
     unfold snfFixK
-    rw [dif_pos (show k < n * n by omega)]
+    rw [dite_eq_left (show k < n * n by omega)]
     unfold snfPair
     have hmono : B + k * (snfBeta E + 2 * E) ≤ B + (k + 1) * (snfBeta E + 2 * E) := by nlinarith
     split_ifs with hpq

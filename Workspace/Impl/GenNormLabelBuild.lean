@@ -54,16 +54,16 @@ theorem normLabelBuild_spec {Pg : Program} {f : ℕ} (hf : Pg.funs[f]? = some no
         (.arith .sub (arg 0) (arg 1)) (arg 1)) (.nat h) (100 * Z) := by
     by_cases hlt : m < 2 * k
     · have hn : ¬ 2 * k ≤ m := by omega
-      have dh' : h = m - k := if_neg hn
-      rw [if_pos hlt] at dt
+      have dh' : h = m - k := ite_eq_right hn
+      rw [ite_eq_left hlt] at dt
       rw [dh']
       refine (Det.ite_pos dt (by decide) ds).mono ?_
       have wsub := wt_nat_le (m - k)
       dsimp only [Z]
       omega
     · have hn : 2 * k ≤ m := by omega
-      have dh' : h = k := if_pos hn
-      rw [if_neg hlt] at dt
+      have dh' : h = k := ite_eq_left hn
+      rw [ite_eq_right hlt] at dt
       rw [dh']
       refine (Det.ite_zero dt dk).mono ?_
       have wk := wt_nat_le k

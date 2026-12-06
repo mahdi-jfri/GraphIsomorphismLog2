@@ -29,7 +29,7 @@ theorem tmJ_wt_list_le {vs : List Val} {E : ℕ} (h : ∀ v ∈ vs, v.wt ≤ E) 
     (Val.list vs).wt ≤ vs.length * (2 * E + 1) + 4 := by
   have h1 := wt_list_le vs
   have h2 : (vs.map Val.wt).sum ≤ vs.length * E := by
-    have := List.sum_le_card_nsmul (vs.map Val.wt) E (by
+    have := List.sum_le_length_nsmul (vs.map Val.wt) E (by
       intro x hx
       obtain ⟨v, hv, rfl⟩ := List.mem_map.1 hx
       exact h v hv)
@@ -221,7 +221,8 @@ theorem tmJ_finRotate_val {q : ℕ} (i : Fin q) : (finRotate q i : ℕ) = (i + 1
 theorem tmJ_swap01_val {q : ℕ} (hq : 2 ≤ q) (i : Fin q) :
     (swap (⟨0, by omega⟩ : Fin q) ⟨1, by omega⟩ i : ℕ) = if (i : ℕ) < 2 then 1 - (i : ℕ) else i := by
   rw [swap_apply_def]
-  split_ifs with h1 h2 h3 h4 <;> (simp_all [Fin.ext_iff]; try omega)
+  split_ifs with h1 h2 h3 h4 <;> simp_all [Fin.ext_iff]
+  omega
 
 theorem tmJ_rotE_spec {P : Program} {f : ℕ} (hf : P.funs[f]? = some tmJRotEF) {q : ℕ}
     (i : Fin q) : FunDet P f (.list [.nat q, .nat i]) (.nat (finRotate q i)) (100 * (q + 1)) := by
@@ -421,17 +422,22 @@ def tmJWrList {m q : ℕ} (hq : 2 ≤ q) (σN : List (Perm (Fin m))) : List (Per
 theorem tmJWrList_closure {m q : ℕ} (hq : 2 ≤ q) (σN : List (Perm (Fin m))) :
     Subgroup.closure {σ | σ ∈ tmJWrList hq σN} = tmJW (gens σN) := by
   have hinv : Subgroup.closure {s | s ∈ σN.map (·⁻¹)} = gens σN := by
-    have : {s | s ∈ σN.map (·⁻¹)} = ({g | g ∈ σN} : Set (Perm (Fin m)))⁻¹ := by
-      ext s; simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_inv]
-      constructor
-      · rintro ⟨g, hg, rfl⟩; simpa using hg
-      · intro hs; exact ⟨s⁻¹, hs, inv_inv s⟩
-    rw [this, Subgroup.closure_inv]; rfl
+    refine le_antisymm ?_ ?_
+    · rw [Subgroup.closure_le]
+      intro s hs
+      rw [Set.mem_ofPred_eq, List.mem_map] at hs
+      rcases hs with ⟨g, hg, rfl⟩
+      exact Subgroup.inv_mem _ (Subgroup.subset_closure hg)
+    · rw [gens, Subgroup.closure_le]
+      intro g hg
+      have h1 : g⁻¹ ∈ Subgroup.closure {s | s ∈ σN.map (·⁻¹)} :=
+        Subgroup.subset_closure (by rw [Set.mem_ofPred_eq]; exact List.mem_map.mpr ⟨g, hg, rfl⟩)
+      simpa using Subgroup.inv_mem _ h1
   rw [← tmJ_wreath_gens2 hq (gens σN) (σN.map (·⁻¹)) hinv]
   congr 1
   ext σ
   simp only [tmJWrList, List.mem_append, List.mem_map, List.mem_cons, List.not_mem_nil, or_false,
-    Set.mem_setOf_eq, Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff, tmJLoc0]
+    Set.mem_ofPred_eq, Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff, tmJLoc0]
   constructor
   · rintro (⟨g, hg, rfl⟩ | rfl | rfl)
     · exact Or.inl ⟨g⁻¹, ⟨g, hg, rfl⟩, rfl⟩

@@ -109,7 +109,7 @@ theorem scosPaste_gens {𝒢 K : Subgroup (ScosPair n)} {x z₁ : ScosPair n} {�
   rw [← Subgroup.closure_union]
   congr 1
   ext g
-  simp only [List.mem_append, List.mem_map, Set.mem_union, Set.mem_setOf_eq, Set.mem_image]
+  simp only [List.mem_append, List.mem_map, Set.mem_union, Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro (h | ⟨z, hz, rfl⟩)
     · exact Or.inl h

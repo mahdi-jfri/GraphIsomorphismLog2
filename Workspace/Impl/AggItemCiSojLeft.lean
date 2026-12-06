@@ -32,9 +32,9 @@ theorem itcs_fix_color (W : Finset (Fin q)) (g : Perm (Fin q)) :
     have hh := h a
     have hga : g a ∈ W := by
       by_contra hn
-      simp only [itcsFixColor, if_pos ha, if_neg hn] at hh
+      simp only [itcsFixColor, ite_eq_left ha, ite_eq_right hn] at hh
       omega
-    simp only [itcsFixColor, if_pos ha, if_pos hga] at hh
+    simp only [itcsFixColor, ite_eq_left ha, ite_eq_left hga] at hh
     exact Fin.ext (by omega)
   · intro h a
     by_cases ha : a ∈ W
@@ -44,7 +44,7 @@ theorem itcs_fix_color (W : Finset (Fin q)) (g : Perm (Fin q)) :
         have he := h (g a) hga
         have he' : g a = a := g.injective he
         exact ha (he' ▸ hga)
-      simp only [itcsFixColor, if_neg ha, if_neg hga]
+      simp only [itcsFixColor, ite_eq_right ha, ite_eq_right hga]
 
 /-- The even color stabilizer fixes the left side pointwise. -/
 theorem itcs_fix_even (W : Finset (Fin q)) (g : alternatingGroup (Fin q)) :

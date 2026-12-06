@@ -55,13 +55,13 @@ theorem itcs_partition_item (L : GiantLabels S) (zX zY : ColPart (Fin L.q))
     have hc : ∀ s, itpCnt labX s = itpCnt labY s :=
       (itp_exists_smul_iff labY).1 ⟨_, (hT _).1 hσ⟩
     refine ⟨_, rfl, ?_, hgens⟩
-    simp only [itcOs, if_pos hc]
+    simp only [itcOs, ite_eq_left hc]
     exact List.Forall₂.cons (itci_ovAt L ⟨σ, hσ⟩ (hal hc) _) List.Forall₂.nil
   · have hc : ¬ ∀ s, itpCnt labX s = itpCnt labY s := by
       intro hc
       exact hex ⟨⟨itcSig labX labY a, itcSig_sign hlX ha⟩, hal hc⟩
     refine ⟨[], rfl, ?_, hgens⟩
-    simp only [itcOs, if_neg hc]
+    simp only [itcOs, ite_eq_right hc]
     exact List.Forall₂.nil
 
 /-- The model's imprimitive partition item, with the program's Case 1 generators. -/

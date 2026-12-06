@@ -85,7 +85,7 @@ theorem tmJMatch_spec
         (Finset.univ.filter (fun j => M a j = true)).card := by
       apply Finset.card_le_card_of_injOn π
       · intro a' ha'
-        simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at ha' ⊢
+        simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at ha' ⊢
         rw [← ha']; exact hπ a'
       · intro a1 _ a2 _ h; exact π.injective h
     omega

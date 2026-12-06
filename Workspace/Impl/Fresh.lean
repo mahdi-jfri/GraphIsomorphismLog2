@@ -212,7 +212,7 @@ theorem freshSpec (hst : PointwiseStab) (hpre : Preimage) (hfac : NormalizedFact
   have hch : I.childCost (Run.fresh hP' (S.freshOn_freshOf hT hH) r) = r.total I.work := by
     simp [childCost, Run.children, charge]
   rw [hown, hch]
-  simp only [excess, reduceCtorEq, if_false, add_zero] at hcb2
+  simp only [excess, reduceCtorEq, ite_false, add_zero] at hcb2
   -- the weights
   set X := (Val.list vs).wt + 1 with hX
   have hkX : k + 1 ≤ X := by omega

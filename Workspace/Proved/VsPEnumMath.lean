@@ -39,7 +39,7 @@ theorem vsPEnum_mem (B : List (Perm (Fin n))) :
         simp only [List.mem_flatMap, List.mem_map, List.mem_range] at he
         obtain ⟨e0, he0, c, -, rfl⟩ := he
         have hmono : Subgroup.closure {x | x ∈ B0} ≤ Subgroup.closure {x | x ∈ B0 ++ [b]} :=
-          Subgroup.closure_mono fun x hx => by simp [Set.mem_setOf_eq] at hx ⊢; exact Or.inl hx
+          Subgroup.closure_mono fun x hx => by simp [Set.mem_ofPred_eq] at hx ⊢; exact Or.inl hx
         exact mul_mem (hmono (hE e0 he0))
           (pow_mem (Subgroup.subset_closure (by simp)) c)
   intro w hw

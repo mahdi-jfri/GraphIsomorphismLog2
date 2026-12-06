@@ -386,7 +386,7 @@ theorem itci_item (L : GiantLabels S) {Z : Type*} [MulAction (Perm (Fin L.q)) Z]
       itci_al_apply (itci_cnt_of_map ((hT σ).1 hσ))
     have hal0 : (itciAl fX fY) • zX = zY := (hT _).2 hc
     refine ⟨_, rfl, ?_, hgens⟩
-    simp only [itciOs, if_pos hc]
+    simp only [itciOs, ite_eq_left hc]
     cases ot with
     | some a =>
       simp only
@@ -409,7 +409,7 @@ theorem itci_item (L : GiantLabels S) {Z : Type*} [MulAction (Perm (Fin L.q)) Z]
           exact (hT _).1 hσ z
         rw [← mul_inv_cancel_left (itciAl fX fY) (σ : Perm (Fin L.q)), h1, mul_one]
       have hs : sign (itciAl fX fY) = 1 := he ▸ σ.2
-      rw [dif_pos hs]
+      rw [dite_eq_left hs]
       exact List.Forall₂.cons (itci_ovAt L ⟨σ, hσ⟩ hal0 _) List.Forall₂.nil
   · refine ⟨[], rfl, ?_, hgens⟩
     cases ot with

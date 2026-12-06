@@ -301,9 +301,9 @@ theorem cmChoice_find {cache : List (List (Perm (Fin k)) × Perm (Fin k))}
       (if cache.findIdx (cmTest gs a) < cache.length then cache else cache ++ [(gs, a)]) := by
   refine Or.inr ⟨gs, a, E, hE, rfl, hl, ?_⟩
   by_cases hi : cache.findIdx (cmTest gs a) < cache.length
-  · refine Or.inl ⟨_, hi, List.findIdx_getElem (w := hi), ?_, by rw [if_pos hi]⟩
-    rw [if_pos hi, List.getD_eq_getElem _ _ hi]
-  · refine Or.inr ⟨fun p hp => ?_, by rw [if_neg hi], by rw [if_neg hi]⟩
+  · refine Or.inl ⟨_, hi, List.findIdx_getElem (w := hi), ?_, by rw [ite_eq_left hi]⟩
+    rw [ite_eq_left hi, List.getD_eq_getElem _ _ hi]
+  · refine Or.inr ⟨fun p hp => ?_, by rw [ite_eq_right hi], by rw [ite_eq_right hi]⟩
     have hle : cache.findIdx (cmTest gs a) ≤ cache.length := List.findIdx_le_length
     have h := List.findIdx_eq_length.1 (show cache.findIdx (cmTest gs a) = cache.length by omega)
     simpa using h p hp

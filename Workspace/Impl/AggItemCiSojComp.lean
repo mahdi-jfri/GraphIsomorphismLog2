@@ -43,8 +43,8 @@ theorem itcs_imp_blk (X : PairCfg q) (v : ℕ) (a : Fin q) :
     (X.impPart v).blk a = X.comp v a := by
   classical
   by_cases ha : a ∈ X.fiber
-  · simp only [PairCfg.impPart, if_pos ha]
-  · simp only [PairCfg.impPart, if_neg ha, itcs_comp_out ha]
+  · simp only [PairCfg.impPart, ite_eq_left ha]
+  · simp only [PairCfg.impPart, ite_eq_right ha, itcs_comp_out ha]
 
 /-- The component center. -/
 noncomputable def itcsCenter (X : PairCfg q) (v : ℕ) (a : Fin q) : Fin q :=

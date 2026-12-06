@@ -54,8 +54,8 @@ theorem cellVal_eq (T : Finset (Fin q)) (u v w i : Fin q) :
     cellVal u v w (okVal T u v w) i = (cycGen T u v w i : ℕ) := by
   unfold cellVal okVal cycGen
   by_cases h : u ≠ v ∧ u ≠ w ∧ v ≠ w ∧ (u ∈ T ↔ v ∈ T) ∧ (v ∈ T ↔ w ∈ T)
-  · rw [if_pos h, if_pos h, cyc_apply u v w i h.1 h.2.1 h.2.2.1]
-    simp only [one_ne_zero, if_false, Fin.val_eq_val]
+  · rw [ite_eq_left h, ite_eq_left h, cyc_apply u v w i h.1 h.2.1 h.2.2.1]
+    simp only [one_ne_zero, ite_false, Fin.val_eq_val]
     have a1 := h.1.symm
     have a2 := h.2.1.symm
     have a3 := h.2.2.1
@@ -66,7 +66,7 @@ theorem cellVal_eq (T : Finset (Fin q)) (u v w i : Fin q) :
       · by_cases h3 : i = v
         · subst h3; simp [a1, a3]
         · simp [h1, h2, h3]
-  · rw [if_neg h, if_neg h]; simp
+  · rw [ite_eq_right h, ite_eq_right h]; simp
 
 /-- On `[[u, v, w, ok], i]`. -/
 def cellF : Expr :=
@@ -205,10 +205,10 @@ theorem closure_genOf (T : Finset (Fin q)) :
   constructor
   · rintro ⟨t, ht, rfl⟩
     have ht' := List.mem_range.1 ht
-    exact ⟨_, _, _, by rw [genOf, dif_pos ht']⟩
+    exact ⟨_, _, _, by rw [genOf, dite_eq_left ht']⟩
   · rintro ⟨u, v, w, rfl⟩
     obtain ⟨t, ht, hu, hv, hw⟩ := exists_dec u v w
-    exact ⟨t, List.mem_range.2 ht, by rw [genOf, dif_pos ht, hu, hv, hw]⟩
+    exact ⟨t, List.mem_range.2 ht, by rw [genOf, dite_eq_left ht, hu, hv, hw]⟩
 
 /-- The side test as the program computes it. -/
 theorem okVal_eq (T : Finset (Fin q)) (u v w : Fin q) :
@@ -292,7 +292,7 @@ theorem genF_spec {P : Program} {g im rg : ℕ} (hg : P.funs[g]? = some (genF im
       Val.nat (cellVal u v w (okVal T u v w) i.val)) =
       encPerm (genOf T t) := by
     unfold encPerm genOf
-    rw [dif_pos ht]
+    rw [dite_eq_left ht]
     congr 1
     apply List.map_congr_left
     intro i _

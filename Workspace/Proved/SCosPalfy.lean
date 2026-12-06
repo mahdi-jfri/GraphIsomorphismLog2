@@ -258,8 +258,8 @@ theorem scos_palfy_classes (hP : ScosPalfyBound) : ∃ c : ℕ, ∀ (k : ℕ)
     exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
   -- `G'` is solvable: an image of `H`.
   have hsol' : Group.IsSolvable G' := by
-    have : Group.IsSolvable ψ.range := solvable_of_surjective ψ.rangeRestrict_surjective
-    exact solvable_of_surjective hφ
+    have : Group.IsSolvable ψ.range := Group.isSolvable_of_surjective ψ.rangeRestrict_surjective
+    exact Group.isSolvable_of_surjective hφ
   -- `G'` is primitive: the bijection `e` carries the primitive action on the classes.
   have hpre : MulAction.IsPreprimitive ψ.range (ScosCls lab) :=
     scos_isPreprimitive hinv htr hmin
@@ -279,11 +279,11 @@ theorem scos_palfy_classes (hP : ScosPalfyBound) : ∃ c : ℕ, ∀ (k : ℕ)
     if hs : s ∈ H then E (ψ ⟨s, hs⟩) else 1
   have hF : ∀ s ∈ S, F s ∈ (G' : Set (Perm (Fin m))).toFinset := by
     intro s hs
-    simp only [F, dif_pos (hSH s hs), Set.mem_toFinset, SetLike.mem_coe]
+    simp only [F, dite_eq_left (hSH s hs), Set.mem_toFinset, SetLike.mem_coe]
     exact Subgroup.mem_map_of_mem _ ⟨⟨s, hSH s hs⟩, rfl⟩
   have hFinj : Set.InjOn F S := by
     intro s hs t ht hst
-    simp only [F, dif_pos (hSH s hs), dif_pos (hSH t ht)] at hst
+    simp only [F, dite_eq_left (hSH s hs), dite_eq_left (hSH t ht)] at hst
     have h1 : ψ ⟨s, hSH s hs⟩ = ψ ⟨t, hSH t ht⟩ := E.injective hst
     refine hSinj s hs t ht fun i => ?_
     have h2 := congrArg (fun σ : Perm (ScosCls lab) => σ (scosCls lab i)) h1

@@ -55,7 +55,7 @@ theorem scosNode_trans_spec {v : Val} {𝒢 : Subgroup (ScosPair n)} {x : ScosPa
   refine scosNode_ite hcond fun cc hcc => ?_
   by_cases h1 : Φ.card = 1
   · have e1 : BinOp.eval .eq Φ.card 1 = 1 := by simp [BinOp.eval, h1]
-    rw [e1, if_neg one_ne_zero]
+    rw [e1, ite_eq_right one_ne_zero]
     refine scosNode_call (Det.var' (env := [.list [encGroup gs, encPerm (nintSum x), scosInd Φ]])
       (i := 0) rfl) fun ca hca => ?_
     refine (hbase h1).mono fun w cb ⟨hans, hR⟩ => ⟨hans, Or.inl ⟨h1, cb, hR, ?_⟩⟩
@@ -63,7 +63,7 @@ theorem scosNode_trans_spec {v : Val} {𝒢 : Subgroup (ScosPair n)} {x : ScosPa
     omega
   · have e1 : BinOp.eval .eq Φ.card 1 = 0 := by simp [BinOp.eval, h1]
     have h2 : 2 ≤ Φ.card := by have := Finset.card_pos.mpr hne; omega
-    rw [e1, if_pos rfl]
+    rw [e1, ite_eq_left rfl]
     refine scosNode_call (Det.var' (env := [.list [encGroup gs, encPerm (nintSum x), scosInd Φ]])
       (i := 0) rfl) fun ca hca => ?_
     refine (hbig h2).mono fun w cg ⟨hans, hR⟩ => ⟨hans, Or.inr ⟨h2, cg, hR, ?_⟩⟩
@@ -121,7 +121,7 @@ theorem scosNode_split_spec {gs : List (Perm (Fin (n + n)))} {𝒢 : Subgroup (S
     have hl := Det.length (Det.var' (P := 𝒫) (env := [.list [encGroup gs, encPerm (nintSum x), scosInd Φ,
       scosInd O], .list []]) (i := 1) rfl)
     refine scosNode_ite hl fun cc hcc => ?_
-    simp only [List.length_nil, if_pos]
+    simp only [List.length_nil, ite_eq_left]
     refine (Det.var' (env := [.list [encGroup gs, encPerm (nintSum x), scosInd Φ, scosInd O],
       .list []]) (i := 1) rfl).post fun c' hc' => ⟨Or.inl ⟨rfl, scosC_split_empty hsub.subset hemp⟩,
         ?_⟩
@@ -136,7 +136,7 @@ theorem scosNode_split_spec {gs : List (Perm (Fin (n + n)))} {𝒢 : Subgroup (S
     have hl := Det.length (Det.var' (P := 𝒫) (env := [.list [encGroup gs, encPerm (nintSum x), scosInd Φ,
       scosInd O], .list [encPerm (nintSum z), lv]]) (i := 1) rfl)
     refine scosNode_ite hl fun cc hcc => ?_
-    rw [if_neg (by simp)]
+    rw [ite_eq_right (by simp)]
     have g1 : Det 𝒫 [.list [encGroup gs, encPerm (nintSum x), scosInd Φ, scosInd O],
         .list [encPerm (nintSum z), lv]] (.get (.var 1) (.nat 1)) lv _ :=
       Det.get' (Det.var' (i := 1) rfl) (Det.nat 1) rfl

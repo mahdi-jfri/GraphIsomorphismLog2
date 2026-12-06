@@ -73,9 +73,9 @@ theorem Script.cost_le {α : Type} {p : ∀ {Ω' C' : Type}, Mode → State Ω' 
     simp only [Script.cost, Script.numCalls, Script.children, List.map_append, List.sum_append]
     push_cast
     rcases hp m T h.1 with ⟨rfl, hJ⟩ | ⟨rfl, hJ⟩
-    · simp only [reduceCtorEq, if_false, List.map_nil, List.sum_nil, zero_add]
+    · simp only [reduceCtorEq, ite_false, List.map_nil, List.sum_nil, zero_add]
       nlinarith
-    · simp only [if_true, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    · simp only [ite_true, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
       rw [hJ]
       nlinarith
 

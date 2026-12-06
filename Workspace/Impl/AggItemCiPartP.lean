@@ -125,7 +125,7 @@ theorem itciOt_spec (f : Fin q → ℕ) :
     have hall := (List.findIdx_eq_length (p := itFixQ (itciCN f))
       (xs := (List.range q).map Val.nat)).1 (by simpa [itciIdx] using hq)
     have := hall (.nat a) (List.mem_map.2 ⟨a, List.mem_range.2 a.isLt, rfl⟩)
-    simp only [itFixQ, a.isLt, dif_pos, decide_eq_false_iff_not, not_not] at this
+    simp only [itFixQ, a.isLt, dite_eq_left, decide_eq_false_iff_not, not_not] at this
     exact Fin.ext this
   · unfold itciOt at h
     split_ifs at h with hlt
@@ -137,7 +137,7 @@ theorem itciOt_spec (f : Fin q → ℕ) :
     have hsat := List.findIdx_getElem (w := hl)
     simp only [List.getElem_map, List.getElem_range, itFixQ] at hsat
     have hlt2 : ((List.range q).map Val.nat).findIdx (itFixQ (itciCN f)) < q := hlt
-    rw [dif_pos hlt2] at hsat
+    rw [dite_eq_left hlt2] at hsat
     have hsat' := of_decide_eq_true hsat
     intro he
     exact hsat' (congrArg Fin.val he)

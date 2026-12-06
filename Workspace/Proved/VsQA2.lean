@@ -73,7 +73,7 @@ theorem memB (h : VsQAHyp hs as Lb) (f : Module.End (ZMod I.p) (Fin (vsQD s) →
   have hset : {X | ∃ M ∈ as.map (vsPLocL I s.ws' (vsQCs s)), vsFMatrix I.p (vsQD s) M = X} =
       Matrix.transpose '' {X | ∃ a ∈ as, vsQLam s a = X} := by
     ext X
-    simp only [List.mem_map, Set.mem_setOf_eq, Set.mem_image]
+    simp only [List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩
       exact ⟨vsQLam s a, ⟨a, ha, rfl⟩, (vsFMatrix_loc a).symm⟩
@@ -89,7 +89,7 @@ theorem memB (h : VsQAHyp hs as Lb) (f : Module.End (ZMod I.p) (Fin (vsQD s) →
       rw [vsFMatSpan, Submodule.map_span]
       congr 1
       ext X
-      simp only [Set.mem_setOf_eq, Set.mem_image, LinearEquiv.coe_coe,
+      simp only [Set.mem_ofPred_eq, Set.mem_image, LinearEquiv.coe_coe,
         Matrix.transposeLinearEquiv_apply]
       constructor
       · rintro ⟨M, hM, rfl⟩; exact ⟨_, ⟨M, hM, rfl⟩, rfl⟩

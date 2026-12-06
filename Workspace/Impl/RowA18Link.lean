@@ -92,7 +92,7 @@ theorem fixPos_iff_dom {X : List (Fin n)} (g : S.G) (T : Set S.dom)
 theorem mem_fixPos_rowList_iff (j : Fin L.q) (g : S.G) :
     g.val ∈ fixPos (e := e) (rowList e E j) ↔ S.domHom g ∈ fixSet (rowSet E j) := by
   refine fixPos_iff_dom e g _ fun i => ?_
-  simp only [rowList, List.mem_map, List.mem_finRange, true_and, rowSet, Set.mem_setOf_eq]
+  simp only [rowList, List.mem_map, List.mem_finRange, true_and, rowSet, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨β, rfl⟩
     refine ⟨by simp, ?_⟩
@@ -156,7 +156,7 @@ theorem partNat_eq (i0 : Fin L.q) (g : S.G) (hg : S.domHom g ∈ rowPres E) :
   have hp : permNat (toFin e g.val) (e (E (⟨β, hβ⟩, i0)) : ℕ) =
       (e (E (rowPart E i0 ⟨_, hg⟩ ⟨β, hβ⟩, i0)) : ℕ) := by
     unfold permNat
-    rw [dif_pos (e _).2]
+    rw [dite_eq_left (e _).2]
     simp only [Fin.eta]
     rw [toFin_apply_e]
     congr 2
@@ -220,7 +220,7 @@ theorem closure_parts (i0 : Fin L.q) {A : Subgroup (Perm Ω)}
       rw [← hqs]
       congr 1
       ext p
-      simp only [Set.mem_image, Set.mem_setOf_eq, hT]
+      simp only [Set.mem_image, Set.mem_ofPred_eq, hT]
       constructor
       · rintro ⟨x, hx, rfl⟩; exact hx
       · intro hp
@@ -254,7 +254,7 @@ theorem closure_parts (i0 : Fin L.q) {A : Subgroup (Perm Ω)}
     rw [MonoidHom.range_eq_map, ← htop, MonoidHom.map_closure]
     congr 1
     ext σ
-    simp only [List.mem_map, List.mem_attach, true_and, Set.mem_setOf_eq, Set.mem_image,
+    simp only [List.mem_map, List.mem_attach, true_and, Set.mem_ofPred_eq, Set.mem_image,
       Set.mem_preimage, Subgroup.coe_subtype]
     constructor
     · rintro ⟨p, rfl⟩

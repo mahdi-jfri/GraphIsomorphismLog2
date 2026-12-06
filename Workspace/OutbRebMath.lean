@@ -35,7 +35,7 @@ lies in `Iso_H(z, w)`.** -/
 theorem outbReb_iso_eq {H R : Subgroup G} (hRH : R ≤ H) {r : G} (hr : r ∈ H) (z w : Ω) :
     Iso R z (w ↼ r⁻¹) = {u | u ∈ R ∧ u * r ∈ Iso H z w} := by
   ext u
-  simp only [mem_iso, Set.mem_setOf_eq]
+  simp only [mem_iso, Set.mem_ofPred_eq]
   refine ⟨fun ⟨huR, hzw⟩ => ⟨huR, H.mul_mem (hRH huR) hr, ?_⟩, fun ⟨huR, _, hzw⟩ => ⟨huR, ?_⟩⟩
   · rw [← act_act, hzw, act_act, inv_mul_cancel, act_one]
   · rw [← hzw, act_act, mul_inv_cancel_right]
@@ -122,7 +122,7 @@ theorem outbRebElem_spec {R : Subgroup G} {reps : List G} {x : G} (hc : TmRpCov 
   have hlt : outbRebIdx R reps x < reps.length := (outbRebIdx_lt_iff R reps x).2 hc
   obtain ⟨hs, hxR⟩ := outbRebIdx_mem hlt
   unfold outbRebElem
-  rw [dif_pos hlt]
+  rw [dite_eq_left hlt]
   exact ⟨hxR, reps[outbRebIdx R reps x], hs, rfl⟩
 
 /-- The Schreier generators for one representative `s` across `σ`. -/
@@ -206,7 +206,7 @@ theorem outbSchreier_gens_eq {K' R : Subgroup (Perm (Fin n))}
   have hle : G₀ ≤ K' ⊓ R := by
     rw [hG₀, GI.Cited.gens, Subgroup.closure_le]
     intro y hy
-    rw [Set.mem_setOf_eq, mem_outbSchreierGens] at hy
+    rw [Set.mem_ofPred_eq, mem_outbSchreierGens] at hy
     obtain ⟨s, hs, k, hk, rfl⟩ := hy
     have hkK' : k ∈ K' := by rw [← hK']; exact Subgroup.subset_closure hk
     have hsk : s * k ∈ K' := K'.mul_mem (hsub s hs) hkK'
@@ -259,7 +259,7 @@ theorem outbReb_mem_gens_conj (r : Perm (Fin n)) (gs : List (Perm (Fin n))) (x :
         (gens gs).comap (MulAut.conj r⁻¹).toMonoidHom := by
       rw [GI.Cited.gens, Subgroup.closure_le]
       intro y hy
-      rw [Set.mem_setOf_eq, List.mem_map] at hy
+      rw [Set.mem_ofPred_eq, List.mem_map] at hy
       obtain ⟨k, hk, rfl⟩ := hy
       simp only [SetLike.mem_coe, Subgroup.mem_comap, MulEquiv.coe_toMonoidHom,
         MulAut.conj_apply]
@@ -300,7 +300,7 @@ theorem outbReb_empty_of_not_cov {R : Subgroup (Perm (Fin n))}
     (hncov : ¬ TmRpCov R reps (g * r⁻¹)) :
     {u | u ∈ R ∧ u * r ∈ (fun k => g * k) '' (gens gs : Set (Perm (Fin n)))} = ∅ := by
   ext u
-  simp only [Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe, Set.mem_empty_iff_false,
+  simp only [Set.mem_ofPred_eq, Set.mem_image, SetLike.mem_coe, Set.mem_empty_iff_false,
     iff_false, not_and]
   rintro huR ⟨k, hk, hur⟩
   have hk' : r * k⁻¹ * r⁻¹ ∈ gens ((1 :: gs).map (fun k => r * k * r⁻¹)) := by
@@ -331,7 +331,7 @@ theorem outbReb_coset_of_cov {R : Subgroup (Perm (Fin n))}
   set u0 := (g * r⁻¹) * s⁻¹
   have hsK' : s ∈ K' := hsub s hs
   ext u
-  simp only [Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe, Subgroup.mem_inf]
+  simp only [Set.mem_ofPred_eq, Set.mem_image, SetLike.mem_coe, Subgroup.mem_inf]
   constructor
   · rintro ⟨huR, k, hk, hur⟩
     refine ⟨u0⁻¹ * u, ⟨?_, R.mul_mem (R.inv_mem hu0) huR⟩, by group⟩
@@ -363,7 +363,7 @@ theorem outbReb_right_translate (x0 r : Perm (Fin n)) (gs : List (Perm (Fin n)))
           (gens gs).comap (MulAut.conj r).toMonoidHom := by
         rw [GI.Cited.gens, Subgroup.closure_le]
         intro y hy
-        rw [Set.mem_setOf_eq, List.mem_map] at hy
+        rw [Set.mem_ofPred_eq, List.mem_map] at hy
         obtain ⟨g, hg, rfl⟩ := hy
         simp only [SetLike.mem_coe, Subgroup.mem_comap, MulEquiv.coe_toMonoidHom,
           MulAut.conj_apply]

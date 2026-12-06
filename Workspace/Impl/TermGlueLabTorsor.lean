@@ -69,20 +69,20 @@ variable {N φ x}
 
 theorem tmGLψ_c {n : P} (hn : n ∈ N) :
     tmGLψ N φ x (tmGLc N φ x n) = QuotientGroup.mk (phiT N φ n) := by
-  simp only [tmGLc, dif_pos hn, phiT]
+  simp only [tmGLc, dite_eq_left hn, phiT]
   rfl
 
 theorem tmGLc_one : tmGLc N φ x 1 = 1 := by
-  simp only [tmGLc, dif_pos N.one_mem]
+  simp only [tmGLc, dite_eq_left N.one_mem]
   rfl
 
 theorem tmGLc_mul {n n' : P} (hn : n ∈ N) (hn' : n' ∈ N) :
     tmGLc N φ x (n * n') = tmGLc N φ x n * tmGLc N φ x n' := by
-  simp only [tmGLc, dif_pos hn, dif_pos hn', dif_pos (N.mul_mem hn hn')]
+  simp only [tmGLc, dite_eq_left hn, dite_eq_left hn', dite_eq_left (N.mul_mem hn hn')]
   rfl
 
 theorem tmGLc_inv {n : P} (hn : n ∈ N) : tmGLc N φ x n⁻¹ = (tmGLc N φ x n)⁻¹ := by
-  simp only [tmGLc, dif_pos hn, dif_pos (N.inv_mem hn)]
+  simp only [tmGLc, dite_eq_left hn, dite_eq_left (N.inv_mem hn)]
   rfl
 
 /-- Products of classes are read through `φ`. -/
@@ -178,7 +178,7 @@ theorem tmGLn_spec {rep : Set Ω → Ω} (hrep : TmGLRep N x rep) {z : Fin q →
     (hz : types N z = types N x) (i : Fin q) :
     tmGLn N rep z i ∈ N ∧ rep (orbitN N (z i)) ↼ tmGLn N rep z i = z i := by
   have h := tmGL_rep_reach hrep hz i
-  simp only [tmGLn, dif_pos h]
+  simp only [tmGLn, dite_eq_left h]
   exact h.choose_spec
 
 /-- **The label does not depend on the choice of the `n_i`** ("The total `s(x)` is well
@@ -232,14 +232,14 @@ theorem tmGLOr_eq {z : Fin q → Ω} (hz : types N z = types N x) (hT : (types N
     tmGLOr N x z = sign π := by
   have h : (types N x).Nodup ∧ ∃ π : Perm (Fin q), ∀ i, orbitN N (z (π i)) = orbitN N (x i) :=
     ⟨hT, π, hπ⟩
-  simp only [tmGLOr, dif_pos h]
+  simp only [tmGLOr, dite_eq_left h]
   congr 1
   refine Equiv.ext fun i => tmGL_types_inj hz hT ?_
   rw [h.2.choose_spec i, hπ i]
 
 theorem tmGLOr_of_not_nodup (hT : ¬ (types N x).Nodup) (z : Fin q → Ω) : tmGLOr N x z = 1 := by
   simp only [tmGLOr]
-  rw [dif_neg (fun h => hT h.1)]
+  rw [dite_eq_right (fun h => hT h.1)]
 
 /-- A type matching from `x` exists for every string with the same type multiset. -/
 theorem tmGL_match_x {z : Fin q → Ω} (hz : types N z = types N x) :

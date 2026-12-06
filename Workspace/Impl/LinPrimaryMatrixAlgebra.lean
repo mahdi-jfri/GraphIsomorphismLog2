@@ -33,8 +33,8 @@ theorem linFiniteMatrix_id_mod {d : ℕ} (m : Fin d → ℕ) (p : ℕ) (i k : Fi
   by_cases hik : i = k
   · subst k
     simp only [linFiniteMatrix, AddMonoidHom.id_apply, linFiniteBasis, Pi.single_eq_same,
-      if_pos rfl, ZMod.val_one_eq_one_mod]
-    simpa only [Nat.cast_one, if_true] using linNatModCast hpi 1
+      ite_eq_left rfl, ZMod.val_one_eq_one_mod]
+    simpa only [Nat.cast_one, ite_true] using linNatModCast hpi 1
   · simp [linFiniteMatrix, linFiniteBasis, Pi.single_apply, hik, Ne.symm hik]
 
 def linPrimaryOrders {d : ℕ} (p : ℕ) (ν : Fin d → ℕ) : Fin d → ℕ := fun i => p ^ ν i

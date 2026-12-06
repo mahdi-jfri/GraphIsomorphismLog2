@@ -72,8 +72,8 @@ theorem univ_det {P : Program} {f bcls : ℕ} (hf : P.funs[f]? = some (univF bcl
     simp only [BinOp.eval, univBit]
     rw [← hdm] at hn
     by_cases hu : UnivOn D I.part
-    · rw [if_pos hu, if_pos ((hn.univOn_iff hne).1 hu)]
-    · rw [if_neg hu, if_neg (fun h => hu ((hn.univOn_iff hne).2 h))]
+    · rw [ite_eq_left hu, ite_eq_left ((hn.univOn_iff hne).1 hu)]
+    · rw [ite_eq_right hu, ite_eq_right (fun h => hu ((hn.univOn_iff hne).2 h))]
   have hout := Det.arith' hl (Det.nat 1) hbit
   refine FunDet.intro hf (hout.mono ?_)
   have hb : univBit D I ≤ 1 := by unfold univBit; split_ifs <;> omega
@@ -274,7 +274,7 @@ theorem chk_det {P : Program} {f : ℕ} (hf : P.funs[f]? = some chkF) (dm clab r
   have hout := Det.ite' hd he (Det.nat 1)
   refine FunDet.intro hf (hout.post fun cost hcost => ⟨?_, ?_⟩)
   · have hf' : funAt clab (rep j) = clab ⟨rep j, hrep j⟩ := by simp [funAt, hrep j]
-    simp only [chkQ, dif_pos j.isLt, hf']
+    simp only [chkQ, dite_eq_left j.isLt, hf']
     by_cases hz : dm j = 0
     · simp [hz]
     · by_cases h2 : clab j = clab ⟨rep j, hrep j⟩
@@ -458,7 +458,7 @@ theorem base_spec {P : Program} {b : ℕ} (h : P.HasAt b (baseFuns b)) {rv x₀ 
     have hin := Det.ite (v := encFun (baseSel flab dm rep (some clab))) htest
       (fun hx => by
         have ht : tb = true := by cases htb' : tb <;> simp_all
-        simp only [baseSel, ← htb, ht, if_true]
+        simp only [baseSel, ← htb, ht, ite_true]
         exact hcl)
       (fun hx => by
         have ht : tb = false := by cases htb' : tb <;> simp_all
@@ -505,14 +505,14 @@ theorem baseChk_iff {f c : Setoid Ω} {flab clab : Fin k → ℕ} (hflt : ∀ i,
   have hl : Cls.LabOK flab dm := fun i _ => hflt i
   have hfa : ∀ j : Fin k, funAt clab (Cls.repOf key j) = clab ⟨_, Cls.repOf_lt key j⟩ := by
     intro j; simp [funAt, Cls.repOf_lt key j]
-  simp only [List.all_eq_true, List.mem_finRange, true_implies, chkQ, Fin.is_lt, dif_pos,
+  simp only [List.all_eq_true, List.mem_finRange, true_implies, chkQ, Fin.is_lt, dite_eq_left,
     Fin.eta, hfa, decide_eq_true_eq]
   constructor
   · intro ht v hv w hw hvw
     have hv' : dm (e v) ≠ 0 := (Cls.indF_ne_zero e D v).2 hv
     have hw' : dm (e w) ≠ 0 := (Cls.indF_ne_zero e D w).2 hw
     have hkeq : key (e v) = key (e w) := by
-      simp only [hkey, Cls.keyOf, hv', hw', if_false]
+      simp only [hkey, Cls.keyOf, hv', hw', ite_false]
       rw [hf]; simpa using hvw
     have hr : Cls.repOf key (e v) = Cls.repOf key (e w) := (Cls.repOf_eq_iff key _ _).2 hkeq
     have h1 := (ht (e v)).resolve_left hv'
@@ -527,7 +527,7 @@ theorem baseChk_iff {f c : Setoid Ω} {flab clab : Fin k → ℕ} (hflt : ∀ i,
     · exact (indF_ne_zero' _).1 (Cls.dm_repOf hl hj)
     · have hk := Cls.key_repOf key j
       have hr := Cls.dm_repOf hl hj
-      simp only [hkey, Cls.keyOf, hj, hr, if_false] at hk
+      simp only [hkey, Cls.keyOf, hj, hr, ite_false] at hk
       exact (hf _ _).1 hk.symm
 
 /-- **The base partition.** From the stored rows, the program reads the optional column labels
@@ -589,7 +589,7 @@ theorem base_props {S : State Ω C} (hinv : S.HierInv) {f : Setoid Ω} {flab : F
       have hret : S.retainedCols = some c := by simp [State.retainedCols, hR, hC]
       by_cases ht : (List.finRange k).all (fun j => chkQ (indF e S.dom) clab rep (.nat j)) = true
       · have hb : baseSel flab (indF e S.dom) rep (some clab) = clab := by
-          simp only [baseSel, ht, if_true]
+          simp only [baseSel, ht, ite_true]
         rw [hb]
         have hcc := S.colsComparable hinv hR hC
         refine ⟨c, hclt, hcl, (baseChk_iff hflt hf hcl).1 ht, hcc.inv, hcc.proper, ?_⟩
@@ -631,7 +631,7 @@ theorem splitIdx_props {S : State Ω C} (htr : S.Transitive) (hinv : S.HierInv)
 theorem fineEnd_take {l : List (Interval Ω)} {t : ℕ} (ht : t < l.length) (h0 : 0 < t) :
     fineEnd ⊥ (l.take t) = (l[t - 1]'(by omega)).part := by
   obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
-  rw [List.take_succ, List.getElem?_eq_getElem (by omega), Option.toList_some, fineEnd_append]
+  rw [List.take_add_one, List.getElem?_eq_getElem (by omega), Option.toList_some, fineEnd_append]
   rfl
 
 end BaseMath
@@ -656,17 +656,17 @@ theorem outAt_closed (xs : List Val) (t : ℕ) (ins : List Val) :
     rw [hgi, htk]
     by_cases h1 : i = t
     · subst h1
-      rw [if_pos rfl, if_pos le_rfl, if_neg (by omega),
+      rw [ite_eq_left rfl, ite_eq_left le_rfl, ite_eq_right (by omega),
         List.drop_eq_nil_of_le (by simp), List.append_nil]
     · by_cases h2 : i < t
-      · rw [if_neg h1, if_pos (by omega), if_pos (by omega)]
-      · rw [if_neg h1, if_neg (by omega), if_neg (by omega),
+      · rw [ite_eq_right h1, ite_eq_left (by omega), ite_eq_left (by omega)]
+      · rw [ite_eq_right h1, ite_eq_right (by omega), ite_eq_right (by omega),
           List.drop_append_of_le_length (by simp; omega)]
         simp
 
 theorem outAt_length (xs : List Val) (t : ℕ) (ins : List Val) (ht : t < xs.length) :
     outAt xs t ins xs.length = xs.take t ++ ins ++ xs.drop (t + 1) := by
-  rw [outAt_closed xs t ins _ le_rfl, if_neg (by omega), List.take_length]
+  rw [outAt_closed xs t ins _ le_rfl, ite_eq_right (by omega), List.take_length]
 
 theorem outAt_prefix (xs : List Val) (t : ℕ) (ins : List Val) :
     ∀ {i j}, i ≤ j → outAt xs t ins i <+: outAt xs t ins j

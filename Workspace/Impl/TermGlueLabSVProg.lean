@@ -86,7 +86,7 @@ theorem tmGLS_wt_perms (xs : List (Perm (Fin n))) {W : ℕ} (hq : xs.length ≤ 
     (Val.list (xs.map encPerm)).wt ≤ 20 * (W + 1) ^ 3 := by
   have h1 := wt_list_le (xs.map encPerm)
   have h2 : ((xs.map encPerm).map Val.wt).sum ≤ xs.length * (4 * (n + 1) ^ 2) := by
-    have := List.sum_le_card_nsmul ((xs.map encPerm).map Val.wt) (4 * (n + 1) ^ 2) (by
+    have := List.sum_le_length_nsmul ((xs.map encPerm).map Val.wt) (4 * (n + 1) ^ 2) (by
       simp only [List.map_map, List.mem_map, forall_exists_index, and_imp]
       rintro _ s _ rfl
       exact wt_encPerm_le s)

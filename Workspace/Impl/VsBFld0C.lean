@@ -301,7 +301,7 @@ theorem vsB0b_spec (hm : Membership) {P : Program}
   by_cases hu0 : uL = List.replicate (vsQD s) 0
   · have : x = 1 := by simp [hx2, hu0]
     subst this
-    simp only [one_ne_zero, if_false]
+    simp only [one_ne_zero, ite_false]
     refine (Det.mk2 (Det.nat 0) (Det.mk1 (Det.nat 0))).post fun c hc => ⟨none, rfl, ?_, ?_⟩
     · apply vsB0_ans_u0 hs hab hdom hT hg hmv hne
       have : vsWV I.p (vsQD s) uL = 0 := by rw [hu0, ← vsQVec_zero, vsWV_vsQVec]
@@ -314,7 +314,7 @@ theorem vsB0b_spec (hm : Membership) {P : Program}
       omega
   have : x = 0 := by simp [hx2, hu0]
   subst this
-  simp only [if_true]
+  simp only [ite_true]
   have hu1 : vsWV I.p (vsQD s) uL ≠ 0 := fun h => hu0 (by rw [huL, h, vsQVec_zero])
   -- `τ`
   have hpS2 : I.p ≤ S ^ 2 := hpS.trans (Nat.le_self_pow (by norm_num) _)
@@ -445,7 +445,7 @@ theorem vsB0b_spec (hm : Membership) {P : Program}
     omega
   clear hcc2
   rcases hok with ⟨rfl, hp, hpe⟩ | ⟨rfl, hno⟩
-  · simp only [one_ne_zero, if_false]
+  · simp only [one_ne_zero, ite_false]
     have hpe' : vsQLam s prod = τ := by
       have := congrArg (fun u : vsBU s => ((u : (vsBMt s)ˣ) : vsBMt s)) hpe
       rw [vsBPsi_val hs hp, huτ] at this; exact this
@@ -513,7 +513,7 @@ theorem vsB0b_spec (hm : Membership) {P : Program}
     unfold vsB0Cost
     clear_value aL uL lc cA cB chA t tV pv LbV A τ dV
     omega
-  · simp only [if_true]
+  · simp only [ite_true]
     have hno' : ¬ ∃ h ∈ gens s.hs, vsQLam s h = τ := by
       rintro ⟨h, hh, he⟩
       exact hno ⟨h, hh, Subtype.ext (Units.ext (by rw [vsBPsi_val hs hh, huτ, he]; try rfl))⟩

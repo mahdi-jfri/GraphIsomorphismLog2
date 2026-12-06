@@ -113,7 +113,7 @@ theorem tmRiProf_act (hr : TmRiRep H P col rep) {S : Multiset Ω} (hS : S ∈ P)
   · rw [cobj_act_coset]
     simp only [tmRiProf, ← hrep]
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_image]
+    simp only [Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨a, ha, g, hg, rfl⟩
       refine ⟨a * (g * h⁻¹), ⟨a, ha, g * h⁻¹, ?_, rfl⟩, by group⟩
@@ -129,7 +129,7 @@ theorem tmRiProf_fix (hAn : Normalizes H A) (S : Multiset Ω) {a : G} (ha : a �
   · rw [cobj_act_coset]
     simp only [tmRiProf]
     ext z
-    simp only [Set.mem_setOf_eq, Set.mem_image]
+    simp only [Set.mem_ofPred_eq, Set.mem_image]
     constructor
     · rintro ⟨_, ⟨a', ha', g, hg, rfl⟩, rfl⟩
       exact ⟨a' * (g * a * g⁻¹), A.mul_mem ha' (hAn g hg.1 a ha), g, hg, by group⟩

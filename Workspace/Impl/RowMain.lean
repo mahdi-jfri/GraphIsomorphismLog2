@@ -75,10 +75,10 @@ theorem mem_zeroPts {rl : List ℕ} (hrl : RowLabs e S label rl) (hq : 1 ≤ L.q
   have hr := hrl.2 i
   simp only [zeroPts, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq]
   by_cases hi : e.symm i ∈ S.dom
-  · rw [if_pos hi] at hr
+  · rw [ite_eq_left hi] at hr
     rw [hr]
     exact ⟨fun h => ⟨hi, h⟩, fun ⟨_, h⟩ => h⟩
-  · rw [if_neg hi] at hr
+  · rw [ite_eq_right hi] at hr
     rw [hr]
     exact ⟨fun h => by omega, fun ⟨h, _⟩ => absurd h hi⟩
 
@@ -126,7 +126,7 @@ theorem wt_rows_le {ws : List Val} {W : ℕ} (h : ∀ w ∈ ws, w.wt ≤ W) :
     (Val.list ws).wt ≤ 2 * (ws.length * W) + ws.length + 4 := by
   have h1 := wt_list_le ws
   have h2 : (ws.map Val.wt).sum ≤ ws.length * W := by
-    have := List.sum_le_card_nsmul (ws.map Val.wt) W (by
+    have := List.sum_le_length_nsmul (ws.map Val.wt) W (by
       intro x hx; obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hx; exact h w hw)
     simpa using this
   omega

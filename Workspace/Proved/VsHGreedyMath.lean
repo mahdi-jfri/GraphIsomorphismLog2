@@ -56,7 +56,7 @@ theorem vsHGreedy_inv (Pr : α → Prop)
         Subgroup.closure (f '' T) ⊔ S ≤ Subgroup.closure (f '' T') ⊔ S := fun T T' hT =>
       sup_le_sup_right (Subgroup.closure_mono (Set.image_mono hT)) S
     by_cases hy : t kept y = true
-    · rw [if_pos hy]
+    · rw [ite_eq_left hy]
       obtain ⟨hg, hc, hn⟩ := (ht kept y hPk hPy).1 hy
       refine ⟨fun e he => ?_, fun e he => ?_, fun e he e' he' => ?_, fun i hi => ?_, fun z hz hzk => ?_⟩
       · rcases List.mem_append.1 he with he | he
@@ -88,7 +88,7 @@ theorem vsHGreedy_inv (Pr : α → Prop)
           · refine Or.inr (Or.inr (hmono _ _ (fun e he => ?_) h3))
             exact List.mem_append_left _ he
         · simp at hz; subst hz; exact absurd (by simp) hzk
-    · rw [if_neg hy]
+    · rw [ite_eq_right hy]
       refine ⟨fun e he => List.mem_append_left _ (h.sub e he), h.hgood, h.comm, h.indep,
         fun z hz hzk => ?_⟩
       rcases List.mem_append.1 hz with hz | hz

@@ -68,7 +68,7 @@ theorem itcs_query_read_some (rep : RectRep P₀ S L W R) (M N : W → R → Boo
     ∃ σ, (rep.query M N a₀ t).read (rep.state M N t).answer = some σ := by
   classical
   have hex : ∃ h, h ∈ (rep.state M N t).answer ∧ h ∈ S.G := ⟨g.val, hg, rep.le g.property⟩
-  simp only [RectRep.query, dif_pos hex]
+  simp only [RectRep.query, dite_eq_left hex]
   exact ⟨_, rfl⟩
 
 end GI.Impl

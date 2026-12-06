@@ -20,7 +20,7 @@ theorem minimalNormal_solvable_comm {N : Subgroup G}
   have hc : commutator N = ⊥ := by
     rcases minimalNormal_characteristic_subgroup hN (commutator N) with hb | ht
     · exact hb
-    · have hlt := IsSolvable.commutator_lt_top_of_nontrivial N
+    · have hlt := Group.IsSolvable.commutator_lt_top_of_nontrivial N
       rw [ht] at hlt
       exact (lt_irrefl _ hlt).elim
   intro x y
@@ -36,7 +36,7 @@ theorem exists_abelian_normal_of_solvable_normal [Finite G]
     (R : Subgroup G) [R.Normal] [Group.IsSolvable R] (hne : R ≠ ⊥) :
     ∃ N : Subgroup G, MinimalNormal N ∧ N ≤ R ∧ ∀ x y : N, x * y = y * x := by
   obtain ⟨N, hN, hNR⟩ := exists_minimal_normal_le R hne
-  letI : Group.IsSolvable N := solvable_of_solvable_injective (Subgroup.inclusion_injective hNR)
+  letI : Group.IsSolvable N := Group.isSolvable_of_isSolvable_injective (Subgroup.inclusion_injective hNR)
   exact ⟨N, hN, hNR, minimalNormal_solvable_comm hN⟩
 
 theorem exists_abelian_normal_of_radical_ne_bot [Finite G]

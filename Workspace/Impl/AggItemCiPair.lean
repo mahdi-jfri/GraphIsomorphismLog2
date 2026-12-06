@@ -263,7 +263,7 @@ theorem itci_pairSpec_of {F : Funs} {fi fs fk fsc fkc fss fks : ℕ} {Xc : ℕ �
         (itCfSb e (.pair X x₀) (.pair Y y₀)) (itciXp Xc Xs W₀) (itciXp Xc Xs W₀))
       htest ?_).mono fun w' cost ⟨p, hc'⟩ => ⟨by omega, p⟩)
     by_cases hlt : S.N ^ 2 < L.q ^ 5
-    · rw [if_pos hlt, if_neg one_ne_zero]
+    · rw [ite_eq_left hlt, ite_eq_right one_ne_zero]
       have hq : ¬ (L.q : ℝ) ≤ (S.N : ℝ) ^ P₀.α := by rw [itci_rpow_iff]; omega
       have hst := sa.start b X x₀ Y y₀ w E hob hq hKi
       rw [← itcs_sb_eq e X Y x₀ y₀ hq] at hst
@@ -272,7 +272,7 @@ theorem itci_pairSpec_of {F : Funs} {fi fs fk fsc fkc fss fks : ℕ} {Xc : ℕ �
           (fun kst u E' sb' g' f' hg h => ⟨1, kst, u, g', rfl, hg, Or.inr ⟨rfl, h⟩⟩)
           h2 hBs hBs⟩) le_rfl).mono fun w' c' ⟨p, hc'⟩ =>
         ⟨p, hc'.trans (itci_wb_mono (by omega))⟩
-    · rw [if_neg hlt, if_pos rfl]
+    · rw [ite_eq_right hlt, ite_eq_left rfl]
       have hst := ca.start b X x₀ Y y₀ w E hob hKi (by omega)
       refine (itci_callwrap (StDC.var' rfl hin) (hst.mono fun w' c' ⟨h1, h2⟩ =>
         ⟨h1, itci_post_wrap (R := ⟨Rs.Ki, Rcf Rs.Ki⟩) (R' := itciPR Rcf Rs) 0 (fun _ _ h => h)
@@ -296,7 +296,7 @@ theorem itci_pairSpec_of {F : Funs} {fi fs fk fsc fkc fss fks : ℕ} {Xc : ℕ �
       refine FunAll.intro hfk ((itci_ite (Bd := itciWB (13 * (Ws + 1)))
         (Pst := ItCfIPost (itciPR Rcf Rs) e c S L K b oX oY E sb f (itciXp Xc Xs W₀))
         tg ?_).mono fun w' cost ⟨p, hc'⟩ => ⟨by omega, p⟩)
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       refine (itci_callwrap sub ((ca.step _ _ _ _ _ _ _ h).mono fun w' c' ⟨h1, h2⟩ =>
         ⟨h1, itci_post_wrap (R := ⟨Rs.Ki, Rcf Rs.Ki⟩) (R' := itciPR Rcf Rs) 0 (fun _ _ h => h)
           (fun kst u E' sb' g' f' hg h => ⟨0, kst, u, g', rfl, hg, Or.inl ⟨rfl, h⟩⟩)
@@ -309,7 +309,7 @@ theorem itci_pairSpec_of {F : Funs} {fi fs fk fsc fkc fss fks : ℕ} {Xc : ℕ �
       refine FunAll.intro hfk ((itci_ite (Bd := itciWB (13 * (Ws + 1)))
         (Pst := ItCfIPost (itciPR Rcf Rs) e c S L K b oX oY E sb f (itciXp Xc Xs W₀))
         tg ?_).mono fun w' cost ⟨p, hc'⟩ => ⟨by omega, p⟩)
-      rw [if_neg one_ne_zero]
+      rw [ite_eq_right one_ne_zero]
       refine (itci_callwrap sub ((sa.step _ _ _ _ _ _ _ h).mono fun w' c' ⟨h1, h2⟩ =>
         ⟨h1, itci_post_wrap (R := Rs) (R' := itciPR Rcf Rs) 1 (fun _ _ h => h)
           (fun kst u E' sb' g' f' hg h => ⟨1, kst, u, g', rfl, hg, Or.inr ⟨rfl, h⟩⟩)

@@ -253,7 +253,7 @@ theorem vsQPaste_spec (hm : Membership) {P : Program} {f fd inv mp app mkg red j
         have := wt_nat_le 0
         have : 1 ≤ S ^ 6 := Nat.one_le_pow _ _ (by omega)
         omega
-      have := List.sum_le_card_nsmul _ _ hb
+      have := List.sum_le_length_nsmul _ _ hb
       simpa using this
     have hlx : xs.length = T := by simp [hxs, hTdef]
     rw [hlx] at h1 ⊢

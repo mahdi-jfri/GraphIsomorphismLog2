@@ -9,16 +9,16 @@ package «graphIsomorphismLog2» where
 -- Pinned to the revisions that AxiomMath/CFSG uses, so that `TauCeti.ClassificationStatement`
 -- here is the statement CFSG proves, and so that CFSG's published build files apply.
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "074063781836922cb02701cd12943c9f51731afa"
+  "https://github.com/leanprover-community/mathlib4.git" @ "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 require TauCeti from git
-  "https://github.com/TauCetiProject/TauCeti" @ "1f9b4414105d86e487a4ac4c3d3397076a44d0d2"
+  "https://github.com/TauCetiProject/TauCeti" @ "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
 
 -- The proofs of the classification of finite simple groups and of Maróti's theorem on the orders
 -- of primitive groups. `Workspace/Cited/Facts.lean` imports them.
 require cfsg from git
-  "https://github.com/AxiomMath/CFSG" @ "965a0775e82217494217503621b843e1b0e1e337"
+  "https://github.com/AxiomMath/CFSG" @ "b78a4e29973b8eaa19bd9f951f597338d80ff356"
 require MarotiOrdersOfPrimitiveGroups from git
-  "https://github.com/mahdi-jfri/MarotiOrdersOfPrimitiveGroups.git" @ "631aba5d4bdd9bbbbdc6659fd404f0263ab64c76"
+  "https://github.com/mahdi-jfri/MarotiOrdersOfPrimitiveGroups.git" @ "024b9e6b063e6f74f60025cf52f70a0578f1eca0"
 
 /-- The formalization. -/
 @[default_target]

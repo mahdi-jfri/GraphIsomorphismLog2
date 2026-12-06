@@ -52,20 +52,23 @@ theorem quotient_chain_valuation_bound [Finite G] {p cutoff w : ℕ}
     have hw := alternating_weight_valuation hp (hcutoff.trans hk)
     have hsum : padicValNat p (Nat.card H) = padicValNat p (Nat.card L) +
         padicValNat p (Nat.card (alternatingGroup (Fin k))) := by
+      simp only [Nat.padicValNat_def]
       rw [← quotient_step_card_factorization s]
-      exact padicValNat.mul (Nat.ne_of_gt Nat.card_pos) (Nat.ne_of_gt Nat.card_pos)
+      exact Nat.multiplicity_mul (Nat.ne_of_gt (Nat.card_pos (α := L)))
+        (Nat.ne_of_gt (Nat.card_pos (α := alternatingGroup (Fin k))))
     omega
 
 theorem two_mul_v3_factorial_le_pred (n : ℕ) :
     2 * padicValNat 3 n.factorial ≤ n - 1 := by
   haveI : Fact (Nat.Prime 3) := ⟨by decide⟩
   induction n using Nat.strong_induction_on with
-  | h n ih =>
-    have hv := padicValNat_factorial_mul (p := 3) (n / 3)
-    rw [padicValNat_mul_div_factorial] at hv
+  | ind n ih =>
+    simp only [Nat.padicValNat_def] at ih ⊢
+    have hv := multiplicity_factorial_mul (p := 3) (n / 3)
+    rw [multiplicity_mul_div_factorial] at hv
     by_cases hzero : n / 3 = 0
     · rw [hzero] at hv
-      simp only [Nat.factorial_zero, padicValNat_one_right, add_zero] at hv
+      simp only [Nat.factorial_zero, multiplicity_one_right, add_zero] at hv
       rw [hv]
       exact Nat.zero_le _
     · have hlt : n / 3 < n := Nat.div_lt_self (by omega) (by decide)

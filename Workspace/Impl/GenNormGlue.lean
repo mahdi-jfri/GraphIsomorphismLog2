@@ -69,7 +69,7 @@ theorem normPack_det {Pg : Program} {env : List Val} {T : ℕ} (ps : List (Expr 
   have h := Det.mkList ps hd
   have wo := wt_list_le (ps.map Prod.snd)
   have hs : ((ps.map Prod.snd).map Val.wt).sum ≤ ps.length * T := by
-    have h := List.sum_le_card_nsmul ((ps.map Prod.snd).map Val.wt) T (by
+    have h := List.sum_le_length_nsmul ((ps.map Prod.snd).map Val.wt) T (by
       intro w hw'
       obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hw'
       obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hv

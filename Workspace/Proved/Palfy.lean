@@ -67,7 +67,7 @@ theorem palfy_affine_core {N : Type} [CommGroup N] [Finite N] [Nontrivial N] (p 
       Additive.toMul ((u : Module.End (ZMod p) (Additive N)) (Additive.ofMul y))) h
     exact this
   set H := Hg.map ψ
-  haveI : Group.IsSolvable H := solvable_of_surjective (ψ.subgroupMap_surjective Hg)
+  haveI : Group.IsSolvable H := Group.isSolvable_of_surjective (ψ.subgroupMap_surjective Hg)
   have hHcard : Nat.card H = Nat.card Hg := Subgroup.card_map_of_injective hψ
   -- irreducibility
   have hirr : palfyIrr H := by
@@ -117,7 +117,7 @@ theorem palfy_primitive_aux {G α : Type} [Group G] [Finite G] [MulAction G α] 
     Nat.card G ^ 3 ≤ Nat.card α ^ 72 := by
   classical
   haveI : Group.IsSolvable (⊤ : Subgroup G) :=
-    solvable_of_solvable_injective (Subgroup.subtype_injective ⊤)
+    Group.isSolvable_of_isSolvable_injective (Subgroup.subtype_injective ⊤)
   obtain ⟨N, hN, -, hc⟩ := exists_abelian_normal_of_solvable_normal (⊤ : Subgroup G) top_ne_bot
   haveI := hN.1
   haveI := normal_pretransitive (V := α) N hN.2.1
@@ -210,7 +210,7 @@ theorem palfy_primitive_aux {G α : Type} [Group G] [Finite G] [MulAction G α] 
       have hy : (y : G) ∈ W.map N.subtype := by rw [h]; exact y.2
       obtain ⟨w, hw, hwy⟩ := hy
       rwa [← Subtype.ext hwy]
-  haveI : Group.IsSolvable ρ.range := solvable_of_surjective ρ.rangeRestrict_surjective
+  haveI : Group.IsSolvable ρ.range := Group.isSolvable_of_surjective ρ.rangeRestrict_surjective
   have h3 : Nat.card ρ.range ^ 3 ≤ Nat.card N ^ 69 :=
     @palfy_affine_core N _ _ _ p _ (AddCommGroup.zmodModule (fun v => by
       change Additive.ofMul ((Additive.toMul v) ^ p) = Additive.ofMul 1

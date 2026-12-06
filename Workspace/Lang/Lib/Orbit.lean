@@ -184,7 +184,7 @@ theorem wt_list_encPerms_le (hs : List (Perm (Fin n))) :
     (Val.list (hs.map encPerm)).wt ≤ 13 * ((hs.length + 1) * (n + 1)) ^ 2 := by
   have h1 := wt_list_le (hs.map encPerm)
   have h2 : ((hs.map encPerm).map Val.wt).sum ≤ hs.length * (4 * (n + 1) ^ 2) := by
-    have := List.sum_le_card_nsmul ((hs.map encPerm).map Val.wt) (4 * (n + 1) ^ 2) (by
+    have := List.sum_le_length_nsmul ((hs.map encPerm).map Val.wt) (4 * (n + 1) ^ 2) (by
       simp only [List.map_map, List.mem_map, Function.comp_apply, forall_exists_index, and_imp]
       rintro _ g - rfl; exact wt_encPerm_le g)
     simpa using this

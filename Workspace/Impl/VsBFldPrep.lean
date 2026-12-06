@@ -34,7 +34,7 @@ theorem vsQVec_e0 {s : VsQSt I} (hD : 1 ≤ vsQD s) : vsQVec (vsBe0 s hD) = vsUn
   rw [e]
   by_cases hj : j = 0
   · subst hj; simp [ZMod.val_one]
-  · rw [if_neg hj, Pi.single_apply, if_neg (by intro h; apply hj; simpa using congrArg Fin.val h)]
+  · rw [ite_eq_right hj, Pi.single_apply, ite_eq_right (by intro h; apply hj; simpa using congrArg Fin.val h)]
     simp
 
 theorem vsQVec_zero {p D : ℕ} : vsQVec (0 : Fin D → ZMod p) = List.replicate D 0 := by
@@ -47,7 +47,7 @@ theorem vsB_KsA {s : VsQSt I} (hs : VsQStOK s) (hD : 1 ≤ vsQD s) (hdom : VsBDo
     vsBKs (vsBAp s) (vsBe0 s hD) (gens s.hs : Set (Perm (Fin I.n))) (vsBPs I.n) =
       (vsBH1 hs : Set (Perm (Fin I.n))) := by
   ext h
-  simp only [vsBKs, Set.mem_setOf_eq, SetLike.mem_coe]
+  simp only [vsBKs, Set.mem_ofPred_eq, SetLike.mem_coe]
   constructor
   · rintro ⟨hh, hq⟩
     refine ⟨hh, (vsB_lam_eq_one h).mpr fun q hq2 hqN => ?_⟩
@@ -64,15 +64,15 @@ theorem vsB_KsB {s : VsQSt I} (hs : VsQStOK s) :
     vsBKs (vsBAj s) 0 (vsBH1 hs : Set (Perm (Fin I.n))) (List.range (vsQD s)) =
       {k | k ∈ vsBH1 hs ∧ vsBAlpha s k 0 = 0} := by
   ext h
-  simp only [vsBKs, Set.mem_setOf_eq, SetLike.mem_coe, vsBAj, zero_add, List.mem_range]
+  simp only [vsBKs, Set.mem_ofPred_eq, SetLike.mem_coe, vsBAj, zero_add, List.mem_range]
   constructor
   · rintro ⟨hh, hq⟩
     refine ⟨hh, funext fun j => ?_⟩
     have := hq j j.2
-    rwa [dif_pos j.2] at this
+    rwa [dite_eq_left j.2] at this
   · rintro ⟨hh, h0⟩
     refine ⟨hh, fun j hj => ?_⟩
-    rw [dif_pos hj, h0]; rfl
+    rw [dite_eq_left hj, h0]; rfl
 
 /-- `Γ`, from the local context. -/
 def vsBGamE : Expr := .get (arg 0) (.nat 0)

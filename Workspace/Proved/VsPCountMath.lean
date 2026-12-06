@@ -62,7 +62,7 @@ theorem vsP_card_keys_le {n r k : ℕ} {T : Set (Perm (Fin n))} [DecidablePred (
   have hinj : Set.InjOn (vsF r) (K : Set (List ℕ)) := by
     intro x hx y hy e
     simp only [K, Finset.coe_image, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_image,
-      Set.mem_setOf_eq] at hx hy
+      Set.mem_ofPred_eq] at hx hy
     obtain ⟨z, hz, rfl⟩ := hx
     obtain ⟨z', hz', rfl⟩ := hy
     exact vsP_vsF_inj (hfit z hz).1 (hfit z' hz').1 (by rw [(hfit z hz).2, (hfit z' hz').2]) e
@@ -70,7 +70,7 @@ theorem vsP_card_keys_le {n r k : ℕ} {T : Set (Perm (Fin n))} [DecidablePred (
   refine Set.ncard_le_ncard ?_ hX
   rintro _ ⟨x, hx, rfl⟩
   simp only [K, Finset.coe_image, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_image,
-    Set.mem_setOf_eq] at hx
+    Set.mem_ofPred_eq] at hx
   obtain ⟨z, hz, rfl⟩ := hx
   exact hmap z hz
 
